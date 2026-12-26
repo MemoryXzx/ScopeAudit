@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 
 from . import issues, oracle
+from .catalog import language
 from .facts import Fact
 from .file_review import FileCache, analyze_file
 from .gitio import (
@@ -23,7 +24,7 @@ from .gitio import (
 )
 from .notices import signals
 from .project import BASELINE, read_policy, settings
-from .static import compare_sources
+from .static import compare_sources, rule_text
 from .witness import priority
 
 
@@ -57,6 +58,7 @@ def review(
     policy_revision: str | None = None,
     no_config: bool = False,
     no_baseline: bool = False,
+    lang: str | None = None,
 ) -> Fact:
     root = root_path(root)
     if policy_revision is not None and no_config:
@@ -100,7 +102,15 @@ def review(
         right = tree(root, head, staged=staged, include=include)
     if focus and not (left.entries or right.entries or left.special or right.special):
         raise InputError("File not found in either selected revision")
-    result = diff_trees(root, left, right, extra=extra, witness=witness, cache=cache)
+    result = diff_trees(
+        root,
+        left,
+        right,
+        extra=extra,
+        witness=witness,
+        cache=cache,
+        lang=language(cfg.lang if lang is None else lang),
+    )
     if snapshot:
         result["snapshot"] = True
     if focus:
@@ -117,6 +127,7 @@ def diff_trees(
     witness: bool = False,
     extra: tuple[str, ...] = (),
     cache: FileCache | None = None,
+    lang: str = "en",
 ) -> Fact:
     def relevant(p: str) -> bool:
         return p in CONFIGS or (test_path(p, extra) and p.endswith(".py"))
@@ -191,6 +202,10 @@ def diff_trees(
     result.update(base=left.name, head=right.name, files=files)
     if not files:
         result["status"] = "NO_CHANGES"
+    result["lang"] = lang
+    if lang == "zh":
+        for entry in result["findings"]:
+            _, entry["title"], entry["advice"] = rule_text(entry["rule"], lang)
     result["signals"] = signals(result)
     issues.identify(result, old, new)
     return result

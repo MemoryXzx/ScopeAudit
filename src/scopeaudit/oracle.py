@@ -12,7 +12,7 @@ import operator
 from dataclasses import dataclass
 from typing import Any
 
-from . import collection_rules, flow
+from . import collection_rules, flow, tolerances
 from .alignment import collections_in, constants, fold, member_of_container, pairs
 from .facts import Fact, sig
 from .localinfo import CONTAINERS, Environment
@@ -327,6 +327,7 @@ def infer(
     bound: frozenset[str] = frozenset(),
     clock_names: set[str] | None = None,
     known_bool: frozenset[str] = frozenset(),
+    approx: tuple[frozenset[str], frozenset[str]] = (tolerances.DEFAULT, tolerances.DEFAULT),
 ) -> Fact | None:
     try:
         sequence = sequence_relation(a, b, bound)
@@ -348,8 +349,10 @@ def infer(
             }
         raw_a, raw_b = triple(a), triple(b)
         if raw_a and raw_b:
-            row = duration_relation(raw_a, raw_b, clock_names or set()) or relation(
-                raw_a, raw_b, bound
+            row = (
+                tolerances.compare(raw_a, raw_b, *approx)
+                or duration_relation(raw_a, raw_b, clock_names or set())
+                or relation(raw_a, raw_b, bound)
             )
             if row:
                 return row
@@ -417,6 +420,7 @@ def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> lis
             bound = bindings(tree_a) | bindings(tree_b)
         old_values, new_values = constants(tree_a), constants(tree_b)
         clocks = timedelta_names(tree_a) & timedelta_names(tree_b)
+        approx = (tolerances.names(tree_a, bound), tolerances.names(tree_b, bound))
         rows = []
         ha, hb = flow.helpers(tree_a, bound), flow.helpers(tree_b, bound)
         helpers_changed = any(ha[n].digest != hb[n].digest for n in ha.keys() & hb.keys())
@@ -475,7 +479,7 @@ def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> lis
                     frozenset({"bool"}), q.lineno
                 )
                 row = collection_rules.compare(p, q, first, last) or infer(
-                    p, q, bound=bound, clock_names=clocks, known_bool=typed
+                    p, q, bound=bound, clock_names=clocks, known_bool=typed, approx=approx
                 )
                 if (
                     row is None
@@ -496,7 +500,9 @@ def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> lis
                                 "evidence": [sig(u), sig(v)],
                             }
                 if row is None:
-                    row = infer(fold(p, old_values), fold(q, new_values), bound=bound)
+                    row = infer(
+                        fold(p, old_values), fold(q, new_values), bound=bound, approx=approx
+                    )
                     if row:
                         row["assumption"] = (
                             "single_module_number"

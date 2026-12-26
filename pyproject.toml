@@ -4,9 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-scopeaudit"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Review Python test changes and find compensating tests with paired mutation replay"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "MemoryXzx"}]
 requires-python = ">=3.11"
 dependencies = ["pytest>=8.2,<10"]
 keywords = ["pytest", "test-selection", "regression-testing", "developer-tools"]
@@ -16,6 +19,12 @@ classifiers = [
     "Operating System :: OS Independent",
     "Development Status :: 4 - Beta",
 ]
+
+[project.urls]
+Homepage = "https://github.com/MemoryXzx/ScopeAudit"
+Issues = "https://github.com/MemoryXzx/ScopeAudit/issues"
+Source = "https://github.com/MemoryXzx/ScopeAudit"
+Changelog = "https://github.com/MemoryXzx/ScopeAudit/blob/main/CHANGELOG.md"
 
 [project.entry-points.pytest11]
 "scopeaudit.plugin" = "scopeaudit.plugin"

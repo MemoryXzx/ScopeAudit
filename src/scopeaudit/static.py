@@ -9,10 +9,12 @@ from collections.abc import Callable
 from difflib import SequenceMatcher
 from typing import Any
 
+from . import tolerances
+from .catalog import EN
 from .facts import Fact
 
 # Severity is a review priority, not a probability of a bug.
-RULES = {
+RULES_ZH = {
     "loop_cases_reduced": (
         "review",
         "断言循环的样例减少",
@@ -69,6 +71,17 @@ RULES = {
     "analysis_limit": ("unknown", "该文件无法完整分析", "请手动审查，不能据此认定无风险"),
     "file_unavailable": ("unknown", "源码不可读或类型不支持", "请确认文件可用并使用普通文件"),
 }
+RULES = {key: (value[0], *EN[key]) for key, value in RULES_ZH.items()}
+
+
+def rule_text(rule: str, lang: str) -> tuple[str, str, str]:
+    if rule == "wider_predicate":
+        if lang == "zh":
+            return ("review", "局部断言可能接受更多取值", "请确认是否符合预期。")
+        return ("review", *EN[rule])
+    return (RULES_ZH if lang == "zh" else RULES)[rule]
+
+
 ORDER = {"high": 0, "review": 1, "unknown": 2, "info": 3}
 
 
@@ -121,10 +134,10 @@ def _change(a: Fact, b: Fact) -> str | None:
             return "input_changed"
         return "assertion_changed"
     if old == new == "approx" and a["right"] == b["right"]:
-        for tol in ("abs", "rel"):
-            if a.get(tol) is not None and b.get(tol) is not None and b[tol] > a[tol]:
-                return "tolerance_relaxed"
-        if a.get("abs") == b.get("abs") and a.get("rel") == b.get("rel"):
+        result = tolerances.direction(a.get("tolerance"), b.get("tolerance"))
+        if result == "wider":
+            return "tolerance_relaxed"
+        if result in ("narrower", "no_difference_found"):
             return None
         return "expectation_changed"
     eq = {"Eq", "Is"}
@@ -156,7 +169,10 @@ def _change(a: Fact, b: Fact) -> str | None:
     ):
         return "constraint_relaxed"
     if old == "Eq" and new == "approx" and a["right"] == b["right"]:
-        return "constraint_relaxed"
+        profile = b.get("tolerance")
+        if not profile:
+            return "expectation_changed"
+        return "constraint_relaxed" if any(profile.values()) else None
     if (
         old == "In"
         and new == "In"

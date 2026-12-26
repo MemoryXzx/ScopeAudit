@@ -6,6 +6,7 @@ import json
 from html import escape
 from typing import Any
 
+from . import brief
 from .facts import Fact
 
 LABELS = {
@@ -180,6 +181,8 @@ def strategy_text(d: Fact) -> list[str]:
 
 
 def terminal(d: Fact) -> str:
+    if d.get("command") == "diff" and "signals" in d:
+        return brief.terminal(d)
     lines = [
         f"ScopeAudit {d['command']}  {d['status']}  ·  {LABELS[d['status']]}",
         d["base"][:12] + " → " + d["head"][:12],
@@ -331,7 +334,7 @@ def html_report(d: Fact) -> str:
     if d.get("command") == "diff" and "signals" in d and "baseline" in d:
         from .pr_html import render
 
-        return render(d, strategy_text(d))
+        return render(d, strategy_text(d) if d.get("lang") == "zh" else brief.notes(d))
     stats, rows = blocks(d)
     cards = "".join(f"<div>{_e(k)}<strong>{_e(v)}</strong></div>" for k, v in stats)
     body = "".join(rows) or "<article>没有需要列出的记录。</article>"

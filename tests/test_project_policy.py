@@ -319,7 +319,10 @@ def test_pr_combines_snapshot_and_diff(root, mode):
     assert sum(s["rule"] == "generator_assert" for s in d["signals"]) == 1
     assert d["directional_priority"] and gate(d, "directional") == 1
     assert d["status"] == "REVIEW"
-    assert "额外比对快照" in summary(d, "directional")
+    assert "snapshot files" in summary(d, "directional")
+    assert "额外比对快照" in summary(
+        review_pr(root, base, head, merge_base=True, lang="zh"), "directional"
+    )
 
 
 @requires_git

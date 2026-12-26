@@ -32,9 +32,13 @@ def e(value: object) -> str:
 
 
 def links(d: Fact, s: Fact) -> str:
+    zh = d.get("lang") == "zh"
     items = []
     remote = d.get("repository", "")
-    for key, ref, caption in (("old_line", "base", "旧"), ("line", "head", "新")):
+    for key, ref, caption in (
+        ("old_line", "base", "旧" if zh else "Before"),
+        ("line", "head", "新" if zh else "After"),
+    ):
         line = s.get(key)
         if not line or ref == "head" and s["deleted"]:
             continue
@@ -55,19 +59,6 @@ def links(d: Fact, s: Fact) -> str:
             item = f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{item}</a>'
         items.append(item)
     return " → ".join(items)
-
-
-def card(d: Fact, s: Fact) -> str:
-    level = s["severity"]
-    advice = ACTION.get(s.get("direction", ""), "")
-    hint = f'<p class="idea">复核建议　{e(advice)}</p>' if advice else ""
-    source = " · 快照" if s.get("origin_view") else ""
-    return (
-        f'<article class="{level}"><div class="top"><b>{GRADE[level]}</b>'
-        f"<span>{e(s['rule'])}{source}</span></div>"
-        f"<h3>{e(s['test'] or '文件级检查')}</h3><code>{e(s['path'])}　{links(d, s)}</code>"
-        f"<p>{e(s['message'])}</p>{hint}</article>"
-    )
 
 
 STYLE = """
@@ -95,50 +86,131 @@ footer{font-size:13px;margin-top:20px} @media(max-width:620px){.metrics{grid-tem
 """
 
 
+EN_GRADE = {
+    "unknown": "Incomplete",
+    "review": "Review",
+    "info": "Information",
+    "high": "High priority",
+}
+EN_TITLE = {
+    "REVIEW": "Review the test changes",
+    "PARTIAL": "Some files could not be checked",
+    "NO_SIGNAL": "No new review items",
+    "NO_CHANGES": "No relevant files changed",
+}
+EN_ACTION = {
+    "sequence_order": "Swap two elements. If order matters, the test should fail.",
+    "sequence_member": "Insert an extra element and check whether the length and remaining items are still constrained.",
+    "multiplicity": "Return an element twice and check whether the test catches the duplicate.",
+    "message": "Try a shorter error message. Which details must still match?",
+    "text": "Try text that only contains the shorter fragment.",
+    "scalar": "Try a value between the two bounds.",
+    "tolerance": "Try a value just outside the old tolerance.",
+}
+
+
+def card(d: Fact, s: Fact) -> str:
+    zh = d.get("lang") == "zh"
+    level = s["severity"]
+    label = (GRADE if zh else EN_GRADE)[level]
+    advice = (ACTION if zh else EN_ACTION).get(s.get("direction", ""), "")
+    if s["rule"] == "unused_comparison":
+        advice = (
+            "先确认预期值本身正确。运行修复后的测试，再用故意错误的返回值检查它能否失败。"
+            if zh
+            else "Verify the expectation before adding assert. Run the test on clean data and then on an intentionally wrong result."
+        )
+    hint = f'<p class="idea">{e(advice)}</p>' if advice else ""
+    source = (" · 快照" if zh else " · Snapshot") if s.get("origin_view") else ""
+    test = s["test"] or ("文件级检查" if zh else "File-level change")
+    return (
+        f'<article class="{level}"><div class="top"><b>{label}</b><span>{e(s["rule"])}{source}</span></div>'
+        f"<h3>{e(test)}</h3><code>{e(s['path'])}　{links(d, s)}</code><p>{e(s['message'])}</p>{hint}</article>"
+    )
+
+
 def render(d: Fact, notes: list[str]) -> str:
+    zh = d.get("lang") == "zh"
+
+    def t(en: str, cn: str) -> str:
+        return cn if zh else en
+
     b = d["baseline"]
     policy = d.get("gate", {}).get("policy", d.get("policy", {}).get("fail_on", "never"))
     code = d.get("gate", {}).get("code")
+    tone = ""
     if d["status"] == "PARTIAL":
-        tag = "未完成检查"
+        tag = t("Incomplete", "未完成检查")
         tone = "bad"
     elif code == 1:
-        tag = "需要复核"
+        tag = t("Review required", "需要复核")
         tone = "warn"
     else:
-        tag = "仅提示" if policy == "never" else "通过当前策略" if code == 0 else "本地审查"
-        tone = ""
-    name = "提交快照" if d.get("snapshot") else "测试差异"
+        tag = (
+            t("Advisory", "仅提示")
+            if policy == "never"
+            else t("Policy passed", "通过当前策略")
+            if code == 0
+            else t("Local review", "本地审查")
+        )
+    name = t("Snapshot", "提交快照") if d.get("snapshot") else t("Test changes", "测试差异")
+    title = (TITLES if zh else EN_TITLE)[d["status"]]
     action = [r for r in d["signals"] if r["severity"] != "info"]
     metrics = [
-        ("新增待审", b["new"]),
-        ("已知问题", b["known"]),
-        ("按策略忽略", b["ignored"]),
-        ("快照文件" if d.get("snapshot") else "变动文件", len(d["files"])),
+        (t("New", "新增待审"), b["new"]),
+        (t("Known", "已知问题"), b["known"]),
+        (t("Ignored", "按策略忽略"), b["ignored"]),
+        (
+            t("Files scanned", "快照文件")
+            if d.get("snapshot")
+            else t("Changed files", "变动文件"),
+            len(d["files"]),
+        ),
     ]
     boxes = "".join(f"<div>{k}<strong>{int(v)}</strong></div>" for k, v in metrics)
     warnings = []
     if d.get("policy_files_changed"):
-        warnings.append("本次变更涉及配置或基线。当前审查继续使用目标分支的设置。")
-    if b["state"] == "different_mode":
-        warnings.append("基线属于另一种扫描模式。本轮没有抵扣任何问题。")
-    if d.get("inventory"):
         warnings.append(
-            f"额外检查了 {int(d['inventory']['files'])} 个快照文件。已知问题不会抵扣新差异。"
+            t(
+                "Policy files changed in this PR. This review uses the target branch settings.",
+                "本次变更涉及配置或基线。当前审查继续使用目标分支的设置。",
+            )
+        )
+    if b["state"] == "different_mode":
+        warnings.append(
+            t(
+                "Baseline mode differs. No known issues were suppressed.",
+                "基线属于另一种扫描模式。本轮没有抵扣任何问题。",
+            )
+        )
+    if d.get("inventory"):
+        n = int(d["inventory"]["files"])
+        warnings.append(
+            t(
+                f"Also checked {n} files against the snapshot baseline. Known issues never waive new diff findings.",
+                f"额外检查了 {n} 个快照文件。已知问题不会抵扣新差异。",
+            )
         )
     if b.get("unmatched"):
+        n = int(b["unmatched"])
         warnings.append(
-            f"还有 {int(b['unmatched'])} 条基线记录未匹配。请在完整、同范围扫描后核对是否可以移除。"
+            t(
+                f"Unmatched baseline entries: {n}. Confirm the scope before pruning.",
+                f"还有 {n} 条基线记录未匹配。确认范围一致后再清理。",
+            )
         )
     alerts = "".join('<section class="note">' + e(x) + "</section>" for x in warnings)
     items = (
-        "".join(card(d, x) for x in action) or "<article>当前审查范围内没有待复核项。</article>"
+        "".join(card(d, x) for x in action)
+        or "<article>"
+        + t("Nothing requires review in this scope.", "当前审查范围内没有待复核项。")
+        + "</article>"
     )
     archive = ""
     for label, group in (
-        ("已知问题", d["known"]),
-        ("按策略忽略", d["ignored"]),
-        ("其他信息", [x for x in d["signals"] if x["severity"] == "info"]),
+        (t("Known issues", "已知问题"), d["known"]),
+        (t("Ignored by policy", "按策略忽略"), d["ignored"]),
+        (t("Information", "其他信息"), [x for x in d["signals"] if x["severity"] == "info"]),
     ):
         if group:
             archive += (
@@ -147,15 +219,19 @@ def render(d: Fact, notes: list[str]) -> str:
                 + "</details>"
             )
     why = "".join("<p>" + e(line) + "</p>" for line in notes)
-    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    subtitle = t(
+        "Static review only. No project tests were run. Confirm the intended behavior before acting.",
+        "静态审查未运行项目中的测试。请结合业务约定判断这次改动是否合理。",
+    )
+    return f"""<!doctype html><html lang="{t("en", "zh-CN")}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>ScopeAudit · {e(d["status"])}</title><style>{STYLE}</style></head>
 <body><header><div class="bar"><b>ScopeAudit</b><span>{name}　 /　v{e(d["plugin_version"])}</span></div></header>
-<main><div class="title"><h1>{TITLES[d["status"]]}</h1><b class="badge {tone}">{tag} · {e(policy)}</b></div>
+<main><div class="title"><h1>{title}</h1><b class="badge {tone}">{tag} · {e(policy)}</b></div>
 <code>{e(d["base"][:12])} → {e(d["head"][:12])}　·　{e(d["status"])}</code>
-<p class="meta">静态审查未运行项目中的测试。请结合业务约定判断这次改动是否合理。</p>
-<section class="metrics">{boxes}</section>{alerts}<h2>本次需要关注的内容</h2>{items}
-<h2>依据与归档</h2>{archive}<details><summary>判断依据与适用范围</summary>{why}</details>
-<details class="raw"><summary>查看完整 JSON 记录</summary><pre>{e(json.dumps(d, indent=2, ensure_ascii=False))}</pre></details>
-<footer>ScopeAudit　·　{e(d["created_at"])}　·　静态分析结果不代表已证实的保护损失</footer></main></body></html>"""
+<p class="meta">{subtitle}</p>
+<section class="metrics">{boxes}</section>{alerts}<h2>{t("What to review", "本次需要关注的内容")}</h2>{items}
+<h2>{t("Evidence and history", "依据与归档")}</h2>{archive}<details><summary>{t("Reasoning and scope", "判断依据与适用范围")}</summary>{why}</details>
+<details class="raw"><summary>{t("Full JSON record", "查看完整 JSON 记录")}</summary><pre>{e(json.dumps(d, indent=2, ensure_ascii=False))}</pre></details>
+<footer>ScopeAudit　·　{e(d["created_at"])}　·　{t("A static signal does not establish a loss of fault detection.", "静态分析结果不代表已证实的保护损失。")}</footer></main></body></html>"""

@@ -10,6 +10,7 @@ import hashlib
 import math
 from typing import Any
 
+from . import tolerances
 from .localinfo import Environment
 from .meaning import ALIASES, bindings, boolean, key_access
 
@@ -83,16 +84,24 @@ def _fixed(expr: ast.expr) -> bool:
     )
 
 
-def check(kind: str, left: ast.expr, right: ast.expr | None, line: int) -> Fact:
+def check(
+    kind: str,
+    left: ast.expr,
+    right: ast.expr | None,
+    line: int,
+    approx: frozenset[str] = tolerances.DEFAULT,
+) -> Fact:
     if (
         kind == "Eq"
         and isinstance(right, ast.Call)
-        and dotted(right.func) == "pytest.approx"
+        and dotted(right.func) in approx
         and right.args
     ):
         fact = check("approx", left, right.args[0], line)
         fact["abs"] = number(keyword(right, "abs"))
         fact["rel"] = number(keyword(right, "rel"))
+        fact["tolerance"] = tolerances.profile(right)
+        fact["options"] = sig(right)
         return fact
     # Canonicalize e.g. 2 == result to result == 2.
     if (
@@ -147,9 +156,9 @@ def check(kind: str, left: ast.expr, right: ast.expr | None, line: int) -> Fact:
     return fact
 
 
-def assertion(expr: ast.expr, line: int) -> Fact:
+def assertion(expr: ast.expr, line: int, approx: frozenset[str] = tolerances.DEFAULT) -> Fact:
     if isinstance(expr, ast.Compare) and len(expr.ops) == 1:
-        return check(type(expr.ops[0]).__name__, expr.left, expr.comparators[0], line)
+        return check(type(expr.ops[0]).__name__, expr.left, expr.comparators[0], line, approx)
     if isinstance(expr, ast.Call) and dotted(expr.func) == "isinstance" and len(expr.args) == 2:
         return check("type", expr.args[0], expr.args[1], line)
     if isinstance(expr, ast.UnaryOp) and isinstance(expr.op, ast.Not):
@@ -231,6 +240,7 @@ class Body(ast.NodeVisitor):
     def __init__(
         self, bound: frozenset[str] = frozenset(), direct: frozenset[int] = frozenset()
     ) -> None:
+        self.approx = tolerances.DEFAULT
         self.local: Environment | None = None
         self.bound = bound
         self.direct = direct
@@ -308,7 +318,7 @@ class Body(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Assert(self, node: ast.Assert) -> None:
-        item = assertion(node.test, node.lineno)
+        item = assertion(node.test, node.lineno, self.approx)
         access = key_access(node.test) if id(node) in self.direct else None
         if access:
             item.update(slot=sig(access[0]) + ":" + sig(access[1]), requires=access[2])
@@ -371,10 +381,10 @@ class Body(ast.NodeVisitor):
                     )
                 )
             elif kind == "truth":
-                self.checks.append(assertion(args[0], node.lineno))
+                self.checks.append(assertion(args[0], node.lineno, self.approx))
             else:
                 other = args[1] if kind != "false" and len(args) > 1 else None
-                self.checks.append(check(kind, args[0], other, node.lineno))
+                self.checks.append(check(kind, args[0], other, node.lineno, self.approx))
             if boolean(args[0], self.bound) or (
                 self.local and self.local.boolean(args[0], node.lineno)
             ):
@@ -451,6 +461,7 @@ def parse(
     except (SyntaxError, ValueError, LookupError, RecursionError, OverflowError) as exc:
         return {"error": "parse_error", "line": getattr(exc, "lineno", None), "tests": {}}
     names = bound if bound is not None else bindings(module)
+    approx = tolerances.names(module, names)
     tests: dict[str, Fact] = {}
 
     def walk(
@@ -474,6 +485,7 @@ def parse(
             key = prefix + item.name
             decs = (inherited or []) + item.decorator_list
             body = Body(names, frozenset(map(id, item.body)))
+            body.approx = approx
             body.local = Environment(item, names)
             statements = item.body[:]
             if ast.get_docstring(item, clean=False) is not None:
