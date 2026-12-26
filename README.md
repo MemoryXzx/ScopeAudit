@@ -2,7 +2,7 @@
 
 **A pull request can keep tests green by weakening a check. ScopeAudit shows reviewers what now passes.**
 
-[中文说明](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Evidence and limitations](docs/evidence.md) · [MIT](LICENSE)
+[中文说明](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Evidence and limitations](docs/validation.md) · [MIT](LICENSE)
 
 Suppose a helper changes from `return cost <= 80` to `return cost <= 120`. Its caller still says `assert in_budget(total)`. ScopeAudit flags the changed helper, points back to the call and gives a concrete example. A cost of **81** fails the original condition and satisfies the new one. Whether that input can occur in the application still needs review.
 
@@ -68,7 +68,7 @@ A complete review that meets policy exits 0. An incomplete scan or input error e
 - [Faker's Lorem test](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864) asserted a generator object without checking its elements. [PR #2651](https://github.com/joke2k/faker/pull/2651) proposes a test-only fix.
 - [A msgspec round trip](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269) computed equality but discarded the answer. The expected struct also used a set where the input was a dictionary. A reviewer must check the expectation before adding `assert`.
 
-Both are test gaps. They do not establish production failures. See [the study design and raw denominators](docs/evidence.md). No accuracy claim applies to all Python projects.
+Both are test gaps. They do not establish production failures. On 278 new edits from 58 repositories, the final replay and RC1 both caught 45 of 47 labelled widenings. The first attempts exposed two regressions before fixes. See [the study design and raw denominators](docs/validation.md). No accuracy claim applies to all Python projects.
 
 ## Verify a suspected loss on trusted code
 

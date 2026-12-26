@@ -6,7 +6,7 @@
 - English by default, with Chinese CLI, Action, editor and pytest reports. Review IDs remain independent of language.
 - Compare simple fixed counter changes, pytest tolerances and NaN acceptance. Track unittest rounding and explicit deltas separately. Identical pytest imports do not disable the rule.
 - Split historical research artifacts out of the product tree. Retain the original evaluation bytes and verification instructions. Add distribution checks for licensing, version alignment and package contents.
-- Runtime mutation replay and compensation search remain experimental. Use only with trusted code. [Evaluation and limits](docs/evidence.md) · [Security](SECURITY.md).
+- Runtime mutation replay and compensation search remain experimental. Use only with trusted code. [Evaluation and limits](docs/validation.md) · [Security](SECURITY.md).
 
 ## v1.0.0-rc.1
 

@@ -4,7 +4,7 @@
 
 ScopeAudit 在本地比较两版 Python 测试。例如，辅助函数把 `cost <= 80` 改为 `cost <= 120`，即便测试调用一字未改，也可以在定义处提示复核，并给出 `81` 这个条件反例。静态判断只说明检查可能放宽。对可信项目，还能让新旧测试面对同一个人工故障，复跑确认后再寻找其他能抓住它的用例。
 
-[配置和已知问题](docs/项目设置.md) · [GitHub PR 审查](docs/PR审查.md) · [RC 实测与限制](docs/验证RC1.md) · [VS Code](vscode/README.md) · [安全边界](SECURITY.md) · [发布准备](docs/发布清单.md) · [English](README.md)
+[配置和已知问题](docs/项目设置.md) · [GitHub PR 审查](docs/PR审查.md) · [1.0 实测](docs/validation.md) · [RC 历史实验](docs/验证RC1.md) · [VS Code](vscode/README.md) · [安全边界](SECURITY.md) · [发布准备](docs/发布清单.md) · [English](README.md)
 
 ## 一分钟看懂报告
 
@@ -53,6 +53,10 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 | `LOSS` | 在给定故障和选定范围内，旧测试能抓住而新测试放过。即使找到补偿，原始差异仍保留 |
 | `NO_LOSS_OBSERVED` | 本次没有观察到该差异，未证明两个版本等价 |
 | `INCONCLUSIVE` | 运行、清单或证据不充分，不能据此放行 |
+
+## 1.0 相比 RC1
+
+1.0 主要改善中英文使用、GitHub 本地复现、安装体验和历史证据复查。先在两批共 58 个新项目、278 个真实提交中发现了两处回归，修复后再复测。最终两版都找到 45/47 条放宽，明确非弱化的 160 条里均有 2 条误报。71 条暂时无法确定，未计入这些分母。标注由单个 AI 完成，尚无独立人工仲裁。更早的 293 条旧样本已用于开发，其中 3 条原漏报得到修复。详见[实验设计与局限](docs/validation.md)。
 
 ## 语言和使用方式
 

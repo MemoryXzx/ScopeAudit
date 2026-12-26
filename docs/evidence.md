@@ -12,7 +12,9 @@ The verifier checks the historical measurements offline, including the file-leve
 
 For a smaller Git checkout use `git clone --depth 1 https://github.com/MemoryXzx/ScopeAudit.git` after the lean tree lands. The earlier commits remain in full clones.
 
-## What was measured
+See the [1.0 validation notes](validation.md) for the later two-panel study, including the unsuccessful first comparisons and replays.
+
+## What was measured in RC1
 
 The 1.0 RC1 study sampled 293 changes across 48 Python projects. It compared entire file pairs and scored findings at a single annotated target per change. A single AI annotator classified 220 changes and left 73 unresolved. Out of 62 labelled weakenings, RC1 identified 59, compared with 58 for 0.9. Excluding deletion, RC1 identified 32 of 35. There were no false positives on the 158 labelled negative targets. Three unresolved targets also received a directional warning. These observations cannot estimate the precision of all findings a reviewer would see in a complete pull request. The improvements were small and the repo-level bootstrap interval included zero.
 

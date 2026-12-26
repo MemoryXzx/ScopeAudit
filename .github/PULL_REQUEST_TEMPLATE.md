@@ -1,15 +1,12 @@
-## 动机和影响的场景
+## What changes for reviewers?
 
-说明原先的可观察行为、这次的变化和可能的误判。
+Describe the behavior, a minimal example and the limits of the change.
 
-## 影响范围
+## Evidence
 
-- [ ] 已说明是否改变设置、规则或已知问题基线，以及理由
-- [ ] 已区分语法提示、人工故障复验和真实上游错误
+- [ ] Added a positive case, a control and a case that should stay uncertain.
+- [ ] Checked English and Chinese output where applicable.
+- [ ] Documented any change to policy, fingerprints, runtime scope or trust requirements.
+- [ ] Reported tests run, skipped platforms and relevant false positives or misses.
 
-## 验证
-
-- [ ] 添加最小复现、正常对照和异常路径
-- [ ] 记录已验证的平台与未测范围
-- [ ] 如果改变测试选择，给出与完整起始范围的对比
-- [ ] 如果改变执行或报告，核对权限、输入来源和隐私风险
+Keep private source and raw test IDs out of public examples. Distinguish static alerts from observed runtime losses.
