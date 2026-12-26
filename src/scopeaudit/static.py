@@ -134,6 +134,12 @@ def _change(a: Fact, b: Fact) -> str | None:
             return "input_changed"
         return "assertion_changed"
     if old == new == "approx" and a["right"] == b["right"]:
+        if "unittest_tolerance" in a or "unittest_tolerance" in b:
+            was, now = a.get("unittest_tolerance"), b.get("unittest_tolerance")
+            if not was or not now or was[0] != now[0]:
+                return "expectation_changed"
+            looser = now[1] < was[1] if was[0] == "places" else now[1] > was[1]
+            return "tolerance_relaxed" if looser else None
         result = tolerances.direction(a.get("tolerance"), b.get("tolerance"))
         if result == "wider":
             return "tolerance_relaxed"
@@ -169,6 +175,13 @@ def _change(a: Fact, b: Fact) -> str | None:
     ):
         return "constraint_relaxed"
     if old == "Eq" and new == "approx" and a["right"] == b["right"]:
+        if "unittest_tolerance" in b:
+            unit = b.get("unittest_tolerance")
+            if unit is None:
+                return "expectation_changed"
+            if unit[0] == "delta" and unit[1] == 0:
+                return None
+            return "constraint_relaxed"
         profile = b.get("tolerance")
         if not profile:
             return "expectation_changed"

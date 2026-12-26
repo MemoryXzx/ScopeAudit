@@ -134,3 +134,42 @@ def test_numeric_controls_against_installed_pytest():
     assert pytest.approx(1.0, abs=1e-8) != 1.0000005
     assert pytest.approx(1.0, rel=1e-5, abs=1e-7) != 1.0001
     assert pytest.approx(1.0, rel=1e-2, abs=1e-3) == 1.0001
+
+
+@pytest.mark.parametrize(
+    "kwargs,expected",
+    [
+        ("", True),
+        (",places=5", True),
+        (",3", True),
+        (",delta=.01", True),
+        (",delta=0", False),
+        (",delta=threshold", False),
+        (",delta=-1", False),
+        (",places=1,delta=2", False),
+        (",delta=None,places=4", True),
+    ],
+)
+def test_unittest_exact_to_almost(kwargs, expected):
+    d, _, yes = result("self.assertEqual(x, 5)", "self.assertAlmostEqual(x,5" + kwargs + ")")
+    assert yes == expected
+    if expected:
+        assert d["findings"][0]["rule"] == "constraint_relaxed"
+
+
+@pytest.mark.parametrize(
+    "first,last,flagged",
+    [
+        ("places=4", "places=2", True),
+        ("2", "5", False),
+        ("delta=.01", "delta=.1", True),
+        ("delta=.1", "delta=.01", False),
+        ("delta=.1", "places=1", False),
+        ("places=p", "places=q", False),
+    ],
+)
+def test_unittest_distinct_from_pytest(first, last, flagged):
+    _, _, yes = result(
+        *[f"self.assertAlmostEqual(actual, expected, {opt})" for opt in (first, last)]
+    )
+    assert yes == flagged

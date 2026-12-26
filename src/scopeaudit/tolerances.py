@@ -134,3 +134,29 @@ def compare(
                 "tolerance_after": last,
             }
     return None
+
+
+def unittest_tolerance(call: ast.Call) -> tuple[str, int | float] | None:
+    """unittest compares rounded differences or an explicit delta, never pytest's relative radius."""
+    if not 2 <= len(call.args) <= 5 or any(isinstance(x, ast.Starred) for x in call.args):
+        return None
+    options = {k.arg: k.value for k in call.keywords}
+    if set(options) - {"delta", "places", "msg"}:
+        return None
+    if ("places" in options and len(call.args) >= 3) or (
+        "delta" in options and len(call.args) >= 5
+    ):
+        return None
+    places = call.args[2] if len(call.args) >= 3 else options.get("places")
+    delta = call.args[4] if len(call.args) >= 5 else options.get("delta")
+    if isinstance(places, ast.Constant) and places.value is None:
+        places = None
+    if isinstance(delta, ast.Constant) and delta.value is None:
+        delta = None
+    if delta is not None:
+        n = _scalar(delta)
+        return ("delta", n) if places is None and n is not None and n >= 0 else None
+    if places is None:
+        return ("places", 7)
+    n = _scalar(places)
+    return ("places", n) if type(n) is int and -300 <= n <= 300 else None

@@ -385,6 +385,9 @@ class Body(ast.NodeVisitor):
             else:
                 other = args[1] if kind != "false" and len(args) > 1 else None
                 self.checks.append(check(kind, args[0], other, node.lineno, self.approx))
+                if kind == "approx" and method == "assertAlmostEqual":
+                    self.checks[-1]["unittest_tolerance"] = tolerances.unittest_tolerance(node)
+                    self.checks[-1]["options"] = sig(node)
             if boolean(args[0], self.bound) or (
                 self.local and self.local.boolean(args[0], node.lineno)
             ):
