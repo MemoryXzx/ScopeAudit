@@ -1,21 +1,19 @@
 ---
-name: 误判、漏判或复验失败
-about: 反馈最小测试项目上的异常结果
-title: "[复验] "
+name: Incorrect finding or missed change
+about: Share a minimized, non-sensitive example for a static or runtime check
+title: "[Review] "
 ---
 
-## 环境
+## Expected and actual behavior
 
-请说明操作系统、ScopeAudit、Python、pytest、Git 和相关插件的版本。
+What changed? Which rule and test did you expect to see?
 
-## 可复现实例
+## Reproducer
 
-请提供脱敏的最小代码、两次改动、命令与测试范围。不要附带个人信息、密钥或私有项目的完整报告。
+Include two short, sanitized versions of the test and the command. State whether this was a snapshot, a working-tree diff, a committed PR review or a trusted dynamic run.
 
-## 审查范围
+## Environment and policy
 
-请注明快照、差异、PR 或动态复验模式，以及实际使用的退出策略。若怀疑基线抵扣异常，请给出脱敏后的新增、已知和忽略数量，并对比 `--no-baseline` 的结果。无需提供整个基线文件。
+List ScopeAudit, Python, pytest, Git, operating system, relevant plugins, the scan scope and the failure policy. If the baseline matters, compare counts with and without `--no-baseline`.
 
-## 预期与实际
-
-说明正确行为，并标明问题出现在哪一次检查。若有疑似安全问题，请参考项目的安全说明并使用私密反馈渠道。
+Please do not include credentials, personal paths, private project code or entire raw reports. Use a private channel for security disclosures.

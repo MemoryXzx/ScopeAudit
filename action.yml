@@ -1,6 +1,12 @@
 name: "ScopeAudit test review"
 description: "Review Python test changes with a read-only Git comparison. No test execution."
+branding:
+  icon: "check-circle"
+  color: "blue"
 inputs:
+  lang:
+    description: "Report language: en or zh. Defaults to the base branch policy or English."
+    default: ""
   base:
     description: "Base commit or Git ref, available in the local repository"
     required: true
@@ -60,6 +66,7 @@ runs:
       id: inspect
       shell: sh
       env:
+        SA_LANG: ${{ inputs.lang }}
         SA_MODE: ${{ inputs.mode }}
         SA_PATH: ${{ inputs.path }}
         SA_BASE: ${{ inputs.base }}

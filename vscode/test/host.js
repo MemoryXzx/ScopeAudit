@@ -65,8 +65,17 @@ async function run(){
  assert.ok(reopened.signals.some(x=>x.rule==='vacuous'));
  assert.equal(reopened.baseline.ignored,0);
  assert.ok(reopened.cache.hits);
+ for(const language of ['zh','en']){
+    await opts.update('language',language,v.ConfigurationTarget.Workspace);
+    const localized=await v.commands.executeCommand('scopeaudit.review');
+    assert.equal(localized.lang,language);
+    const warning=localized.signals.find(x=>x.rule==='vacuous');
+    assert.ok(warning);
+    assert.match(warning.message,language==='zh'?/恒真/:/always true/);
+    assert.equal(warning.id,result.signals.find(x=>x.rule==='vacuous').id);
+ }
  await v.commands.executeCommand('scopeaudit.clear');
  assert.equal(api.getReport(),undefined);
- fs.writeFileSync(process.env.SCOPEAUDIT_TEST_RESULT,JSON.stringify({policyReload:true,engine:ext.packageJSON.scopeauditEngine,vscode:v.version,extension:ext.packageJSON.version,workspaceReview:result.status,warmHits:repeat.cache.hits,focus:focused.focus,snapshot:committed.status,compare:true,filtered:true,staged:staged.status,diagnostics:messages.map(x=>x.code),branch:branch.status,local:proof.status,compensation:proof.results[0].compensation.status,witness:proof.results[0].compensation.witness,cleared:true},null,2));
+ fs.writeFileSync(process.env.SCOPEAUDIT_TEST_RESULT,JSON.stringify({locales:['en','zh'],policyReload:true,engine:ext.packageJSON.scopeauditEngine,vscode:v.version,extension:ext.packageJSON.version,workspaceReview:result.status,warmHits:repeat.cache.hits,focus:focused.focus,snapshot:committed.status,compare:true,filtered:true,staged:staged.status,diagnostics:messages.map(x=>x.code),branch:branch.status,local:proof.status,compensation:proof.results[0].compensation.status,witness:proof.results[0].compensation.witness,cleared:true},null,2));
 }
 module.exports={run};

@@ -1,12 +1,14 @@
 # GitHub PR 审查接入
 
-先在源码目录运行 `python -I -S tools/try_pr.py --out demo-pr`。打开 `demo-pr/review.html`，核对定位、建议和归档。这个示例不会登录 GitHub。未创建远端仓库、评论机器人或公开的 Action 标识。
+先在源码目录运行 `python -I -S tools/try_pr.py --out demo-pr`。打开 `demo-pr/review.html`，核对定位、建议和归档。这个示例不会登录 GitHub。加入 `--lang zh` 可生成中文报告。
+
+在自己仓库里用 `scopeaudit pr --base origin/main --head HEAD --out review-pr --lang zh` 复查一组已提交修改。该命令与复合 Action 共享相同的策略来源和报告生成逻辑。参数 `--repository OWNER/REPO` 可让报告包含 GitHub 源码链接。
 
 ## 将本地复合 Action 放进项目
 
 - 在 ScopeAudit 源码仓库自身使用 [内置工作流](../.github/workflows/scopeaudit.yml)。该工作流从目标提交检出 `control`，从待审提交检出带完整历史的 `source`。两个路径分开。
-- 在你自己的另一个仓库预演时，把本候选源码的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。注意该候选包没有授权第三方再分发。
-- 正式公开后可替换为固定完整提交 SHA 的远程 Action。当前请勿臆造 `owner/repo@v1`。维护者还应保护工作流、分析器、基线和配置文件本身。PR 若可修改运行它的工作流，应用层的目标分支设置并不能保护工作流本身。
+- 在你自己的另一个仓库预演时，把本候选源码的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。复制时请保留 [MIT 版权与许可声明](../LICENSE)。
+- 审查器更新合入主分支后，可改用锁定完整提交 SHA 的[远程 Action 示例](actions.md)。请先确认对应标签存在。维护者还应保护工作流、分析器、基线和配置文件本身。PR 若可修改运行它的工作流，应用层的目标分支设置并不能保护工作流本身。
 
 ## 读取报告
 

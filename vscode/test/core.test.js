@@ -104,7 +104,7 @@ test('cancelled worker is replaced and idle worker stops',async t=>{
   const args=core.staticArgs(repo,'review');
   const pending=reviewer.scan('',args);
   reviewer.stop();
-  await assert.rejects(pending,/取消/);
+  await assert.rejects(pending,/Cancelled/);
   const result=await reviewer.scan('',args);
   assert.equal(result.status,'NO_CHANGES');
   await delay(65);
@@ -134,7 +134,33 @@ test('report explains baseline scope and keeps suppressed rows separate',()=>{
      policy:{source:'scopeaudit.toml',fail_on:'never'},
      baseline:{new:0,known:1,ignored:0,state:'active',unmatched:2},
      known:[{test:'test_a',path:'a.py',line:5,rule:'tuple_assert'}],signals:[]});
-  assert.match(report,/已知 1/);
-  assert.match(report,/2 条记录未匹配/);
+  assert.match(report,/Known 1/);
+  assert.match(report,/2 unmatched entries/);
   assert.match(report,/\[known\] a.py 5 test_a/);
+});
+
+test('locales switch at runtime without changing diagnostic identifiers',()=>{
+ const i18n=require('../locale');
+ try{
+  i18n.setLanguage('auto','zh-CN');
+  assert.equal(i18n.language(),'zh');
+  assert.equal(i18n.msg('Known findings'),'Known findings');
+  const r={plugin_version:'1.0.0',command:'diff',status:'REVIEW',base:'HEAD',head:'WORKTREE',signals:[{rule:'unused_comparison',severity:'review',message:'keep me',path:'test.py'}]};
+  assert.match(core.reportText(r),/静态分析/);
+  i18n.setLanguage('auto','en-GB');
+  assert.match(core.reportText(r),/Static review/);
+  assert.match(core.reportText(r),/unused_comparison/);
+  assert.throws(()=>i18n.setLanguage('../outside'));
+ } finally {i18n.setLanguage('en');}
+});
+
+test('English and Chinese command catalogs cover the same manifest',()=>{
+ const en=require('../package.nls.json');
+ const zh=require('../package.nls.zh-cn.json');
+ const manifest=require('../package.json');
+ assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort());
+ for(const c of manifest.contributes.commands){
+   const key=c.title.slice(1,-1);
+   assert.ok(en[key]&&zh[key]);
+ }
 });

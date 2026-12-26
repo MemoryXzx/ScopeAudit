@@ -220,6 +220,31 @@ def offset_relation(a: Triple, b: Triple, bound: frozenset[str]) -> Result | Non
             return None
         return left, right, op in ("LtE", "GtE")
 
+    # An exact change in a counter can be relaxed to a one-sided bound.
+    # Compare offsets only for the same two observations, under the additive
+    # domain assumption already used by this pass.
+    for eq, limit, direction in ((a, b, "wider"), (b, a, "narrower")):
+        condition = normalize(limit)
+        if eq[0] != "Eq" or condition is None:
+            continue
+        left, right, inclusive = condition
+        for x0, y0 in ((eq[1], eq[2]), (eq[2], eq[1])):
+            x1, y1 = _offset(x0, bound), _offset(y0, bound)
+            if not x1 or not y1 or (x1.expr, y1.expr) != (left.expr, right.expr):
+                continue
+            delta = y1.offset - x1.offset
+            upper = right.offset - left.offset
+            if delta == upper == 0:
+                continue
+            if delta < upper or delta == upper and inclusive:
+                return {
+                    "relation": direction,
+                    "family": "offset_equality",
+                    "assumption": "ordered_additive_domain",
+                    "exact_difference": delta,
+                    "upper_bound": upper,
+                    "inclusive": inclusive,
+                }
     before, after = normalize(a), normalize(b)
     if not before or not after:
         return None

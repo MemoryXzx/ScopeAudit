@@ -1,27 +1,21 @@
-# 安全边界与问题反馈
+# Security boundaries
 
-## 先区分三种操作
+Use GitHub's private security reporting channel if it is enabled. Otherwise contact the maintainer privately to agree on a channel before disclosing sensitive details. Do not post secrets or private test results in public issues.
 
-| 操作 | 读取和执行范围 |
-|---|---|
-| 复合 Action、`diff`、编辑器的静态审查 | 从 Git 和文件读取 Python 源码，用 AST 和规则分析。静态入口不加载项目模块、不启动 pytest |
-| `python -m pytest` 及执行清单检查 | 正常运行项目、测试、插件和夹具 |
-| `prove --trust`、编辑器的动态验证 | 在临时目录构造快照、替换产品代码并多次运行测试。打开补偿搜索会额外执行选择范围外的模块 |
+## Static review
 
-**临时目录不能限制系统权限或网络。** 只在你信任两个快照、依赖、运行配置、解释器和故障定义时执行动态验证。建议使用无账号凭据、无生产数据的临时虚拟机或容器，按需断网并设置资源限制。不要让未审查的 PR 或工作区自动决定解释器、运行命令或 `--trust`。取消和超时无法撤销已经发生的副作用。
+The static CLI, editor review and composite Action read Python syntax and Git data. They do not import the application, invoke pytest or need a language model. They still use your Python interpreter, local Git and filesystem. Use trusted executables. Only open trusted workspaces with the VS Code extension.
 
-## 在 GitHub 和 VS Code 中
+Review policy and baseline changes separately. The PR mode uses the base commit's policy and never runs repository-configured commands. Protect the analyzer, workflows and configuration against unreviewed edits. Give jobs read-only repository access. Pin external actions to reviewed commits. Do not enable write permissions, secrets or `pull_request_target` to execute untrusted changes. An action cannot protect the workflow that invokes it from being edited.
 
-- 项目配置只允许声明静态范围与策略，不允许命令或动态授权。PR 工作流读取目标提交的设置与已知问题，工作区与编辑器读取本地已保存的设置。基线变更会影响后续审查，应单独复核来源。首次试用时建议保持只提示。
-- 报告按仓库访问范围处理。SARIF 仅写到附件。示例不写入 PR 讨论区，也不上传代码扫描结果。请特别检查工作流本身和外部 Action 的引用固定方式。
+## Runtime execution
 
-- 使用 [静态工作流](.github/workflows/scopeaudit.yml)，从基线加载审查器，使用只读权限。不要向不受信任的提交提供密钥或持久凭据。涉及工作流文件和分析器自身的改动需另行审查。不要将示例改成自动运行 PR 测试的 `pull_request_target`。
-- 完整测试工作流只对推送和手动触发启用。建议限制受信任分支的推送权限。未审查的分支不要手工运行。
-- 插件仅在可信的本地工作区启用。静态分析也依赖本机 Git 和 Python。请使用自己安装的解释器，避免把仓库自带的可执行文件加入 PATH。动态确认弹窗应与希望比较的提交、测试范围和预算一致。
-- 输出可含文件名、提交 ID、测试标识、部分表达式或参数。只把 HTML、JSON、日志及缓存分享给应有访问权限的人。请在公开之前移除真实数据、令牌、用户目录和公司内部标识。把不受信任来源的 HTML 当作可执行内容处理。
+Pytest runs tests and their dependencies as usual. `prove --trust` executes code from the selected revisions, including fixtures, optional plugins and additional test modules during compensation search. Temporary directories do not isolate the machine, account, files, network or credentials. Cancellation cannot undo side effects. Use disposable isolated environments with no secrets, private data or production privileges. Do not run untrusted PRs with `--trust`.
 
-## 报告问题
+Reports can expose paths, test IDs, selected parameters, examples and commit hashes. Review them before sharing. Keep artifacts private when the source repository is private. Offline SARIF export does not upload findings to a third party.
 
-若仓库启用了私密漏洞报告，请优先使用 GitHub Security 页面的私密入口。尚未配置私密反馈渠道时，请先联系维护者索取私密渠道，公开区只保留不敏感的现象。附上版本、操作系统、脱敏的最小仓库与复现步骤即可。不要上传真实令牌、专有项目、完整工作目录或个人信息。
+## 中文摘要
 
-预览版的静态结果和变异实验都是辅助证据。它们无法证明程序正确、改动安全或覆盖率完备。
+静态审查读取源码和 Git 对象，不加载被审查的项目。项目设置和已知问题基线改动应单独评审。请保护工作流及分析器，使用受信任的本地解释器和 Git。静态提示不能证明业务正确性或实际保护损失。
+
+pytest 和动态复验会运行用户代码，可能执行起始范围之外的补偿测试。临时目录不隔离文件、凭据和网络。请使用独立无凭据环境。不要对未审查的 PR 自动启用动态复验。公开报告前移除私有路径和敏感参数。

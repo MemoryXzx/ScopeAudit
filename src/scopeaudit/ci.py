@@ -31,11 +31,11 @@ def escape_command(text: str, *, property_value: bool = False) -> str:
     return text.replace(":", "%3A").replace(",", "%2C") if property_value else text
 
 
-def md(value: str) -> str:
+def md(value: str, limit: int = 180) -> str:
     # Keep file names and user-defined test IDs inside a literal markdown span.
     return (
         "\x60"
-        + clean(value, 180)
+        + clean(value, limit)
         .replace("\x60", "ˋ")
         .replace("|", "￨")
         .replace("<", "‹")
@@ -59,6 +59,7 @@ def scan(
     witness: bool = True,
     no_config: bool = False,
     no_baseline: bool = False,
+    lang: str | None = None,
 ) -> Fact:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -71,6 +72,7 @@ def scan(
             policy_revision=policy_revision,
             no_config=no_config,
             no_baseline=no_baseline,
+            lang=lang,
             extra=extra,
             merge_base=merge_base,
             snapshot=snapshot,
@@ -122,7 +124,11 @@ def emit_annotations(d: Fact, policy: str, limit: int = 30) -> list[str]:
             props.append("file=" + escape_command(x["path"], property_value=True))
             if x.get("line"):
                 props.append(f"line={int(x['line'])}")
-        pos = ("旧行 " + str(x["old_line"])) if x["old_line"] and not x.get("line") else ""
+        pos = (
+            (("旧行 " if d.get("lang") == "zh" else "Old line ") + str(x["old_line"]))
+            if x["old_line"] and not x.get("line")
+            else ""
+        )
         message = " ".join(
             s
             for s in (
@@ -139,42 +145,89 @@ def emit_annotations(d: Fact, policy: str, limit: int = 30) -> list[str]:
 
 def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
     state = d["baseline"]
-    title = {0: "通过当前策略", 1: "需要复核", 2: "扫描不完整"}[gate(d, policy)]
+    zh = d.get("lang") == "zh"
+
+    def t(en: str, cn: str) -> str:
+        return cn if zh else en
+
+    title = (
+        t("Policy passed", "通过当前策略"),
+        t("Review required", "需要复核"),
+        t("Incomplete scan", "扫描不完整"),
+    )[gate(d, policy)]
     rows = [
         f"## ScopeAudit · {d['status']} · {title}",
         "",
-        f"**新增 {state['new']}**　已知 {state['known']}　忽略 {state['ignored']}　涉及文件 {len(d['files'])}",
+        f"**{t('New', '新增')} {state['new']}** · {t('Known', '已知')} {state['known']} · {t('Ignored', '忽略')} {state['ignored']} · {t('Files', '涉及文件')} {len(d['files'])}",
         "",
-        f"{md(d['base'][:12])} → {md(d['head'][:12])}　策略 {md(policy)}　问题基线 {md(state['state'])}",
+        f"{md(d['base'][:12])} → {md(d['head'][:12])} · {t('Policy', '策略')} {md(policy)} · {t('Baseline', '问题基线')} {md(state['state'])}",
         "",
-        "只做静态审查。未运行 PR 中的代码，实际保护损失仍需复验。",
+        t(
+            "Static review. No project tests were executed. A warning does not confirm lost protection.",
+            "只做静态审查。未运行项目代码，实际保护损失仍需复验。",
+        ),
     ]
     if inventory := d.get("inventory"):
+        n = inventory["files"]
         rows += [
             "",
-            f"额外比对快照 {inventory['files']} 个文件。已知记录仅抵扣快照中的同项，差异审查保持独立。",
+            t(
+                f"Also checked {n} snapshot files. Known snapshot issues cannot waive new diff findings.",
+                f"额外比对快照 {n} 个文件。已知记录仅抵扣快照中的同项，差异审查保持独立。",
+            ),
         ]
     if (notes := d.get("annotations")) and len(d["signals"]) > notes["emitted"]:
-        rows += ["", f"行内提示已限制为 {notes['emitted']} 条，完整结果见报告附件。"]
+        n = notes["emitted"]
+        rows += [
+            "",
+            t(
+                f"Showing up to {n} inline annotations. See the artifacts for all results.",
+                f"行内提示已限制为 {n} 条，完整结果见报告附件。",
+            ),
+        ]
     if d.get("policy_files_changed"):
         rows += [
             "",
-            "**本次包含策略文件变化**　"
-            + "、".join(md(f) for f in d["policy_files_changed"])
-            + "。本轮仍使用目标分支版本。",
+            t(
+                "**Policy files changed.** This review keeps the target branch settings. ",
+                "**本次包含策略文件变化**　本轮仍使用目标分支版本。 ",
+            )
+            + ", ".join(md(f) for f in d["policy_files_changed"]),
         ]
     if state["state"] == "different_mode":
-        rows += ["", "基线与本次审查模式不同，未隐藏任何已知问题。"]
+        rows += [
+            "",
+            t(
+                "Baseline mode differs. No issues were suppressed.",
+                "基线与本次审查模式不同，未隐藏任何已知问题。",
+            ),
+        ]
+    if state["unmatched"]:
+        n = state["unmatched"]
+        rows += [
+            "",
+            t(
+                f"{n} unmatched baseline entries. Check the review scope before pruning.",
+                f"未匹配的基线记录 {n} 条，确认扫描范围相同后再清理。",
+            ),
+        ]
     valid_link = re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?", server) and re.fullmatch(
         r"[\w.-]+/[\w.-]+", repo
     )
     if d["signals"]:
-        rows += ["", "| 级别 | 位置 | 用例及规则 | 审查建议 |", "|---|---|---|---|"]
+        rows += [
+            "",
+            t(
+                "| Severity | Location | Test and rule | What to check |",
+                "| 级别 | 位置 | 用例及规则 | 审查建议 |",
+            ),
+            "|---|---|---|---|",
+        ]
         for s in d["signals"][:50]:
             old = bool(s["deleted"] or (not s["line"] and s["old_line"]))
             rev = d["base"] if old else d["head"]
             line = s["old_line"] if old else s["line"]
-            caption = md(("旧 " if old else "") + s["path"] + " " + str(line or "—"))
+            caption = md((t("Old ", "旧 ") if old else "") + s["path"] + " " + str(line or "—"))
             if valid_link and re.fullmatch("[0-9a-f]{40,64}", rev):
                 location = (
                     server + "/" + repo + "/blob/" + rev + "/" + quote(s["path"], safe="/")
@@ -189,16 +242,34 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                         s["severity"],
                         caption,
                         md(s["test"] or "—") + " " + md(s["rule"]),
-                        md(s["message"]),
+                        md(s["message"], 400),
                     ]
                 )
                 + " |"
             )
         if len(d["signals"]) > 50:
-            rows += ["", "只列前 50 条。其余提示请查看报告附件。"]
+            rows += [
+                "",
+                t(
+                    "Only the first 50 items are listed. The full report contains the rest.",
+                    "只列前 50 条。其余提示请查看报告附件。",
+                ),
+            ]
     if state["known"] or state["ignored"]:
-        rows += ["", "已知和忽略的提示单列在附件中，不参与门禁。"]
-    rows += ["", "报告附件提供 HTML、JSON、Markdown 和 SARIF。"]
+        rows += [
+            "",
+            t(
+                "Known and ignored findings are listed separately and do not block this review.",
+                "已知和忽略的提示单列在附件中，不参与门禁。",
+            ),
+        ]
+    rows += [
+        "",
+        t(
+            "Reports are available in HTML, JSON, Markdown and SARIF.",
+            "报告附件提供 HTML、JSON、Markdown 和 SARIF。",
+        ),
+    ]
     return "\n".join(rows) + "\n"
 
 
@@ -231,6 +302,7 @@ def sarif(d: Fact) -> Fact:
             item["properties"] = {"baseLine": s["old_line"]}
         hits.append(item)
     return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [
             {
@@ -292,7 +364,13 @@ def combine_inventory(diff: Fact, snapshot: Fact) -> None:
 
 
 def review_pr(
-    repo: Path, base: str, head: str, *, merge_base: bool, extra: tuple[str, ...] = ()
+    repo: Path,
+    base: str,
+    head: str,
+    *,
+    merge_base: bool,
+    extra: tuple[str, ...] = (),
+    lang: str | None = None,
 ) -> Fact:
     """Apply the trusted baseline only in the view in which it was created."""
     files = read_policy(repo, base)
@@ -309,34 +387,38 @@ def review_pr(
         extra=extra,
         policy_revision=base,
         no_baseline=inventory,
+        lang=lang,
     )
     if inventory:
-        other = scan(repo, "HEAD", head, snapshot=True, extra=extra, policy_revision=base)
+        other = scan(
+            repo, "HEAD", head, snapshot=True, extra=extra, policy_revision=base, lang=lang
+        )
         combine_inventory(d, other)
     return d
 
 
-def workflow() -> int:
-    env = os.environ
-    workspace = Path(env["GITHUB_WORKSPACE"]).resolve(strict=True)
-    repo = (workspace / env.get("SA_PATH", ".")).resolve(strict=True)
-    if not repo.is_relative_to(workspace) or root_path(repo) != repo:
-        raise InputError("Expected a Git root inside the workspace")
-    base = resolve(repo, env["SA_BASE"])
-    head = resolve(repo, env["SA_HEAD"])
-    mode = env.get("SA_MODE", "diff")
-    if mode not in ("snapshot", "diff", "pr"):
+def prepare_review(
+    repo: Path,
+    base: str,
+    head: str,
+    *,
+    mode: str = "pr",
+    merge: bool = True,
+    extra: tuple[str, ...] = (),
+    lang: str | None = None,
+    policy_override: str | None = None,
+    limit_override: int | None = None,
+    repository: str = "",
+    server: str = "https://github.com",
+    in_actions: bool = False,
+) -> Fact:
+    """Run the same committed review locally and under the composite action."""
+    repo = root_path(repo)
+    base, head = resolve(repo, base), resolve(repo, head)
+    if mode not in ("pr", "diff", "snapshot"):
         raise InputError("Unknown review mode")
-    extra = tuple(
-        relative(x.strip().rstrip("/"))
-        for x in env.get("SA_TEST_ROOTS", "").splitlines()
-        if x.strip()
-    )
-    if env.get("SA_MERGE_BASE", "true") not in ("true", "false"):
-        raise InputError("Invalid merge-base")
-    merge = env.get("SA_MERGE_BASE", "true") == "true"
     if mode == "pr":
-        result = review_pr(repo, base, head, merge_base=merge, extra=extra)
+        result = review_pr(repo, base, head, merge_base=merge, extra=extra, lang=lang)
     else:
         result = scan(
             repo,
@@ -346,9 +428,14 @@ def workflow() -> int:
             extra=extra,
             policy_revision=base,
             snapshot=mode == "snapshot",
+            lang=lang,
         )
-    policy = env.get("SA_FAIL_ON") or result["policy"]["fail_on"]
-    limit = int(env.get("SA_LIMIT") or result["policy"]["max_annotations"])
+    policy = policy_override or result["policy"]["fail_on"]
+    limit = (
+        int(limit_override)
+        if limit_override is not None
+        else result["policy"]["max_annotations"]
+    )
     if not 0 <= limit <= 100:
         raise InputError("Set max-annotations in 0..100")
     rc = gate(result, policy)
@@ -370,33 +457,77 @@ def workflow() -> int:
         ).split(b"\0")
         if p
     ]
-    result["annotations"] = {"limit": limit, "emitted": min(limit, len(result["signals"]))}
-    server = env.get("GITHUB_SERVER_URL", "https://github.com")
-    repository = env.get("GITHUB_REPOSITORY", "")
+    if in_actions:
+        result["annotations"] = {"limit": limit, "emitted": min(limit, len(result["signals"]))}
     if re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?", server) and re.fullmatch(
         r"[\w.-]+/[\w.-]+", repository
     ):
         result["repository"] = server + "/" + repository
-    brief = summary(
-        result,
-        policy,
-        env.get("GITHUB_SERVER_URL", "https://github.com"),
-        env.get("GITHUB_REPOSITORY", ""),
-    )
 
+    return result
+
+
+def report_files(result: Fact) -> dict[str, str]:
+    """Keep JSON, SARIF, Markdown, and HTML consistent across front ends."""
+    remote = result.get("repository", "")
+    server, repository = (
+        (remote.rsplit("/", 2)[0], "/".join(remote.rsplit("/", 2)[1:])) if remote else ("", "")
+    )
+    return {
+        "json": json.dumps(result, ensure_ascii=True, indent=2) + "\n",
+        "md": summary(result, result["gate"]["policy"], server, repository),
+        "html": html_report(result),
+        "sarif": json.dumps(sarif(result), indent=2) + "\n",
+    }
+
+
+def workflow() -> int:
+    env = os.environ
+    workspace = Path(env["GITHUB_WORKSPACE"]).resolve(strict=True)
+    repo = (workspace / env.get("SA_PATH", ".")).resolve(strict=True)
+    if not repo.is_relative_to(workspace) or root_path(repo) != repo:
+        raise InputError("Expected a Git root inside the workspace")
+    base = env["SA_BASE"]
+    head = env["SA_HEAD"]
+    mode = env.get("SA_MODE", "diff")
+    if mode not in ("snapshot", "diff", "pr"):
+        raise InputError("Unknown review mode")
+    extra = tuple(
+        relative(x.strip().rstrip("/"))
+        for x in env.get("SA_TEST_ROOTS", "").splitlines()
+        if x.strip()
+    )
+    if env.get("SA_MERGE_BASE", "true") not in ("true", "false"):
+        raise InputError("Invalid merge-base")
+    merge = env.get("SA_MERGE_BASE", "true") == "true"
+    lang = env.get("SA_LANG") or None
+    result = prepare_review(
+        repo,
+        base,
+        head,
+        mode=mode,
+        merge=merge,
+        extra=extra,
+        lang=lang,
+        policy_override=env.get("SA_FAIL_ON") or None,
+        limit_override=int(env["SA_LIMIT"]) if env.get("SA_LIMIT") else None,
+        repository=env.get("GITHUB_REPOSITORY", ""),
+        server=env.get("GITHUB_SERVER_URL", "https://github.com"),
+        in_actions=True,
+    )
+    policy = result["gate"]["policy"]
+    rc: int = result["gate"]["code"]
+    limit = result["annotations"]["limit"]
+    artifacts = report_files(result)
     folder = Path(
         tempfile.mkdtemp(
             prefix="scopeaudit-", dir=Path(env["RUNNER_TEMP"]).resolve(strict=True)
         )
     )
-    (folder / "review.json").write_text(
-        json.dumps(result, ensure_ascii=True, indent=2), encoding="utf8"
-    )
-    (folder / "review.html").write_text(html_report(result), encoding="utf8")
+    for ext, data in artifacts.items():
+        (folder / ("review." + ext)).write_text(data, encoding="utf8")
     with Path(env["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf8") as f:
-        f.write(brief)
-    (folder / "review.md").write_text(brief, encoding="utf8")
-    (folder / "review.sarif").write_text(json.dumps(sarif(result), indent=2), encoding="utf8")
+        f.write(artifacts["md"])
     outputs = {
         "status": result["status"],
         "new": result["baseline"]["new"],
@@ -422,6 +553,7 @@ def workflow() -> int:
 def main(argv: list[str] | None = None, *, cache: FileCache | None = None) -> int:
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--workflow", action="store_true")
+    parser.add_argument("--lang", choices=("en", "zh"))
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--base", default="HEAD")
     parser.add_argument("--head")
@@ -441,6 +573,7 @@ def main(argv: list[str] | None = None, *, cache: FileCache | None = None) -> in
             staged=args.staged,
             snapshot=args.snapshot,
             focus=args.file,
+            lang=args.lang,
             cache=cache,
             merge_base=args.merge_base,
             extra=tuple(relative(x.rstrip("/")) for x in args.test_root),

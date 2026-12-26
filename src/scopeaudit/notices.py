@@ -1,10 +1,12 @@
-"""Translate static findings and predicate changes to one location-aware queue."""
+"""Present a single queue for diffs, CI and the editor. Do not localize IDs."""
 
 from __future__ import annotations
 
 import unicodedata
 
+from .catalog import family
 from .facts import Fact
+from .static import rule_text
 
 
 def clean(value: str, limit: int = 400) -> str:
@@ -13,33 +15,12 @@ def clean(value: str, limit: int = 400) -> str:
     )[:limit]
 
 
-def explain(row: Fact) -> str:
-    names = {
-        "offset": "动态数值边界",
-        "duration": "时长上限或下限",
-        "sequence_order": "序列顺序",
-        "sequence_member": "完整序列改为仅查成员",
-        "multiplicity": "重复元素的个数",
-        "whitespace": "空白归一化",
-        "text_affix": "固定文本片段",
-        "exception": "异常类型",
-        "message": "异常消息",
-        "identity": "对象身份",
-        "text": "文本约束",
-        "scalar": "标量约束",
-        "order": "大小关系",
-        "membership": "成员范围",
-        "tolerance": "误差范围",
-    }
-    return "（" + names.get(str(row["family"]), str(row["family"])) + "）"
-
-
 def trace(row: Fact | None) -> Fact:
     if not row:
         return {}
     return {
-        k: row[k]
-        for k in (
+        key: row[key]
+        for key in (
             "helper",
             "call_line",
             "previous_call_line",
@@ -48,39 +29,63 @@ def trace(row: Fact | None) -> Fact:
             "evidence",
             "hops",
             "assumption",
+            "example",
         )
-        if k in row
+        if key in row
     }
 
 
-def describe(row: Fact) -> str:
+def describe(row: Fact, lang: str) -> str:
+    zh = lang == "zh"
     if row.get("helper"):
+        name = clean(row["helper"], 70)
+        line = row["call_line"]
         return (
-            "经辅助函数 "
-            + clean(row["helper"], 70)
-            + "（测试调用行 "
-            + str(row["call_line"])
-            + "）"
+            f"辅助函数 {name}（测试调用行 {line}）"
+            if zh
+            else f"Helper {name} (called on line {line})"
         )
     if row.get("origin") == "local_assignment":
-        return "跟踪局部赋值后"
+        return "追踪局部赋值" if zh else "After tracing local assignments"
     return ""
 
 
-def example(row: Fact | None) -> str:
-    if not row or row["family"] != "scalar":
-        return ""
+def example(row: Fact, lang: str) -> str:
     sample = row.get("example")
-    if isinstance(sample, dict) and "value" in sample and len(str(sample["value"])) < 36:
-        return (
-            " 例如，假设取值为 "
-            + str(sample["value"])
-            + "，旧检查拒绝，新检查接受。该值未验证可达。"
-        )
-    return ""
+    if (
+        row["family"] != "scalar"
+        or not isinstance(sample, dict)
+        or "value" not in sample
+        or len(str(sample["value"])) >= 36
+    ):
+        return ""
+    v = sample["value"]
+    if lang == "zh":
+        return f" 假设取值为 {v}，旧检查拒绝，新检查接受。该值未验证可达。"
+    return (
+        f" Example: {v} fails the old check but passes the new one. Reachability is unverified."
+    )
+
+
+def message(rule: str, row: Fact | None, lang: str) -> str:
+    _, title, advice = rule_text(rule, lang)
+    zh = lang == "zh"
+    stop = "。" if zh else ". "
+    if not row:
+        return clean(title + stop + advice)
+    part = describe(row, lang)
+    kind = family(row["family"], lang)
+    parts = []
+    if part:
+        parts.append(part)
+    if rule != "wider_predicate":
+        parts.append(title)
+    parts.append(("检查可能放宽" if zh else "May accept more values") + f" ({kind})")
+    return clean(" · ".join(parts) + stop + advice + example(row, lang))
 
 
 def signals(d: Fact) -> list[Fact]:
+    lang = d.get("lang", "en")
     notes = []
     deleted = {x["path"] for x in d["files"] if x["change"] == "deleted"}
     wider: dict[tuple[str, str, int], list[Fact]] = {}
@@ -93,7 +98,6 @@ def signals(d: Fact) -> list[Fact]:
         matched = next((r for r in pool if r["previous_line"] == f.get("previous_line")), None)
         if matched:
             pool.remove(matched)
-        suffix = (" · " + describe(matched) + "可能放宽" + explain(matched)) if matched else ""
         notes.append(
             {
                 "path": f["path"],
@@ -104,29 +108,24 @@ def signals(d: Fact) -> list[Fact]:
                 "severity": f["severity"],
                 "priority": bool(matched or f["severity"] in {"unknown", "high"}),
                 "direction": matched["family"] if matched else None,
-                "message": clean(f["title"] + suffix + "。" + f["advice"] + example(matched)),
+                "message": message(f["rule"], matched, lang),
                 "deleted": f["path"] in deleted,
                 **trace(matched),
             }
         )
     for row in (x for group in wider.values() for x in group):
-        file, name, line = row["path"], row["test"], row["line"]
         notes.append(
             {
-                "path": file,
-                "test": name,
-                "line": line,
+                "path": row["path"],
+                "test": row["test"],
+                "line": row["line"],
                 "old_line": row["previous_line"],
                 "severity": "review",
                 "rule": "wider_predicate",
                 "priority": True,
                 "direction": row["family"],
                 **trace(row),
-                "message": describe(row)
-                + "局部断言可能接受更多取值"
-                + explain(row)
-                + "，请确认是否符合预期。"
-                + example(row),
+                "message": message("wider_predicate", row, lang),
                 "deleted": False,
             }
         )

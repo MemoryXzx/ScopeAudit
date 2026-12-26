@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .catalog import language
 from .facts import Fact
 from .gitio import InputError, git, read_disk, relative
 from .static import RULES
@@ -22,6 +23,7 @@ FILES = (CONFIG, "pyproject.toml", BASELINE)
 MAX_BYTES = 2 * 1024 * 1024
 SAMPLE = """# ScopeAudit static review only. Paths use / and are relative to the Git root.
 version = 1
+lang = "en"
 fail_on = "never"
 max_annotations = 10
 baseline = "auto"
@@ -98,6 +100,7 @@ class Settings:
     fail_on: str = "never"
     max_annotations: int = 10
     baseline: str = "auto"
+    lang: str = "en"
 
     def excludes(self, path: str) -> bool:
         return any(_match(path, p) for p in self.exclude)
@@ -118,6 +121,7 @@ class Settings:
             "fail_on": self.fail_on,
             "max_annotations": self.max_annotations,
             "baseline": self.baseline,
+            "lang": self.lang,
         }
 
 
@@ -181,6 +185,7 @@ def settings(files: dict[str, bytes], revision: str | None = None) -> Settings:
         "per_file_ignores",
         "fail_on",
         "max_annotations",
+        "lang",
         "baseline",
     }
     if unexpected:
@@ -212,6 +217,7 @@ def settings(files: dict[str, bytes], revision: str | None = None) -> Settings:
         policy,
         limit,
         baseline,
+        language(obj.get("lang", "en")),
     )
 
 

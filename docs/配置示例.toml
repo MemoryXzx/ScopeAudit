@@ -1,5 +1,6 @@
 # Copy to scopeaudit.toml at the Git root. Remove paths that do not apply.
 version = 1
+lang = "en"
 test_roots = ["qa"]
 exclude = ["tests/fixtures/generated/**"]
 fail_on = "never"

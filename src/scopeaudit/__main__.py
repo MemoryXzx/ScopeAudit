@@ -10,13 +10,15 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import __version__, issues, project
-from .ci import gate, scan
+from .catalog import LANGUAGES
+from .ci import gate, prepare_review, report_files, scan
 from .evaluate import evaluate, html_score, terminal_score
 from .facts import Fact
 from .gitio import InputError, relative, root_path
 from .model import timestamp
 from .mutations import OPERATORS
 from .review_report import html_report, terminal
+from .static import RULES, rule_text
 
 
 def target(arg: str) -> tuple[str, tuple[int, int] | None]:
@@ -221,11 +223,80 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="required: both revisions may execute code with your account privileges",
     )
+    pr = sub.add_parser(
+        "pr",
+        help="review committed changes using the base branch policy, like the Action",
+        allow_abbrev=False,
+    )
+    pr.add_argument("--repo", type=Path, default=Path.cwd())
+    pr.add_argument("--base", required=True, help="trusted base revision, e.g. origin/main")
+    pr.add_argument("--head", default="HEAD", help="committed revision to inspect")
+    pr.add_argument(
+        "--exact-base",
+        action="store_true",
+        help="compare directly instead of finding the merge base",
+    )
+    pr.add_argument(
+        "--repository", default="", help="optional OWNER/REPO for clickable GitHub links"
+    )
+    pr.add_argument("--test-root", action="append", default=[])
+    pr.add_argument("--fail-on", choices=project.POLICIES)
+    demo = sub.add_parser(
+        "demo",
+        help="generate a self-contained sample PR in a temporary repository",
+        allow_abbrev=False,
+    )
+    rules = sub.add_parser(
+        "rules", help="list review rules or explain one rule ID", allow_abbrev=False
+    )
+    rules.add_argument("rule", nargs="?", choices=sorted([*RULES, "wider_predicate"]))
+    for arg in (rules, pr, demo):
+        arg.add_argument("--json", action="store_true")
+    for arg in (pr, demo):
+        arg.add_argument(
+            "--out",
+            type=Path,
+            default=Path(".scopeaudit/demo-pr") if arg is demo else None,
+            help="new report folder for HTML, JSON, Markdown and SARIF",
+        )
+    p.add_argument("--lang", choices=LANGUAGES, help="review language (default en)")
+    for arg in (setup, config, baseline, pr, demo, diff, rules, proof, score):
+        arg.add_argument(
+            "--lang",
+            choices=LANGUAGES,
+            default=argparse.SUPPRESS,
+            help="language for this report, en or zh",
+        )
     return p
 
 
 def execute(args: argparse.Namespace) -> tuple[Fact, int]:
     extra = tuple(relative(x.rstrip("/")) for x in getattr(args, "test_root", []))
+    if args.command == "rules":
+        names = [args.rule] if args.rule else sorted([*RULES, "wider_predicate"])
+        rows = []
+        for rid in names:
+            severity, title, advice = rule_text(rid, args.lang or "en")
+            rows.append({"rule": rid, "severity": severity, "title": title, "advice": advice})
+        return {"rules": rows, "lang": args.lang or "en"}, 0
+    if args.command == "demo":
+        from .demo import run
+
+        return run(args.lang), 0
+    if args.command == "pr":
+        if args.repository and not re.fullmatch(r"[\w.-]+/[\w.-]+", args.repository):
+            raise InputError("--repository must be OWNER/REPO")
+        d = prepare_review(
+            args.repo,
+            args.base,
+            args.head,
+            merge=not args.exact_base,
+            lang=args.lang,
+            extra=extra,
+            policy_override=args.fail_on,
+            repository=args.repository,
+        )
+        return d, int(d["gate"]["code"])
     if args.command in {"init", "config", "baseline"}:
         repo = root_path(args.repo)
         if args.command == "init":
@@ -250,7 +321,12 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
         if not create and (project.BASELINE not in files or cfg.baseline == "off"):
             raise InputError("Enable and create an issue baseline before checking")
         d = scan(
-            repo, args.base or "HEAD", args.head, snapshot=args.base is None, no_baseline=create
+            repo,
+            args.base or "HEAD",
+            args.head,
+            snapshot=args.base is None,
+            no_baseline=create,
+            lang=args.lang,
         )
         if create:
             return issues.save(repo, d, args.force), 0
@@ -274,6 +350,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             witness=args.witness or args.fail_on_directional,
             snapshot=args.snapshot,
             focus=args.file,
+            lang=args.lang,
             no_config=args.no_config,
             no_baseline=args.no_baseline,
         )
@@ -336,6 +413,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
         "command": args.command,
         "created_at": timestamp(),
         "run_id": uuid4().hex,
+        "lang": args.lang or "en",
         **data,
     }, rc
 
@@ -345,6 +423,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result, rc = execute(args)
         raw = json.dumps(result, ensure_ascii=True, indent=2)
+        if args.command == "rules":
+            if args.json:
+                print(raw)
+            else:
+                for rule in result["rules"]:
+                    print(
+                        f"{rule['rule']} [{rule['severity']}] {rule['title']}\n  {rule['advice']}"
+                    )
+            return rc
         if args.command in {"config", "init", "baseline"}:
             if args.json or args.command == "config":
                 print(raw)
@@ -359,11 +446,36 @@ def main(argv: list[str] | None = None) -> int:
                     result.get("issues", ""),
                 )
             return rc
-        if args.out is not None:
+        if args.out is not None and args.command in {"pr", "demo"}:
+            files = report_files(result)
+            try:
+                args.out.mkdir(parents=True, exist_ok=False)
+            except FileExistsError as exc:
+                raise InputError(
+                    "Use a new --out directory. Existing reports are never overwritten."
+                ) from exc
+            for ext, value in files.items():
+                with (args.out / ("review." + ext)).open("x", encoding="utf8") as f:
+                    f.write(value)
+            if not args.json:
+                print(
+                    "报告" if result.get("lang") == "zh" else "Reports",
+                    args.out / "review.html",
+                )
+        elif args.out is not None:
             args.out.mkdir(parents=True, exist_ok=True)
             stem = args.out / (args.command + "-" + result["run_id"])
             rendered = html_score(result) if args.command == "evaluate" else html_report(result)
             artifacts = [(".json", raw + "\n"), (".html", rendered)]
+            if args.command == "diff":
+                from .ci import sarif, summary
+
+                artifacts.extend(
+                    [
+                        (".md", summary(result, result["gate"]["policy"])),
+                        (".sarif", json.dumps(sarif(result), indent=2)),
+                    ]
+                )
             if result.get("graphs"):
                 from .dependency import dot
 
@@ -380,6 +492,12 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "evaluate"
             else terminal(result)
         )
+        if args.command == "demo" and not args.json:
+            output += "\n" + (
+                "演示成功。策略返回 1 是预期行为。"
+                if result["lang"] == "zh"
+                else "Demo passed. Gate 1 is intentional."
+            )
         encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
         print(output.encode(encoding, "backslashreplace").decode(encoding))
         return rc

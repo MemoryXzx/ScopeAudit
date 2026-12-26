@@ -1,4 +1,5 @@
 'use strict';
+const {msg}=require('./locale');
 const path = require('node:path');
 const {spawn} = require('node:child_process');
 
@@ -10,7 +11,7 @@ function rel(value) {
 function interpreter(setting) {
   if (!setting) return process.platform === 'win32' ? 'python' : 'python3';
   if (!path.isAbsolute(setting) || /[\0\r\n]/.test(setting) || /\.(cmd|bat|ps1)$/i.test(setting)) {
-    throw Error('请在 ScopeAudit 的用户设置中使用 Python 可执行文件的绝对路径。');
+    throw Error(msg("Use an absolute Python executable path in ScopeAudit user settings."));
   }
   return setting;
 }
@@ -46,13 +47,13 @@ function run(python, runtime, mode, args, token) {
       trouble=reason;
       terminate(child);
     }
-    const timeout=setTimeout(()=>stop('运行超时，已停止本次审查。'),dynamic ? 600000 : 90000);
-    const cancel=token?.onCancellationRequested(()=>stop('已取消。'));
-    if (token?.isCancellationRequested) stop('已取消。');
-    child.on('error',e=>{trouble='无法启动 Python 3.11+，请检查 scopeaudit.pythonPath。'+e.message;});
+    const timeout=setTimeout(()=>stop(msg("Review stopped after the time limit.")),dynamic ? 600000 : 90000);
+    const cancel=token?.onCancellationRequested(()=>stop(msg("Cancelled.")));
+    if (token?.isCancellationRequested) stop(msg("Cancelled."));
+    child.on('error',e=>{trouble=msg("Cannot start Python 3.11+. Check scopeaudit.pythonPath.")+e.message;});
     child.stdout.on('data',chunk=>{
       length+=chunk.length;
-      if (length>32*1024*1024) stop('报告超过 32 MiB，请缩小范围。');
+      if (length>32*1024*1024) stop(msg("Report exceeds 32 MiB. Reduce the review scope."));
       else data.push(chunk);
     });
     child.stderr.on('data',chunk=>{if (stderr.length<3000) stderr+=chunk.toString('utf8');});
@@ -64,7 +65,7 @@ function run(python, runtime, mode, args, token) {
         if (report.status==='ERROR') return reject(Error(String(report.error)));
         if (![0,1,2].includes(code)) throw Error('exit '+code);
         return resolve(report);
-      } catch (err) {reject(Error('未能读取 ScopeAudit 结果。'+(stderr || err.message).slice(0,500)));}
+      } catch (err) {reject(Error(msg("Could not read the ScopeAudit result.")+(stderr || err.message).slice(0,500)));}
     });
   });
 }
@@ -74,53 +75,53 @@ function staticArgs(repo,mode,base,roots=[],file) {
   if(mode==='staged')args.push('--staged');
   if(mode==='snapshot')args.push('--snapshot');
   if(mode==='file'){
-    if(!rel(file)||!file.endsWith('.py')) throw Error('请先打开一个 Python 测试文件。');
+    if(!rel(file)||!file.endsWith('.py')) throw Error(msg("Open a Python test file first."));
     args.push('--file',file);
   }
   if(mode==='branch')args.push('--head','HEAD','--merge-base');
-  for(const root of roots){if(!rel(root))throw Error('无效测试目录');args.push('--test-root',root);}
+  for(const root of roots){if(!rel(root))throw Error(msg("Invalid test directory."));args.push('--test-root',root);}
   return args;
 }
 
 function proofArgs(repo,file,line,selector,budget,roots=[],commit='HEAD') {
-  if(!/^(?:HEAD|[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit))throw Error('无效提交');
-  if (!rel(file)||!file.endsWith('.py')||!Number.isInteger(line)||line<1) throw Error('请选择产品代码的可变异行。');
-  if(!selector || selector.startsWith('-') || selector.startsWith('@') || /[\0\r\n]/.test(selector) || !rel(selector.split('::')[0]))throw Error('请输入仓库内的测试文件、目录或 nodeid。');
-  if(!Number.isInteger(budget)||budget<1||budget>10)throw Error('搜索预算应在 1–10 之间。');
+  if(!/^(?:HEAD|[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit))throw Error(msg("Invalid commit."));
+  if (!rel(file)||!file.endsWith('.py')||!Number.isInteger(line)||line<1) throw Error(msg("Choose a mutable line in the implementation."));
+  if(!selector || selector.startsWith('-') || selector.startsWith('@') || /[\0\r\n]/.test(selector) || !rel(selector.split('::')[0]))throw Error(msg("Enter a test file, directory or node ID inside this repository."));
+  if(!Number.isInteger(budget)||budget<1||budget>10)throw Error(msg("Search budget must be between 1 and 10."));
   const args=['prove','--repo',repo,'--base',commit+'~1','--head',commit,'--target',file+':'+line,'--select',selector,
     '--max-mutants','1','--timeout','45','--compensate','--search-limit',String(budget),'--trust','--json'];
-  for(const root of roots){if(!rel(root))throw Error('无效测试目录');args.push('--test-root',root);}
+  for(const root of roots){if(!rel(root))throw Error(msg("Invalid test directory."));args.push('--test-root',root);}
   return args;
 }
 
 function reportText(d) {
   const lines=['# ScopeAudit '+d.plugin_version+' · '+d.status,'',d.base+' → '+d.head,''];
   if (d.command==='diff') {
-    lines.push('静态分析，未执行仓库代码。','');
-    if(d.baseline)lines.push('新增 '+d.baseline.new+' · 已知 '+d.baseline.known+' · 忽略 '+d.baseline.ignored+' · '+d.baseline.state);
-    if(d.policy)lines.push('配置 '+d.policy.source+' · '+d.policy.fail_on);
-    if(d.baseline?.state==='different_mode')lines.push('基线属于另一种模式，本次没有隐藏任何问题。');
-    if(d.baseline?.unmatched)lines.push('有 '+d.baseline.unmatched+' 条记录未匹配。确认范围一致后再更新基线。');
-    if(d.focus)lines.push('只检查 '+d.focus+'，不含跨文件迁移。');
-    if(d.snapshot)lines.push('仅查看已提交快照，不对比历史。');
-    if(d.cache)lines.push('本轮复用 '+d.cache.hits+' 个文件，重新分析 '+d.cache.misses+' 个文件。','');
+    lines.push(msg("Static review. No project tests were executed."),'');
+    if(d.baseline)lines.push(msg("New ")+d.baseline.new+msg(" · Known ")+d.baseline.known+msg(" · Ignored ")+d.baseline.ignored+' · '+d.baseline.state);
+    if(d.policy)lines.push(msg("Policy ")+d.policy.source+' · '+d.policy.fail_on);
+    if(d.baseline?.state==='different_mode')lines.push(msg("Baseline mode differs. No known issues were suppressed."));
+    if(d.baseline?.unmatched)lines.push(msg("There are ")+d.baseline.unmatched+msg(" unmatched entries. Verify the scope before updating the baseline."));
+    if(d.focus)lines.push(msg("Only reviewing ")+d.focus+msg(", without cross-file moves."));
+    if(d.snapshot)lines.push(msg("Committed snapshot only. No historical comparison."));
+    if(d.cache)lines.push(msg("Reused ")+d.cache.hits+msg(" files. Analyzed ")+d.cache.misses+msg(" files."),'');
     for (const r of d.signals||[]) {
-      lines.push('['+r.severity+'] '+r.rule+' · '+r.path+' '+(r.line||'旧行 '+(r.old_line||'–')),r.test||'',r.message,'');
+      lines.push('['+r.severity+'] '+r.rule+' · '+r.path+' '+(r.line||msg("Old line ")+(r.old_line||'–')),r.test||'',r.message,'');
     }
-    if(!d.signals?.length)lines.push('没有新增静态提示。请留意当前扫描范围。');
+    if(!d.signals?.length)lines.push(msg("No new static findings. Check the review scope."));
     for(const key of ['known','ignored'])for(const s of d[key]||[])lines.push('['+key+'] '+s.path+' '+(s.line||s.old_line||'–')+' '+s.test+' · '+s.rule);
   } else {
-    lines.push('本地选择范围：'+d.selector.join(', '),'目标：'+d.target,'');
-    lines.push('局部结论只对这次比较成立。未找到补偿用例不能说明整个项目失去保护。',d.reason,'');
+    lines.push(msg("Initial test scope: ")+d.selector.join(', '),msg("Target: ")+d.target,'');
+    lines.push(msg("This result is local to the selected scope. The search cannot prove a repository-wide loss."),d.reason,'');
     for (const r of d.results||[]) {
-      lines.push('L'+r.line+' '+r.change+' · '+r.outcome,...(r.old_witnesses||[]).map(w=>'旧版失败　'+w));
+      lines.push('L'+r.line+' '+r.change+' · '+r.outcome,...(r.old_witnesses||[]).map(w=>msg("Old failure: ")+w));
       const c=r.compensation;
       if (c) {
-        lines.push('补偿搜索　'+c.status,c.witness?'独立复验通过　'+c.witness:'没有确认独立替代测试');
+        lines.push(msg("Compensation search: ")+c.status,c.witness?msg("Confirmed in isolation: ")+c.witness:msg("No independent witness confirmed."));
         for(const a of c.attempts)lines.push('  '+a.path+' · '+a.result+' · '+a.reasons.join(', '));
       }
     }
-    if (d.search) lines.push('', '搜索开销　'+d.search.runs+' 个进程，'+d.search.case_reports+' 条用例记录。');
+    if (d.search) lines.push('', msg("Search cost: ")+d.search.runs+msg(" processes, ")+d.search.case_reports+msg(" test records."));
   }
   return lines.join('\n');
 }
@@ -134,7 +135,7 @@ class StaticReviewer {
     this.runtime=runtime;
     this.idleMs=idleMs;
   }
-  stop(reason='已取消。'){
+  stop(reason=msg("Cancelled.")){
     clearTimeout(this.idle);
     const proc=this.proc;
     this.proc=undefined;
@@ -156,20 +157,20 @@ class StaticReviewer {
     this.proc=proc;
     let stderr='';
     const broken=msg=>{if(this.proc===proc)this.stop(msg);};
-    child.on('error',()=>broken('无法启动 Python 3.11+，请检查 scopeaudit.pythonPath。'));
-    child.stdin.on('error',()=>broken('静态分析进程已退出，请重试。'));
+    child.on('error',()=>broken(msg("Cannot start Python 3.11+. Check scopeaudit.pythonPath.")));
+    child.stdin.on('error',()=>broken(msg("The review process stopped. Retry the scan.")));
     child.stderr.on('data',b=>{if(stderr.length<800)stderr+=b.toString('utf8');});
-    child.on('close',()=>broken('静态分析进程已退出。'+stderr.slice(-400)));
+    child.on('close',()=>broken(msg("Review process stopped. ")+stderr.slice(-400)));
     child.stdout.on('data',buf=>{
       if(this.proc!==proc || !this.pending)return;
       const job=this.pending;
       job.length+=buf.length;
-      if(job.length>32*1024*1024)return broken('报告超过 32 MiB，请缩小范围。');
+      if(job.length>32*1024*1024)return broken(msg("Report exceeds 32 MiB. Reduce the review scope."));
       job.parts.push(buf);
       if(!buf.includes(10))return;
       let data;
       try {data=JSON.parse(Buffer.concat(job.parts).toString('utf8'));}
-      catch{return broken('无法读取静态审查报告。');}
+      catch{return broken(msg("Could not read the static review report."));}
       proc.busy=false;
       job.finish(data.status==='ERROR'?Error(String(data.error)):null,data);
       this.idle=setTimeout(()=>{if(this.proc===proc)this.stop();},this.idleMs);
@@ -178,8 +179,8 @@ class StaticReviewer {
     return proc;
   }
   async scan(python,args,token){
-    if(token?.isCancellationRequested)throw Error('已取消。');
-    if(args[0]!=='--repo'||!args[1]||args.includes('--trust')||args.includes('--workflow'))throw Error('预期只读审查。');
+    if(token?.isCancellationRequested)throw Error(msg("Cancelled."));
+    if(args[0]!=='--repo'||!args[1]||args.includes('--trust')||args.includes('--workflow'))throw Error(msg("Expected a read-only review."));
     const exe=interpreter(python);
     clearTimeout(this.idle);
     if(this.pending||!this.proc||this.proc.exe!==exe||this.proc.repo!==args[1])this.stop();
@@ -187,7 +188,7 @@ class StaticReviewer {
     proc.busy=true;
     return new Promise((resolve,reject)=>{
       let listener;
-      const timeout=setTimeout(()=>{if(this.proc===proc)this.stop('静态审查超时，请尝试只审查当前文件。');},90000);
+      const timeout=setTimeout(()=>{if(this.proc===proc)this.stop(msg("Static review timed out. Try the current file."));},90000);
       const job={parts:[],length:0,finish:(err,data)=>{
         if(this.pending!==job)return;
         clearTimeout(timeout);listener?.dispose();this.pending=undefined;

@@ -92,7 +92,23 @@ def test_dirty_no_signal_untracked_and_crlf(project):
 def test_narrowing_is_explicit(project, tmp_path, capsys):
     (project / A).write_bytes((project / A).read_bytes().replace(b"+ 2", b"+ 5"))
     out = tmp_path / "report"
-    assert main(["diff", "--repo", str(project), "--file", A, "--json", "--out", str(out)]) == 0
+    assert (
+        main(
+            [
+                "diff",
+                "--repo",
+                str(project),
+                "--file",
+                A,
+                "--json",
+                "--lang",
+                "zh",
+                "--out",
+                str(out),
+            ]
+        )
+        == 0
+    )
     result = json.loads(capsys.readouterr().out)
     assert result["focus"] == A and result["directional_priority"]
     assert "witnesses" not in result

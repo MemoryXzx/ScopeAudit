@@ -1,0 +1,21 @@
+# Reproducing the release evidence
+
+The product tree contains the analyzer, tests, integrations and user guides. Large historical fixtures have a separate download, `ScopeAudit-RC1-evidence.zip`. When publishing a release, include this file alongside the wheel. Its SHA-256 is `57afa01e5432bb5872d06378d6d24511d3d158d2c62c4691fa2b5c2ee4cf57dc`.
+
+Extract the archive without changing line endings. Inside its root, run the following command with Python 3.11 or newer.
+
+```bash
+python -B tools/verify_evidence.py
+```
+
+The verifier checks the historical measurements offline, including the file-level study and paired runtime results. It does not execute third-party tests. The [original source snapshot](https://github.com/MemoryXzx/ScopeAudit/tree/a433fade86f91d46fa9a105b050267a673430803) remains available in Git history. Its import normalized line endings in 725 files, so a fresh Git checkout alone cannot reproduce all byte digests. The evidence archive retains the original line endings. Every tracked file was compared with the imported revision, including its MIT license.
+
+For a smaller Git checkout use `git clone --depth 1 https://github.com/MemoryXzx/ScopeAudit.git` after the lean tree lands. The earlier commits remain in full clones.
+
+See the [1.0 validation notes](validation.md) for the later two-panel study, including the unsuccessful first comparisons and replays.
+
+## What was measured in RC1
+
+The 1.0 RC1 study sampled 293 changes across 48 Python projects. It compared entire file pairs and scored findings at a single annotated target per change. A single AI annotator classified 220 changes and left 73 unresolved. Out of 62 labelled weakenings, RC1 identified 59, compared with 58 for 0.9. Excluding deletion, RC1 identified 32 of 35. There were no false positives on the 158 labelled negative targets. Three unresolved targets also received a directional warning. These observations cannot estimate the precision of all findings a reviewer would see in a complete pull request. The improvements were small and the repo-level bootstrap interval included zero.
+
+[Original results dashboard, Chinese](实测RC1.html) · [Original methodology and limitations, Chinese](验证RC1.md)

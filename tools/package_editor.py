@@ -28,6 +28,8 @@ def main():
     editor = ROOT / "vscode"
     manifest = json.loads((editor / "package.json").read_bytes())
     version = manifest.get("scopeauditEngine", manifest["version"])
+    if "rc" not in version and manifest["version"] != version:
+        raise ValueError("extension version must match the stable engine")
     if "rc" in version and manifest["version"] != "0.99." + version.rsplit("rc", 1)[1]:
         raise ValueError("unexpected editor preview version")
     if f'__version__ = "{version}"' not in (ROOT / "src/scopeaudit/__init__.py").read_text(
@@ -36,7 +38,17 @@ def main():
         raise ValueError("editor and engine version mismatch")
     with tempfile.TemporaryDirectory(prefix="sa-editor-") as tmp:
         folder = Path(tmp)
-        for f in ("extension.js", "core.js", "engine.py", "README.md", "package.json"):
+        shutil.copyfile(ROOT / "LICENSE", folder / "LICENSE")
+        for f in (
+            "extension.js",
+            "core.js",
+            "engine.py",
+            "README.md",
+            "package.json",
+            "locale.js",
+            "package.nls.json",
+            "package.nls.zh-cn.json",
+        ):
             shutil.copyfile(editor / f, folder / f)
         lib = folder / "engine/src/scopeaudit"
         lib.mkdir(parents=True)
@@ -47,8 +59,6 @@ def main():
             [
                 *cmd,
                 "package",
-                "--allow-missing-repository",
-                "--skip-license",
                 *(["--pre-release"] if "rc" in version else []),
                 "--no-dependencies",
                 "--out",
@@ -67,9 +77,9 @@ def main():
                     and z.read(
                         "extension/"
                         + (
-                            "readme.md"
-                            if f.name == "README.md"
-                            else f.relative_to(folder).as_posix()
+                            {"README.md": "readme.md", "LICENSE": "LICENSE.txt"}.get(
+                                f.name, f.relative_to(folder).as_posix()
+                            )
                         )
                     )
                     != f.read_bytes()

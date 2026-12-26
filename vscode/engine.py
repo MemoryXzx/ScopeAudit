@@ -41,7 +41,10 @@ def serve():
                 raise ValueError("Unexpected static response")
         except (ValueError, SystemExit, RecursionError):
             payload = json.dumps(
-                {"status": "ERROR", "error": "静态审查参数无效，请核对文件和分支。"}
+                {
+                    "status": "ERROR",
+                    "error": "Invalid static review options. Check the file and branch.",
+                }
             )
         print(payload, flush=True)
     return 0
@@ -63,7 +66,10 @@ def main():
         except ImportError as exc:
             print(
                 json.dumps(
-                    {"status": "ERROR", "error": f"选择带 pytest 的 Python 3.11+ 解释器。{exc}"}
+                    {
+                        "status": "ERROR",
+                        "error": f"Select a Python 3.11+ interpreter with pytest. {exc}",
+                    }
                 )
             )
             return 2
