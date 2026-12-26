@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import hashlib
 import math
+from collections.abc import Container
 from typing import Any
 
 from . import tolerances
@@ -89,7 +90,7 @@ def check(
     left: ast.expr,
     right: ast.expr | None,
     line: int,
-    approx: frozenset[str] = tolerances.DEFAULT,
+    approx: Container[str] = tolerances.DEFAULT,
 ) -> Fact:
     if (
         kind == "Eq"
@@ -156,7 +157,7 @@ def check(
     return fact
 
 
-def assertion(expr: ast.expr, line: int, approx: frozenset[str] = tolerances.DEFAULT) -> Fact:
+def assertion(expr: ast.expr, line: int, approx: Container[str] = tolerances.DEFAULT) -> Fact:
     if isinstance(expr, ast.Compare) and len(expr.ops) == 1:
         return check(type(expr.ops[0]).__name__, expr.left, expr.comparators[0], line, approx)
     if isinstance(expr, ast.Call) and dotted(expr.func) == "isinstance" and len(expr.args) == 2:
@@ -240,7 +241,7 @@ class Body(ast.NodeVisitor):
     def __init__(
         self, bound: frozenset[str] = frozenset(), direct: frozenset[int] = frozenset()
     ) -> None:
-        self.approx = tolerances.DEFAULT
+        self.approx: Container[str] = tolerances.DEFAULT
         self.local: Environment | None = None
         self.bound = bound
         self.direct = direct

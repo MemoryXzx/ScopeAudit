@@ -97,6 +97,16 @@ def review(
         ancestor = git(root, "merge-base", base_id, pinned).decode("ascii").strip()
         left = tree(root, ancestor, pinned=True, include=include)
         right = tree(root, pinned, pinned=True, include=include)
+    elif cache is not None and head is None:
+        # Only the editor uses the persistent cache. Pin the commit before
+        # reading the index. Independent read-only Git processes can overlap.
+        from concurrent.futures import ThreadPoolExecutor
+
+        pinned = resolve(root, base)
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix="scopeaudit-tree") as pool:
+            prior = pool.submit(tree, root, pinned, pinned=True, include=include)
+            right = tree(root, head, staged=staged, include=include)
+            left = prior.result()
     else:
         left = tree(root, base, include=include)
         right = tree(root, head, staged=staged, include=include)

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ast
 from collections import Counter
+from collections.abc import Container
+from functools import cached_property
 from typing import Any
 
 from .localinfo import bindings_in
@@ -13,7 +15,7 @@ Profile = dict[str, Any]
 DEFAULT = frozenset({"pytest.approx"})
 
 
-def names(module: ast.Module, bound: frozenset[str]) -> frozenset[str]:
+def names(module: ast.Module, bound: frozenset[str]) -> Container[str]:
     """Resolve only direct imports with no competing binding in the file."""
     imported = {}
     for item in module.body:
@@ -30,7 +32,31 @@ def names(module: ast.Module, bound: frozenset[str]) -> frozenset[str]:
     if "*" in bound:
         return frozenset()
     result = set(DEFAULT) if "pytest" not in bound else set()
-    if imported:
+    if not imported:
+        return frozenset(result)
+    return _LazyNames(module, imported, result)
+
+
+class _LazyNames:
+    """Defer a full shadowing audit until a possible approx call is actually seen.
+
+    The container is local to one pass. It never escapes into a report or the
+    editor cache. No global table holds modules or original text.
+    """
+
+    def __init__(self, module: ast.Module, imports: dict[str, str], defaults: set[str]) -> None:
+        self.module = module
+        self.imports = imports
+        self.defaults = defaults
+        self.candidates = defaults | set(imports.values())
+
+    def __contains__(self, key: object) -> bool:
+        return isinstance(key, str) and key in self.candidates and key in self.verified
+
+    @cached_property
+    def verified(self) -> frozenset[str]:
+        module, imported = self.module, self.imports
+        result = self.defaults.copy()
         count = bindings_in(module)
         # Re-importing the same function/module (including inside another
         # function) is not a competing binding. Aliases to other objects are.
@@ -57,7 +83,7 @@ def names(module: ast.Module, bound: frozenset[str]) -> frozenset[str]:
                 and isinstance(n.ctx, (ast.Store, ast.Del))
             ):
                 result.discard(n.value.id + ".approx")
-    return frozenset(result)
+        return frozenset(result)
 
 
 def profile(call: ast.Call) -> Profile | None:
@@ -109,7 +135,7 @@ def direction(a: Profile | None, b: Profile | None) -> str | None:
     return "no_difference_found"
 
 
-def _call(node: ast.expr, allowed: frozenset[str]) -> ast.Call | None:
+def _call(node: ast.expr, allowed: Container[str]) -> ast.Call | None:
     if not isinstance(node, ast.Call):
         return None
     fn = node.func
@@ -123,8 +149,8 @@ def _call(node: ast.expr, allowed: frozenset[str]) -> ast.Call | None:
 def compare(
     a: tuple[str, ast.expr, ast.expr],
     b: tuple[str, ast.expr, ast.expr],
-    before: frozenset[str],
-    after: frozenset[str],
+    before: Container[str],
+    after: Container[str],
 ) -> Profile | None:
     if a[0] != "Eq" or b[0] != "Eq":
         return None

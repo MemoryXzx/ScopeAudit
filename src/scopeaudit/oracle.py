@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import math
 import operator
+from collections.abc import Container
 from dataclasses import dataclass
 from typing import Any
 
@@ -327,7 +328,7 @@ def infer(
     bound: frozenset[str] = frozenset(),
     clock_names: set[str] | None = None,
     known_bool: frozenset[str] = frozenset(),
-    approx: tuple[frozenset[str], frozenset[str]] = (tolerances.DEFAULT, tolerances.DEFAULT),
+    approx: tuple[Container[str], Container[str]] = (tolerances.DEFAULT, tolerances.DEFAULT),
 ) -> Fact | None:
     try:
         sequence = sequence_relation(a, b, bound)

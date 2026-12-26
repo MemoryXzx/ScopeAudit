@@ -199,3 +199,44 @@ def test_repeated_import_keeps_same_identity(header):
 def test_repeated_import_with_competing_binding(header):
     _, _, flag = result("assert x == approx(y,rel=.01)", "assert x == approx(y,rel=.5)", header)
     assert not flag
+
+
+def test_unused_approx_import_does_not_scan_bindings(monkeypatch):
+    import ast
+
+    from scopeaudit import tolerances
+    from scopeaudit.meaning import bindings
+
+    tree = ast.parse("import pytest\nfrom pytest import approx as close\n")
+    called = []
+    original = tolerances.bindings_in
+
+    def counted(node):
+        called.append(node)
+        return original(node)
+
+    monkeypatch.setattr(tolerances, "bindings_in", counted)
+    names = tolerances.names(tree, bindings(tree))
+    assert "other.approx" not in names
+    assert "unknown" not in names
+    assert not called
+    assert "pytest.approx" in names
+    assert "close" in names
+    assert called == [tree]
+
+
+def test_lazy_import_cache_does_not_keep_trees_alive():
+    import ast
+    import gc
+    import weakref
+
+    from scopeaudit import tolerances
+    from scopeaudit.meaning import bindings
+
+    tree = ast.parse("import pytest")
+    ref = weakref.ref(tree)
+    names = tolerances.names(tree, bindings(tree))
+    assert "pytest.approx" in names
+    del tree, names
+    gc.collect()
+    assert ref() is None
