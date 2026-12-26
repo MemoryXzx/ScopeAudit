@@ -1,59 +1,85 @@
-# ScopeAudit 1.0 RC1
+# ScopeAudit
 
-**测试仍然全绿，这个 PR 还抓得住原来的错误吗？**
+**A pull request can keep tests green by weakening a check. ScopeAudit shows reviewers what now passes.**
 
-ScopeAudit 在本地比较两版 Python 测试。例如，辅助函数把 `cost <= 80` 改为 `cost <= 120`，即便测试调用一字未改，也可以在定义处提示复核，并给出 `81` 这个条件反例。静态判断只说明检查可能放宽。对可信项目，还能让新旧测试面对同一个人工故障，复跑确认后再寻找其他能抓住它的用例。
+[中文说明](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Evidence and limitations](docs/evidence.md) · [MIT](LICENSE)
 
-[配置和已知问题](docs/项目设置.md) · [GitHub PR 审查](docs/PR审查.md) · [RC 实测与限制](docs/验证RC1.md) · [VS Code](vscode/README.md) · [安全边界](SECURITY.md) · [发布准备](docs/发布清单.md) · [English](README.en.md)
+Suppose a helper changes from `return cost <= 80` to `return cost <= 120`. Its caller still says `assert in_budget(total)`. ScopeAudit flags the changed helper, points back to the call and gives a concrete example. A cost of **81** fails the original condition and satisfies the new one. Whether that input can occur in the application still needs review.
 
-## 一分钟看懂报告
+## Try a review in one minute
 
-解压后在目录中运行下列命令。只需要 Git 和 Python 3.11 以上版本，无需网络、账号或安装依赖。
+From this checkout, run the demo with Python 3.11+ and Git. It uses a temporary repository, needs no third-party packages and does not connect to a service.
 
 ```bash
 python -I -S tools/try_pr.py --out demo-pr
 ```
 
-打开 `demo-pr/review.html`。示例在临时 Git 仓库里模拟一次改动，应该看到 2 项新增、1 项已知、1 项已忽略。示例故意触发方向审查，演示脚本成功时返回 0。它不修改你的项目。重复演示请换一个输出目录。
+Open `demo-pr/review.html`. The example deliberately triggers the directional policy, so you should see two new findings, one known issue and one ignored item. The demo command itself exits successfully. Use a new output directory each time.
 
-## 接入仓库
+![The local report highlights two changed tests, a helper with a counterexample of 81, and a set comparison that loses duplicate counts.](docs/review-en.png)
 
-在独立环境里从源码安装 `python -m pip install -e .`。进入目标 Git 仓库后，可先运行下面四条命令。静态分析不导入项目、不运行测试、不调用远端模型。
+## Install from source
+
+In a fresh Python environment, run `python -m pip install .` from this repository. This installs the `scopeaudit` command and the opt-in pytest plugin. For static use alone, you can use `python -m pip install --no-deps .` in a separate environment. Python 3.11–3.14 and Git are the tested prerequisites. Runtime verification additionally requires pytest and the project's dependencies.
+
+From your target project, choose the command that fits your review.
 
 ```bash
-scopeaudit init
-scopeaudit config --json
-scopeaudit diff --snapshot --head HEAD --out reports
-scopeaudit diff --staged --witness --out reports
+scopeaudit diff
+scopeaudit diff --staged
+scopeaudit diff --snapshot --head HEAD
+scopeaudit pr --base origin/main --head HEAD --out review-pr
+scopeaudit rules unused_comparison
 ```
 
-先检查快照中的老问题。确认可以接受后，用 `scopeaudit baseline create` 记录当前 HEAD，再把 `scopeaudit.toml` 和 `scopeaudit-baseline.json` 纳入代码审查。`scopeaudit baseline check` 可复查，`scopeaudit diff --no-baseline` 可显示当前差异中的全部未忽略提示。
+- `diff` compares HEAD with saved changes, including untracked test files. `--staged` checks the index. `--file tests/test_price.py` limits the scan to one file, excluding cross-file move detection.
+- `diff --snapshot` looks for ineffective checks already present in a commit, including unconsumed generators, nonempty tuples and unused comparisons.
+- `pr` reviews two **committed** revisions with the same policy as the [composite Action](action.yml). It reads rules and baselines from the trusted target commit. Fetch the target and enough history to find a merge base first. Add `--repository OWNER/REPO` to make source links clickable.
+- `--out` produces HTML, JSON, Markdown and SARIF for static reviews. `--json` emits machine-readable output. Use `--lang zh` for Chinese. Identifiers and exit codes are independent of language.
 
-- `scopeaudit diff` 比较 HEAD 与工作区，`--file tests/test_example.py` 收窄到单文件。提交前再完整检查跨文件变化。
-- `scopeaudit diff --base main --head HEAD --merge-base` 检查本分支改动。只有 GitHub Action 的 PR 模式会自动同时核对目标分支里的快照基线。CLI 逐次选择快照或差异视图。
-- 项目默认仅提示。`--fail-on directional` 对放宽候选和未被更强证据排除的高优先级问题返回 1，输入错误或不完整扫描返回 2。建议先看真实误报和漏报再启用合并门槛。
+## Add it to CI
 
-## 在可信项目里复验
+Start with the [consumer workflow and setup instructions](docs/actions.md). The default is advisory. The static analyzer reads Git objects and Python syntax using the standard library. It does not import the target application, start pytest, send code to a model, or post a PR comment.
 
-以下命令执行真实测试。使用干净、隔离、无凭据的环境，先审查提交、测试、依赖和故障定义。在完整离线包中，也可以双击 `demo.cmd` 查看独立示例。示例程序的 `10-compensation.html` 展示主测试放过边界故障、其他模块仍能发现它的情况。
+To adopt an existing repository, run `scopeaudit init` and edit `scopeaudit.toml`, or use a `[tool.scopeaudit]` table in `pyproject.toml`. A standalone file takes precedence.
+
+```toml
+version = 1
+lang = "en"
+fail_on = "never"
+baseline = "auto"
+max_annotations = 10
+test_roots = ["qa"]
+```
+
+Review `scopeaudit diff --snapshot --head HEAD` first. Fix obvious mistakes and commit the changes. Only when the remaining findings are acceptable, run `scopeaudit baseline create`. Review and commit the resulting `scopeaudit-baseline.json` alongside the policy. `scopeaudit baseline check` reports new snapshot issues. `scopeaudit pr` keeps new diff findings separate from accepted snapshot findings.
+
+| Policy | Exit 1 when |
+|---|---|
+| `never` | No ordinary finding blocks the review |
+| `directional` | A condition may accept more values or a high-priority finding still needs review |
+| `high` | An unsuppressed high-priority raw finding exists |
+| `review` | The review status is `REVIEW`, including some changes of uncertain direction |
+
+A complete review that meets policy exits 0. An incomplete scan or input error exits 2. Try `--fail-on directional` after assessing your own alert volume. See the [configuration reference](docs/config.md).
+
+## Real examples
+
+- [Faker's Lorem test](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864) asserted a generator object without checking its elements. [PR #2651](https://github.com/joke2k/faker/pull/2651) proposes a test-only fix.
+- [A msgspec round trip](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269) computed equality but discarded the answer. The expected struct also used a set where the input was a dictionary. A reviewer must check the expectation before adding `assert`.
+
+Both are test gaps. They do not establish production failures. See [the study design and raw denominators](docs/evidence.md). No accuracy claim applies to all Python projects.
+
+## Verify a suspected loss on trusted code
+
+`python examples/demo.py` runs a controlled example. The optional `prove` command compares old and new tests against the same implementation and injected fault. It can look for a separate test that still catches that fault.
 
 ```bash
-python examples/demo.py
-python -m pytest tests --scope-save=unit-main
-python -m pytest tests --scope-check=unit-main --scope-html
 scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/test_grade.py --compensate --search-limit 3 --trust --out reports
 ```
 
-最后一条需换成实际的文件、变异行和测试范围。`--trust` 允许在本机执行项目代码，也可能运行原选择范围外的候选测试。不要把它放进不受信任的 PR 工作流。pytest 执行清单与静态问题基线分开保存。
+Replace the file, line and test selector with real paths. A confirmed local `LOSS` returns 1 even when a compensating test is found. `NO_LOSS_OBSERVED` returns 0 for the selected faults. `INCONCLUSIVE` returns 2. The search budget limits the checked scope.
 
-| 动态结果 | 含义 |
-|---|---|
-| `LOSS` | 在给定故障和选定范围内，旧测试能抓住而新测试放过。即使找到补偿，原始差异仍保留 |
-| `NO_LOSS_OBSERVED` | 本次没有观察到该差异，未证明两个版本等价 |
-| `INCONCLUSIVE` | 运行、清单或证据不充分，不能据此放行 |
+The pytest plugin also compares test inventories. Run `python -m pytest tests --scope-save=unit-main` on a clean full run, then `python -m pytest tests --scope-check=unit-main --scope-html`. These records are separate from the static baseline. Add `--scope-lang zh` for Chinese reports.
 
-## 发布状态
-
-这是本地候选版，引擎版本 `1.0.0rc1`，VS Code 预览包版本 `0.99.1`。尚未发布到软件仓库，也尚未选定开源许可证。请先阅读[许可选择说明](docs/许可选择.md)。归档实验材料与待公开源码分开打包。
-
-[0.9 对照](docs/实验0.9.md) · [0.8 历史实验](docs/实验0.8.md) · [0.7 使用说明](docs/使用指南0.7.md) · [贡献指南](CONTRIBUTING.md)
+**Only run dynamic checks on reviewed projects and dependencies in isolation.** A temporary directory does not isolate credentials, files or the network. Never run `prove --trust` on an untrusted PR. [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md).

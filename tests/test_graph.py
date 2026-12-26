@@ -301,4 +301,4 @@ def test_check(): assert check(second)
     assert report["audit"]["state"] == "MATCH"
     assert report["graphs"]["new"]["plans"]["2"]["added"] == [0, 1]
     assert "old_0 -> old_1" in next(out.glob("*.dot")).read_text(encoding="utf8")
-    assert "测试依赖图" in next(out.glob("*.html")).read_text(encoding="utf8")
+    assert "Test dependency graph" in next(out.glob("*.html")).read_text(encoding="utf8")

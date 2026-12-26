@@ -216,17 +216,32 @@ def terminal_score(d: Fact) -> str:
 
 
 def html_score(d: Fact) -> str:
+    from .locale_text import translator
+
+    t = translator(d.get("lang", "en"))
+    methods = (
+        METHODS
+        if d.get("lang") == "zh"
+        else {
+            "count": "Assertion count",
+            "high": "High priority",
+            "review": "Review queue",
+            "bounded": "Bounded search with rule fallback",
+            "external": "External predictions",
+        }
+    )
+
     def table(scores: Fact) -> str:
         rows = []
         for name, r in scores.items():
             cells = [
-                METHODS[name],
+                methods[name],
                 *(str(r[k]) for k in ("tp", "fp", "tn", "fn")),
                 *(percent(r[k]) for k in ("precision", "recall", "f1")),
             ]
             rows.append("<tr>" + "".join("<td>" + escape(c) + "</td>" for c in cells) + "</tr>")
         return (
-            "<div><table><tr><th>策略</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>精确率</th><th>召回率</th><th>F1</th></tr>"
+            f"<div><table><tr><th>{t('Method', '策略')}</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>{t('Precision', '精确率')}</th><th>{t('Recall', '召回率')}</th><th>F1</th></tr>"
             + "".join(rows)
             + "</table></div>"
         )
@@ -234,25 +249,25 @@ def html_score(d: Fact) -> str:
     groups = "".join("<h3>" + escape(k) + "</h3>" + table(v) for k, v in d["splits"].items())
     misses = []
     for case in d["results"]:
-        bad = [METHODS[k] for k, p in case["predictions"].items() if p != case["loss"]]
+        bad = [methods[k] for k, p in case["predictions"].items() if p != case["loss"]]
         if bad:
             misses.append(
                 "<li>"
                 + escape(case["id"])
                 + " · "
-                + ("漏报" if case["loss"] else "误报")
+                + (t("Miss", "漏报") if case["loss"] else t("False positive", "误报"))
                 + " · "
-                + "、".join(bad)
+                + t(", ", "、").join(bad)
                 + "</li>"
             )
-    return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    return f"""<!doctype html><html lang="{t("en", "zh-CN")}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
-<title>ScopeAudit · 检测器评测</title>
+<title>ScopeAudit · {t("Evaluation", "检测器评测")}</title>
 <style>body{{width:min(1000px,92%);margin:32px auto;color:#143331;font:15px/1.6 system-ui,sans-serif;background:#f1f5f4}}
 table{{background:white;width:100%;border-collapse:collapse;white-space:nowrap}}div{{overflow:auto}}th,td{{text-align:left;border-bottom:1px solid #d4e3de;padding:8px 12px}}
 th{{color:white;background:#145d53}}summary{{cursor:pointer}}details{{margin:16px 0;background:white;padding:16px}}code,li{{overflow-wrap:anywhere}}</style>
-<h1>ScopeAudit · 测试弱化检测评测</h1><p>{len(d["results"])} 组对照　·　{d["probe_cases"]} 组可构造有限取值模型</p>
-<p>分数仅针对本批标签。内置样例使用固定的有限输入域，无法外推到生产项目。</p>
-{table(d["scores"])}{groups}<details><summary>查看各策略的误报和漏报</summary><ul>{"".join(misses)}</ul></details>
-<small>数据标识　<code>{d["dataset_sha256"]}</code></small></html>"""
+<h1>ScopeAudit · {t("Test weakening evaluation", "测试弱化检测评测")}</h1><p>{len(d["results"])} {t("cases", "组对照")} · {d["probe_cases"]} {t("cases with bounded models", "组可构造有限取值模型")}</p>
+<p>{t("Results apply only to these labels. The built-in examples use finite input domains and cannot predict production results.", "分数仅针对本批标签。内置样例使用固定的有限输入域，无法外推到生产项目。")}</p>
+{table(d["scores"])}{groups}<details><summary>{t("False positives and misses", "查看各策略的误报和漏报")}</summary><ul>{"".join(misses)}</ul></details>
+<small>{t("Dataset", "数据标识")} <code>{d["dataset_sha256"]}</code></small></html>"""

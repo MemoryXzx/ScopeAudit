@@ -27,6 +27,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="Mark --scope-check as intentional partial development testing",
     )
     group.addoption(
+        "--scope-lang",
+        choices=("en", "zh"),
+        default="en",
+        help="Language of ScopeAudit terminal and HTML reports",
+    )
+    group.addoption(
         "--scope-html",
         action="store_true",
         help="Also write a self-contained HTML report alongside the JSON",
@@ -107,6 +113,13 @@ class Audit:
         # Never mask failures or a successful pytest exit with an audit I/O error.
         try:
             payload = self._finalize()
+            lang = session.config.option.scope_lang
+            payload["lang"] = lang
+            if lang == "zh":
+                from .static import rule_text
+
+                for item in payload["static"]["findings"]:
+                    _, item["title"], item["advice"] = rule_text(item["rule"], lang)
             try:
                 path = publish_report(self.root, self.run_id, payload)
             except StoreError:
@@ -115,9 +128,15 @@ class Audit:
             if path and session.config.option.scope_html:
                 try:
                     html_path = publish_report(self.root, self.run_id, payload, html=True)
-                    lines.append("离线报告  " + html_path)
+                    lines.append(
+                        ("离线报告  " if lang == "zh" else "Offline report  ") + html_path
+                    )
                 except StoreError:
-                    lines.append("HTML 写入失败，JSON 记录仍可用")
+                    lines.append(
+                        "HTML 写入失败，JSON 记录仍可用"
+                        if lang == "zh"
+                        else "HTML could not be saved. The JSON report is available."
+                    )
         except Exception as error:
             lines = [
                 f"ScopeAudit UNKNOWN | audit failed ({type(error).__name__}), do not use an old report"

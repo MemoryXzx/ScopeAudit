@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pytest-scopeaudit"
 version = "1.0.0"
 description = "Review Python test changes and find compensating tests with paired mutation replay"
-readme = "README.md"
+readme = "PACKAGE.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "MemoryXzx"}]
@@ -17,7 +17,10 @@ classifiers = [
     "Framework :: Pytest",
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
-    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
 [project.urls]

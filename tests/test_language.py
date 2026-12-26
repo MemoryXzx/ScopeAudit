@@ -137,6 +137,69 @@ def test_demo_can_run_outside_a_project(repo, tmp_path, capsys):
     assert d["demo"] and d["gate"]["code"] == 1
     assert [d["baseline"][x] for x in ("new", "known", "ignored")] == [2, 1, 1]
     assert not list(repo.glob("*.py"))
-    assert "局部" in (folder / "review.html").read_text(encoding="utf8") or "复核" in (
-        folder / "review.html"
-    ).read_text(encoding="utf8")
+    assert "复核" in (folder / "review.html").read_text(encoding="utf8")
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_inventory_report_localizes_without_editing_ids(tmp_path, lang):
+    from .runner import Project
+    from .scenarios import common
+
+    p = Project(tmp_path)
+    p.source(common + "def test_example(): assert True\n")
+    r = p.save("--scope-html", "--scope-lang", lang)
+    html = (p.reports / (r["run_id"] + ".html")).read_text(encoding="utf8")
+    assert r["lang"] == lang
+    assert json.loads(html.split('id="source">')[1].split("</script>")[0])["report"] == r
+    if lang == "en":
+        assert not re.search("[一-龥]", html)
+        assert "Execution details" in html and "Required" in p.output
+    else:
+        assert "执行明细" in html and "必查" in p.output
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_evaluation_report_language(lang, tmp_path, capsys):
+    assert main(["evaluate", "--lang", lang, "--out", str(tmp_path)]) == 0
+    html = next(tmp_path.glob("*.html")).read_text(encoding="utf8")
+    assert ("Test weakening evaluation" if lang == "en" else "测试弱化检测评测") in html
+    assert "ScopeAudit" in capsys.readouterr().out
+
+
+def test_dynamic_report_language_and_html_escaping():
+    from scopeaudit.review_report import html_report, terminal
+
+    d = {
+        "command": "prove",
+        "plugin_version": "1.0.0",
+        "status": "LOSS",
+        "lang": "en",
+        "base": "old",
+        "head": "new",
+        "counts": {"loss": 1},
+        "tested": 1,
+        "available": 1,
+        "runs": 4,
+        "case_reports": 4,
+        "elapsed_s": 1.1,
+        "strategy": {"incremental": False, "impact": False, "fallback_runs": 0},
+        "selector": ["test_one.py"],
+        "target": "mod.py",
+        "reason": "repeatable_counterexample",
+        "created_at": "t",
+        "results": [
+            {
+                "line": 1,
+                "column": 2,
+                "outcome": "loss",
+                "change": "<script>bad</script>",
+                "confirmed": True,
+            }
+        ],
+    }
+    assert "Reproducible loss" in terminal(d)
+    page = html_report(d)
+    assert "<script>bad" not in page
+    assert "Confirmed" in page and not re.search("[一-龥]", page)
+    d["lang"] = "zh"
+    assert "可复现" in html_report(d) and "可复现" in terminal(d)

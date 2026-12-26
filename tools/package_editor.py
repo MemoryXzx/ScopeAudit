@@ -77,9 +77,9 @@ def main():
                     and z.read(
                         "extension/"
                         + (
-                            "readme.md"
-                            if f.name == "README.md"
-                            else f.relative_to(folder).as_posix()
+                            {"README.md": "readme.md", "LICENSE": "LICENSE.txt"}.get(
+                                f.name, f.relative_to(folder).as_posix()
+                            )
                         )
                     )
                     != f.read_bytes()

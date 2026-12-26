@@ -18,6 +18,8 @@ scopeaudit-demo-*/
 reports/
 action-check/
 demo-pr/
+review-pr/
+release-artifacts/
 .env
 .env.*
 !.env.example

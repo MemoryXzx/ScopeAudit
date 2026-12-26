@@ -1,4 +1,12 @@
-# 版本记录
+# Changelog
+
+## 1.0.0
+
+- Run the base-policy review locally with `scopeaudit pr`. Try `scopeaudit demo` without a remote repository and inspect individual findings with `scopeaudit rules`.
+- English by default, with Chinese CLI, Action, editor and pytest reports. Review IDs remain independent of language.
+- Compare simple fixed counter changes, pytest tolerances and NaN acceptance. Track unittest rounding and explicit deltas separately. Identical pytest imports do not disable the rule.
+- Split historical research artifacts out of the product tree. Retain the original evaluation bytes and verification instructions. Add distribution checks for licensing, version alignment and package contents.
+- Runtime mutation replay and compensation search remain experimental. Use only with trusted code. [Evaluation and limits](docs/evidence.md) · [Security](SECURITY.md).
 
 ## v1.0.0-rc.1
 
@@ -6,7 +14,7 @@
 - 复合 Action 支持 PR、差异和快照视图。目标提交决定策略，输出新增、已知、忽略、可点击位置、Markdown、HTML、JSON 及 SARIF。只使用只读 Git 权限。
 - 识别部分局部赋值、简单辅助函数、顺序与重复次数变化。改进重名测试、异常检查对齐和布尔类型处理。直接对同一成员生成器改用 `all` 的简单修复可识别为信息项，并继续检测同一用例中的其他删除。
 - VS Code 本地预览扩展 0.99.1 随引擎 1.0.0rc1 发布候选包。更新项目配置可重新应用规则。新增无依赖 PR 演示。
-- [完整验证和已知限制](docs/验证RC1.md)包括新项目对照和独立的历史动态复验。CLI 冷启动与单文件重扫存在耗时回退。当前版本仍未确定开源许可证。
+- [完整验证和已知限制](docs/验证RC1.md)包括新项目对照和独立的历史动态复验。CLI 冷启动与单文件重扫存在耗时回退。公开仓库现已采用 MIT 许可证。
 
 ## v0.9.0
 

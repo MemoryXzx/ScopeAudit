@@ -27,6 +27,9 @@ def main():
     parser.add_argument("--advisory-only", action="store_true")
     parser.add_argument("--mode", choices=("snapshot", "diff", "pr"), default="pr")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--lang", choices=("en", "zh"), help="override the target branch language"
+    )
     parser.add_argument("--repository", default="", help="owner/repository for source links")
     args = parser.parse_args()
     action = yaml.safe_load((ROOT / "action.yml").read_text(encoding="utf8"))
@@ -47,6 +50,7 @@ def main():
                     "head": args.head,
                     "fail-on": policy,
                     "mode": args.mode,
+                    "lang": args.lang or "",
                 }
             )
             folder = Path(tmp) / policy
