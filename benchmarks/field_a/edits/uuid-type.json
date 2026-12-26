@@ -1,8 +1,0 @@
-{
-  "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945",
-  "site": 620,
-  "operator": "uuid-string",
-  "target": "src/click/types.py",
-  "before": "return uuid.UUID(value)",
-  "after": "return str(uuid.UUID(value))"
-}

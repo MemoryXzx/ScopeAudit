@@ -1,8 +1,0 @@
-{
-  "source_sha256": "240e09cfc3970bcc704f04b592002318b527f36e4a5b568576f0807c65505a0e",
-  "site": 794,
-  "operator": "length-on-input",
-  "target": "more_itertools/more.py",
-  "before": "size = len(items)",
-  "after": "size = len(iterable) if r is None else len(items)"
-}

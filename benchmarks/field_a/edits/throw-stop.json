@@ -1,8 +1,0 @@
-{
-  "source_sha256": "5e31d1b20fac4a6c9fc8f175c17c17a3d0b00f9c1f20979ec3a147b2e4ba9d9b",
-  "site": 477,
-  "operator": "widen-handler",
-  "target": "more_itertools/more.py",
-  "before": "yield start\n        try:",
-  "after": "try:\n            yield start"
-}
