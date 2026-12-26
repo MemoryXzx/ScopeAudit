@@ -1,4 +1,5 @@
 'use strict';
+const {msg, setLanguage, language}=require('./locale');
 const vscode = require('vscode');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,13 +8,15 @@ const core = require('./core');
 function activate(context) {
   const subscriptions=context.subscriptions;
   const config=()=>vscode.workspace.getConfiguration('scopeaudit');
+  const readLanguage=()=>setLanguage(config().get('language','auto'),vscode.env.language);
+  readLanguage();
   const diagnostics=vscode.languages.createDiagnosticCollection('scopeaudit');
   const events=new vscode.EventEmitter();
   const documents=new Map(), navigation=new Map();
   const snapshots=vscode.workspace.registerTextDocumentContentProvider('scopeaudit',{
     provideTextDocumentContent: async uri => {
       const info=documents.get(uri.toString());
-      if (!info) return '该快照已过期。重新运行 ScopeAudit 即可。';
+      if (!info) return msg("This snapshot has expired. Run ScopeAudit again.");
       if(info.text !== undefined) return info.text;
       return (await core.run(config().get('pythonPath'),context.extensionPath,'snapshot',
           [info.repo,info.commit,info.file])).source;
@@ -37,7 +40,7 @@ function activate(context) {
   const provider={
     onDidChangeTreeData:events.event,
     getTreeItem:v=>v,
-    getChildren:()=>items.length?items:[new vscode.TreeItem('点击上方清单图标开始审查')]
+    getChildren:()=>items.length?items:[new vscode.TreeItem(msg("Select the checklist above to start a review."))]
   };
   const tree=vscode.window.createTreeView('scopeaudit.results',{treeDataProvider:provider,showCollapseAll:false});
   subscriptions.push(events,diagnostics,tree,snapshots);
@@ -49,7 +52,7 @@ function activate(context) {
     events.fire();
   }
   function guard(){
-    if (!vscode.workspace.isTrusted) throw Error('请先确认工作区可信。');
+    if (!vscode.workspace.isTrusted) throw Error(msg("Trust this workspace before using ScopeAudit."));
   }
   async function folder() {
     guard();
@@ -57,16 +60,16 @@ function activate(context) {
     const active=vscode.window.activeTextEditor?.document.uri;
     const current=active && vscode.workspace.getWorkspaceFolder(active);
     const w=current || (workspaces.length===1?workspaces[0]:await vscode.window.showWorkspaceFolderPick());
-    if (!w||w.uri.scheme!=='file') throw Error('请打开一个本地 Git 仓库的根目录。');
-    if (!fs.existsSync(path.join(w.uri.fsPath,'.git')))throw Error('当前版本要求将 Git 仓库根目录作为 VS Code 工作区打开。');
+    if (!w||w.uri.scheme!=='file') throw Error(msg("Open the root of a local Git repository."));
+    if (!fs.existsSync(path.join(w.uri.fsPath,'.git')))throw Error(msg("Open the repository root as your VS Code workspace."));
     return w.uri.fsPath;
   }
   function currentUri(base,rel) {
-    if (!core.rel(rel))throw Error('路径不在工作区内');
+    if (!core.rel(rel))throw Error(msg("Path is outside the workspace."));
     const filename=path.join(base,rel);
     if(fs.existsSync(filename)){
       const real=path.relative(fs.realpathSync(base),fs.realpathSync(filename));
-      if(real.startsWith('..'+path.sep)||real==='..'||path.isAbsolute(real))throw Error('文件链接指向工作区外');
+      if(real.startsWith('..'+path.sep)||real==='..'||path.isAbsolute(real))throw Error(msg("This link points outside the workspace."));
     }
     return vscode.Uri.file(filename);
   }
@@ -86,8 +89,8 @@ function activate(context) {
     item.iconPath=new vscode.ThemeIcon(icon);
     if(uri){
       const key=serial+':'+items.length;
-      navigation.set(key,{uri,line});item.command={command:'scopeaudit.open',title:'查看证据',arguments:[key]};
-    }else item.command={command:'scopeaudit.report',title:'查看报告'};
+      navigation.set(key,{uri,line});item.command={command:'scopeaudit.open',title:msg("View evidence"),arguments:[key]};
+    }else item.command={command:'scopeaudit.report',title:msg("Open report")};
     items.push(item);
   }
   function targetOf(d,repo,r){
@@ -109,11 +112,11 @@ function activate(context) {
   async function jump(){
     guard();
     const d=last,repo=root;
-    if(!d?.signals?.length)return vscode.window.showInformationMessage('请先运行一次有结果的静态审查。');
+    if(!d?.signals?.length)return vscode.window.showInformationMessage(msg("Run a static review with findings first."));
     const selected=await vscode.window.showQuickPick(d.signals.map(r=>({
       label:r.test||r.rule,description:r.path+' · '+(r.line||r.old_line||'—'),
       detail:r.rule+' · '+r.message,signal:r
-    })),{placeHolder:'搜索全部提示，包括已过滤项目',matchOnDescription:true,matchOnDetail:true});
+    })),{placeHolder:msg("Search all findings, including filtered results"),matchOnDescription:true,matchOnDetail:true});
     if(selected&&last===d){
       const {uri,line}=targetOf(d,repo,selected.signal);return show(uri,line);
     }
@@ -139,7 +142,7 @@ function activate(context) {
           groups.get(uri.toString())[1].push(diagnostic);
         }
         if(items.length<300&&(!priorityOnly||core.matchesPriority(r))){
-          entry(r.test||r.rule,(old?'旧 ':'')+path.basename(r.path)+' · '+(line||'—'),r.message,
+          entry(r.test||r.rule,(old?msg("Old "):'')+path.basename(r.path)+' · '+(line||'—'),r.message,
             r.severity==='high'?'warning':r.severity==='unknown'?'error':r.direction?'arrow-up':'info',uri,line);
           const item=items[items.length-1];
           item.signal=r;
@@ -147,24 +150,24 @@ function activate(context) {
         }
       }
       const count=priorityOnly?d.signals.filter(core.matchesPriority).length:d.signals.length;
-      if(!items.length)entry(priorityOnly?'没有优先项，点击显示全部':'未发现静态信号','查看本次范围','当前筛选下没有可报告的提示。','check');
-      if(!count&&priorityOnly)items[0].command={command:'scopeaudit.priority',title:'显示全部'};
-      const where=d.focus?path.basename(d.focus):d.snapshot?'HEAD 快照':d.head==='INDEX'?'暂存区':d.head==='WORKTREE'?'工作区':'提交对比';
-      tree.message=where+(d.baseline?.known?' · 已知 '+d.baseline.known:'')+(d.baseline?.ignored?' · 忽略 '+d.baseline.ignored:'')+' · '+(priorityOnly?'优先 '+count+' / ':'')+d.signals.length+' 条'+(count>300?'（前 300 条，可搜索全部）':'')+' · '+d.status;
+      if(!items.length)entry(priorityOnly?msg("No priority findings. Show all"):msg("No static findings"),msg("Check review scope"),msg("No findings match the active filter."),'check');
+      if(!count&&priorityOnly)items[0].command={command:'scopeaudit.priority',title:msg("Show all")};
+      const where=d.focus?path.basename(d.focus):d.snapshot?msg("HEAD snapshot"):d.head==='INDEX'?msg("Staged changes"):d.head==='WORKTREE'?msg("Working tree"):msg("Commit comparison");
+      tree.message=where+(d.baseline?.known?msg(" · Known ")+d.baseline.known:'')+(d.baseline?.ignored?msg(" · Ignored ")+d.baseline.ignored:'')+' · '+(priorityOnly?msg("Priority ")+count+' / ':'')+d.signals.length+msg(" findings")+(count>300?msg(" (first 300 shown, search covers all)"):'')+' · '+d.status;
     } else {
-      tree.message='局部 '+d.status+' · 补偿 '+(d.search?.confirmed||0);
+      tree.message=msg("Local ")+d.status+msg(" · Compensated ")+(d.search?.confirmed||0);
       for(const m of d.results) {
         entry(m.outcome,d.target+':'+m.line,m.change,'beaker',virtual(d.run_id,repo,d.head,d.target),m.line);
-        for(const w of m.old_witnesses||[])entry('旧测试发现错误',w,w,'history');
+        for(const w of m.old_witnesses||[])entry(msg("The previous tests caught the fault"),w,w,'history');
         if(m.compensation){
           const c=m.compensation;
-          entry(c.witness?'已确认补偿测试':c.status,c.witness||'查看搜索范围',
-            '候选 '+c.candidate_count+'，已试 '+c.attempts.length,c.witness?'verified':'search',
+          entry(c.witness?msg("Confirmed compensating test"):c.status,c.witness||msg("Inspect search scope"),
+            msg("Candidates ")+c.candidate_count+msg(", tried ")+c.attempts.length,c.witness?'verified':'search',
             c.module?virtual(d.run_id,repo,d.head,c.module):null,c.witness_line||1);
           for (const attempt of c.attempts)entry(attempt.path,attempt.result,attempt.reasons.join(', '),'file-code',virtual(d.run_id,repo,d.head,attempt.path),1);
         }
       }
-      if(!items.length)entry(d.reason,'查看本次范围','未完成足够的实测。','info');
+      if(!items.length)entry(d.reason,msg("Check review scope"),msg("Not enough runtime evidence."),'info');
     }
     const previous=[];
     diagnostics.forEach(uri=>{if(!groups.has(uri.toString()))previous.push([uri,undefined]);});
@@ -172,12 +175,13 @@ function activate(context) {
     events.fire();
   }
   function report() {
-    if (!last)return vscode.window.showInformationMessage('请先运行一次 ScopeAudit。');
+    if (!last)return vscode.window.showInformationMessage(msg("Run ScopeAudit first."));
     const uri=remember(vscode.Uri.from({scheme:'scopeaudit',path:'/ScopeAudit-'+last.run_id+'.txt'}),{text:core.reportText(last)});
     return show(uri,1);
   }
   async function execute(repo,mode,args,quiet=false) {
     guard();
+    args=[...args,'--lang',language()];
     if(quiet && source)return;
     if(!quiet)saves.clear();
     if(root&&root!==repo)clear();
@@ -186,11 +190,11 @@ function activate(context) {
     const turn=++serial;source=local;
     const previous=tree.message;
     const started=Date.now();
-    tree.message=mode==='dynamic'?'正在复验，取消可停止…':last?'更新中 · 正显示上次结果':'正在扫描…';
+    tree.message=mode==='dynamic'?msg("Running paired tests. Cancel to stop…"):last?msg("Refreshing · Showing previous results"):msg("Reviewing…");
     try {
       const d=await vscode.window.withProgress({
         location:quiet?vscode.ProgressLocation.Window:vscode.ProgressLocation.Notification,
-        title:mode==='dynamic'?'ScopeAudit · 正在验证并查找替代测试':'ScopeAudit · 静态审查',cancellable:!quiet},
+        title:mode==='dynamic'?msg("ScopeAudit · Verifying changes and checking other tests"):msg("ScopeAudit · Static review"),cancellable:!quiet},
         async(_,token)=>{
           const sub=token.onCancellationRequested(()=>local.cancel());
           try {
@@ -206,18 +210,18 @@ function activate(context) {
       apply(repo,d);
       if(!quiet && mode==='dynamic')await report();
       if(!quiet && mode==='static'){
-        if(d.status==='PARTIAL')vscode.window.showWarningMessage('ScopeAudit 部分文件未能分析，请查看报告。');
-        else vscode.window.setStatusBarMessage('ScopeAudit · '+d.status+' · '+d.signals.length+' 条提示 · '+d.elapsedMs+' ms',7000);
+        if(d.status==='PARTIAL')vscode.window.showWarningMessage(msg("ScopeAudit could not analyze every file. See the report."));
+        else vscode.window.setStatusBarMessage('ScopeAudit · '+d.status+' · '+d.signals.length+msg(" findings · ")+d.elapsedMs+' ms',7000);
       }
       return d;
     } catch(e) {
       if(turn!==serial)return;
-      tree.message=last?'本次未完成 · 正显示上次结果':'未完成。请查看运行提示。';
+      tree.message=last?msg("Review incomplete · Showing previous results"):msg("Incomplete. Check the report.");
       if(!local.token.isCancellationRequested)throw e;
     } finally {
       if(source===local){
         source=undefined;
-        if(local.token.isCancellationRequested)tree.message=last?(previous||'上次结果'):'已取消';
+        if(local.token.isCancellationRequested)tree.message=last?(previous||msg("Previous results")):msg("Cancelled");
         saves.flush();
       }
       local.dispose();
@@ -227,14 +231,14 @@ function activate(context) {
     const repo=await folder();
     let base='HEAD';
     if (mode==='branch'){
-      base=await vscode.window.showInputBox({title:'比较分支与当前 HEAD 的共同祖先',value:savedBranch,prompt:'仅审查提交，分支或提交必须在本地存在'});
+      base=await vscode.window.showInputBox({title:msg("Compare HEAD with the merge base"),value:savedBranch,prompt:msg("Only committed changes are reviewed. Choose a local branch or commit.")});
       if(!base)return;
     }
     let file;
     if(mode==='file'){
       const doc=vscode.window.activeTextEditor?.document;
-      if(!doc||doc.uri.scheme!=='file'||doc.languageId!=='python')throw Error('请打开已保存的 Python 测试文件。');
-      if(doc.isDirty)throw Error('请先保存当前文件，避免显示磁盘旧版本。');
+      if(!doc||doc.uri.scheme!=='file'||doc.languageId!=='python')throw Error(msg("Open a saved Python test file."));
+      if(doc.isDirty)throw Error(msg("Save the file before reviewing the on-disk version."));
       file=path.relative(repo,doc.uri.fsPath).split(path.sep).join('/');
     }
     const result=await execute(repo,'static',core.staticArgs(repo,mode,base,config().get('testRoots',[]),file),quiet);
@@ -244,20 +248,20 @@ function activate(context) {
   async function find() {
     const repo=await folder();
     const editor=vscode.window.activeTextEditor;
-    if (!editor||editor.document.uri.scheme!=='file'||editor.document.languageId!=='python') throw Error('请在 Python 产品源码行上运行。');
-    if (editor.document.isDirty) throw Error('请保存文件。动态验证只读取已提交内容。');
+    if (!editor||editor.document.uri.scheme!=='file'||editor.document.languageId!=='python') throw Error(msg("Select a line in a Python implementation file."));
+    if (editor.document.isDirty) throw Error(msg("Save this file. Runtime checks use committed code only."));
     const file=path.relative(repo,editor.document.uri.fsPath).split(path.sep).join('/');
     const line=editor.selection.active.line+1;
-    if (!core.rel(file))throw Error('请选择仓库根目录内的普通文件。');
-    const selector=await vscode.window.showInputBox({title:'选择起始测试范围',prompt:'输入相对测试文件或 nodeid，例如 tests/test_grade.py::test_boundary',ignoreFocusOut:true});
+    if (!core.rel(file))throw Error(msg("Choose a regular file under the repository root."));
+    const selector=await vscode.window.showInputBox({title:msg("Choose the initial test scope"),prompt:msg("Enter a test path or node ID, e.g. tests/test_grade.py::test_boundary"),ignoreFocusOut:true});
     if(!selector)return;
     const budget=config().get('searchBudget',2);
     const snapshot=await core.run(config().get('pythonPath'),context.extensionPath,'snapshot',[repo,'HEAD',file]);
-    if(snapshot.source.replace(/\r\n/g,'\n')!==editor.document.getText().replace(/\r\n/g,'\n'))throw Error('当前文件与 HEAD 不同，请先核对提交和行号。');
+    if(snapshot.source.replace(/\r\n/g,'\n')!==editor.document.getText().replace(/\r\n/g,'\n'))throw Error(msg("This file differs from HEAD. Check the commit and line number."));
     const args=core.proofArgs(repo,file,line,selector.trim(),budget,config().get('testRoots',[]),snapshot.revision);
-    const confirm='执行已审查的代码';
-    const answer=await vscode.window.showWarningMessage('运行 HEAD~1 和 HEAD 的测试？',{modal:true,
-      detail:repo+' · '+snapshot.revision.slice(0,12)+'\n'+file+':'+line+' · '+selector+'\n将以当前账户权限执行所选测试及最多 '+budget+' 个额外测试模块，不隔离文件或网络。只在信任两个提交和依赖时继续。'},confirm);
+    const confirm=msg("Run reviewed code");
+    const answer=await vscode.window.showWarningMessage(msg("Run tests from HEAD~1 and HEAD?"),{modal:true,
+      detail:repo+' · '+snapshot.revision.slice(0,12)+'\n'+file+':'+line+' · '+selector+msg("\nThis will run the selected tests and up to ")+budget+msg(" additional modules with your account permissions and normal file and network access. Continue only if you trust both commits and their dependencies.")},confirm);
     if(answer===confirm)return execute(repo,'dynamic',args);
   }
   function register(name,handler){
@@ -285,6 +289,7 @@ function activate(context) {
   }),vscode.workspace.onDidChangeTextDocument(ev=>{
     if(root && ev.contentChanges.length && ev.document.uri.scheme==='file')diagnostics.delete(ev.document.uri);
   }),vscode.workspace.onDidChangeConfiguration(e=>{
+    if(e.affectsConfiguration('scopeaudit.language')){readLanguage();clear();return;}
     if(e.affectsConfiguration('scopeaudit.pythonPath')||e.affectsConfiguration('scopeaudit.testRoots'))clear();
     else if(!config().get('scanOnSave',false))saves.clear();
   }),vscode.workspace.onDidChangeWorkspaceFolders(clear),{dispose:clear});

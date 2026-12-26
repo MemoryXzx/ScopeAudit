@@ -173,3 +173,29 @@ def test_unittest_distinct_from_pytest(first, last, flagged):
         *[f"self.assertAlmostEqual(actual, expected, {opt})" for opt in (first, last)]
     )
     assert yes == flagged
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "import pytest\nimport pytest",
+        "import pytest\ndef install():\n    import pytest",
+        "import pytest\nif debugging:\n    import pytest",
+    ],
+)
+def test_repeated_import_keeps_same_identity(header):
+    _, _, flag = result("assert x == 5", "assert x == pytest.approx(5,rel=.1)", header)
+    assert flag
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "from pytest import approx\nfrom other import approx",
+        "from pytest import approx\nimport pytest as approx",
+        "from pytest import approx\nfrom pytest import approx\napprox = custom",
+    ],
+)
+def test_repeated_import_with_competing_binding(header):
+    _, _, flag = result("assert x == approx(y,rel=.01)", "assert x == approx(y,rel=.5)", header)
+    assert not flag

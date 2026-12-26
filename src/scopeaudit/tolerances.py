@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+from collections import Counter
 from typing import Any
 
 from .localinfo import bindings_in
@@ -31,7 +32,23 @@ def names(module: ast.Module, bound: frozenset[str]) -> frozenset[str]:
     result = set(DEFAULT) if "pytest" not in bound else set()
     if imported:
         count = bindings_in(module)
-        result.update(name for key, name in imported.items() if count[key] == 1)
+        # Re-importing the same function/module (including inside another
+        # function) is not a competing binding. Aliases to other objects are.
+        identical: Counter[str] = Counter()
+        for node in ast.walk(module):
+            if isinstance(node, ast.Import):
+                for item_name in node.names:
+                    key = item_name.asname or item_name.name
+                    if item_name.name == "pytest" and imported.get(key) == key + ".approx":
+                        identical[key] += 1
+            elif (
+                isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "pytest"
+            ):
+                for item_name in node.names:
+                    key = item_name.asname or item_name.name
+                    if item_name.name == "approx" and imported.get(key) == key:
+                        identical[key] += 1
+        result.update(name for key, name in imported.items() if count[key] == identical[key])
         for n in ast.walk(module):
             if (
                 isinstance(n, ast.Attribute)

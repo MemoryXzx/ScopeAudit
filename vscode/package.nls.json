@@ -1,0 +1,19 @@
+{
+  "scopeaudit.review.title": "Review changes",
+  "scopeaudit.staged.title": "Review staged",
+  "scopeaudit.branch.title": "Review branch",
+  "scopeaudit.find.title": "Find compensating test",
+  "scopeaudit.report.title": "Last report",
+  "scopeaudit.clear.title": "Clear",
+  "scopeaudit.file.title": "Review current test file",
+  "scopeaudit.snapshot.title": "Inspect committed tests",
+  "scopeaudit.jump.title": "Find a result",
+  "scopeaudit.compare.title": "Compare revisions",
+  "scopeaudit.priority.title": "Toggle priority",
+  "reviewTitle": "ScopeAudit · Review results",
+  "scopeaudit.pythonPath.description": "Absolute path to Python 3.11+. When empty, use python or python3 on PATH. Static review uses the standard library. Dynamic verification requires pytest.",
+  "scopeaudit.scanOnSave.description": "Review working tree changes after saving a test or project configuration. Never run tests automatically.",
+  "scopeaudit.searchBudget.description": "Maximum additional test modules after explicit confirmation of a dynamic run.",
+  "scopeaudit.testRoots.description": "Additional test directories relative to the Git root.",
+  "scopeaudit.language.description": "Language for findings and reports. Auto follows the VS Code display language."
+}

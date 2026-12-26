@@ -1,0 +1,19 @@
+{
+  "scopeaudit.review.title": "审查工作区变化",
+  "scopeaudit.staged.title": "审查暂存区",
+  "scopeaudit.branch.title": "比较当前分支",
+  "scopeaudit.find.title": "验证当前行并查找补偿测试",
+  "scopeaudit.report.title": "查看最近报告",
+  "scopeaudit.clear.title": "清除提示",
+  "scopeaudit.file.title": "只审查当前测试文件",
+  "scopeaudit.snapshot.title": "扫描 HEAD 快照",
+  "scopeaudit.jump.title": "搜索全部提示",
+  "scopeaudit.compare.title": "对照修改前后",
+  "scopeaudit.priority.title": "切换优先项与全部提示",
+  "reviewTitle": "ScopeAudit · 审查结果",
+  "scopeaudit.pythonPath.description": "Python 3.11+ 解释器的绝对路径。空值使用系统 PATH 上的 python 或 python3。静态检查无需第三方库，动态验证需要 pytest。",
+  "scopeaudit.scanOnSave.description": "保存 Python 文件后静态审查工作区。不会自动运行测试。",
+  "scopeaudit.searchBudget.description": "仅在确认执行后使用。允许尝试的额外测试模块数。",
+  "scopeaudit.testRoots.description": "附加测试根目录，相对项目根目录。",
+  "scopeaudit.language.description": "选择报告和审查结果使用的语言。auto 跟随 VS Code 显示语言。"
+}
