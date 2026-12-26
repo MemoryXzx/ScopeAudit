@@ -1,0 +1,8 @@
+{
+  "source_sha256": "7105f6c4aeaa26a0957b1201e1eca4b05f6d91e9f507c67553f1ecfaa33352f5",
+  "site": 169,
+  "operator": "forget-history",
+  "target": "pathspec/util.py",
+  "before": "if result_file in return_files:",
+  "after": "if result_file in return_files and not all_matches:"
+}

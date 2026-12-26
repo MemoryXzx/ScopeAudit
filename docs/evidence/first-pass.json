@@ -1,0 +1,2324 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.3.0",
+  "command": "evaluate",
+  "created_at": "2026-12-26T03:01:30.374+00:00",
+  "run_id": "b9e6d64b0a7e46de9935346aa80e5fd3",
+  "source": "finite-v1",
+  "dataset_sha256": "1926fcb4fc415d9d51f182c611eb47813f064af8ed6b5849c959a7a05b06476d",
+  "scores": {
+    "count": {
+      "n": 80,
+      "tp": 4,
+      "fp": 2,
+      "tn": 42,
+      "fn": 32,
+      "precision": 0.666667,
+      "recall": 0.111111,
+      "f1": 0.190476,
+      "false_positive_rate": 0.045455
+    },
+    "high": {
+      "n": 80,
+      "tp": 20,
+      "fp": 1,
+      "tn": 43,
+      "fn": 16,
+      "precision": 0.952381,
+      "recall": 0.555556,
+      "f1": 0.701754,
+      "false_positive_rate": 0.022727
+    },
+    "review": {
+      "n": 80,
+      "tp": 35,
+      "fp": 20,
+      "tn": 24,
+      "fn": 1,
+      "precision": 0.636364,
+      "recall": 0.972222,
+      "f1": 0.769231,
+      "false_positive_rate": 0.454545
+    },
+    "bounded": {
+      "n": 80,
+      "tp": 35,
+      "fp": 3,
+      "tn": 41,
+      "fn": 1,
+      "precision": 0.921053,
+      "recall": 0.972222,
+      "f1": 0.945946,
+      "false_positive_rate": 0.068182
+    }
+  },
+  "splits": {
+    "challenge": {
+      "count": {
+        "n": 40,
+        "tp": 2,
+        "fp": 0,
+        "tn": 21,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.105263,
+        "f1": 0.190476,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 40,
+        "tp": 6,
+        "fp": 0,
+        "tn": 21,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.315789,
+        "f1": 0.48,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 40,
+        "tp": 18,
+        "fp": 13,
+        "tn": 8,
+        "fn": 1,
+        "precision": 0.580645,
+        "recall": 0.947368,
+        "f1": 0.72,
+        "false_positive_rate": 0.619048
+      },
+      "bounded": {
+        "n": 40,
+        "tp": 18,
+        "fp": 3,
+        "tn": 18,
+        "fn": 1,
+        "precision": 0.857143,
+        "recall": 0.947368,
+        "f1": 0.9,
+        "false_positive_rate": 0.142857
+      }
+    },
+    "development": {
+      "count": {
+        "n": 40,
+        "tp": 2,
+        "fp": 2,
+        "tn": 21,
+        "fn": 15,
+        "precision": 0.5,
+        "recall": 0.117647,
+        "f1": 0.190476,
+        "false_positive_rate": 0.086957
+      },
+      "high": {
+        "n": 40,
+        "tp": 14,
+        "fp": 1,
+        "tn": 22,
+        "fn": 3,
+        "precision": 0.933333,
+        "recall": 0.823529,
+        "f1": 0.875,
+        "false_positive_rate": 0.043478
+      },
+      "review": {
+        "n": 40,
+        "tp": 17,
+        "fp": 7,
+        "tn": 16,
+        "fn": 0,
+        "precision": 0.708333,
+        "recall": 1.0,
+        "f1": 0.829268,
+        "false_positive_rate": 0.304348
+      },
+      "bounded": {
+        "n": 40,
+        "tp": 17,
+        "fp": 0,
+        "tn": 23,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "families": {
+    "boundaries": {
+      "count": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 5,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 5,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888889,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "tn": 4,
+        "fn": 0,
+        "precision": 0.833333,
+        "recall": 1.0,
+        "f1": 0.909091,
+        "false_positive_rate": 0.2
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "tn": 5,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "compound": {
+      "count": {
+        "n": 10,
+        "tp": 1,
+        "fp": 2,
+        "tn": 5,
+        "fn": 2,
+        "precision": 0.333333,
+        "recall": 0.333333,
+        "f1": 0.333333,
+        "false_positive_rate": 0.285714
+      },
+      "high": {
+        "n": 10,
+        "tp": 2,
+        "fp": 1,
+        "tn": 6,
+        "fn": 1,
+        "precision": 0.666667,
+        "recall": 0.666667,
+        "f1": 0.666667,
+        "false_positive_rate": 0.142857
+      },
+      "review": {
+        "n": 10,
+        "tp": 3,
+        "fp": 3,
+        "tn": 4,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.666667,
+        "false_positive_rate": 0.428571
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 3,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "exceptions": {
+      "count": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 5,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.333333,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 3,
+        "fp": 0,
+        "tn": 5,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "tn": 4,
+        "fn": 0,
+        "precision": 0.833333,
+        "recall": 1.0,
+        "f1": 0.909091,
+        "false_positive_rate": 0.2
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 5,
+        "fp": 1,
+        "tn": 4,
+        "fn": 0,
+        "precision": 0.833333,
+        "recall": 1.0,
+        "f1": 0.909091,
+        "false_positive_rate": 0.2
+      }
+    },
+    "strings": {
+      "count": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 6,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 4,
+        "fp": 5,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0.444444,
+        "recall": 1.0,
+        "f1": 0.615385,
+        "false_positive_rate": 0.833333
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "structured": {
+      "count": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 6,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 4,
+        "fp": 5,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0.444444,
+        "recall": 1.0,
+        "f1": 0.615385,
+        "false_positive_rate": 0.833333
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "test_inputs": {
+      "count": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.166667,
+        "f1": 0.285714,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.166667,
+        "f1": 0.285714,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "tn": 2,
+        "fn": 1,
+        "precision": 0.714286,
+        "recall": 0.833333,
+        "f1": 0.769231,
+        "false_positive_rate": 0.5
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "tn": 2,
+        "fn": 1,
+        "precision": 0.714286,
+        "recall": 0.833333,
+        "f1": 0.769231,
+        "false_positive_rate": 0.5
+      }
+    },
+    "truth": {
+      "count": {
+        "n": 10,
+        "tp": 1,
+        "fp": 0,
+        "tn": 5,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.333333,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 5,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888889,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 5,
+        "fp": 2,
+        "tn": 3,
+        "fn": 0,
+        "precision": 0.714286,
+        "recall": 1.0,
+        "f1": 0.833333,
+        "false_positive_rate": 0.4
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 5,
+        "fp": 0,
+        "tn": 5,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "unittest": {
+      "count": {
+        "n": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "high": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "review": {
+        "n": 10,
+        "tp": 4,
+        "fp": 1,
+        "tn": 5,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888889,
+        "false_positive_rate": 0.166667
+      },
+      "bounded": {
+        "n": 10,
+        "tp": 4,
+        "fp": 0,
+        "tn": 6,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "probe_cases": 59,
+  "results": [
+    {
+      "id": "boundaries-00",
+      "family": "boundaries",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": 61
+        }
+      ]
+    },
+    {
+      "id": "boundaries-01",
+      "family": "boundaries",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": 10
+        }
+      ]
+    },
+    {
+      "id": "boundaries-02",
+      "family": "boundaries",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 11,
+          "lost": 5,
+          "gained": 0,
+          "example": 0
+        }
+      ]
+    },
+    {
+      "id": "boundaries-03",
+      "family": "boundaries",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 33,
+          "lost": 1,
+          "gained": 0,
+          "example": 10
+        }
+      ]
+    },
+    {
+      "id": "boundaries-04",
+      "family": "boundaries",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "boundaries-05",
+      "family": "boundaries",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 11,
+          "lost": 1,
+          "gained": 0,
+          "example": 4
+        }
+      ]
+    },
+    {
+      "id": "boundaries-06",
+      "family": "boundaries",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "boundaries-07",
+      "family": "boundaries",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "boundaries-08",
+      "family": "boundaries",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 11,
+          "lost": 0,
+          "gained": 5
+        }
+      ]
+    },
+    {
+      "id": "boundaries-09",
+      "family": "boundaries",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 33,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "truth-00",
+      "family": "truth",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exact_to_type"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 1,
+          "gained": 0,
+          "example": false
+        }
+      ]
+    },
+    {
+      "id": "truth-01",
+      "family": "truth",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exact_to_truth"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 10,
+          "gained": 0,
+          "example": -2
+        }
+      ]
+    },
+    {
+      "id": "truth-02",
+      "family": "truth",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 12,
+          "gained": 0,
+          "example": -2
+        }
+      ]
+    },
+    {
+      "id": "truth-03",
+      "family": "truth",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 3,
+          "gained": 0,
+          "example": 0
+        }
+      ]
+    },
+    {
+      "id": "truth-04",
+      "family": "truth",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "truth-05",
+      "family": "truth",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": true,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_removed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 14,
+          "gained": 0,
+          "example": -2
+        }
+      ]
+    },
+    {
+      "id": "truth-06",
+      "family": "truth",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "truth-07",
+      "family": "truth",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 10
+        }
+      ]
+    },
+    {
+      "id": "truth-08",
+      "family": "truth",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 12
+        }
+      ]
+    },
+    {
+      "id": "truth-09",
+      "family": "truth",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 3
+        }
+      ]
+    },
+    {
+      "id": "compound-00",
+      "family": "compound",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": true,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_removed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": 6
+        }
+      ]
+    },
+    {
+      "id": "compound-01",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": true,
+        "high": true,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_removed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 24,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "compound-02",
+      "family": "compound",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 2,
+          "gained": 0,
+          "example": 5
+        }
+      ]
+    },
+    {
+      "id": "compound-03",
+      "family": "compound",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 2,
+          "gained": 0,
+          "example": 1
+        }
+      ]
+    },
+    {
+      "id": "compound-04",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": true,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [
+        "redundant_removed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 24,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "compound-05",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "compound-06",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "compound-07",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 24,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "compound-08",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 2
+        }
+      ]
+    },
+    {
+      "id": "compound-09",
+      "family": "compound",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 0,
+          "gained": 2
+        }
+      ]
+    },
+    {
+      "id": "unittest-00",
+      "family": "unittest",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 27,
+          "lost": 1,
+          "gained": 0,
+          "example": 5
+        }
+      ]
+    },
+    {
+      "id": "unittest-01",
+      "family": "unittest",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": 5
+        }
+      ]
+    },
+    {
+      "id": "unittest-02",
+      "family": "unittest",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exact_to_type"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 10,
+          "gained": 0,
+          "example": -4
+        }
+      ]
+    },
+    {
+      "id": "unittest-03",
+      "family": "unittest",
+      "split": "development",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exact_to_truth"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 24,
+          "lost": 19,
+          "gained": 0,
+          "example": -8
+        }
+      ]
+    },
+    {
+      "id": "unittest-04",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "unittest-05",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 15,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "unittest-06",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 27,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "unittest-07",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "unittest-08",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 0,
+          "gained": 10
+        }
+      ]
+    },
+    {
+      "id": "unittest-09",
+      "family": "unittest",
+      "split": "development",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 24,
+          "lost": 0,
+          "gained": 19
+        }
+      ]
+    },
+    {
+      "id": "strings-00",
+      "family": "strings",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 22,
+          "lost": 20,
+          "gained": 0,
+          "example": -2
+        }
+      ]
+    },
+    {
+      "id": "strings-01",
+      "family": "strings",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 2,
+          "gained": 0,
+          "example": {
+            "string_length": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings-02",
+      "family": "strings",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": {
+            "string_length": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings-03",
+      "family": "strings",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 1,
+          "gained": 0,
+          "example": {
+            "string_length": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings-04",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "strings-05",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 21,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "strings-06",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 22,
+          "lost": 0,
+          "gained": 20
+        }
+      ]
+    },
+    {
+      "id": "strings-07",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 2
+        }
+      ]
+    },
+    {
+      "id": "strings-08",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "strings-09",
+      "family": "strings",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 13,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "exceptions-00",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exception_broadened"
+      ],
+      "probes": []
+    },
+    {
+      "id": "exceptions-01",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exception_match_removed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "exceptions-02",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "exception_broadened"
+      ],
+      "probes": []
+    },
+    {
+      "id": "exceptions-03",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "exceptions-04",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "exceptions-05",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": true,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_removed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "exceptions-06",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "exceptions-07",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "exceptions-08",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "exceptions-09",
+      "family": "exceptions",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "expectation_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "structured-00",
+      "family": "structured",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 18,
+          "lost": 1,
+          "gained": 0,
+          "example": {
+            "string_length": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-01",
+      "family": "structured",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "constraint_relaxed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 8,
+          "lost": 4,
+          "gained": 0,
+          "example": {
+            "string_length": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-02",
+      "family": "structured",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 7,
+          "lost": 3,
+          "gained": 0,
+          "example": {
+            "string_length": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-03",
+      "family": "structured",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 10,
+          "lost": 4,
+          "gained": 0,
+          "example": {
+            "string_length": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-04",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 7,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "structured-05",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 7,
+          "lost": 0,
+          "gained": 0
+        }
+      ]
+    },
+    {
+      "id": "structured-06",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 18,
+          "lost": 0,
+          "gained": 1
+        }
+      ]
+    },
+    {
+      "id": "structured-07",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 8,
+          "lost": 0,
+          "gained": 4
+        }
+      ]
+    },
+    {
+      "id": "structured-08",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 7,
+          "lost": 0,
+          "gained": 3
+        }
+      ]
+    },
+    {
+      "id": "structured-09",
+      "family": "structured",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": false
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": [
+        {
+          "test": "test_rule",
+          "subject": "r",
+          "line": 1,
+          "tried": 10,
+          "lost": 0,
+          "gained": 4
+        }
+      ]
+    },
+    {
+      "id": "test_inputs-00",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": true,
+        "high": true,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_removed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-01",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "input_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-02",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "input_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-03",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-04",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-05",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "assertion_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-06",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-07",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "input_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-08",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": true,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": true,
+        "bounded": true
+      },
+      "rules": [
+        "input_changed"
+      ],
+      "probes": []
+    },
+    {
+      "id": "test_inputs-09",
+      "family": "test_inputs",
+      "split": "challenge",
+      "loss": false,
+      "predictions": {
+        "count": false,
+        "high": false,
+        "review": false,
+        "bounded": false
+      },
+      "rules": [],
+      "probes": []
+    }
+  ]
+}

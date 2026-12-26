@@ -1,0 +1,173 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "jinja-suffix",
+      "line": 623,
+      "column": 17,
+      "change": "jinja-suffix",
+      "id": "356d238d0a8fbe672f4baf18",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 8,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 8,
+          "skipped": 0,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_api.py::TestUndefined::test_none_gives_proper_error",
+        "tests/test_api.py::TestUndefined::test_object_repr"
+      ],
+      "old_witness_digest": "879062520a3d549e307162bf3ffa160b01d87c3ae147de539c4bea6ac49e5169",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "d5abc215c1fbf795b8dff61d0c84c12a229413b796b5f874fd6cf869db454bd9",
+    "site": 623,
+    "edit_digest": "8194f9b986b3c42cc07e7095335f8731abadc0280c7865db3d03e84bcc6c7187"
+  },
+  "runs": 8,
+  "controls_digest": "f7e2f56e3d10e2b5bcddad631e10105b2c4af661ef0880496b3f18622bc86755",
+  "case_reports": 80,
+  "elapsed_s": 7.7957,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+  "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+  "target": "jinja2/runtime.py",
+  "operator": "jinja-suffix",
+  "selector": [
+    "tests/test_api.py::TestUndefined"
+  ],
+  "line_range": null,
+  "sites": [
+    623
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 6,
+  "wall_s": 8.1161,
+  "project": "jinja",
+  "case": "jinja-suffix",
+  "mode": "local",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

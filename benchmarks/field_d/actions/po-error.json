@@ -1,0 +1,242 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 8,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/messages/test_pofile.py",
+        "test": "test_issue_1134",
+        "line": null,
+        "previous_line": 1093,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_core.py",
+        "test": "test_parse_locale",
+        "line": null,
+        "previous_line": 301,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_numbers.py",
+        "test": "test_list_currencies",
+        "line": null,
+        "previous_line": 249,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_numbers.py",
+        "test": "test_validate_currency",
+        "line": null,
+        "previous_line": 261,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_numbers.py",
+        "test": "test_format_currency_format_type",
+        "line": null,
+        "previous_line": 520,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_numbers.py",
+        "test": "test_parse_number",
+        "line": null,
+        "previous_line": 762,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_numbers.py",
+        "test": "test_parse_decimal",
+        "line": null,
+        "previous_line": 783,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_support.py",
+        "test": "LazyProxyTestCase::test_handle_attribute_error",
+        "line": null,
+        "previous_line": 305,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      }
+    ],
+    "old_tests": 220,
+    "new_tests": 220,
+    "matched_moves": 0,
+    "scanned_files": 4,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "files": [
+      {
+        "path": "tests/messages/test_pofile.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_core.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_support.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "8da4aa57b2084fcf9d75ed33a3a4df8b",
+    "created_at": "2026-12-26T06:58:33.080+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/messages/test_pofile.py",
+        "line": null,
+        "old_line": 1093,
+        "test": "test_issue_1134",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_core.py",
+        "line": null,
+        "old_line": 301,
+        "test": "test_parse_locale",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "line": null,
+        "old_line": 249,
+        "test": "test_list_currencies",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "line": null,
+        "old_line": 261,
+        "test": "test_validate_currency",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "line": null,
+        "old_line": 520,
+        "test": "test_format_currency_format_type",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "line": null,
+        "old_line": 762,
+        "test": "test_parse_number",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_numbers.py",
+        "line": null,
+        "old_line": 783,
+        "test": "test_parse_decimal",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_support.py",
+        "line": null,
+        "old_line": 305,
+        "test": "LazyProxyTestCase::test_handle_attribute_error",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "8",
+        "findings": "8",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/messages/test_pofile.py::旧行 1093 test_issue_1134 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_core.py::旧行 301 test_parse_locale 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_numbers.py::旧行 249 test_list_currencies 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_numbers.py::旧行 261 test_validate_currency 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_numbers.py::旧行 520 test_format_currency_format_type 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_numbers.py::旧行 762 test_parse_number 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_numbers.py::旧行 783 test_parse_decimal 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_support.py::旧行 305 LazyProxyTestCase::test_handle_attribute_error 原有检查不再出现。检查是否改用等价的辅助断言",
+        "ScopeAudit REVIEW findings 8 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `1174cd1bbc97` → `6fe076a99bee`。共 4 个相关文件、8 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/messages/test_pofile.py 旧 1093` | `test_issue_1134` |\n| high | `assertion_removed` | `tests/test_core.py 旧 301` | `test_parse_locale` |\n| high | `assertion_removed` | `tests/test_numbers.py 旧 249` | `test_list_currencies` |\n| high | `assertion_removed` | `tests/test_numbers.py 旧 261` | `test_validate_currency` |\n| high | `assertion_removed` | `tests/test_numbers.py 旧 520` | `test_format_currency_format_type` |\n| high | `assertion_removed` | `tests/test_numbers.py 旧 762` | `test_parse_number` |\n| high | `assertion_removed` | `tests/test_numbers.py 旧 783` | `test_parse_decimal` |\n| high | `assertion_removed` | `tests/test_support.py 旧 305` | `LazyProxyTestCase::test_handle_attribute_error` |\n"
+}

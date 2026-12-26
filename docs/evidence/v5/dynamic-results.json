@@ -1,0 +1,331 @@
+{
+  "groups": {
+    "forward": {
+      "adaptive": {
+        "projects": 6,
+        "variants": 18,
+        "time": 63.4231,
+        "wall": 64.85955,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.5032,
+        "subset_runs": 8
+      },
+      "full": {
+        "projects": 6,
+        "variants": 18,
+        "time": 75.9561,
+        "wall": 77.34028,
+        "cases": 53692,
+        "runs": 48,
+        "losses": 0,
+        "no_packaging": 31.2565,
+        "subset_runs": 0
+      },
+      "graph-auto": {
+        "projects": 6,
+        "variants": 18,
+        "time": 77.5917,
+        "wall": 78.99181,
+        "cases": 41954,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.602,
+        "subset_runs": 4
+      },
+      "graph": {
+        "projects": 6,
+        "variants": 18,
+        "time": 75.5523,
+        "wall": 76.96832,
+        "cases": 22164,
+        "runs": 68,
+        "losses": 0,
+        "no_packaging": 39.5573,
+        "subset_runs": 42
+      }
+    },
+    "reverse": {
+      "adaptive": {
+        "projects": 6,
+        "variants": 18,
+        "time": 62.3898,
+        "wall": 63.81846,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.5542,
+        "subset_runs": 8
+      },
+      "full": {
+        "projects": 6,
+        "variants": 18,
+        "time": 74.3179,
+        "wall": 75.74115,
+        "cases": 53692,
+        "runs": 48,
+        "losses": 0,
+        "no_packaging": 30.0821,
+        "subset_runs": 0
+      },
+      "graph-auto": {
+        "projects": 6,
+        "variants": 18,
+        "time": 77.8205,
+        "wall": 79.22934,
+        "cases": 41954,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.6456,
+        "subset_runs": 4
+      },
+      "graph": {
+        "projects": 6,
+        "variants": 18,
+        "time": 77.9045,
+        "wall": 79.30171,
+        "cases": 22164,
+        "runs": 68,
+        "losses": 0,
+        "no_packaging": 41.5775,
+        "subset_runs": 42
+      }
+    },
+    "ablation": {
+      "no-cost": {
+        "projects": 6,
+        "variants": 18,
+        "time": 66.4137,
+        "wall": 67.84931,
+        "cases": 22649,
+        "runs": 56,
+        "losses": 0,
+        "no_packaging": 35.3044,
+        "subset_runs": 28
+      },
+      "no-fixture": {
+        "projects": 6,
+        "variants": 18,
+        "time": 88.1955,
+        "wall": 89.97773,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 42.1055,
+        "subset_runs": 8
+      },
+      "no-pool": {
+        "projects": 6,
+        "variants": 18,
+        "time": 85.1705,
+        "wall": 86.60578,
+        "cases": 53692,
+        "runs": 48,
+        "losses": 0,
+        "no_packaging": 31.5213,
+        "subset_runs": 0
+      },
+      "no-projection": {
+        "projects": 6,
+        "variants": 18,
+        "time": 62.3419,
+        "wall": 63.74318,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.4864,
+        "subset_runs": 8
+      },
+      "no-state": {
+        "projects": 6,
+        "variants": 18,
+        "time": 65.578,
+        "wall": 66.98137,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 33.2463,
+        "subset_runs": 8
+      }
+    },
+    "large": {
+      "adaptive": {
+        "projects": 1,
+        "variants": 1,
+        "time": 94.7192,
+        "wall": 95.01314,
+        "cases": 96820,
+        "runs": 4,
+        "losses": 0,
+        "no_packaging": 0,
+        "subset_runs": 0
+      },
+      "full": {
+        "projects": 1,
+        "variants": 1,
+        "time": 71.2145,
+        "wall": 71.48317,
+        "cases": 96820,
+        "runs": 4,
+        "losses": 0,
+        "no_packaging": 0,
+        "subset_runs": 0
+      },
+      "graph-auto": {
+        "projects": 1,
+        "variants": 1,
+        "time": 91.3482,
+        "wall": 91.67742,
+        "cases": 96820,
+        "runs": 4,
+        "losses": 0,
+        "no_packaging": 0,
+        "subset_runs": 0
+      },
+      "graph": {
+        "projects": 1,
+        "variants": 1,
+        "time": 66.1643,
+        "wall": 66.46057,
+        "cases": 50834,
+        "runs": 6,
+        "losses": 0,
+        "no_packaging": 0,
+        "subset_runs": 4
+      }
+    },
+    "serial": {
+      "adaptive": {
+        "projects": 6,
+        "variants": 18,
+        "time": 78.4727,
+        "wall": 80.12121,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 40.2325,
+        "subset_runs": 8
+      },
+      "full": {
+        "projects": 6,
+        "variants": 18,
+        "time": 115.5073,
+        "wall": 117.57145,
+        "cases": 53692,
+        "runs": 48,
+        "losses": 0,
+        "no_packaging": 47.8707,
+        "subset_runs": 0
+      },
+      "graph-auto": {
+        "projects": 6,
+        "variants": 18,
+        "time": 118.6885,
+        "wall": 120.80743,
+        "cases": 41954,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 47.8737,
+        "subset_runs": 4
+      },
+      "graph": {
+        "projects": 6,
+        "variants": 18,
+        "time": 114.911,
+        "wall": 117.13986,
+        "cases": 22164,
+        "runs": 68,
+        "losses": 0,
+        "no_packaging": 61.0009,
+        "subset_runs": 42
+      }
+    },
+    "calibration": {
+      "adaptive": {
+        "projects": 1,
+        "variants": 2,
+        "time": 136.4266,
+        "wall": 136.81968,
+        "cases": 7262,
+        "runs": 14,
+        "losses": 1,
+        "no_packaging": 136.4266,
+        "subset_runs": 4
+      }
+    },
+    "mean": {
+      "adaptive": {
+        "projects": 6,
+        "variants": 18,
+        "time": 62.90645,
+        "wall": 64.339005,
+        "cases": 23270,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.5287,
+        "subset_runs": 8
+      },
+      "full": {
+        "projects": 6,
+        "variants": 18,
+        "time": 75.137,
+        "wall": 76.540715,
+        "cases": 53692,
+        "runs": 48,
+        "losses": 0,
+        "no_packaging": 30.6693,
+        "subset_runs": 0
+      },
+      "graph-auto": {
+        "projects": 6,
+        "variants": 18,
+        "time": 77.7061,
+        "wall": 79.110575,
+        "cases": 41954,
+        "runs": 50,
+        "losses": 0,
+        "no_packaging": 31.6238,
+        "subset_runs": 4
+      },
+      "graph": {
+        "projects": 6,
+        "variants": 18,
+        "time": 76.7284,
+        "wall": 78.135015,
+        "cases": 22164,
+        "runs": 68,
+        "losses": 0,
+        "no_packaging": 40.5674,
+        "subset_runs": 42
+      }
+    }
+  },
+  "missed_controls": {
+    "adaptive": [],
+    "full": [],
+    "graph": [
+      "ambient",
+      "decimal_alias",
+      "opaque_library",
+      "random_state"
+    ],
+    "no-fixture": [
+      "fixture",
+      "opaque_library"
+    ],
+    "no-projection": [
+      "opaque_library",
+      "projection"
+    ],
+    "no-state": [
+      "ambient",
+      "decimal_alias",
+      "opaque_library",
+      "random_state"
+    ],
+    "v5-graph": [
+      "opaque_library"
+    ]
+  }
+}

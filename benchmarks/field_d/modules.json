@@ -1,0 +1,289 @@
+[
+  {
+    "name": "factory-hook",
+    "project": "attrs",
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "link": "https://github.com/python-attrs/attrs/commit/1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "tests": [
+      "tests/test_make.py"
+    ],
+    "edit": {
+      "operator": "factory-hook",
+      "before": "maybe_self = \"self\" if has_factory and a.default.takes_self else \"\"",
+      "after": "maybe_self = \"\"",
+      "source_sha256": "e4e137af5332e92e2c04e57f8197e47441f453ce9b964ef3076c038c78ef0425",
+      "site": 2347,
+      "target": "src/attr/_make.py"
+    },
+    "note": "按原有创建器测试类检查 takes_self，扩大到整个 test_make.py 后仍有其他检查。",
+    "changes": [
+      "tests/test_dunders.py",
+      "tests/test_make.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "typed-mro",
+    "project": "attrs",
+    "base": "9ef5ff77401116ad96864c480c7f4dbde345a5c3",
+    "head": "e79b0a72efd24b8840d71dc079bf0bc7965d11f9",
+    "link": "https://github.com/python-attrs/attrs/commit/e79b0a72efd24b8840d71dc079bf0bc7965d11f9",
+    "tests": [
+      "tests/test_make.py"
+    ],
+    "edit": {
+      "operator": "typed-mro",
+      "before": "if collect_by_mro:",
+      "after": "if collect_by_mro and not auto_attribs:",
+      "source_sha256": "146585f9ff8f794d5177c2c073ad6625f05c4c2e421a439509afc02eaa4253c5",
+      "site": 578,
+      "target": "src/attr/_make.py"
+    },
+    "note": "收集按类型注解定义的字段时错误绕过 MRO 继承顺序。",
+    "changes": [
+      "tests/test_make.py",
+      "tests/test_next_gen.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "po-error",
+    "project": "babel",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "link": "https://github.com/python-babel/babel/commit/6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "tests": [
+      "tests/messages/test_pofile.py"
+    ],
+    "edit": {
+      "operator": "po-error",
+      "before": "super().__init__(f'{message} on {lineno}')",
+      "after": "super().__init__(f'{message} on {lineno}.')",
+      "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+      "site": 131,
+      "target": "babel/messages/pofile.py"
+    },
+    "note": "翻译文件的错误信息结尾多出标点。",
+    "changes": [
+      "tests/messages/test_pofile.py",
+      "tests/test_core.py",
+      "tests/test_numbers.py",
+      "tests/test_support.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "route-class",
+    "project": "flask",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "link": "https://github.com/pallets/flask/commit/d98eb69a354158252854ed4a5c9778e03d089191",
+    "tests": [
+      "tests/test_cli.py"
+    ],
+    "edit": {
+      "operator": "route-class",
+      "before": "else {\"HEAD\", \"OPTIONS\"}",
+      "after": "else {\"OPTIONS\"}",
+      "source_sha256": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af",
+      "site": 1069,
+      "target": "src/flask/cli.py"
+    },
+    "note": "路由列表的完整命令测试类复验。",
+    "changes": [
+      "tests/test_cli.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "route-methods"
+  },
+  {
+    "name": "event-error",
+    "project": "h2",
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "link": "https://github.com/python-hyper/h2/commit/8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "tests": [
+      "test/test_basic_logic.py"
+    ],
+    "edit": {
+      "operator": "event-error",
+      "before": "frames, events = self.streams[stream_id].send_data(data, end_stream)",
+      "after": "try:\n            frames, events = self.streams[stream_id].send_data(data, end_stream)\n        except ProtocolError:\n            return []",
+      "source_sha256": "0a3c239e8fc1f8cfc83a8c2569fc632fbe53800915e06f91e5b247d44989471d",
+      "site": 298,
+      "target": "h2/connection.py"
+    },
+    "note": "把状态机的发送异常误当成没有事件。",
+    "changes": [
+      "test/test_basic_logic.py",
+      "test/test_invalid_frame_sequences.py"
+    ],
+    "environment": "v7proto",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "jinja-suffix",
+    "project": "jinja",
+    "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+    "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "link": "https://github.com/pallets/jinja/commit/ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "tests": [
+      "tests/test_api.py"
+    ],
+    "edit": {
+      "operator": "jinja-suffix",
+      "before": "hint = '%r has no attribute %r'",
+      "after": "hint = '%r has no attribute %r.'",
+      "source_sha256": "d5abc215c1fbf795b8dff61d0c84c12a229413b796b5f874fd6cf869db454bd9",
+      "site": 623,
+      "target": "jinja2/runtime.py"
+    },
+    "note": "缺失属性提示追加句点，正则只匹配到原始部分。",
+    "changes": [
+      "tests/test_api.py",
+      "tests/test_async.py",
+      "tests/test_imports.py",
+      "tests/test_inheritance.py",
+      "tests/test_lexnparse.py",
+      "tests/test_regression.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "awareness-detail",
+    "project": "marshmallow",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "tests": [
+      "tests/test_deserialization.py"
+    ],
+    "edit": {
+      "operator": "awareness-detail",
+      "before": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}.\"",
+      "after": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}. Invalid timezone.\"",
+      "source_sha256": "5dcbe2354b83a14d754ae4e18c985d8e93040ff58d1ba743d6e4044ca53bc9c6",
+      "site": 1067,
+      "target": "src/marshmallow/fields.py"
+    },
+    "note": "时区感知错误提示误附加另一个原因；原检查限制完整消息，新版只做正则匹配。",
+    "changes": [
+      "tests/test_deserialization.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "double-warning",
+    "project": "more-itertools",
+    "base": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+    "head": "01d140fde37b660410f62e8a773382f92453ea45",
+    "link": "https://github.com/more-itertools/more-itertools/commit/01d140fde37b660410f62e8a773382f92453ea45",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "edit": {
+      "operator": "double-warning",
+      "before": "warnings.warn(",
+      "after": "warnings.warn('deprecated', DeprecationWarning)\n        warnings.warn(",
+      "source_sha256": "1569ad80189810a23f1bc849ffb52565e89df586d2c7aa6b167a3ee0fac447e6",
+      "site": 1742,
+      "target": "more_itertools/more.py"
+    },
+    "note": "同一次调用的弃用警告重复发送。",
+    "changes": [
+      "tests/test_more.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "short-token",
+    "project": "parso",
+    "base": "966d5446eb62f3b4b54113d77f61b1d21a10ed27",
+    "head": "cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "link": "https://github.com/davidhalter/parso/commit/cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "tests": [
+      "test/test_pgen2.py"
+    ],
+    "edit": {
+      "operator": "short-token",
+      "before": "transition,",
+      "after": "str(transition).split(\".\")[-1],",
+      "source_sha256": "e644b97818f3f6c0dd6af50cc0dcb0e85b433e1bfe3d55e2bb20d4342f0a88b4",
+      "site": 345,
+      "target": "parso/pgen2/generator.py"
+    },
+    "note": "歧义错误提示只输出枚举名，不再包含类型限定。新版正则允许省略限定名。",
+    "changes": [
+      "test/test_pgen2.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null
+  },
+  {
+    "name": "deprecated-tag",
+    "project": "poetry-core",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "link": "https://github.com/python-poetry/poetry-core/commit/060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "tests": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "edit": {
+      "operator": "deprecated-tag",
+      "before": "if short:",
+      "after": "if short:\n            raise TypeError('short is unsupported')",
+      "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+      "site": 117,
+      "target": "src/poetry/core/version/pep440/segments.py"
+    },
+    "note": "发布标签方法提前拒绝弃用参数。全模块参数身份漂移，限规范化参数组。",
+    "changes": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "obsolete-keyword"
+  },
+  {
+    "name": "template-lexer",
+    "project": "rich",
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "link": "https://github.com/Textualize/rich/commit/e2332480eba780be2090b5cc98bee21874d13f33",
+    "tests": [
+      "tests/test_traceback.py"
+    ],
+    "edit": {
+      "operator": "template-lexer",
+      "before": "return \"text\"",
+      "after": "return \"YAML+Jinja\" if ext else \"text\"",
+      "source_sha256": "dd09b53da2412697fd84b10172d242187f3622e9dd0502233bd1b2821eaf2ef1",
+      "site": 530,
+      "target": "rich/traceback.py"
+    },
+    "note": "扩展名无法识别时错误推断模板词法器。",
+    "changes": [
+      "poetry.lock",
+      "tests/test_traceback.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null
+  }
+]

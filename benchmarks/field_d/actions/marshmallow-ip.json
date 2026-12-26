@@ -1,0 +1,230 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 4,
+      "review": 0,
+      "unknown": 0,
+      "info": 4
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "line": null,
+        "previous_line": 855,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "line": null,
+        "previous_line": 865,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ipv4_field_deserialization",
+        "line": null,
+        "previous_line": 887,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ipv6_field_deserialization",
+        "line": null,
+        "previous_line": 910,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "redundant_removed",
+        "severity": "info",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "line": null,
+        "previous_line": 854,
+        "title": "重复检查减少",
+        "advice": "仍有相同结构的检查，注意调用是否有副作用",
+        "before": "type"
+      },
+      {
+        "rule": "redundant_removed",
+        "severity": "info",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "line": null,
+        "previous_line": 864,
+        "title": "重复检查减少",
+        "advice": "仍有相同结构的检查，注意调用是否有副作用",
+        "before": "type"
+      },
+      {
+        "rule": "redundant_removed",
+        "severity": "info",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ipv4_field_deserialization",
+        "line": null,
+        "previous_line": 886,
+        "title": "重复检查减少",
+        "advice": "仍有相同结构的检查，注意调用是否有副作用",
+        "before": "type"
+      },
+      {
+        "rule": "redundant_removed",
+        "severity": "info",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_ipv6_field_deserialization",
+        "line": null,
+        "previous_line": 909,
+        "title": "重复检查减少",
+        "advice": "仍有相同结构的检查，注意调用是否有副作用",
+        "before": "type"
+      }
+    ],
+    "old_tests": 137,
+    "new_tests": 137,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "files": [
+      {
+        "path": "tests/test_deserialization.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "dbdf1f2f3dba4705940d909eb49138ac",
+    "created_at": "2026-12-26T07:24:39.341+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 855,
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 865,
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 887,
+        "test": "TestFieldDeserialization::test_ipv4_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 910,
+        "test": "TestFieldDeserialization::test_ipv6_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 854,
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "rule": "redundant_removed",
+        "severity": "info",
+        "message": "重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 864,
+        "test": "TestFieldDeserialization::test_ip_field_deserialization",
+        "rule": "redundant_removed",
+        "severity": "info",
+        "message": "重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 886,
+        "test": "TestFieldDeserialization::test_ipv4_field_deserialization",
+        "rule": "redundant_removed",
+        "severity": "info",
+        "message": "重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 909,
+        "test": "TestFieldDeserialization::test_ipv6_field_deserialization",
+        "rule": "redundant_removed",
+        "severity": "info",
+        "message": "重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "4",
+        "findings": "8",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 855 TestFieldDeserialization::test_ip_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 865 TestFieldDeserialization::test_ip_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 887 TestFieldDeserialization::test_ipv4_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 910 TestFieldDeserialization::test_ipv6_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::notice title=ScopeAudit · redundant_removed,file=tests/test_deserialization.py::旧行 854 TestFieldDeserialization::test_ip_field_deserialization 重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "::notice title=ScopeAudit · redundant_removed,file=tests/test_deserialization.py::旧行 864 TestFieldDeserialization::test_ip_field_deserialization 重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "::notice title=ScopeAudit · redundant_removed,file=tests/test_deserialization.py::旧行 886 TestFieldDeserialization::test_ipv4_field_deserialization 重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "::notice title=ScopeAudit · redundant_removed,file=tests/test_deserialization.py::旧行 909 TestFieldDeserialization::test_ipv6_field_deserialization 重复检查减少。仍有相同结构的检查，注意调用是否有副作用",
+        "ScopeAudit REVIEW findings 8 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `4c4b9710bb47` → `2d1dbe0526d4`。共 1 个相关文件、8 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 855` | `TestFieldDeserialization::test_ip_field_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 865` | `TestFieldDeserialization::test_ip_field_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 887` | `TestFieldDeserialization::test_ipv4_field_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 910` | `TestFieldDeserialization::test_ipv6_field_deserialization` |\n| info | `redundant_removed` | `tests/test_deserialization.py 旧 854` | `TestFieldDeserialization::test_ip_field_deserialization` |\n| info | `redundant_removed` | `tests/test_deserialization.py 旧 864` | `TestFieldDeserialization::test_ip_field_deserialization` |\n| info | `redundant_removed` | `tests/test_deserialization.py 旧 886` | `TestFieldDeserialization::test_ipv4_field_deserialization` |\n| info | `redundant_removed` | `tests/test_deserialization.py 旧 909` | `TestFieldDeserialization::test_ipv6_field_deserialization` |\n"
+}

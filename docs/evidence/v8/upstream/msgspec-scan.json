@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.8.0",
+  "command": "diff",
+  "created_at": "2026-12-26T09:09:56.167+00:00",
+  "run_id": "cb9f4834b7354cdda3f4aec67d7e4d14",
+  "status": "REVIEW",
+  "counts": {
+    "high": 0,
+    "review": 5,
+    "unknown": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "rule": "unused_comparison",
+      "severity": "review",
+      "path": "tests/unit/test_common.py",
+      "test": "TestIntEnum::test_decode_nested",
+      "line": 531,
+      "previous_line": null,
+      "title": "\u6bd4\u8f83\u7ed3\u679c\u672a\u88ab\u4f7f\u7528",
+      "advice": "\u82e5\u8981\u68c0\u67e5\u8ba1\u7b97\u7ed3\u679c\uff0c\u8bf7\u8865\u4e0a assert \u6216\u76f8\u5e94\u7684\u65ad\u8a00\u65b9\u6cd5"
+    },
+    {
+      "rule": "unused_comparison",
+      "severity": "review",
+      "path": "tests/unit/test_common.py",
+      "test": "TestEnum::test_decode_nested",
+      "line": 793,
+      "previous_line": null,
+      "title": "\u6bd4\u8f83\u7ed3\u679c\u672a\u88ab\u4f7f\u7528",
+      "advice": "\u82e5\u8981\u68c0\u67e5\u8ba1\u7b97\u7ed3\u679c\uff0c\u8bf7\u8865\u4e0a assert \u6216\u76f8\u5e94\u7684\u65ad\u8a00\u65b9\u6cd5"
+    },
+    {
+      "rule": "unused_comparison",
+      "severity": "review",
+      "path": "tests/unit/test_convert.py",
+      "test": "TestDict::test_non_str_keys",
+      "line": 1481,
+      "previous_line": null,
+      "title": "\u6bd4\u8f83\u7ed3\u679c\u672a\u88ab\u4f7f\u7528",
+      "advice": "\u82e5\u8981\u68c0\u67e5\u8ba1\u7b97\u7ed3\u679c\uff0c\u8bf7\u8865\u4e0a assert \u6216\u76f8\u5e94\u7684\u65ad\u8a00\u65b9\u6cd5"
+    },
+    {
+      "rule": "unused_comparison",
+      "severity": "review",
+      "path": "tests/unit/test_msgpack.py",
+      "test": "TestDecodeFunction::test_decode_type_struct_not_json_compatible",
+      "line": 269,
+      "previous_line": null,
+      "title": "\u6bd4\u8f83\u7ed3\u679c\u672a\u88ab\u4f7f\u7528",
+      "advice": "\u82e5\u8981\u68c0\u67e5\u8ba1\u7b97\u7ed3\u679c\uff0c\u8bf7\u8865\u4e0a assert \u6216\u76f8\u5e94\u7684\u65ad\u8a00\u65b9\u6cd5"
+    },
+    {
+      "rule": "unused_comparison",
+      "severity": "review",
+      "path": "tests/unit/test_struct.py",
+      "test": "test_struct_empty_mutable_defaults_work",
+      "line": 894,
+      "previous_line": null,
+      "title": "\u6bd4\u8f83\u7ed3\u679c\u672a\u88ab\u4f7f\u7528",
+      "advice": "\u82e5\u8981\u68c0\u67e5\u8ba1\u7b97\u7ed3\u679c\uff0c\u8bf7\u8865\u4e0a assert \u6216\u76f8\u5e94\u7684\u65ad\u8a00\u65b9\u6cd5"
+    }
+  ],
+  "old_tests": 0,
+  "new_tests": 1649,
+  "matched_moves": 0,
+  "scanned_files": 35,
+  "base": "SNAPSHOT",
+  "head": "9cda16ed7147b43a64a53aafd9920ef39dec64e8",
+  "files": [
+    {
+      "path": ".pytest.toml",
+      "change": "added"
+    },
+    {
+      "path": "conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "added"
+    },
+    {
+      "path": "tests/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/freethreading/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/freethreading/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/freethreading/test_msgpack.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/freethreading/test_struct.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/test_encode_decode.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/test_gc.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/test_module.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/prof/perf/test_structs.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/typing/basic_typing_examples.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_JSONTestSuite.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_common.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_constraints.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_convert.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_cpylint.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_inspect.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_integration.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_json.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_msgpack.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_performance.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_raw.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_schema.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_struct.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_struct_meta.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_to_builtins.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_toml.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_utils.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/test_yaml.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/unit/utils.py",
+      "change": "added"
+    }
+  ],
+  "snapshot": true
+}

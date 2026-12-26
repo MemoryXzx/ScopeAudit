@@ -1,0 +1,8 @@
+{
+  "source_sha256": "8fad3bb877a3334768ca041f28a1e372550f8a3a3900e539914b756daec13945",
+  "site": 414,
+  "operator": "default-empty-separators",
+  "target": "pathspec/pathspec.py",
+  "before": "normalize_file(file, separators)",
+  "after": "normalize_file(file, separators or None)"
+}

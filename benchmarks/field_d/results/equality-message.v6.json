@@ -1,0 +1,172 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "equality-message",
+      "line": 328,
+      "column": 9,
+      "change": "equality-message",
+      "id": "d5110dc9ca00a2aedf7798c5",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 129,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 130,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 130,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 130,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 129,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 130,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_validate.py::test_equal_custom_message"
+      ],
+      "old_witness_digest": "3e473ec97b65b2e3a764bd3a7666d93ae0ddf3d6f6324ae90bacae18b962850c",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 130,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 130,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "c769924b49f1dafc8f660c78141073ffc2a7f2bdeaf690db2056a79432f65b5d",
+    "site": 328,
+    "edit_digest": "6e1daa0997c525843e34414f168d229d0b32aa8f0779eabc51a35a04b2ae7456"
+  },
+  "runs": 8,
+  "controls_digest": "f87f4a4126e7a8bf9504e432d4cd8c0fb710465ddfb99602bc795bbe9f41152f",
+  "case_reports": 1040,
+  "elapsed_s": 9.5694,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "1b9d6afacdd268a5a8b820fa0720cf59f52410e2",
+  "head": "15c304948d16c6560e362117efdb9d85ceef4e6a",
+  "target": "src/marshmallow/validate.py",
+  "operator": "equality-message",
+  "selector": [
+    "tests/test_validate.py"
+  ],
+  "line_range": null,
+  "sites": [
+    328
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 6,
+  "wall_s": 9.8551,
+  "project": "marshmallow",
+  "case": "equality-message",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

@@ -1,0 +1,727 @@
+"""Level 3: compare two suites on identical HEAD code and deterministic faults."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from collections import Counter
+from dataclasses import dataclass, replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .dependency import DependencyGraph
+from .facts import Fact
+from .gitio import CONFIGS, InputError, read_tree, relative, root_path, test_path, tree
+from .history import History, key_of
+from .mutations import Mutation, generate
+
+
+@dataclass(frozen=True)
+class Plan:
+    target: str
+    lines: tuple[int, int] | None = None
+    operator: str = "default"
+    limit: int = 4
+    timeout: float = 30.0
+    tests: tuple[str, ...] = ()
+    plugins: tuple[str, ...] = ()
+    extra: tuple[str, ...] = ()
+    sites: tuple[int, ...] = ()
+    observe_graph: bool = False
+    edit: Fact | None = None
+    search_limit: int = 0
+    search_roots: tuple[str, ...] = ()
+    search_order: str = "ranked"
+
+
+def validate(plan: Plan) -> None:
+    if (
+        type(plan.search_limit) is not int
+        or not 0 <= plan.search_limit <= 24
+        or plan.search_order not in ("ranked", "path")
+    ):
+        raise InputError("Invalid compensation budget or order")
+    if plan.search_limit and not plan.tests:
+        raise InputError("Compensation search requires explicit local --select scope")
+    for folder in plan.search_roots:
+        relative(folder)
+    if plan.sites and (plan.lines or any(i < 1 for i in plan.sites)):
+        raise InputError("Use --sites with a plain target filename and positive line numbers")
+    if not 1 <= plan.limit <= 32 or not 0.1 <= plan.timeout <= 3600:
+        raise InputError("Set --max-mutants to 1..32 and --timeout to 0.1..3600 seconds")
+    if plan.lines and not 1 <= plan.lines[0] <= plan.lines[1]:
+        raise InputError("Invalid line range")
+    if not relative(plan.target).endswith(".py") or test_path(plan.target, plan.extra):
+        raise InputError("Mutation target must be a Python product file, not a test")
+    for name in plan.plugins:
+        if not re.fullmatch(r"[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*", name):
+            raise InputError("Expected a pytest plugin module name")
+    for spec in plan.tests:
+        if spec.startswith(("-", "@")):
+            raise InputError("Invalid test path")
+        relative(spec.partition("::")[0])
+
+
+def _execute(
+    files: dict[str, bytes],
+    plan: Plan,
+    line: int,
+    watch: tuple[int, ...] = (),
+    subset: tuple[str, ...] = (),
+) -> Fact:
+    """Directory isolation is NOT a security boundary. Execute only trusted snapshots."""
+    import pytest
+
+    with TemporaryDirectory(prefix="sa-") as tmp:
+        top = Path(tmp).resolve()
+        root = top / "project"
+        root.mkdir()
+        home = top / "home"
+        home.mkdir()
+        for path, content in files.items():
+            dest = root / relative(path)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("xb") as handle:
+                handle.write(content)
+        env = {
+            k: v
+            for k, v in os.environ.items()
+            if k.upper()
+            in {
+                "PATH",
+                "SYSTEMROOT",
+                "WINDIR",
+                "SYSTEMDRIVE",
+                "COMSPEC",
+                "PATHEXT",
+                "LANG",
+                "LC_ALL",
+                "TZ",
+            }
+        }
+        env.update(
+            {
+                k: str(home)
+                for k in (
+                    "HOME",
+                    "USERPROFILE",
+                    "TEMP",
+                    "TMP",
+                    "TMPDIR",
+                    "APPDATA",
+                    "LOCALAPPDATA",
+                    "XDG_CACHE_HOME",
+                )
+            }
+        )
+        env.update(PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="", NO_COLOR="1")
+        output = top / "probe.json"
+        config = {
+            "target": plan.target,
+            "line": line,
+            "result": str(output),
+            "tests": plan.tests,
+            "plugins": plan.plugins,
+            "deps": str(Path(pytest.__file__).resolve().parents[1]),
+            "watch": watch,
+            "subset": subset,
+            "graph": plan.observe_graph,
+        }
+        try:
+            p = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    "-X",
+                    "utf8",
+                    str(Path(__file__).with_name("_probe.py").resolve()),
+                ],
+                cwd=root,
+                env=env,
+                input=json.dumps(config).encode(),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=plan.timeout,
+            )
+        except subprocess.TimeoutExpired:
+            return {"valid": False, "problem": "timeout"}
+        if p.returncode or not output.exists():
+            return {"valid": False, "problem": "runner_error", "rc": p.returncode}
+        rec: Fact = json.loads(output.read_text(encoding="utf-8"))
+        if not rec["valid"]:
+            rec["problem"] = "invalid_collection_or_run"
+        elif not rec["loaded"]:
+            rec.update(valid=False, problem="local_target_not_loaded")
+        return rec
+
+
+def summary(row: Fact) -> Fact:
+    return {
+        "rc": row.get("rc"),
+        "valid": row["valid"],
+        "problem": row.get("problem"),
+        "passed": len(row.get("passed", [])),
+        "skipped": len(row.get("skipped", [])),
+        "failed": len(row.get("failed", [])),
+        "target_loaded": row.get("loaded", False),
+        "line_hit": row.get("hit", False),
+    }
+
+
+def clean_ok(row: Fact) -> bool:
+    return bool(row["valid"] and row["rc"] == 0 and row["passed"])
+
+
+def classify(clean: Fact, run: Fact) -> str:
+    if not clean_ok(clean) or not run["valid"]:
+        return "invalid"
+    if (
+        set(clean["passed"]) != set(run["passed"]) | set(run["failed"])
+        or clean["skipped"] != run["skipped"]
+    ):
+        return "inventory_changed"
+    if not run["hit"]:
+        return "not_exercised"
+    return "killed" if run["failed"] else "survived"
+
+
+class Trial:
+    """A trial owns one product and two suites. Accounting counts real launches."""
+
+    def __init__(
+        self,
+        old: dict[str, bytes],
+        new: dict[str, bytes],
+        plan: Plan,
+        history: History | None,
+        impact: str | bool,
+    ):
+        self.files = [old, new]
+        self.plan = plan
+        self.history = history
+        self.impact = impact
+        self.clean: list[Fact] = []
+        self.sides: list[str] = []
+        self.runs = 0
+        self.cases = 0
+        self.subset_runs = 0
+        self.fallbacks = 0
+        self.reused = 0
+        self.keys: set[str] = set()
+        self.subcontrols: dict[tuple[int, tuple[str, ...]], Fact] = {}
+        self.graph_mode = impact in ("graph", "graph-auto", "adaptive")
+        self.graphs: dict[str, Fact] = {}
+        self.choices: dict[tuple[int, int], tuple[str, ...]] = {}
+        self.disabled_subsets: set[tuple[int, tuple[str, ...]]] = set()
+        self.old_failures: dict[str, list[str]] = {}
+        self.graph_reuses = 0
+        self.watch: tuple[int, ...] = ()
+
+    def launch(
+        self,
+        i: int,
+        line: int,
+        mutant: bytes | None = None,
+        *,
+        watch: tuple[int, ...] = (),
+        subset: tuple[str, ...] = (),
+    ) -> Fact:
+        files = self.files[i] if mutant is None else {**self.files[i], self.plan.target: mutant}
+        self.runs += 1
+        self.subset_runs += int(bool(subset))
+        observe = self.graph_mode and mutant is None and (bool(watch) or bool(subset))
+        start = time.perf_counter()
+        r = _execute(
+            files,
+            replace(self.plan, observe_graph=True) if observe else self.plan,
+            line,
+            self.watch if observe else watch,
+            subset,
+        )
+        r = {**r, "wall_s": time.perf_counter() - start}
+        self.cases += sum(len(r.get(k, [])) for k in ("passed", "skipped", "failed"))
+        return r
+
+    def controls(self, mutants: list[Mutation]) -> None:
+        watch = tuple(sorted({m.line for m in mutants})) if self.impact else ()
+        self.watch = watch
+        self.clean = [self.launch(i, 0, watch=watch) for i in (0, 1)]
+        if self.graph_mode and all(map(clean_ok, self.clean)):
+            for i, c in enumerate(self.clean):
+                graph = DependencyGraph(c["selected_order"], c["resources"])
+                report = graph.record()
+                self.graphs[("old", "new")[i]] = report
+                for line in sorted(set(watch)):
+                    pick = graph.plan(
+                        c["by_line"].get(str(line), []), c["passed"], shared=line in c["shared"]
+                    )
+                    report["plans"][str(line)] = pick.plan
+                    members = pick.members
+                    if members and self.impact == "graph-auto":
+                        seconds = c.get("durations", {})
+                        startup = max(0.0, c["wall_s"] - sum(seconds.values()))
+                        predicted = 2 * (startup + sum(seconds.get(t, 0.0) for t in members))
+                        pick.plan.update(
+                            full_s=round(c["wall_s"], 5), estimate_s=round(predicted, 5)
+                        )
+                        if predicted >= c["wall_s"]:
+                            members = ()
+                            pick.plan.update(
+                                reason="cost_guard", scheduled=len(c["selected_order"])
+                            )
+                    self.choices[i, line] = tuple(sorted(members))
+                if self.impact == "adaptive":
+                    from .adaptive import schedule
+
+                    for point, batch in schedule(
+                        c, report, Counter(m.line for m in mutants)
+                    ).items():
+                        self.choices[i, point] = batch
+        if self.history and all(map(clean_ok, self.clean)):
+            options = (
+                self.plan.target,
+                self.plan.tests,
+                self.plan.plugins,
+                self.plan.timeout,
+                self.plan.extra,
+            )
+            self.sides = [
+                self.history.side(self.files[i], self.clean[i], options) for i in (0, 1)
+            ]
+
+    def selection(self, i: int, line: int) -> tuple[str, ...]:
+        if self.graph_mode:
+            return self.choices.get((i, line), ())
+        # Collection-time execution and tests that skip are ambiguous.
+        c = self.clean[i]
+        if not self.impact or line in c.get("shared", []):
+            return ()
+        ids = c.get("by_line", {}).get(str(line), [])
+        if not ids or len(ids) >= len(c["passed"]) or not set(ids) <= set(c["passed"]):
+            return ()
+        if self.impact == "direct":
+            return tuple(ids)
+        # Keep the ordered prefix to preserve earlier tests' state. Only
+        # shrink if the clean subset control plus mutation can save cases.
+        order = c.get("selected_order", [])
+        covered = set(ids)
+        last = max((j for j, key in enumerate(order) if key in covered), default=-1)
+        prefix = order[: last + 1]
+        if not prefix or 2 * len(prefix) >= len(order) or not set(prefix) <= set(c["passed"]):
+            return ()
+        return tuple(sorted(prefix))
+
+    def projected(self, i: int, subset: tuple[str, ...], baseline: Fact) -> bool:
+        if not self.graph_mode:
+            return True
+        full = self.clean[i]
+        wanted = set(subset)
+        if baseline.get("selected_order") != [k for k in full["selected_order"] if k in wanted]:
+            return False
+        for field in ("resources", "profile"):
+            if any(baseline[field].get(k) != full[field].get(k) for k in subset):
+                return False
+        return True
+
+    def experiment(self, m: Mutation, modified: bytes) -> Fact:
+        from .collector import safe_id
+
+        entry: Fact = m.summary()
+        entry["id"] = key_of([self.plan.target, m.summary(), m.replacement.hex()])[:24]
+        try:
+            compile(modified, self.plan.target, "exec", dont_inherit=True)
+        except (SyntaxError, ValueError, OverflowError):
+            entry["outcome"] = "invalid"
+            return entry
+        scope = [entry["id"], m.start, m.end] if self.plan.edit is not None else entry["id"]
+        keys = [key_of([side, scope]) for side in self.sides]
+        self.keys.update(keys)
+        # Read both before publishing anything; each cold comparison is independent.
+        pair: list[Fact] = []
+        origins: list[str] = []
+        partial_keys: dict[int, tuple[str, Fact]] = {}
+        entry["selection_notes"] = []
+        for i in (0, 1):
+            cached = self.history.get(keys[i], self.clean[i]) if self.history else None
+            if cached is not None:
+                pair.append(cached)
+                origins.append("history")
+                continue
+            subset = self.selection(i, m.line)
+            if subset and self.impact == "adaptive":
+                # Full old-side survival forces fresh full evidence on the other side.
+                if (
+                    i == 1
+                    and origins[0] == "full"
+                    and classify(self.clean[0], pair[0]) != "killed"
+                ):
+                    entry["selection_notes"].append(
+                        {"side": i, "reason": "paired_full_required"}
+                    )
+                    subset = ()
+                elif (i, subset) in self.disabled_subsets:
+                    entry["selection_notes"].append({"side": i, "reason": "batch_backoff"})
+                    subset = ()
+            if subset:
+                # Some tests depend on setup by an earlier test. Run this selection
+                # clean before crediting any failure to a mutation.
+                sid = (i, subset)
+                if sid not in self.subcontrols:
+                    self.subcontrols[sid] = self.launch(i, 0, subset=subset)
+                baseline = self.subcontrols[sid]
+                if (
+                    clean_ok(baseline)
+                    and baseline["passed"] == list(subset)
+                    and not baseline["skipped"]
+                    and self.projected(i, subset, baseline)
+                ):
+                    prior = None
+                    if self.history and self.graph_mode:
+                        scoped = key_of(
+                            [
+                                "graph-kill",
+                                keys[i],
+                                subset,
+                                baseline["profile"],
+                                baseline["resources"],
+                            ]
+                        )
+                        self.keys.add(scoped)
+                        partial_keys[i] = (scoped, baseline)
+                        prior = self.history.get(scoped, baseline)
+                    r = prior or self.launch(i, m.line, modified, subset=subset)
+                    if classify(baseline, r) == "killed":
+                        pair.append(r)
+                        origins.append("graph_history" if prior else "impact")
+                        continue
+                    entry["selection_notes"].append(
+                        {"side": i, "reason": "subset_not_decisive"}
+                    )
+                else:
+                    entry["selection_notes"].append(
+                        {"side": i, "reason": "subset_control_or_projection_changed"}
+                    )
+                if self.impact == "adaptive":
+                    self.disabled_subsets.add(sid)
+                self.fallbacks += 1
+            pair.append(self.launch(i, m.line, modified))
+            origins.append("full")
+        states = [
+            "killed"
+            if origins[i] in ("impact", "graph_history")
+            else classify(self.clean[i], pair[i])
+            for i in (0, 1)
+        ]
+        entry["initial_sources"] = origins.copy()
+        if any(s != "full" for s in origins) and (
+            states[0] != states[1] or set(states) - {"killed", "survived"}
+        ):
+            # No differential conclusion can rest on history or a filtered run.
+            for i in (0, 1):
+                if origins[i] != "full":
+                    pair[i] = self.launch(i, m.line, modified)
+                    origins[i] = "full"
+                    self.fallbacks += 1
+                    states[i] = classify(self.clean[i], pair[i])
+        self.graph_reuses += origins.count("graph_history")
+        self.reused += origins.count("history") + origins.count("graph_history")
+        entry.update(
+            old=states[0],
+            new=states[1],
+            old_run=summary(pair[0]),
+            new_run=summary(pair[1]),
+            sources=origins,
+        )
+        outcome = {
+            ("killed", "killed"): "both_killed",
+            ("survived", "survived"): "both_survived",
+            ("killed", "survived"): "loss",
+            ("survived", "killed"): "gain",
+        }.get((states[0], states[1]), "inconclusive")
+        if outcome in ("loss", "gain"):
+            again = [self.launch(i, 0) for i in (0, 1)]
+            entry["repeat_clean"] = [summary(r) for r in again]
+            stable = all(
+                clean_ok(x)
+                and all(
+                    x.get(k) == self.clean[i].get(k)
+                    for k in ("passed", "skipped", "selected_order")
+                )
+                for i, x in enumerate(again)
+            )
+            if stable:
+                repeat = [self.launch(i, m.line, modified) for i in (0, 1)]
+                entry["repeat_mutated"] = [summary(r) for r in repeat]
+                stable = all(
+                    classify(again[i], repeat[i]) == states[i]
+                    and pair[i]["failed"] == repeat[i].get("failed", [])
+                    for i in (0, 1)
+                )
+            entry["confirmed"] = stable
+            if not stable:
+                outcome = "unstable"
+        if self.history and keys[0] == keys[1] and states[0] != states[1]:
+            outcome = "unstable"
+            entry["confirmed"] = False
+        entry["outcome"] = outcome
+        if outcome == "loss":
+            self.old_failures[entry["id"]] = list(pair[0]["failed"])
+        for i, label in enumerate(("old", "new")):
+            entry[label + "_witnesses"] = [safe_id(k) for k in pair[i].get("failed", [])[:10]]
+            entry[label + "_witness_digest"] = key_of(pair[i].get("failed", []))
+            if (
+                self.history
+                and i in partial_keys
+                and origins[i] == "impact"
+                and outcome == "both_killed"
+            ):
+                partial_key, subcontrol = partial_keys[i]
+                self.history.write(partial_key, subcontrol, pair[i])
+            if self.history and origins[i] == "full":
+                if outcome in ("unstable", "inconclusive"):
+                    if entry["initial_sources"][i] == "history":
+                        self.history.write(keys[i], self.clean[i], None)
+                else:
+                    self.history.write(keys[i], self.clean[i], pair[i])
+        return entry
+
+
+def compare_mutants(
+    old: dict[str, bytes],
+    new: dict[str, bytes],
+    plan: Plan,
+    *,
+    history: History | None = None,
+    impact: str | bool = False,
+    audit: bool = False,
+) -> Fact:
+    validate(plan)
+    if impact == "direct" and not audit:
+        raise InputError("Direct line selection requires --audit-full")
+    if impact not in (False, True, "prefix", "direct", "graph", "graph-auto", "adaptive"):
+        raise InputError("Unknown selection mode")
+    if plan.target not in new or old.get(plan.target) != new[plan.target]:
+        raise InputError(
+            "Both suites must use identical product source for the selected target"
+        )
+    start = time.perf_counter()
+    content = new[plan.target]
+    if plan.edit is not None:
+        from .edits import mutation
+
+        fault = mutation(plan.target, content, plan.edit)
+        if (
+            plan.lines
+            or (plan.sites and plan.sites != (fault.line,))
+            or plan.operator not in ("default", fault.operator)
+        ):
+            raise InputError("The edit already fixes the line and operator")
+        mutants = [fault]
+    else:
+        mutants = generate(content, lines=plan.lines, operator=plan.operator)
+    if plan.sites:
+        mutants = [m for m in mutants if m.line in plan.sites]
+        missing = sorted(set(plan.sites) - {m.line for m in mutants[: plan.limit]})
+        if missing:
+            raise InputError(f"Sites absent from mutation budget: {missing}")
+    trial = Trial(old, new, plan, history, impact)
+    d: Fact = {
+        "status": "INCONCLUSIVE",
+        "reason": "no_mutations",
+        "available": len(mutants),
+        "tested": 0,
+        "results": [],
+        "counts": {},
+        "limited": len(mutants) > plan.limit,
+    }
+    if mutants:
+        trial.controls(mutants[: plan.limit])
+        d["clean"] = dict(zip(("old", "new"), map(summary, trial.clean), strict=True))
+        if not all(map(clean_ok, trial.clean)):
+            d["reason"] = "clean_runs_not_comparable"
+        else:
+            d["results"] = [
+                trial.experiment(m, m.apply(content)) for m in mutants[: plan.limit]
+            ]
+            counts = Counter(row["outcome"] for row in d["results"])
+            d["counts"] = dict(counts)
+            d["tested"] = len(d["results"])
+            if counts["loss"]:
+                d.update(status="LOSS", reason="repeatable_counterexample")
+            elif counts["invalid"] or counts["inconclusive"] or counts["unstable"]:
+                d["reason"] = "incomplete_evidence"
+            else:
+                d.update(status="NO_LOSS_OBSERVED", reason="sample_only")
+    if plan.edit is not None:
+        d["explicit_edit"] = {
+            "source_sha256": plan.edit["source_sha256"],
+            "site": plan.edit["site"],
+            "edit_digest": key_of([plan.edit["before"], plan.edit["after"]]),
+        }
+    if trial.graphs:
+        d["graphs"] = trial.graphs
+    d.update(
+        runs=trial.runs,
+        controls_digest=key_of(
+            [[c.get("passed"), c.get("skipped"), c.get("selected_order")] for c in trial.clean]
+        ),
+        case_reports=trial.cases,
+        elapsed_s=round(time.perf_counter() - start, 4),
+        strategy={
+            "incremental": history is not None,
+            "impact": bool(impact),
+            "impact_mode": impact if isinstance(impact, str) else "prefix" if impact else "off",
+            "graph_history_reused": trial.graph_reuses,
+            "disabled_batches": len(trial.disabled_subsets),
+            "tracers": [c.get("backend", "unknown") for c in trial.clean],
+            "hits_reused": trial.reused,
+            "subset_runs": trial.subset_runs,
+            "subset_controls": len(trial.subcontrols),
+            "fallback_runs": trial.fallbacks,
+            "cache": dict(history.stats) if history else None,
+        },
+    )
+    if audit:
+        ref = compare_mutants(old, new, replace(plan, search_limit=0))
+        report = agreement(d, ref)
+        d["audit"] = report
+        if report["state"] != "MATCH":
+            if history:
+                for key in trial.keys:
+                    history.write(key, {}, None)
+                d["strategy"]["cache"] = dict(history.stats)
+            d.update(status="INCONCLUSIVE", reason="audit_disagreed_or_incomplete")
+    if plan.search_limit:
+        from .compensation import investigate
+
+        investigate(trial, d, mutants[: len(d["results"])])
+    return d
+
+
+def agreement(fast: Fact, ref: Fact) -> Fact:
+    """Independent full-scope replay of the same selected mutation IDs."""
+
+    def vector(d: Fact) -> dict[str, str]:
+        return {r["id"]: r["outcome"] for r in d["results"]}
+
+    ours, theirs = vector(fast), vector(ref)
+    changes = [
+        {"id": k, "candidate": ours.get(k), "full": theirs.get(k)}
+        for k in sorted(ours.keys() | theirs.keys())
+        if ours.get(k) != theirs.get(k)
+    ]
+    incomplete = (
+        not ours
+        or not theirs
+        or any(
+            v in {"unstable", "inconclusive", "invalid"}
+            for v in [*ours.values(), *theirs.values()]
+        )
+    )
+    different_controls = fast.get("controls_digest") != ref.get("controls_digest")
+    confirmed = {r["id"]: r for r in fast["results"] if r["outcome"] in ("loss", "gain")}
+    different_witnesses = [
+        r["id"]
+        for r in ref["results"]
+        if r["id"] in confirmed
+        and r["outcome"] == confirmed[r["id"]]["outcome"]
+        and any(
+            r.get(side + "_witness_digest") != confirmed[r["id"]].get(side + "_witness_digest")
+            for side in ("old", "new")
+        )
+    ]
+    state = (
+        "MISMATCH"
+        if changes
+        or fast["status"] != ref["status"]
+        or different_controls
+        or different_witnesses
+        else "INCONCLUSIVE"
+        if incomplete
+        else "MATCH"
+    )
+    return {
+        "state": state,
+        "differences": changes,
+        "different_controls": different_controls,
+        "different_witnesses": different_witnesses,
+        "candidate_status": fast["status"],
+        "full_status": ref["status"],
+        "full_outcomes": theirs,
+        "full_runs": ref["runs"],
+        "full_case_reports": ref["case_reports"],
+        "full_elapsed_s": ref["elapsed_s"],
+        "combined_runs": ref["runs"] + fast["runs"],
+        "full_losses": [r for r in ref["results"] if r["outcome"] == "loss"],
+    }
+
+
+def prove(
+    root: Path,
+    base: str,
+    head: str,
+    plan: Plan,
+    *,
+    trust: bool,
+    incremental: bool = False,
+    impact: str | bool = False,
+    audit: bool = False,
+    cache_dir: Path | None = None,
+    cache_tag: str = "",
+) -> Fact:
+    if not trust:
+        raise InputError(
+            "This runs repository code outside a sandbox. Review both commits first and pass --trust."
+        )
+    validate(plan)
+    root = root_path(root)
+    a, b = tree(root, base), tree(root, head)
+    if a.special or b.special:
+        raise InputError(
+            "Level 3 requires ordinary files only. Symlinks and submodules are unsupported."
+        )
+    tests_a = {p for p in a.entries if test_path(p, plan.extra)}
+    tests_b = {p for p in b.entries if test_path(p, plan.extra)}
+    if not tests_a or not tests_b:
+        raise InputError("No recognized tests in one or both commits")
+    for cfg in CONFIGS:
+        if a.entries.get(cfg) != b.entries.get(cfg):
+            raise InputError(
+                "Root test/build configuration changed. Review the configuration separately first."
+            )
+    new = read_tree(root, b, b.entries)
+    old = {p: v for p, v in new.items() if p not in tests_b}
+    old.update(read_tree(root, a, tests_a))
+    if not incremental and (cache_dir is not None or cache_tag):
+        raise InputError("--cache-dir and --cache-tag require --incremental")
+    if audit and not (impact or incremental):
+        raise InputError("--audit-full requires --incremental or --impact")
+    if incremental and cache_dir is None:
+        from .store import StoreError, _folder
+
+        try:
+            cache_dir = _folder(root, "mutation-v1", create=True)
+        except (StoreError, OSError) as exc:
+            raise InputError("Cannot create local mutation history") from exc
+    history = History(cache_dir, cache_tag) if incremental and cache_dir else None
+    result = compare_mutants(old, new, plan, history=history, impact=impact, audit=audit)
+    result.update(
+        base=a.name,
+        head=b.name,
+        target=plan.target,
+        operator=plan.operator,
+        selector=list(plan.tests),
+        line_range=plan.lines,
+        sites=plan.sites,
+        timeout=plan.timeout,
+        extra_test_paths=list(plan.extra),
+        plugins=list(plan.plugins),
+        limit=plan.limit,
+        tests_changed=sum(a.entries.get(p) != b.entries.get(p) for p in tests_a | tests_b),
+    )
+    return result

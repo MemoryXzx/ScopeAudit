@@ -1,0 +1,46 @@
+{
+  "case": "event-error",
+  "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+  "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+  "verdict": "compensated",
+  "python": "3.11.18",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "36c1f066f67b6556178baee11dbdae468fb88a460ee1dd3586c485d4c1ff3abb",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "0a3c239e8fc1f8cfc83a8c2569fc632fbe53800915e06f91e5b247d44989471d"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "36c1f066f67b6556178baee11dbdae468fb88a460ee1dd3586c485d4c1ff3abb",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "test/test_invalid_frame_sequences.py::TestInvalidFrameSequences::test_cannot_send_on_closed_stream"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "a02f616b1edb0338bd60bc9f99ba258a14455804cbdd4b0e8b8cc23c2cd2e8e9"
+      }
+    ]
+  },
+  "witness": "test/test_invalid_frame_sequences.py::TestInvalidFrameSequences::test_cannot_send_on_closed_stream",
+  "tests": [
+    "test/test_invalid_frame_sequences.py::TestInvalidFrameSequences::test_cannot_send_on_closed_stream"
+  ],
+  "status": "MATCH"
+}

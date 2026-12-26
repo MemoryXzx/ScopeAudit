@@ -1,0 +1,230 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "boundary",
+      "line": 2,
+      "column": 14,
+      "change": ">= \u2192 >",
+      "id": "52769b495b4504e1d2a7074d",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "test_random_state.py::test_check"
+      ],
+      "old_witness_digest": "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "graphs": {
+    "old": {
+      "nodes": [
+        "test_random_state.py::test_prepare",
+        "test_random_state.py::test_check",
+        "test_random_state.py::test_o1",
+        "test_random_state.py::test_o2",
+        "test_random_state.py::test_o3",
+        "test_random_state.py::test_o4"
+      ],
+      "edges": [],
+      "uncertain": [
+        {
+          "node": 0,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 1,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "2": {
+          "seeds": [
+            1
+          ],
+          "closure": [
+            1
+          ],
+          "added": [],
+          "max_depth": 0,
+          "reason": "uncertain_dependency",
+          "unknown": [
+            "ambient:random"
+          ],
+          "scheduled": 6
+        }
+      }
+    },
+    "new": {
+      "nodes": [
+        "test_random_state.py::test_prepare",
+        "test_random_state.py::test_check",
+        "test_random_state.py::test_o1",
+        "test_random_state.py::test_o2",
+        "test_random_state.py::test_o3",
+        "test_random_state.py::test_o4"
+      ],
+      "edges": [],
+      "uncertain": [
+        {
+          "node": 0,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 1,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "2": {
+          "seeds": [
+            1
+          ],
+          "closure": [
+            1
+          ],
+          "added": [],
+          "max_depth": 0,
+          "reason": "uncertain_dependency",
+          "unknown": [
+            "ambient:random"
+          ],
+          "scheduled": 6
+        }
+      }
+    }
+  },
+  "runs": 8,
+  "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+  "case_reports": 48,
+  "elapsed_s": 6.3137,
+  "strategy": {
+    "incremental": false,
+    "impact": true,
+    "impact_mode": "graph",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  }
+}

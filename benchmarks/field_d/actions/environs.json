@@ -1,0 +1,75 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 1,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_environs.py",
+        "test": "TestEnvFileReading::test_read_env_not_found_with_verbose_warns",
+        "line": null,
+        "previous_line": 230,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      }
+    ],
+    "old_tests": 65,
+    "new_tests": 64,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "31b085b2c095095aa0da1992ed1867040aaed57b",
+    "head": "6bf975ca45481e700bceadcf153ba046d92afecc",
+    "files": [
+      {
+        "path": "tests/test_environs.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "9f9ba2e6d9a84b5aacdf46221c7286fb",
+    "created_at": "2026-12-26T07:24:39.099+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_environs.py",
+        "line": null,
+        "old_line": 230,
+        "test": "TestEnvFileReading::test_read_env_not_found_with_verbose_warns",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "1",
+        "findings": "1",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/test_environs.py::旧行 230 TestEnvFileReading::test_read_env_not_found_with_verbose_warns 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "ScopeAudit REVIEW findings 1 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `31b085b2c095` → `6bf975ca4548`。共 1 个相关文件、1 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_environs.py 旧 230` | `TestEnvFileReading::test_read_env_not_found_with_verbose_warns` |\n"
+}

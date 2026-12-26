@@ -1,0 +1,46 @@
+{
+  "case": "stable-merge",
+  "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+  "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+  "verdict": "compensated",
+  "python": "3.14.7",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3a8d9e23762059bcf16b09cf9de4e14d2c0e2770b4e792448a00115626c79e54",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3a8d9e23762059bcf16b09cf9de4e14d2c0e2770b4e792448a00115626c79e54",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "379a8f365719adf2b07e02a747808f7821444c74fa6e5ab5864e59095a0b5546"
+      }
+    ]
+  },
+  "witness": "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+  "tests": [
+    "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+  ],
+  "status": "MATCH"
+}

@@ -1,0 +1,76 @@
+{
+  "case": "scan-optimization",
+  "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+  "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+  "verdict": "no_candidate",
+  "python": "3.14.7",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "ab1be806579686eb9b83e797c03f4bb0ac0fe57a4c24b3e4c1a93294728c37ac",
+        "count": 347,
+        "passed": 329,
+        "failed": [],
+        "skipped": 18,
+        "skip_digest": "47504c0b38bbc9f9d837cf32a688a5083f660aa40e9e472142274d3a73bd0b25",
+        "invalid": 0,
+        "source": "872569bfd42e870c155ed8b5fe66dad82c52412c034ef9985a87da5bbc144e5e"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "ab1be806579686eb9b83e797c03f4bb0ac0fe57a4c24b3e4c1a93294728c37ac",
+        "count": 347,
+        "passed": 328,
+        "failed": [
+          "tests/test_06_gitignore.py::AncestorNegationTest::test_reverse_scan_stops_at_file_match_but_checks_parent"
+        ],
+        "skipped": 18,
+        "skip_digest": "47504c0b38bbc9f9d837cf32a688a5083f660aa40e9e472142274d3a73bd0b25",
+        "invalid": 0,
+        "source": "4f236d105b1dafc186865652dbe255c250be9b39959679cdbdf12abcbb368669"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "181b35da2ecd9404c5a15a8f786ed9d84f01ff1448f772e8828ee3e00240e9d2",
+        "count": 346,
+        "passed": 328,
+        "failed": [],
+        "skipped": 18,
+        "skip_digest": "47504c0b38bbc9f9d837cf32a688a5083f660aa40e9e472142274d3a73bd0b25",
+        "invalid": 0,
+        "source": "872569bfd42e870c155ed8b5fe66dad82c52412c034ef9985a87da5bbc144e5e"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "181b35da2ecd9404c5a15a8f786ed9d84f01ff1448f772e8828ee3e00240e9d2",
+        "count": 346,
+        "passed": 328,
+        "failed": [],
+        "skipped": 18,
+        "skip_digest": "47504c0b38bbc9f9d837cf32a688a5083f660aa40e9e472142274d3a73bd0b25",
+        "invalid": 0,
+        "source": "4f236d105b1dafc186865652dbe255c250be9b39959679cdbdf12abcbb368669"
+      }
+    ]
+  },
+  "expected_old_digest": "b340aea9206b9143cc94fee100f76764c6b89ec18738bef949e78fbe3c2bd879",
+  "tests": [
+    "tests"
+  ],
+  "status": "MATCH"
+}

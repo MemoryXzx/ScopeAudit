@@ -1,0 +1,362 @@
+{
+  "abseil-py": {
+    "tip": "9add56d0d103b9fe9115155fe842469da60d9a0d",
+    "commits": 244,
+    "repo": "https://github.com/abseil/abseil-py.git",
+    "candidates": 53
+  },
+  "aiocache": {
+    "tip": "900396c43c1d2d006230b9d1c209d6be92936219",
+    "commits": 207,
+    "repo": "https://github.com/aio-libs/aiocache.git",
+    "candidates": 55
+  },
+  "aiodns": {
+    "tip": "962f5c2a3c733bc2539f7db80df5f9e37d7e500e",
+    "commits": 18,
+    "repo": "https://github.com/aio-libs/aiodns.git",
+    "candidates": 0
+  },
+  "aiosqlite": {
+    "tip": "9b127cecc7de843bf4f343b6da63b641866533fb",
+    "commits": 70,
+    "repo": "https://github.com/omnilib/aiosqlite.git",
+    "candidates": 7
+  },
+  "altair": {
+    "tip": "0808580a6143b533a8358df701f9663ece6f4153",
+    "commits": 682,
+    "repo": "https://github.com/altair-viz/altair.git",
+    "candidates": 69
+  },
+  "billiard": {
+    "tip": "895817a456af1a56c28675dfe4e22b87b991a72a",
+    "commits": 69,
+    "repo": "https://github.com/celery/billiard.git",
+    "candidates": 2
+  },
+  "bottleneck": {
+    "tip": "fb8e82b9ef70402c83518d5cf07e6696a94bbcc2",
+    "commits": 279,
+    "repo": "https://github.com/pydata/bottleneck.git",
+    "candidates": 0
+  },
+  "broadcaster": {
+    "tip": "6b3ea71d4f8fb038fa7d357a1fb3750d58ac614d",
+    "commits": 12,
+    "repo": "https://github.com/encode/broadcaster.git",
+    "candidates": 0
+  },
+  "celery": {
+    "tip": "a81ddb86eb84ee395cc776ee18caa4b226ffcfc5",
+    "commits": 599,
+    "repo": "https://github.com/celery/celery.git",
+    "candidates": 47
+  },
+  "channels": {
+    "tip": "531894e5b2a825168e16fd82f1766f748f71faf4",
+    "commits": 204,
+    "repo": "https://github.com/django/channels.git",
+    "candidates": 9
+  },
+  "daphne": {
+    "tip": "d7a005258cce3ad7893a759274647f46331d782e",
+    "commits": 82,
+    "repo": "https://github.com/django/daphne.git",
+    "candidates": 17
+  },
+  "distributed": {
+    "tip": "56c83aa29a19b4bbf04197453778c72271830215",
+    "commits": 882,
+    "repo": "https://github.com/dask/distributed.git",
+    "candidates": 163
+  },
+  "django": {
+    "tip": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+    "commits": 774,
+    "repo": "https://github.com/django/django.git",
+    "candidates": 74
+  },
+  "django-debug-toolbar": {
+    "tip": "49d535b7651b3c42b310f632b480abf609f740fb",
+    "commits": 443,
+    "repo": "https://github.com/jazzband/django-debug-toolbar.git",
+    "candidates": 48
+  },
+  "django-filter": {
+    "tip": "daddf7b65535a4f7c670793ff4a2df2f17e2e4ae",
+    "commits": 307,
+    "repo": "https://github.com/carltongibson/django-filter.git",
+    "candidates": 87
+  },
+  "django-polymorphic": {
+    "tip": "6eadbfdf5c9f5ce1b670e7a465b95be837426493",
+    "commits": 222,
+    "repo": "https://github.com/django-polymorphic/django-polymorphic.git",
+    "candidates": 75
+  },
+  "django-simple-history": {
+    "tip": "2ab3ee4cb81f6dab3add20c774b0572c8d40adeb",
+    "commits": 350,
+    "repo": "https://github.com/django-commons/django-simple-history.git",
+    "candidates": 24
+  },
+  "django-taggit": {
+    "tip": "b20fbd7e5e0d0204c0f1021a11bf59646a06ead0",
+    "commits": 256,
+    "repo": "https://github.com/jazzband/django-taggit.git",
+    "candidates": 23
+  },
+  "flake8-docstrings": {
+    "tip": "2e2f1b2700dafe36115c2e2efc3ac7d66aa4ee3e",
+    "commits": 0,
+    "repo": "https://github.com/PyCQA/flake8-docstrings.git",
+    "candidates": 0
+  },
+  "flake8-import-order": {
+    "tip": "1cf24157c650562c17da8e4ff4f7585db7cf7edd",
+    "commits": 74,
+    "repo": "https://github.com/PyCQA/flake8-import-order.git",
+    "candidates": 0
+  },
+  "gunicorn": {
+    "tip": "5ced50eedef45f46fa77702f6a6c5e3272bb9278",
+    "commits": 490,
+    "repo": "https://github.com/benoitc/gunicorn.git",
+    "candidates": 30
+  },
+  "httptools": {
+    "tip": "104198474662752f4f4845c79007100829aff442",
+    "commits": 27,
+    "repo": "https://github.com/MagicStack/httptools.git",
+    "candidates": 6
+  },
+  "hvplot": {
+    "tip": "3af807e52270337c01175679a7fea4e5a02ca519",
+    "commits": 232,
+    "repo": "https://github.com/holoviz/hvplot.git",
+    "candidates": 33
+  },
+  "hypercorn": {
+    "tip": "0eca90f2ca825a74632a46b9bc060a203c387c71",
+    "commits": 218,
+    "repo": "https://github.com/pgjones/hypercorn.git",
+    "candidates": 16
+  },
+  "hypothesis": {
+    "tip": "9047aba75c58f45d2d54c2e968c216041316fa7d",
+    "commits": 1400,
+    "repo": "https://github.com/HypothesisWorks/hypothesis.git",
+    "candidates": 163
+  },
+  "ibis": {
+    "tip": "43b1b11ada42bd397a2389f4bcdf09fcb282bbbe",
+    "commits": 442,
+    "repo": "https://github.com/ibis-project/ibis.git",
+    "candidates": 41
+  },
+  "kombu": {
+    "tip": "93f1a752d7d50ea26e850473edd560479a3fdfb9",
+    "commits": 473,
+    "repo": "https://github.com/celery/kombu.git",
+    "candidates": 57
+  },
+  "marshmallow-sqlalchemy": {
+    "tip": "fbb8955554235a7e10a957517f4f1a572275b7a2",
+    "commits": 136,
+    "repo": "https://github.com/marshmallow-code/marshmallow-sqlalchemy.git",
+    "candidates": 32
+  },
+  "mongoengine": {
+    "tip": "3d4dfb840382f7873fd5ff70e79379c1b0e5b9d2",
+    "commits": 1400,
+    "repo": "https://github.com/mongoengine/mongoengine.git",
+    "candidates": 1204
+  },
+  "mypy": {
+    "tip": "cf6a17086cfc3bd04e939e9b13969a1faa24d8f9",
+    "commits": 109,
+    "repo": "https://github.com/python/mypy.git",
+    "candidates": 3
+  },
+  "nox": {
+    "tip": "b3689f1eb44a10b092bb97edf1ff3c0096d7fd7d",
+    "commits": 423,
+    "repo": "https://github.com/wntrblm/nox.git",
+    "candidates": 62
+  },
+  "orm": {
+    "tip": "062f7e03d62d7b30bd1d7ae68152c7b0a6b3535e",
+    "commits": 55,
+    "repo": "https://github.com/encode/orm.git",
+    "candidates": 8
+  },
+  "param": {
+    "tip": "c3b91877c76c9f35d90969fe6f75c205d3c35524",
+    "commits": 395,
+    "repo": "https://github.com/holoviz/param.git",
+    "candidates": 77
+  },
+  "patsy": {
+    "tip": "e12b0f87c48b76d7b2e92e3aac155d4681ccb570",
+    "commits": 78,
+    "repo": "https://github.com/pydata/patsy.git",
+    "candidates": 6
+  },
+  "pdm": {
+    "tip": "d9248f484d11472d0444eb441d33be1f1bfe1443",
+    "commits": 469,
+    "repo": "https://github.com/pdm-project/pdm.git",
+    "candidates": 78
+  },
+  "pdoc": {
+    "tip": "00e18eb12ae2f06f3c245f796bfe7f6224db033a",
+    "commits": 170,
+    "repo": "https://github.com/mitmproxy/pdoc.git",
+    "candidates": 17
+  },
+  "pipenv": {
+    "tip": "4795ea00615bd10b1756ca26799097a681039793",
+    "commits": 1400,
+    "repo": "https://github.com/pypa/pipenv.git",
+    "candidates": 201
+  },
+  "pipx": {
+    "tip": "0804e40807c333b5fac3a3432747054ae26eed91",
+    "commits": 731,
+    "repo": "https://github.com/pypa/pipx.git",
+    "candidates": 159
+  },
+  "poetry-plugin-bundle": {
+    "tip": "447649ef30851c89863af85abdb0eaec175e40bd",
+    "commits": 30,
+    "repo": "https://github.com/python-poetry/poetry-plugin-bundle.git",
+    "candidates": 3
+  },
+  "pony": {
+    "tip": "07136c853b180a5987523877a471a90296a5e2d8",
+    "commits": 504,
+    "repo": "https://github.com/ponyorm/pony.git",
+    "candidates": 281
+  },
+  "protego": {
+    "tip": "637906185b2a54bb5cb2695d1cabf5188d83461e",
+    "commits": 58,
+    "repo": "https://github.com/scrapy/protego.git",
+    "candidates": 21
+  },
+  "pydocstyle": {
+    "tip": "8d0cdfc93e86e096bb5753f07dc5c7c373e63837",
+    "commits": 198,
+    "repo": "https://github.com/PyCQA/pydocstyle.git",
+    "candidates": 9
+  },
+  "pyexcel-io": {
+    "tip": "a3f0cbf3716e49111cefb5338663ca7f64e10586",
+    "commits": 225,
+    "repo": "https://github.com/pyexcel/pyexcel-io.git",
+    "candidates": 38
+  },
+  "pyproject-fmt": {
+    "tip": "33b740b07329c1bfffaa2831e225b894eb61dccd",
+    "commits": 48,
+    "repo": "https://github.com/tox-dev/pyproject-fmt.git",
+    "candidates": 10
+  },
+  "pytest-bdd": {
+    "tip": "cf86c73a70881846682f68c481d8dd3c047cba29",
+    "commits": 374,
+    "repo": "https://github.com/pytest-dev/pytest-bdd.git",
+    "candidates": 15
+  },
+  "pytest-qt": {
+    "tip": "218e1c9677e2a12a0b343387bd0151bbd7f6814d",
+    "commits": 269,
+    "repo": "https://github.com/pytest-dev/pytest-qt.git",
+    "candidates": 23
+  },
+  "pytest_httpx": {
+    "tip": "c4582a458bc98c8640110e6aba3c694b5c714bb6",
+    "commits": 132,
+    "repo": "https://github.com/Colin-b/pytest_httpx.git",
+    "candidates": 13
+  },
+  "python-lsp-black": {
+    "tip": "eb63522f9d79a50d28eecc6f0df9df641c35047c",
+    "commits": 31,
+    "repo": "https://github.com/python-lsp/python-lsp-black.git",
+    "candidates": 3
+  },
+  "quart": {
+    "tip": "f60ff61dfa6011e2a43e3693256d737ffae6cfba",
+    "commits": 345,
+    "repo": "https://github.com/pallets/quart.git",
+    "candidates": 51
+  },
+  "queuelib": {
+    "tip": "a1536732573e3cbd3d394165b4ee482b2c207b79",
+    "commits": 41,
+    "repo": "https://github.com/scrapy/queuelib.git",
+    "candidates": 25
+  },
+  "redis-py": {
+    "tip": "c1cf11f90790154ce94d09da017d3a52b89c7615",
+    "commits": 858,
+    "repo": "https://github.com/redis/redis-py.git",
+    "candidates": 344
+  },
+  "rq": {
+    "tip": "c35f3646c49490d2920e07940ba78679d7a407eb",
+    "commits": 682,
+    "repo": "https://github.com/rq/rq.git",
+    "candidates": 181
+  },
+  "scrapy": {
+    "tip": "5a327c210739f002b1ab422f1d1a4b332df826a3",
+    "commits": 1400,
+    "repo": "https://github.com/scrapy/scrapy.git",
+    "candidates": 958
+  },
+  "seaborn": {
+    "tip": "c1cb287835852406691aed60ea0c62710f2c6b18",
+    "commits": 858,
+    "repo": "https://github.com/mwaskom/seaborn.git",
+    "candidates": 114
+  },
+  "sqlacodegen": {
+    "tip": "59277c1ea7f3baf85f57dfe6f76efaf484537f63",
+    "commits": 159,
+    "repo": "https://github.com/agronholm/sqlacodegen.git",
+    "candidates": 0
+  },
+  "tortoise-orm": {
+    "tip": "c430850da083306cb5dceb26bfb5a8465b2aaa09",
+    "commits": 643,
+    "repo": "https://github.com/tortoise/tortoise-orm.git",
+    "candidates": 128
+  },
+  "translation-finder": {
+    "tip": "9fe10b6c700360f93fdd77977e6f10fc9b677605",
+    "commits": 121,
+    "repo": "https://github.com/weblateorg/translation-finder.git",
+    "candidates": 8
+  },
+  "trio-asyncio": {
+    "tip": "4b0074272edcf892893a955c01b49d664e29b309",
+    "commits": 205,
+    "repo": "https://github.com/python-trio/trio-asyncio.git",
+    "candidates": 31
+  },
+  "uvicorn": {
+    "tip": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+    "commits": 425,
+    "repo": "https://github.com/Kludex/uvicorn.git",
+    "candidates": 37
+  },
+  "vine": {
+    "tip": "8c8843c5b2f43181cccd70f65ff946146e517882",
+    "commits": 11,
+    "repo": "https://github.com/celery/vine.git",
+    "candidates": 0
+  }
+}

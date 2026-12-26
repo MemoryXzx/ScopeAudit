@@ -1,0 +1,11 @@
+# Copy to scopeaudit.toml at the Git root. Remove paths that do not apply.
+version = 1
+test_roots = ["qa"]
+exclude = ["tests/fixtures/generated/**"]
+fail_on = "never"
+baseline = "auto"
+max_annotations = 10
+
+# Only ignore a reviewed rule for the matching files.
+[per_file_ignores]
+"tests/generated/**" = ["unused_comparison"]

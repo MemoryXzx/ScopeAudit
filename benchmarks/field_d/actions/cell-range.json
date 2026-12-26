@@ -1,0 +1,81 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 1
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_cells.py",
+        "test": "test_is_single_cell_widths",
+        "line": 66,
+        "previous_line": 390,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_segment.py",
+        "previous_test": "test_is_single_cell_widths"
+      }
+    ],
+    "old_tests": 37,
+    "new_tests": 37,
+    "matched_moves": 1,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "be42f1b082477f1ec4bdf5d05da7145c78418cda",
+    "head": "b93d3b6d98547b88320a5c82c362d5825bcdca4b",
+    "files": [
+      {
+        "path": "tests/test_cells.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_segment.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "330200e2d9ed4f00ab0d7225e3f41ed8",
+    "created_at": "2026-12-26T06:58:54.726+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_cells.py",
+        "line": 66,
+        "old_line": 390,
+        "test": "test_is_single_cell_widths",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "1",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_cells.py,line=66::test_is_single_cell_widths 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 1 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `be42f1b08247` → `b93d3b6d9854`。共 2 个相关文件、1 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_cells.py 66` | `test_is_single_cell_widths` |\n"
+}

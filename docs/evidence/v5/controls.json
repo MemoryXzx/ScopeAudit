@@ -1,0 +1,7664 @@
+{
+  "alias": {
+    "adaptive": {
+      "sha256": "b852c6f44d423d5c0cafd6f0a3c2b64b5f4a6f6abce74ae40779c7367d669784",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2836,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.430249,
+              "estimate_s": 0.90053
+            }
+          ],
+          "startup": 0.428202,
+          "full": 0.430249
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.413718,
+              "estimate_s": 0.866796
+            }
+          ],
+          "startup": 0.411617,
+          "full": 0.413718
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "53d25e7636d6b8b562161447e07cbf0f8a752088a521ce6ca9cee261b6ebc24f",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.2723,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "38deeac4ec269ec3edbef84e532a69c1a69b35186a5589a8da5c590b40092ca5",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.8953,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "f897d8e9951c369d90c52583653b52e69300f87c419006ab463e8b01d7e4682b",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.9365,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "a3678c5f3f33bea2f03156eaa68077f8406dc22be1afff26afabb216c7ca49f1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.9475,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "33acf1629bae2911bf5769600b30b55248d8ceab659e46217e451a554131d1fa",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 5.0434,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "3b33ba6873be80929d2ef56ca81dbf0cfa0c99ea7727eb604aa8d5849f251fc9",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.991,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "032bba07f8e3e1d6fee43ad038e2b40eb7e5a3ad39a5ea52fecbd824d9bf627f",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "9dae6016077a607eb7a3d935e755f19acf3ad267834853102c18095219257686",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "ambient": {
+    "adaptive": {
+      "sha256": "8ac561ef76e01d7edf00812342940b91686bddf404686711287a00f45bb399ff",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2838,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "290019a1227ead80e436027e63bcc1e2193ca6c2c81f76eb50ca51a6ce7988a8",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.418602,
+              "estimate_s": 0.875732
+            }
+          ],
+          "startup": 0.41626,
+          "full": 0.418602
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.401768,
+              "estimate_s": 0.841508
+            }
+          ],
+          "startup": 0.399557,
+          "full": 0.401768
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "11dddcf2865750570771db98938f7d78ee9e42b71516c213f7d723496db0b550",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.2766,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "290019a1227ead80e436027e63bcc1e2193ca6c2c81f76eb50ca51a6ce7988a8",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "71954bb307e5a1fa96197f84ef9207a96a76216e44a2018a15cddb1de3fcb859",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 2.4909,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "b709ec30747bf697e9d6cc88d2dcceaea48a59ccbf876853d94f6e73916b06b5",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.9249,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "290019a1227ead80e436027e63bcc1e2193ca6c2c81f76eb50ca51a6ce7988a8",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "f3f552e4af18cc499f38e48988fb0a520302b08e54b7a4bb84b360ae8ad54ef3",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.9558,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "290019a1227ead80e436027e63bcc1e2193ca6c2c81f76eb50ca51a6ce7988a8",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "6cc1d8e3a576a56f2a30f3aee50a7c8c05cd06bb525e5a26aad978960c74e057",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 2.5757,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "86ca2abe05c56d688e9ab3f36c4da8f30628249c84c26c127ecc67b831c07ff9",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.9417,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "d5398c036acfd3f35da463df3f7c4e071be241dd1194204030c8cf325fcf46c0",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "290019a1227ead80e436027e63bcc1e2193ca6c2c81f76eb50ca51a6ce7988a8",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "decimal_alias": {
+    "adaptive": {
+      "sha256": "1da317595a007b85e3fe0894616ed40ca143e82ba9f6415acdd2beee372dab9c",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.339,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "03cfe93f16f8a30611a6c877d7644dac473039e2c3cc196481448645bf17ee91",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.415229,
+              "estimate_s": 0.868905
+            }
+          ],
+          "startup": 0.412895,
+          "full": 0.415229
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.437531,
+              "estimate_s": 0.916814
+            }
+          ],
+          "startup": 0.435287,
+          "full": 0.437531
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "65b92ac5441ab13a531c45eecdce5548e9488b1f449a7e8fbff893e0201a83a1",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.3061,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "03cfe93f16f8a30611a6c877d7644dac473039e2c3cc196481448645bf17ee91",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "2b35cfa36d650283f0c4f38d1b2f59ab106e148ccc1a4163ab9f93d00dba4734",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 2.4763,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "4a9e2f1f47b03293233ac3656eb5472e5aab9440016848ed7d7435ee7ddc112c",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.9172,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "03cfe93f16f8a30611a6c877d7644dac473039e2c3cc196481448645bf17ee91",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "a345c72985339580e0ba53cd1959cfab5eeb99801973a54edea2dc0a76752036",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.9431,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "03cfe93f16f8a30611a6c877d7644dac473039e2c3cc196481448645bf17ee91",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "df95f655fbd40548f81ce7aeca5c9fc8d948879ba760152a733b17e9e26e0fd1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 2.5555,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "52bd5a4b17ecd8cf33b5d00be5dbb5bab74b305f1f13b1185b3eccad27a5a798",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.9426,
+      "wall": null,
+      "cases": 54,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "7a8471b15445bb35b0166311c0dfdf3959e8320908bec3ce4674e7e39dec7d3c",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "03cfe93f16f8a30611a6c877d7644dac473039e2c3cc196481448645bf17ee91",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "declared": {
+    "adaptive": {
+      "sha256": "f065911bd42b53cb2fc7b9db48036786d436412180926c5591170bc8d686961f",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.3394,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.413918,
+              "estimate_s": 0.867274
+            }
+          ],
+          "startup": 0.411764,
+          "full": 0.413918
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.424522,
+              "estimate_s": 0.889379
+            }
+          ],
+          "startup": 0.42223,
+          "full": 0.424522
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "727557f92ce12de278d86e5370d1237d66c59ec25b70df2a2efccf023423d969",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 4.6326,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "e3d3a034f75386e41030c5125cb5449e7e1e5aaceca261d728b6db749eaf0f4c",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.9655,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "ddf13d977d5393a2842e6964784a84d8a6cb0bebbd5c0d4dacd97d6e0e2314f9",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.9502,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "af36e6298edae316ffdd0da8ac6b500ba066af32afe5cba0ecf11d4ddc1e2485",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 5.0031,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "6232d67260fb4b20044e94ae74810b1bc64f5095bda76f38902b26500b6a8259",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 5.1059,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "dc11e53f5674f1726bbfb17b9577075b86ee1a7b1041ae7a4248dc4836b5f515",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.9368,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "ac009cf4905cccb4f8e14cf0a778f8fc65fa7b6064dd26454bc9e99c00eb62be",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "61b5627e5bc62207d6f7a0e1b1225925b6aa43eece304e127af91c0f6e6ef3cc",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "defaults": {
+    "adaptive": {
+      "sha256": "3c38f716da6b408c04a66d65ed195df8471051fa0d539d8aa8dd98935ad7b235",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.3087,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.413914,
+          "full": 0.415874
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.435094,
+          "full": 0.437064
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "6e263b15d6fc5b81d0c1d20a21ec578237df8f2f7a726a3bc10ae5e877eb2907",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.2867,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "9700d525024ddafc54109376da466ee1dd1480c1930883f095e17b48f92316db",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.631,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "a5e87ab6a742831e0ccdeba4f4ba4be368da607ce7a1b17396cb4f53f10bd700",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 3.3164,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "b0d6c9c3dbf1a59466250519187fa1087ed20881f7ad2969c469874ab3e25473",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 3.2875,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "6ec81b0c3ca0a561199309548b18ce068b50a84a2f74fef141e84d1266129e9b",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 3.3342,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "ab4969dd1362e92764a8e15f8939720223eb20fd58ed1758aed90d9be78be06a",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 3.2917,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "5da663a3b566570392cf1721b34b14873318c427dff9c21a1cca31b836fa3663",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "20e9dbe9d9c07a59e5d4f7fb597d4d4d7c1567301461decbe2e8fe783aa97695",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "dynamic": {
+    "adaptive": {
+      "sha256": "19cddeda0cf62d9b03ab6aa93b3cdec48f5fba64bc32def6e29a4edacaffe251",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2509,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.414168,
+          "full": 0.416175
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.405757,
+          "full": 0.407743
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "e9bf11226c047266c72a378a6363201f61569d0e2828bad259fe39a70b026ac9",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.296,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "a35ec8a35c5530763af118beb74f6a121450bf4d1b56627488c87ff93ccb087e",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 3.2585,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "d97e86c68cd8c55c9f511fdc4b6fe32beac0a8c8d2a26e9184e09a27732a95c4",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 3.3189,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "35243e17ecc89a0636e165a0c22b551abff29e5b3bcbdff4dad61ef6b9879219",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 3.2534,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "9905148b8c54ca7a1be472e9d90878db15ab1ea0c05c478c1a640d4d8131be6a",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 3.3096,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "b522fb216cf924457d78fddad4b53b5d5272912b387a4787ad3c8f6eb2d43c62",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 3.3265,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "7d776e27dd0191c524a0b5d0650f6fc22ec7b44c595f186fa089f53521f5182a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "95e89440807007612616f889522086ef5a462c26c4927ef9f8bcc6d7bade266e",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "fixture": {
+    "adaptive": {
+      "sha256": "b080117091a0cd72c9d426ab37e16a21ba7044204107b00725f07f4eb7970080",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2646,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.413745,
+              "estimate_s": 0.866806
+            }
+          ],
+          "startup": 0.41154,
+          "full": 0.413745
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.417242,
+              "estimate_s": 0.874184
+            }
+          ],
+          "startup": 0.41507,
+          "full": 0.417242
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "4e22c7ddbfeced75ab00b868fde9cbb760124e9c4218a1f52a1102d7e0fee1f4",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.3103,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "160344e6af20f40daf4b66860597b900c271cd3432f8047c05dbb0bdd0235883",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.954,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "11d6c016aeabaa461d7be02a6bf9d6decf1c8a5e3e3d7389a4064aa243b91b24",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 2.4932,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "4bd5d32fb47f26d0098720f55e6c45041f1335dac79dfe59d0844491cb10fb0e",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.8817,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "0b469da047a8fe1385f65ad5be81f46ee21d67f21ad8154bae434fbe85b24684",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 6.3994,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "716077fcedcdf81841964b6746ea2b69784fffa3963e26a302e04576fda64d21",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.9614,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "f2044a01de2304cb4c9309c77cda8babb99cd90bed7f7cd35868430e5384ef27",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "286a71eec33aebd2ba7cbb9664d317cdbcc9e22b3a1aafe50b0808d85a8e187d",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "indirect": {
+    "adaptive": {
+      "sha256": "89a0953e33b4d523b272dd99800c87075daee3eb443c442ee6fc1353ec2ce375",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.3192,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.414461,
+              "estimate_s": 0.868101
+            }
+          ],
+          "startup": 0.412229,
+          "full": 0.414461
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.413109,
+              "estimate_s": 0.865399
+            }
+          ],
+          "startup": 0.410945,
+          "full": 0.413109
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "7af5b2760aa70f404811a0650f2e86b022fceb41e2cf42047cdfd31edad5723f",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.2732,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "f8bb6c856f787851be1eb98e1b183501520b6697970b0ef5fa8c48d64baa42db",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.9164,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "39e404b89c6021697204448bf43f0ad58b70c9d693e385e792b4d9c4ee4429e1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.9437,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "1055595ff2e2519252e514148b3823ebb66c68e7839aed24edd08d6bd5b97803",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.9826,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "7ba2277b71314afaee60903b745475512bcb0583af2e47c4621f5fc17303b956",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 4.9119,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "e94607c582b9ba2c153870eb70d4cc85f972cd68ec4fe59aa2e533d564d89d03",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.965,
+      "wall": null,
+      "cases": 56,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "4f2e836b01e234991752242c453598cbf6804a28c7d3d68fc6778ae098893f8a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "0cbba87024f6f4576abfe8730ed5d0edf24ccec2e2d76ccaf26d3830aaa03be2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 1,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 2,
+              "planned": 2,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "opaque_library": {
+    "adaptive": {
+      "sha256": "a6c71e8f2dc26f5fb6a80e0407109918d677992b43eae72e30a607e2e726f0c1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.3313,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "b43f970955fec0c715a1a5b3f664f161310e6c69902f382e73e5902c26b1bcb0",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.410804,
+              "estimate_s": 0.859692
+            }
+          ],
+          "startup": 0.408564,
+          "full": 0.410804
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.422588,
+              "estimate_s": 0.884346
+            }
+          ],
+          "startup": 0.420205,
+          "full": 0.422588
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "273d50425f29cda6e775dfe9c4dd9ec462b10936a5a1656d66b0abb93e6aeaca",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.2907,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "b43f970955fec0c715a1a5b3f664f161310e6c69902f382e73e5902c26b1bcb0",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "796663467bb1fbf58c4de7f7ed16eff140a6fbb45298cbba4dc305ef028f7ac4",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 2.4841,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "a2391b327a40c2dab0ca9661e36372246c75872f6c664c1bb2c78bfb80d71a8e",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 2.4691,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "7ef6bd187615c8c2659614627a0274ef7973e2808dd901ce36b2e8adb5eb72b4",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 2.7074,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "6c1aa2ad75f150e0912eb6da4f432e9e8306f557773279446c6936a0db467795",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 2.5735,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "b41fa02074896debcebdb2be0aecf99c675d81cd5e1cd9e1b4c955f59b27c0bd",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 2.477,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "e2874bbaf3b96f0efb345298345b42ec0d2e7713a871cf2bfc9c3889bb52b05a",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "projection": {
+    "adaptive": {
+      "sha256": "83056fa81ac2acd36023fd506f008267dd38d2b70daaac5175d07feaabb7303d",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2905,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.414962,
+              "estimate_s": 0.868457
+            }
+          ],
+          "startup": 0.412831,
+          "full": 0.414962
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.420209,
+              "estimate_s": 0.879437
+            }
+          ],
+          "startup": 0.418043,
+          "full": 0.420209
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "34a8193eac19631a118c3e10cd731fb5f20804afc5b920f1b7e0b035d1336366",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.3022,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "adf60c0b429dcb7705323724c265c58a148d9c92b3033f3ca6bcd8a13fc77567",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 4.5224,
+      "wall": null,
+      "cases": 51,
+      "runs": 11,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 3,
+      "normal_subsets": 2,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "52d296748e8df635434a0e7b702e1bf20535a7b8302d847ad1f0b1632e56eccd",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 4.4953,
+      "wall": null,
+      "cases": 51,
+      "runs": 11,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 3,
+      "normal_subsets": 2,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "0b1f7c6eca20bbc40cb83ec6b3edc13b9ea185573dccea7df1d3230c8ef4ed73",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 2.5423,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "16b7b0ed5a98923fdc03e47aed4ab2b920725ee8428df536acdc40a8696372fb",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 4.5836,
+      "wall": null,
+      "cases": 51,
+      "runs": 11,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 3,
+      "normal_subsets": 2,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "c3071e086c576d0f32d24628340690ecb3272ee6e504be8100c3af622edaa900",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 4.4906,
+      "wall": null,
+      "cases": 51,
+      "runs": 11,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 3,
+      "normal_subsets": 2,
+      "controls_digest": "a2bec104d51adae5e810e56f68f4905535bdcdcfe4f5aaab2e7ad39d57fbbcff",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "39bd1d8c81825bf791a96cb3df60b0407877eec7ed0a36b57d99ced2f76d7fc4",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "random_state": {
+    "adaptive": {
+      "sha256": "024337d04a75c3229c2012a943d9ea4fb24902a153294149165027f50cce9e71",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.2961,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.415391,
+          "full": 0.417784
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": 0.415493,
+          "full": 0.417672
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "127208cc6082ca9fc83c87486f629e6d4747915454fc11d6c3c09090d464bb59",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.3236,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "723dc7a5dc13b6d2238d31e03205de71682549cd75b44ea245de020d2d4cbefa",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 2.4719,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "16d4133c1d38fd0d05b90ae62f09b37f8705969b6f80548369de5ebb5ec7bcb6",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 3.2702,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "a621054dfa4dcc0f4e19debfc3af8a3ebd3c0e74dd6338298b18ada51ca7c5cc",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 3.3299,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "900cc6077ccab9b6ae25b6e04cf68894055a726cc4f53c54683e1561607ba9f1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 2.5414,
+      "wall": null,
+      "cases": 16,
+      "runs": 6,
+      "status": "NO_LOSS_OBSERVED",
+      "fallback": 0,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "both_killed"
+      },
+      "witnesses": {},
+      "sources": [
+        [
+          "impact",
+          "impact"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 1,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "5432d6932da8fe3a6ff6f5e9927ab3a04e1bae374b229fd475feb8fd54a25093",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 3.2843,
+      "wall": null,
+      "cases": 48,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "80a790f73ed84e78518e2095ea1d95f8840ae86dd0c331a4e48c8483c69032e6",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "a277daa70691db156c30d7a99840fab52e260fbb0a859450111d859353f7a8f2",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 6,
+          "edges": 0,
+          "unknown": 2,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 1,
+              "planned": 6,
+              "reason": "uncertain_dependency"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  },
+  "relay": {
+    "adaptive": {
+      "sha256": "04a27cef6382bffcc4a3dec40b5bc4da1b0b53a4f962e03ea740151acc31e1e1",
+      "version": "0.5.0",
+      "project": null,
+      "method": "adaptive",
+      "time": 3.3507,
+      "wall": null,
+      "cases": 160,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 20,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.425063,
+              "estimate_s": 0.883886
+            }
+          ],
+          "startup": 0.419273,
+          "full": 0.425063
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 20,
+              "reason": "cost_guard"
+            }
+          },
+          "groups": [
+            {
+              "id": 1,
+              "lines": [
+                2
+              ],
+              "mutants": 1,
+              "members": 0,
+              "strategy": "full",
+              "full_s": 0.43483,
+              "estimate_s": 0.904608
+            }
+          ],
+          "startup": 0.429215,
+          "full": 0.43483
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "full": {
+      "sha256": "3bac5c7153e7cc114efcc5ab28c01949bcc99227c7b37de606574c86e81e2ab1",
+      "version": "0.4.0",
+      "project": null,
+      "method": "full",
+      "time": 3.3446,
+      "wall": null,
+      "cases": 160,
+      "runs": 8,
+      "status": "LOSS",
+      "fallback": 0,
+      "subset_runs": 0,
+      "normal_subsets": 0,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {},
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "graph": {
+      "sha256": "7248d63e81e29d3c4af9800cbc1a3fda3139c987e0d6067ebe0b0074b5ac6bce",
+      "version": "0.4.0",
+      "project": null,
+      "method": "graph",
+      "time": 5.0337,
+      "wall": null,
+      "cases": 172,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-fixture": {
+      "sha256": "0b81856476e648118ff411881b9e4a3964559dd523b48873cb68e30ab4d10955",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-fixture",
+      "time": 5.0638,
+      "wall": null,
+      "cases": 172,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-projection": {
+      "sha256": "404dc2a8a63fd8aa93baed40be8ac3e89c366de1fb48c8a72a14a8eaedcdad0d",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-projection",
+      "time": 4.9569,
+      "wall": null,
+      "cases": 172,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "no-state": {
+      "sha256": "463de049f264138d4f5cb2ec51890e9f8ddf943affce0a429ae5649767fcf564",
+      "version": "0.5.0",
+      "project": null,
+      "method": "no-state",
+      "time": 5.0978,
+      "wall": null,
+      "cases": 172,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    },
+    "v5-graph": {
+      "sha256": "5108734a03cba8402fb95c6c7ad868ada1358f320acefda4f6232cd4e611f180",
+      "version": "0.5.0",
+      "project": null,
+      "method": "v5-graph",
+      "time": 5.0062,
+      "wall": null,
+      "cases": 172,
+      "runs": 12,
+      "status": "LOSS",
+      "fallback": 2,
+      "subset_runs": 4,
+      "normal_subsets": 2,
+      "controls_digest": "c879350dc0d5081325b16f93648536faa1d145c5118ef15628cabf6118bcd1fa",
+      "outcomes": {
+        "52769b495b4504e1d2a7074d": "loss"
+      },
+      "witnesses": {
+        "52769b495b4504e1d2a7074d": [
+          "928bcc2a1d35b9005c7cac1b77e336cfb6b74b758243217466eab67985966634",
+          "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          true
+        ]
+      },
+      "sources": [
+        [
+          "full",
+          "full"
+        ]
+      ],
+      "plan": {
+        "old": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        },
+        "new": {
+          "n": 20,
+          "edges": 2,
+          "unknown": 0,
+          "plans": {
+            "2": {
+              "seeds": 1,
+              "closure": 3,
+              "planned": 3,
+              "reason": "closure"
+            }
+          },
+          "groups": [],
+          "startup": null,
+          "full": null
+        }
+      },
+      "base": null,
+      "head": null,
+      "target": null,
+      "selector": null,
+      "sites": null,
+      "pytest": null,
+      "python": null,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 20,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      }
+    }
+  }
+}

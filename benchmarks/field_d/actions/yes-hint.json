@@ -1,0 +1,135 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 3
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_confirm.py",
+        "test": "test_prompts",
+        "line": 4,
+        "previous_line": 121,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_prompts"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_style.py",
+        "test": "test_styling",
+        "line": 46,
+        "previous_line": 103,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_styling"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_style.py",
+        "test": "test_unstyle_other_ansi",
+        "line": 52,
+        "previous_line": 109,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_unstyle_other_ansi"
+      }
+    ],
+    "old_tests": 22,
+    "new_tests": 24,
+    "matched_moves": 3,
+    "scanned_files": 4,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "a391797d00d2ef32ebc4fb0034462a2ec5e6d3d4",
+    "head": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+    "files": [
+      {
+        "path": "tests/test_utils.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_utils_2/test_confirm.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_prompt.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_style.py",
+        "change": "added"
+      }
+    ],
+    "command": "diff",
+    "run_id": "1988ab43465c48989ec6a516558baf33",
+    "created_at": "2026-12-26T06:58:36.541+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_utils_2/test_confirm.py",
+        "line": 4,
+        "old_line": 121,
+        "test": "test_prompts",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_style.py",
+        "line": 46,
+        "old_line": 103,
+        "test": "test_styling",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_style.py",
+        "line": 52,
+        "old_line": 109,
+        "test": "test_unstyle_other_ansi",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "3",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_confirm.py,line=4::test_prompts 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_style.py,line=46::test_styling 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_style.py,line=52::test_unstyle_other_ansi 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 3 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `a391797d00d2` → `182944f90a01`。共 4 个相关文件、3 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_utils_2/test_confirm.py 4` | `test_prompts` |\n| info | `test_moved` | `tests/test_utils_2/test_style.py 46` | `test_styling` |\n| info | `test_moved` | `tests/test_utils_2/test_style.py 52` | `test_unstyle_other_ansi` |\n"
+}

@@ -1,0 +1,120 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 3,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_options.py",
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "line": null,
+        "previous_line": 3324,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_options.py",
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "line": null,
+        "previous_line": 3325,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "type"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_options.py",
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "line": null,
+        "previous_line": 3326,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      }
+    ],
+    "old_tests": 98,
+    "new_tests": 98,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "files": [
+      {
+        "path": "tests/test_options.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "00edf4de037742b2b6c117032d9b9074",
+    "created_at": "2026-12-26T06:58:33.056+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_options.py",
+        "line": null,
+        "old_line": 3324,
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_options.py",
+        "line": null,
+        "old_line": 3325,
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_options.py",
+        "line": null,
+        "old_line": 3326,
+        "test": "test_flag_group_competition_duplicate_option_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "3",
+        "findings": "3",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_options.py::旧行 3324 test_flag_group_competition_duplicate_option_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_options.py::旧行 3325 test_flag_group_competition_duplicate_option_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_options.py::旧行 3326 test_flag_group_competition_duplicate_option_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "ScopeAudit REVIEW findings 3 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `d9ff13369ac7` → `1557e265222c`。共 1 个相关文件、3 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_options.py 旧 3324` | `test_flag_group_competition_duplicate_option_name` |\n| high | `assertion_removed` | `tests/test_options.py 旧 3325` | `test_flag_group_competition_duplicate_option_name` |\n| high | `assertion_removed` | `tests/test_options.py 旧 3326` | `test_flag_group_competition_duplicate_option_name` |\n"
+}

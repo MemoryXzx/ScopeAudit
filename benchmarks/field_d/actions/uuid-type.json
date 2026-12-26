@@ -1,0 +1,477 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 13,
+      "review": 6,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_basic_option",
+        "line": null,
+        "previous_line": 107,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": null,
+        "previous_line": 142,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": null,
+        "previous_line": 146,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": null,
+        "previous_line": 149,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": null,
+        "previous_line": 150,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": null,
+        "previous_line": 164,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": null,
+        "previous_line": 168,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": null,
+        "previous_line": 171,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": null,
+        "previous_line": 172,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": null,
+        "previous_line": 184,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": null,
+        "previous_line": 188,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": null,
+        "previous_line": 191,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": null,
+        "previous_line": 192,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": 149,
+        "previous_line": 141,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "IsNot"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_int_option",
+        "line": 151,
+        "previous_line": 145,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "Is"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": 177,
+        "previous_line": 163,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "IsNot"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_uuid_option",
+        "line": 179,
+        "previous_line": 167,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "Is"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": 200,
+        "previous_line": 183,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "IsNot"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_basic.py",
+        "test": "test_float_option",
+        "line": 202,
+        "previous_line": 187,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "false",
+        "after": "Is"
+      }
+    ],
+    "old_tests": 26,
+    "new_tests": 26,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "files": [
+      {
+        "path": "tests/test_basic.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "da8ccd19be454724af313278836adba4",
+    "created_at": "2026-12-26T07:24:36.562+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 107,
+        "test": "test_basic_option",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 142,
+        "test": "test_int_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 146,
+        "test": "test_int_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 149,
+        "test": "test_int_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 150,
+        "test": "test_int_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 164,
+        "test": "test_uuid_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 168,
+        "test": "test_uuid_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 171,
+        "test": "test_uuid_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 172,
+        "test": "test_uuid_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 184,
+        "test": "test_float_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 188,
+        "test": "test_float_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 191,
+        "test": "test_float_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 192,
+        "test": "test_float_option",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 149,
+        "old_line": 141,
+        "test": "test_int_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 151,
+        "old_line": 145,
+        "test": "test_int_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 177,
+        "old_line": 163,
+        "test": "test_uuid_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 179,
+        "old_line": 167,
+        "test": "test_uuid_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 200,
+        "old_line": 183,
+        "test": "test_float_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": 202,
+        "old_line": 187,
+        "test": "test_float_option",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "13",
+        "findings": "19",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/test_basic.py::旧行 107 test_basic_option 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 142 test_int_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 146 test_int_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 149 test_int_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 150 test_int_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 164 test_uuid_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 168 test_uuid_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 171 test_uuid_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 172 test_uuid_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 184 test_float_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 188 test_float_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 191 test_float_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 192 test_float_option 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=149::test_int_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=151::test_int_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=177::test_uuid_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=179::test_uuid_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=200::test_float_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_basic.py,line=202::test_float_option 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "ScopeAudit REVIEW findings 19 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `9072f1809e55` → `ad422c44a09d`。共 1 个相关文件、19 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_basic.py 旧 107` | `test_basic_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 142` | `test_int_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 146` | `test_int_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 149` | `test_int_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 150` | `test_int_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 164` | `test_uuid_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 168` | `test_uuid_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 171` | `test_uuid_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 172` | `test_uuid_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 184` | `test_float_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 188` | `test_float_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 191` | `test_float_option` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 192` | `test_float_option` |\n| review | `expectation_changed` | `tests/test_basic.py 149` | `test_int_option` |\n| review | `expectation_changed` | `tests/test_basic.py 151` | `test_int_option` |\n| review | `expectation_changed` | `tests/test_basic.py 177` | `test_uuid_option` |\n| review | `expectation_changed` | `tests/test_basic.py 179` | `test_uuid_option` |\n| review | `expectation_changed` | `tests/test_basic.py 200` | `test_float_option` |\n| review | `expectation_changed` | `tests/test_basic.py 202` | `test_float_option` |\n"
+}

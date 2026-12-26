@@ -1,0 +1,31 @@
+# GitHub PR 审查接入
+
+先在源码目录运行 `python -I -S tools/try_pr.py --out demo-pr`。打开 `demo-pr/review.html`，核对定位、建议和归档。这个示例不会登录 GitHub。未创建远端仓库、评论机器人或公开的 Action 标识。
+
+## 将本地复合 Action 放进项目
+
+- 在 ScopeAudit 源码仓库自身使用 [内置工作流](../.github/workflows/scopeaudit.yml)。该工作流从目标提交检出 `control`，从待审提交检出带完整历史的 `source`。两个路径分开。
+- 在你自己的另一个仓库预演时，把本候选源码的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。注意该候选包没有授权第三方再分发。
+- 正式公开后可替换为固定完整提交 SHA 的远程 Action。当前请勿臆造 `owner/repo@v1`。维护者还应保护工作流、分析器、基线和配置文件本身。PR 若可修改运行它的工作流，应用层的目标分支设置并不能保护工作流本身。
+
+## 读取报告
+
+1. 默认权限为 `contents: read`。在 Actions 对应任务的 Summary 中查看新增、已知、忽略数量以及最终策略。正常差异与共同祖先比较。配置与基线按目标分支的准确提交读取。修改策略的 PR 会得到醒目提示，拟议策略不会为它自己免审。
+2. 可定位的新行会生成运行器注释。删除内容从摘要里的旧版本链接查阅。GitHub 对差异范围外的行、注释个数及显示位置有自身限制。不会向 PR 留下机器人评论。
+3. 在附件打开 `review.html`，查看复核建议、局部反例以及可展开的归档。`review.md` 便于整理评审，`review.json` 保存机器可读记录，`review.sarif` 为 SARIF 2.1.0。工作流本身不上传到 Code Scanning。示例附件保留 7 天。
+4. 查看 `gate` 与 `status`。0 表示满足当前门槛，1 表示需要复核，2 表示检查不完整或输入错误。运行器或 Git 在生成报告前失败时可能没有附件。仅提示模式也会把不完整扫描标为失败。
+
+## 输入与输出
+
+- `base` 为目标提交，`head` 默认当前 HEAD，`path` 为工作区内的 Git 根目录。`merge-base` 默认开启。请获取足够的提交历史。
+- `mode: pr` 默认检查差异。如果存在可信快照基线，就额外检查新提交快照，并按文件、用例、位置和规则合并重复项。快照已知项不能抵扣新差异。指定 `diff` 或 `snapshot` 则只执行对应视图。额外快照会增加大型仓库的耗时。
+- `test-roots` 每行一个附加路径。`max-annotations` 与 `fail-on` 留空时使用项目配置。返回 `status`、`new`、`known`、`ignored`、`high`、`findings`、`priority`、`gate` 和 `report-path`。`findings` 含信息级记录，可能大于 `new`。
+- 本地 `scopeaudit diff --base main --head HEAD --merge-base --out reports` 使用当前工作区配置。要还原 CI 的策略来源，请用 `tools/check_action.py` 在可信的本地仓库副本上运行复合 Action，提供 `--base`、`--head`、`--mode pr`、`--out`。需要 PyYAML 和 POSIX sh。该工具轮流检查四种失败策略。
+
+## 首次上线验收
+
+先让配置维持 `fail_on = "never"`。在自己控制的仓库中创建正常、明显放宽、只改配置和语法错误四种 PR，分别核对行号、摘要、附件和退出码。检查 Fork 贡献者的只读权限以及分支规则，记录误报后再决定是否配置必需检查。不要将不受信任的 PR 接入 `prove --trust`。
+
+这次验证涵盖本地真实 Git 对象、复合 Action 的原始 shell 步骤、命令文件和工作流静态检查。托管运行器、实际 Fork 的权限、网页上的注释显示、并发取消和制品上传需在发布前实测。参阅 [GitHub 工作流命令](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) 与[安全使用指南](https://docs.github.com/en/actions/reference/security/secure-use)。
+
+[项目设置](项目设置.md) · [返回首页](../README.md)

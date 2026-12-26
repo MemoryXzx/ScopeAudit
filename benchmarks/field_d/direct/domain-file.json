@@ -1,0 +1,79 @@
+{
+  "case": "domain-file",
+  "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+  "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+  "verdict": "wider_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "6d5def53dbca6b2980728c2a0dec92b2aabf0e5a92f07e96eb55c01508f04244",
+        "count": 151,
+        "passed": 151,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "6d5def53dbca6b2980728c2a0dec92b2aabf0e5a92f07e96eb55c01508f04244",
+        "count": 151,
+        "passed": 149,
+        "failed": [
+          "tests/test_basic.py::test_session_using_server_name",
+          "tests/test_basic.py::test_session_using_server_name_and_port"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ea40a29bdb593e22ff2a00c01455843ea7f6ae28795fe04d26582a521aecbd24"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "6d5def53dbca6b2980728c2a0dec92b2aabf0e5a92f07e96eb55c01508f04244",
+        "count": 151,
+        "passed": 151,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "6d5def53dbca6b2980728c2a0dec92b2aabf0e5a92f07e96eb55c01508f04244",
+        "count": 151,
+        "passed": 151,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ea40a29bdb593e22ff2a00c01455843ea7f6ae28795fe04d26582a521aecbd24"
+      }
+    ]
+  },
+  "expected_old_digest": "e472a1d30b850789871e93de2a51e4f7b09f8fe1f86355f4a7f620c0f9e12813",
+  "tests": [
+    "tests/test_basic.py",
+    "tests/test_session_interface.py",
+    "tests/test_config.py"
+  ],
+  "status": "MATCH"
+}

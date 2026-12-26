@@ -1,0 +1,374 @@
+{
+  "report": {
+    "repository": "https://github.com/joke2k/faker",
+    "as_of": "2026-12-26",
+    "branch": "master",
+    "base": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+    "test_blob": "e87e793a54781fc16ac7b3c73cb04911afc979a0",
+    "version": "40.83.0",
+    "earliest_tag_checked": "v26.0.0",
+    "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+    "os": "Windows x64",
+    "patch_sha256": "c98484220db97c1a2f465a9cb462dc27ab23ea1fe3f595c0c82cae63e76e422b",
+    "changed_files": [
+      "tests/providers/test_lorem.py"
+    ],
+    "python": {
+      "3.11.18": {
+        "module_passed": 132,
+        "suite_passed": 2757,
+        "suite_skipped": 14,
+        "session_overrides_passed": 8,
+        "subtests_passed": 33,
+        "warnings": 6
+      },
+      "3.13.18": {
+        "module_passed": 132,
+        "suite_passed": 2757,
+        "suite_skipped": 14,
+        "session_overrides_passed": 8,
+        "subtests_passed": 33,
+        "warnings": 566
+      },
+      "3.14.7": {
+        "module_passed": 132,
+        "suite_passed": 2757,
+        "suite_skipped": 14,
+        "session_overrides_passed": 8,
+        "subtests_passed": 33,
+        "warnings": 17
+      },
+      "3.10.22": {
+        "module_passed": 132,
+        "suite_summary": [
+          "= 2757 passed, 14 skipped, 6 warnings, 33 subtests passed in 62.50s (0:01:02) =",
+          "============================== 8 passed in 0.51s =============================="
+        ],
+        "implementation": "cpython"
+      },
+      "3.12.16": {
+        "module_passed": 132,
+        "suite_summary": [
+          "= 2757 passed, 14 skipped, 566 warnings, 33 subtests passed in 62.11s (0:01:02) =",
+          "============================== 8 passed in 7.58s =============================="
+        ],
+        "implementation": "cpython"
+      },
+      "PyPy 3.11.17": {
+        "module_passed": 132,
+        "suite_summary": [
+          "= 2757 passed, 14 skipped, 6 warnings, 33 subtests passed in 265.91s (0:04:25) =",
+          "============================= 8 passed in 11.64s =============================="
+        ],
+        "implementation": "pypy"
+      }
+    },
+    "lint": "make lint passed. A Windows line-ending-only change to faker/proxy.pyi was verified and removed from the temporary checkout.",
+    "tox_verified": [
+      "py311",
+      "py313",
+      "py314",
+      "flake8",
+      "checkmanifest",
+      "isort",
+      "mypy",
+      "doc8",
+      "black",
+      "py310",
+      "py312",
+      "pypy3"
+    ],
+    "unverified": [
+      "alpine"
+    ],
+    "notes": [
+      "Separate tox environments. The Docker-based Alpine check was not run for Faker.",
+      "Three parameterized cases per run. Three injected failures per case are expected for the patched test only.",
+      "Temporary faults were never part of the patch. No remote submission."
+    ]
+  },
+  "replays": [
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.10.22",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    },
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.11.18",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    },
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.12.16",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    },
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.13.18",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    },
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.14.7",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    },
+    {
+      "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "python": "3.11.17",
+      "target": "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech",
+      "runs": [
+        {
+          "version": "original",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "one_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "all_invalid",
+          "result": "3 passed"
+        },
+        {
+          "version": "original",
+          "input": "empty",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "clean",
+          "result": "3 passed"
+        },
+        {
+          "version": "patched",
+          "input": "one_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "all_invalid",
+          "result": "3 failed"
+        },
+        {
+          "version": "patched",
+          "input": "empty",
+          "result": "3 failed"
+        }
+      ]
+    }
+  ]
+}

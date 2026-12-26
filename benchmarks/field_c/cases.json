@@ -1,0 +1,51 @@
+[
+  {
+    "name": "stable-merge",
+    "project": "python-sortedcontainers",
+    "link": "https://github.com/grantjenks/python-sortedcontainers/commit/da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+    "source_sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72",
+    "target": "sortedcontainers/sortedlist.py",
+    "site": 1882,
+    "before": "_lists.append(values)",
+    "after": "_lists.insert(0, values)",
+    "operator": "stable-merge",
+    "tests": [
+      "tests/test_coverage_sortedkeylist_negate.py"
+    ]
+  },
+  {
+    "name": "drop-reference",
+    "project": "humanize",
+    "link": "https://github.com/python-humanize/humanize/commit/c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "head": "c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "base": "f702c1c5fba49418a2d76cee9db0249966f090e6",
+    "source_sha256": "ee1c03e0d39edbd389e9a3fc03ce528f5b9de9b30cd9486fb412806a68100f79",
+    "target": "src/humanize/time.py",
+    "site": 208,
+    "before": "_date_and_delta(value, now=when)",
+    "after": "_date_and_delta(value)",
+    "operator": "drop-reference",
+    "tests": [
+      "tests/test_time.py"
+    ]
+  },
+  {
+    "name": "wider-merge",
+    "project": "python-sortedcontainers",
+    "link": "https://github.com/grantjenks/python-sortedcontainers/commit/da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+    "source_sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72",
+    "target": "sortedcontainers/sortedlist.py",
+    "site": 1882,
+    "before": "_lists.append(values)",
+    "after": "_lists.insert(0, values)",
+    "operator": "stable-merge",
+    "tests": [
+      "tests/test_coverage_sortedkeylist_negate.py",
+      "tests/test_coverage_sortedkeylist_modulo.py"
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "version": "0.6.0",
+  "base": "f82c7d31c466dab9eca0b3523038c9252b6049cc",
+  "head": "9741850397e6f96a242a6f37c32de548ce55bc16",
+  "changed": [
+    "testing/test_iniconfig.py",
+    "testing/typing/check_get.py"
+  ],
+  "edit": {
+    "source_sha256": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+    "target": "src/iniconfig/__init__.py",
+    "site": 233,
+    "before": "            return default\n",
+    "after": "            return default() if callable(default) else default\n",
+    "operator": "historical-iniconfig"
+  },
+  "result": {
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "available": 1,
+    "tested": 0,
+    "results": [],
+    "counts": {},
+    "limited": false,
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 56,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 54,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "explicit_edit": {
+      "source_sha256": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+      "site": 233,
+      "edit_digest": "8a5571b63207727f2bbb87d3d256fa101993ad87b231e10574d3eb42e1ff52b7"
+    },
+    "runs": 2,
+    "controls_digest": "41090d7bf7ec6cb3e8172af493fd1120650512e1bd86c88d7250e66b08f1c759",
+    "case_reports": 110,
+    "elapsed_s": 2.1049,
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "settrace",
+        "settrace"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    }
+  }
+}

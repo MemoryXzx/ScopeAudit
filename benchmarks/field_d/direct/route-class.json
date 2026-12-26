@@ -1,0 +1,79 @@
+{
+  "case": "route-class",
+  "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+  "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+  "verdict": "related_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1638718250514cc0777e78fe11bab15cc9a6eab7bc4e35d1c6ed9890fedc0110",
+        "count": 9,
+        "passed": 9,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1638718250514cc0777e78fe11bab15cc9a6eab7bc4e35d1c6ed9890fedc0110",
+        "count": 9,
+        "passed": 8,
+        "failed": [
+          "tests/test_cli.py::TestRoutes::test_all_methods"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "6ab9854afcf15bac936eb6b178e5e729a8f0180e9d2ba8f4aef76e8be3c3706b"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1638718250514cc0777e78fe11bab15cc9a6eab7bc4e35d1c6ed9890fedc0110",
+        "count": 9,
+        "passed": 9,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1638718250514cc0777e78fe11bab15cc9a6eab7bc4e35d1c6ed9890fedc0110",
+        "count": 9,
+        "passed": 9,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "6ab9854afcf15bac936eb6b178e5e729a8f0180e9d2ba8f4aef76e8be3c3706b"
+      }
+    ]
+  },
+  "expected_old_digest": "bb56e1c0746e6290afff38c7860677926c4570c4d01c480738ad422641744f14",
+  "tests": [
+    "tests/test_cli.py::TestRoutes",
+    "tests/test_cli.py::test_cli_name",
+    "tests/test_cli.py::test_cli_blueprints",
+    "tests/test_cli.py::test_cli_empty"
+  ],
+  "status": "MATCH"
+}

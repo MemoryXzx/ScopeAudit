@@ -1,0 +1,698 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "canonical-alias",
+      "line": 866,
+      "column": 9,
+      "change": "canonical-alias",
+      "id": "cc83616d0f2932f2079107e7",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 86,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 49,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 89,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 49,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 86,
+          "skipped": 0,
+          "failed": 3,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 49,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_domains/test_domain_py.py::test_canonical",
+        "tests/test_domains/test_domain_py.py::test_canonical_duplicated",
+        "tests/test_domains/test_domain_py.py::test_domain_py_canonical"
+      ],
+      "old_witness_digest": "4d05bafd93bf867fafd70a38c7acfa770653117d730eac077db1743c28785d41",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 121,
+        "attempts": [
+          {
+            "path": "tests/test_domains/test_domain_py_canonical.py",
+            "score": 173,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 5,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "38d33bc6974ad683247568d9a21fed99e60d9ad3fac01b3b771dfcde18bfce7a",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 2,
+                  "skipped": 0,
+                  "failed": 3,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "d0e45f75ccbe10b9e487af771104568584d680134df92cfb1a27bde26df7d62f",
+                "failures": [
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical_duplicated",
+                  "tests/test_domains/test_domain_py_canonical.py::test_domain_py_canonical"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "b65b7768e97880fa7fde94d1bb09cbb0bb823ef1028d0eefbc3720c2025c719f",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "f098c0793e0b373b5585703770c15b9bb4246c95c30c5cfbfe366224d1708972",
+                "failures": [
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 89,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "d65baf853badc9f1e615278faba01573c6b764931fe904e84722ad8c2a3be29a",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 3,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "fb51e8a27c3aba4d85c9851cbd5819e214c1359588a6bcfe946e49120aa90b9d",
+                "failures": [
+                  "tests/test_domains/test_domain_py.py::test_canonical",
+                  "tests/test_domains/test_domain_py.py::test_canonical_duplicated",
+                  "tests/test_domains/test_domain_py.py::test_domain_py_canonical"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 54,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "4ca2c2eb7596e1c70b7297550e948c830c455baa6d3fe120513d85244d526317",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 51,
+                  "skipped": 0,
+                  "failed": 3,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ef358379dcbf4794b749ed93b58d679183eb4503faf6388ac90b00b3076a838d",
+                "failures": [
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical_duplicated",
+                  "tests/test_domains/test_domain_py_canonical.py::test_domain_py_canonical"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 89,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "d65baf853badc9f1e615278faba01573c6b764931fe904e84722ad8c2a3be29a",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 3,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "fb51e8a27c3aba4d85c9851cbd5819e214c1359588a6bcfe946e49120aa90b9d",
+                "failures": [
+                  "tests/test_domains/test_domain_py.py::test_canonical",
+                  "tests/test_domains/test_domain_py.py::test_canonical_duplicated",
+                  "tests/test_domains/test_domain_py.py::test_domain_py_canonical"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 54,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "4ca2c2eb7596e1c70b7297550e948c830c455baa6d3fe120513d85244d526317",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 51,
+                  "skipped": 0,
+                  "failed": 3,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ef358379dcbf4794b749ed93b58d679183eb4503faf6388ac90b00b3076a838d",
+                "failures": [
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+                  "tests/test_domains/test_domain_py_canonical.py::test_canonical_duplicated",
+                  "tests/test_domains/test_domain_py_canonical.py::test_domain_py_canonical"
+                ]
+              }
+            ],
+            "candidate": "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/test_domains/test_domain_py.py"
+              ],
+              "new": [
+                "tests/test_domains/test_domain_py.py",
+                "tests/test_domains/test_domain_py_canonical.py"
+              ]
+            },
+            "witness": "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_domains/test_domain_py_canonical.py",
+            "score": 173,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_extensions/test_ext_autodoc.py",
+            "score": 79,
+            "reasons": [
+              "same_test_name",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_domains/test_domain_py_pyfunction.py",
+            "score": 48,
+            "reasons": [
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_domains/test_domain_py_fields.py",
+            "score": 44,
+            "reasons": [
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_domains/test_domain_py_pyobject.py",
+            "score": 44,
+            "reasons": [
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_domains/test_domain_c.py",
+            "score": 40,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_domains/test_domain_cpp.py",
+            "score": 40,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_domains/test_domain_js.py",
+            "score": 40,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_domains/test_domain_rst.py",
+            "score": 36,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_directives/test_directive_object_description.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_domains/test_domain_std.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_intl/test_intl.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_markup/test_markup.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_builders/test_build_latex.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_search.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_builders/test_build_gettext.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_extensions/test_ext_napoleon.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_util/test_util_logging.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_builders/test_build_html.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_builders/test_build_linkcheck.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_builders/test_build_text.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_config/test_config.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_directives/test_directives_no_typesetting.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_environment/test_environment.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_environment/test_environment_indexentries.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_environment/test_environment_toctree.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_extensions/test_ext_intersphinx.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_extensions/test_ext_napoleon_docstring.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_quickstart.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_transforms/test_transforms_move_module_targets.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          }
+        ],
+        "witness_line": 32,
+        "witness": "tests/test_domains/test_domain_py_canonical.py::test_canonical",
+        "module": "tests/test_domains/test_domain_py_canonical.py",
+        "rank": 1,
+        "untried": 120
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 89,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 49,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "6293bf6180a51df5b53e699663883fa60f3547c88919f620f5f6ec1721e75453",
+    "site": 866,
+    "edit_digest": "a4d090822b3196a7be0a3a590d5fd52077acda704289eb6daa8e5006a7c1053e"
+  },
+  "runs": 8,
+  "controls_digest": "be8c4e786e3006e133cf7f43d35bc27451e460ec543f8668b21b6677e8f18679",
+  "case_reports": 552,
+  "elapsed_s": 66.528,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 584,
+    "elapsed_s": 86.85701,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+  "head": "7800bf00dcab9543c83059cf355f6d5e4485baac",
+  "target": "sphinx/domains/python.py",
+  "operator": "canonical-alias",
+  "selector": [
+    "tests/test_domains/test_domain_py.py"
+  ],
+  "line_range": null,
+  "sites": [
+    866
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 5,
+  "wall_s": 153.847,
+  "project": "sphinx",
+  "case": "canonical-alias",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

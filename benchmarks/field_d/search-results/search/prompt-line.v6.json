@@ -1,0 +1,172 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "prompt-line",
+      "line": 310,
+      "column": 5,
+      "change": "prompt-line",
+      "id": "76680c7efb80a0bc3dbf2dc6",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 32,
+        "skipped": 10,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 5,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 33,
+          "skipped": 10,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 5,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 32,
+          "skipped": 10,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 5,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_utils.py::test_confirm_repeat"
+      ],
+      "old_witness_digest": "3653d130117fc716dc2aa77feb0a7e5b2bd57a4b754e69af034c052a3c4f5e11",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 33,
+      "skipped": 10,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 31,
+      "skipped": 5,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "5f0ac3c4ecd4fffae71e7fabbc9989703ede71bca950a31e0c94118cdd85f8e0",
+    "site": 310,
+    "edit_digest": "42ae45f4e3a9d1a156d389ba313e73a81b09e70e43777392b0158a338c9e55c6"
+  },
+  "runs": 8,
+  "controls_digest": "3c25698a30d01ca8d4b424012f765475942904585c45cff4640224dcf5f6c490",
+  "case_reports": 316,
+  "elapsed_s": 11.4857,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+  "head": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+  "target": "src/click/utils.py",
+  "operator": "prompt-line",
+  "selector": [
+    "tests/test_utils.py"
+  ],
+  "line_range": null,
+  "sites": [
+    310
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 11.9482,
+  "project": "click",
+  "case": "prompt-line",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

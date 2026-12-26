@@ -1,0 +1,173 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "length-on-input",
+      "line": 794,
+      "column": 5,
+      "change": "length-on-input",
+      "id": "f40f3455e23c4d27be261c7e",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 526,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 526,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 528,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 526,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 526,
+          "skipped": 0,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 526,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_more.py::DistinctPermutationsTests::test_other_iterables",
+        "tests/test_more.py::DistinctPermutationsTests::test_unsortable_hashables"
+      ],
+      "old_witness_digest": "8be9680952b63d124785fd46dc922ab6d9e87c77b479ec8f3da1cfb168f95a82",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 528,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 526,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "240e09cfc3970bcc704f04b592002318b527f36e4a5b568576f0807c65505a0e",
+    "site": 794,
+    "edit_digest": "2a0df2c2bd5fed092e1475ae40fe83efbb8f2b0ae71088b7c42361e26bfae195"
+  },
+  "runs": 8,
+  "controls_digest": "e1b0b1706cd062cd4883dceda9fd73c8de81c4f63dd3752553e8c6c2586c6a00",
+  "case_reports": 4216,
+  "elapsed_s": 34.0703,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "17fd95a0c34763c34853f3a89048d60733815dc4",
+  "head": "4bd0bd876273a8ff2171352c937b91a8c053d00b",
+  "target": "more_itertools/more.py",
+  "operator": "length-on-input",
+  "selector": [
+    "tests/test_more.py"
+  ],
+  "line_range": null,
+  "sites": [
+    794
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 34.5407,
+  "project": "more-itertools",
+  "case": "generator-size",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

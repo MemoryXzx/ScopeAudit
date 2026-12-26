@@ -1,0 +1,193 @@
+[
+  {
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "entry": [],
+    "plugins": [
+      "pytest_asyncio.plugin"
+    ],
+    "overrides": [
+      "asyncio_default_fixture_loop_scope=function"
+    ],
+    "expression": "sender",
+    "full": {
+      "selected": 25,
+      "deselected": 0,
+      "called": 25,
+      "passed": 25,
+      "errors": 0,
+      "by_outcome": {
+        "passed": 25
+      }
+    },
+    "filtered": {
+      "selected": 5,
+      "deselected": 20,
+      "called": 5,
+      "passed": 5,
+      "errors": 0,
+      "by_outcome": {
+        "deselected": 20,
+        "passed": 5
+      }
+    },
+    "full_verdict": "VERIFIED",
+    "filtered_verdict": "PARTIAL",
+    "matching_junit": true,
+    "inventory_reconciled": true,
+    "name": "blinker",
+    "version": "1.9.0",
+    "url": "https://files.pythonhosted.org/packages/21/28/9b3f50ce0e048515135495f198351908d99540d69bfdc8c1d15b73dc55ce/blinker-1.9.0.tar.gz",
+    "sha256": "b4ce2265a7abece45e7cc896e98dbebe6cead56bcf805a3d23136d145f5445bf"
+  },
+  {
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "entry": [],
+    "plugins": [],
+    "overrides": [],
+    "expression": "intranges",
+    "full": {
+      "selected": 32,
+      "deselected": 0,
+      "called": 32,
+      "passed": 32,
+      "errors": 0,
+      "by_outcome": {
+        "passed": 32
+      }
+    },
+    "filtered": {
+      "selected": 8,
+      "deselected": 24,
+      "called": 8,
+      "passed": 8,
+      "errors": 0,
+      "by_outcome": {
+        "deselected": 24,
+        "passed": 8
+      }
+    },
+    "full_verdict": "VERIFIED",
+    "filtered_verdict": "PARTIAL",
+    "matching_junit": true,
+    "inventory_reconciled": true,
+    "name": "idna",
+    "version": "3.10",
+    "url": "https://files.pythonhosted.org/packages/f1/70/7703c29685631f5a7590aa73f1f1d3fa9a380e654b86af429e0934a32f7d/idna-3.10.tar.gz",
+    "sha256": "12f65c9b470abda6dc35cf8e63cc574b1c52b11df2c86030af0ac09b01b13ea9"
+  },
+  {
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "entry": [],
+    "plugins": [],
+    "overrides": [],
+    "expression": "encoding",
+    "full": {
+      "selected": 297,
+      "deselected": 0,
+      "called": 297,
+      "passed": 297,
+      "errors": 0,
+      "by_outcome": {
+        "passed": 297
+      }
+    },
+    "filtered": {
+      "selected": 8,
+      "deselected": 289,
+      "called": 8,
+      "passed": 8,
+      "errors": 0,
+      "by_outcome": {
+        "deselected": 289,
+        "passed": 8
+      }
+    },
+    "full_verdict": "VERIFIED",
+    "filtered_verdict": "PARTIAL",
+    "matching_junit": true,
+    "inventory_reconciled": true,
+    "name": "itsdangerous",
+    "version": "2.2.0",
+    "url": "https://files.pythonhosted.org/packages/9c/cb/8ac0172223afbccb63986cc25049b154ecfb5e85932587206f42317be31d/itsdangerous-2.2.0.tar.gz",
+    "sha256": "e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e5f6173"
+  },
+  {
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "entry": [],
+    "plugins": [],
+    "overrides": [],
+    "expression": "chunked",
+    "full": {
+      "selected": 671,
+      "deselected": 0,
+      "called": 671,
+      "passed": 670,
+      "errors": 0,
+      "by_outcome": {
+        "passed": 670,
+        "call_skipped": 1
+      }
+    },
+    "filtered": {
+      "selected": 22,
+      "deselected": 649,
+      "called": 22,
+      "passed": 22,
+      "errors": 0,
+      "by_outcome": {
+        "deselected": 649,
+        "passed": 22
+      }
+    },
+    "full_verdict": "VERIFIED",
+    "filtered_verdict": "PARTIAL",
+    "matching_junit": true,
+    "inventory_reconciled": true,
+    "name": "more-itertools",
+    "version": "10.7.0",
+    "url": "https://files.pythonhosted.org/packages/ce/a0/834b0cebabbfc7e311f30b46c8188790a37f89fc8d756660346fe5abfd09/more_itertools-10.7.0.tar.gz",
+    "sha256": "9fddd5403be01a94b204faadcff459ec3568cf110265d3c54323e1e866ad29d3"
+  },
+  {
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "entry": [],
+    "plugins": [],
+    "overrides": [],
+    "expression": "byte",
+    "full": {
+      "selected": 199,
+      "deselected": 0,
+      "called": 199,
+      "passed": 196,
+      "errors": 0,
+      "by_outcome": {
+        "passed": 196,
+        "call_skipped": 3
+      }
+    },
+    "filtered": {
+      "selected": 6,
+      "deselected": 193,
+      "called": 6,
+      "passed": 6,
+      "errors": 0,
+      "by_outcome": {
+        "deselected": 193,
+        "passed": 6
+      }
+    },
+    "full_verdict": "VERIFIED",
+    "filtered_verdict": "PARTIAL",
+    "matching_junit": true,
+    "inventory_reconciled": true,
+    "name": "six",
+    "version": "1.17.0",
+    "url": "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz",
+    "sha256": "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+  }
+]

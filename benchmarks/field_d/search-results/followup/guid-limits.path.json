@@ -1,0 +1,440 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 2,
+  "tested": 2,
+  "results": [
+    {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 17,
+      "change": "< \u2192 <=",
+      "id": "57cc0382b0a5148585385ec6",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 51,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_iterutils.py::test_guiderator_size_bounds"
+      ],
+      "old_witness_digest": "e6dc77ac9178cfc60cf8bff8e05a73dbdbf7bf052f979c5b5d35f9d15f5f9dd4",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "INCONCLUSIVE",
+        "candidate_count": 28,
+        "attempts": [
+          {
+            "path": "tests/test_cacheutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": false,
+                  "problem": "local_target_not_loaded",
+                  "passed": 18,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": false,
+                  "line_hit": false
+                },
+                "inventory": "3700280ca5a811a13895bc8f012c97bee4de6600b0efaa36f65e2965db03afb1",
+                "result": "invalid_control"
+              }
+            ],
+            "result": "inconclusive"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_cacheutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_debugutils_trace.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_dictutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_ecoutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_fileutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_formatutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_funcutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_funcutils_fb.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_funcutils_fb_py3.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_gcutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_ioutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_jsonutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_listutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_mathutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_namedutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_pathutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_queueutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_setutils.py",
+            "score": 8,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_socketutils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_statsutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_statsutils_histogram.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_strutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_tableutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_tbutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_tbutils_parsed_exc.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_timeutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_typeutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/test_urlutils.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          }
+        ],
+        "untried": 27
+      }
+    },
+    {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 30,
+      "change": "> \u2192 >=",
+      "id": "09cd5958b8c86c476dafe5d3",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "survived",
+      "new": "survived",
+      "old_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 51,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "both_survived",
+      "old_witnesses": [],
+      "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1,
+    "both_survived": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 51,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "runs": 10,
+  "controls_digest": "387db314ece615fc7b8091ad4ce2280b525f68e0ab46df166978946a8e74a64e",
+  "case_reports": 505,
+  "elapsed_s": 9.948,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "path",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 1,
+    "case_reports": 18,
+    "elapsed_s": 0.88251,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+  "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+  "target": "boltons/iterutils.py",
+  "operator": "boundary",
+  "selector": [
+    "tests/test_iterutils.py"
+  ],
+  "line_range": null,
+  "sites": [
+    1475
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 11.1352,
+  "project": "boltons",
+  "case": "guid-limits",
+  "mode": "path",
+  "version": "0.7.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

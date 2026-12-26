@@ -1,0 +1,508 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "strict-coercion",
+      "line": 669,
+      "column": 9,
+      "change": "strict-coercion",
+      "id": "d9bf84bf90ce360d5066311c",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 108,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 107,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 109,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 107,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 108,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 107,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_serialization.py::TestFieldSerialization::test_integer_strict_fail"
+      ],
+      "old_witness_digest": "a08360044d0aa42baafa3d864fce9fb68e45e7d1401f37068f73c70a8d0baf09",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 11,
+        "attempts": [
+          {
+            "path": "tests/test_deserialization.py",
+            "score": 74,
+            "reasons": [
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 190,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "1226a8d7006c64a70344917c9c67df343ccec47dbb17b199e680d82aac44f2ef",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 189,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "a0d4c6535ae63321f35bfef8e3d8805e556d07b0849d28436ba950461d0ac4a3",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "aecf2f087396085ec8617454a77e3c3a92bc69198c9c90adb1a3567e7dd62a8b",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "40c86624109167ba5d481ebac431a41b4b267c9863faa9a52e1752ee98e9f90c",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 299,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "d145634455a7c3a665b6b7a517bebedf802404eb3fa660da1063f50f53d09378",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 297,
+                  "skipped": 0,
+                  "failed": 2,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "7300949e350fc8a0c1110ae216876ba7d0e4df1ed5c5073631fcb3b3d5e5b868",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization",
+                  "tests/test_serialization.py::TestFieldSerialization::test_integer_strict_fail"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 297,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "6e0cc8091bb69614d4a6b74a452dc5af324ce5eab2d993d8656704306e3783a7",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 296,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "22729a5922cec74df026b6ea1ff688acbff885af74eb6cd66895c19d4b27cd77",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 299,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "d145634455a7c3a665b6b7a517bebedf802404eb3fa660da1063f50f53d09378",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 297,
+                  "skipped": 0,
+                  "failed": 2,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "7300949e350fc8a0c1110ae216876ba7d0e4df1ed5c5073631fcb3b3d5e5b868",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization",
+                  "tests/test_serialization.py::TestFieldSerialization::test_integer_strict_fail"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 297,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "6e0cc8091bb69614d4a6b74a452dc5af324ce5eab2d993d8656704306e3783a7",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 296,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "22729a5922cec74df026b6ea1ff688acbff885af74eb6cd66895c19d4b27cd77",
+                "failures": [
+                  "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization"
+                ]
+              }
+            ],
+            "candidate": "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/test_serialization.py",
+                "tests/test_deserialization.py"
+              ],
+              "new": [
+                "tests/test_serialization.py",
+                "tests/test_deserialization.py"
+              ]
+            },
+            "witness": "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_deserialization.py",
+            "score": 74,
+            "reasons": [
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_fields.py",
+            "score": 74,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_schema.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_registry.py",
+            "score": 58,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_decorators.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_marshalling.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_options.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_py3/test_utils.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_validate.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_utils.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_exceptions.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          }
+        ],
+        "witness_line": 86,
+        "witness": "tests/test_deserialization.py::TestFieldDeserialization::test_strict_integer_field_deserialization",
+        "module": "tests/test_deserialization.py",
+        "rank": 1,
+        "untried": 10
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 109,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 107,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "27bb090c697f359159cc29e7a1a3e9bad8b44b5f07641e8bc49fe18d64eb3a8b",
+    "site": 669,
+    "edit_digest": "d5b0c8b23fff6946ef4aa05cb1be31cfe0a7bf3d51af6db4e94e44d5b0b15809"
+  },
+  "runs": 8,
+  "controls_digest": "50b803eb9e162d1e8d2a755769591d158577bd286984922fedbd27cec27ec666",
+  "case_reports": 864,
+  "elapsed_s": 9.5744,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 2766,
+    "elapsed_s": 21.39397,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "f54b49e8c5e4db8e9c2ca0e758c4e6e0289be0b8",
+  "head": "fa967679383515835ac560077a9dc5011bfdabca",
+  "target": "marshmallow/fields.py",
+  "operator": "strict-coercion",
+  "selector": [
+    "tests/test_serialization.py"
+  ],
+  "line_range": null,
+  "sites": [
+    669
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [
+    "past_collections"
+  ],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 31.3191,
+  "project": "marshmallow",
+  "case": "strict-coercion",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

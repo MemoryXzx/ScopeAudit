@@ -1,0 +1,692 @@
+{
+  "version": "0.6.0",
+  "base": "5701c0be3a76322372f58af0e19163037fec7663",
+  "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+  "changed": [
+    "tests/__init__.py",
+    "tests/test_error.py",
+    "tests/test_extras.py",
+    "tests/test_misc.py",
+    "tests/test_toml_compliance.py"
+  ],
+  "edit": {
+    "source_sha256": "ba6c93f1552177d4f22e9f1bdb6afd4ddadeb9834bba356b59a044465b4df8f2",
+    "target": "src/tomli/__init__.py",
+    "site": 4,
+    "before": "__version__ = \"2.0.0\"",
+    "after": "__version__ = \"2.0.1\"",
+    "operator": "historical-tomli"
+  },
+  "result": {
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "available": 1,
+    "tested": 1,
+    "results": [
+      {
+        "operator": "historical-tomli",
+        "line": 4,
+        "column": 1,
+        "change": "historical-tomli",
+        "id": "59ac9f6e0215d201a196327d",
+        "selection_notes": [],
+        "initial_sources": [
+          "full",
+          "full"
+        ],
+        "old": "killed",
+        "new": "survived",
+        "old_run": {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 13,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "new_run": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 13,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "sources": [
+          "full",
+          "full"
+        ],
+        "repeat_clean": [
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 14,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 13,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          }
+        ],
+        "repeat_mutated": [
+          {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 13,
+            "skipped": 0,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 13,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          }
+        ],
+        "confirmed": true,
+        "outcome": "loss",
+        "old_witnesses": [
+          "tests/test_misc.py::TestMiscellaneous::test_own_pyproject"
+        ],
+        "old_witness_digest": "012706f63329f8adf8d1d55a62c832fa96d753f792bb39c6469ef8cee51e68af",
+        "new_witnesses": [],
+        "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "counts": {
+      "loss": 1
+    },
+    "limited": false,
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 14,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "explicit_edit": {
+      "source_sha256": "ba6c93f1552177d4f22e9f1bdb6afd4ddadeb9834bba356b59a044465b4df8f2",
+      "site": 4,
+      "edit_digest": "7f876316921f3dbf391d4b06410115fe5bbe5ad74ddfd37c5bcc344707244c89"
+    },
+    "graphs": {
+      "old": {
+        "nodes": [
+          "tests/test_error.py::TestError::test_invalid_char_quotes",
+          "tests/test_error.py::TestError::test_line_and_col",
+          "tests/test_error.py::TestError::test_missing_value",
+          "tests/test_error.py::TestError::test_module_name",
+          "tests/test_extras.py::TestExtraCases::test_invalid",
+          "tests/test_extras.py::TestExtraCases::test_valid",
+          "tests/test_misc.py::TestMiscellaneous::test_deepcopy",
+          "tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit",
+          "tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit",
+          "tests/test_misc.py::TestMiscellaneous::test_load",
+          "tests/test_misc.py::TestMiscellaneous::test_own_pyproject",
+          "tests/test_misc.py::TestMiscellaneous::test_parse_float",
+          "tests/test_toml_compliance.py::TestTOMLCompliance::test_invalid",
+          "tests/test_toml_compliance.py::TestTOMLCompliance::test_valid"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 4,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_extras.py::TestExtraCases:_unittest_setUpClass_fixture_TestExtraCases",
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER",
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER",
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 9,
+            "to": 10,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 10,
+            "to": 11,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 12,
+            "via": [
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS"
+            ]
+          },
+          {
+            "from": 11,
+            "to": 12,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 13,
+            "via": [
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 12,
+            "to": 13,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_toml_compliance.py::TestTOMLCompliance:_unittest_setUpClass_fixture_TestTOMLCompliance",
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          }
+        ],
+        "uncertain": [
+          {
+            "node": 4,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 5,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 9,
+            "why": [
+              "opaque:open",
+              "opaque:write_text"
+            ]
+          },
+          {
+            "node": 10,
+            "why": [
+              "opaque:open"
+            ]
+          },
+          {
+            "node": 12,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 13,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          }
+        ],
+        "plans": {
+          "4": {
+            "seeds": [],
+            "closure": [],
+            "added": [],
+            "max_depth": 0,
+            "reason": "shared_line",
+            "unknown": [],
+            "scheduled": 14
+          }
+        },
+        "scheduler": {
+          "startup_s": 3.063757,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.0006639643,
+          "phase_s": 1.55236,
+          "scalable_gap_s": 0.009295,
+          "full_s": 4.625413,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      },
+      "new": {
+        "nodes": [
+          "tests/test_error.py::TestError::test_invalid_char_quotes",
+          "tests/test_error.py::TestError::test_line_and_col",
+          "tests/test_error.py::TestError::test_missing_value",
+          "tests/test_error.py::TestError::test_module_name",
+          "tests/test_extras.py::TestExtraCases::test_invalid",
+          "tests/test_extras.py::TestExtraCases::test_valid",
+          "tests/test_misc.py::TestMiscellaneous::test_deepcopy",
+          "tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit",
+          "tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit",
+          "tests/test_misc.py::TestMiscellaneous::test_load",
+          "tests/test_misc.py::TestMiscellaneous::test_parse_float",
+          "tests/test_toml_compliance.py::TestTOMLCompliance::test_invalid",
+          "tests/test_toml_compliance.py::TestTOMLCompliance::test_valid"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "fixture:tests/test_error.py::TestError:_unittest_setUpClass_fixture_TestError"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 4,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_extras.py::TestExtraCases:_unittest_setUpClass_fixture_TestExtraCases",
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER",
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER",
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 9,
+            "to": 10,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_misc.py::TestMiscellaneous:_unittest_setUpClass_fixture_TestMiscellaneous",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 11,
+            "via": [
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS"
+            ]
+          },
+          {
+            "from": 10,
+            "to": 11,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "via": [
+              "global:src/tomli/_re.py:cached_tz"
+            ]
+          },
+          {
+            "from": 11,
+            "to": 12,
+            "via": [
+              "attr:_flags",
+              "attr:_pending_flags",
+              "attr:dict",
+              "cell:src/tomli/_parser.py:key_value_rule:key",
+              "fixture:tests/test_toml_compliance.py::TestTOMLCompliance:_unittest_setUpClass_fixture_TestTOMLCompliance",
+              "global:src/tomli/_parser.py:BASIC_STR_ESCAPE_REPLACEMENTS",
+              "global:src/tomli/_parser.py:RE_DATETIME",
+              "global:src/tomli/_parser.py:RE_LOCALTIME",
+              "global:src/tomli/_parser.py:RE_NUMBER"
+            ]
+          }
+        ],
+        "uncertain": [
+          {
+            "node": 4,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 5,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 9,
+            "why": [
+              "opaque:open",
+              "opaque:write_text"
+            ]
+          },
+          {
+            "node": 11,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          },
+          {
+            "node": 12,
+            "why": [
+              "opaque:read_bytes"
+            ]
+          }
+        ],
+        "plans": {
+          "4": {
+            "seeds": [],
+            "closure": [],
+            "added": [],
+            "max_depth": 0,
+            "reason": "shared_line",
+            "unknown": [],
+            "scheduled": 13
+          }
+        },
+        "scheduler": {
+          "startup_s": 3.36513,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.0006405538,
+          "phase_s": 1.357725,
+          "scalable_gap_s": 0.008327,
+          "full_s": 4.731182,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      }
+    },
+    "runs": 8,
+    "controls_digest": "0e7c827f3efe48c571b00ee8708ae188e30f96d0f35d9540d676af335ee9fc35",
+    "case_reports": 108,
+    "elapsed_s": 36.7142,
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "settrace",
+        "settrace"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    }
+  }
+}

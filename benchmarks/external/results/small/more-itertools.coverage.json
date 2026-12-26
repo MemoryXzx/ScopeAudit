@@ -1,0 +1,181 @@
+{
+  "project": "more-itertools",
+  "inputs": {
+    "base": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+    "head": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+    "target": "more_itertools/more.py",
+    "tests": [
+      "tests/test_more.py::PowersetOfSetsTests"
+    ],
+    "operator": "duplicate-items",
+    "sites": [
+      5107
+    ]
+  },
+  "signatures": [
+    "0b888d0d9ab998b5ef120fb26336362d8fd8b779125e57b4dc32862de260e603",
+    "9d4b63d909fdb80e30162699d64f2bbe89b608f144c264fc6d9bf82ca9488be0"
+  ],
+  "mutants": {
+    "a7e06328eda31e128b260ae6": {
+      "operator": "duplicate-items",
+      "line": 5107,
+      "column": 32,
+      "change": "emit each map item twice",
+      "sha256": "3e07677759fc9de21f028bb09971403f057ad6de94226c4743a5a7cdf0bfa7a0"
+    },
+    "f85e22f83625fad755eded38": {
+      "operator": "duplicate-items",
+      "line": 5107,
+      "column": 47,
+      "change": "emit each zip item twice",
+      "sha256": "69e5c0e6aa8d35c3247111aa5cf2acec7e46eae2e4d91e10dce1ab2124b3a8cd"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "pytest-testmon": "2.4.2",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "implementation": {
+    "_graph_probe.py": "0a9ca3cbf25ca7b071ceda65eb97cb1dca3edbc74edb6e306e6b4d794bf5ff7c",
+    "_probe.py": "77343ae3b85362eb655d49a47e9fb2b479e752b29e8b83a4cee697eedccca2fd",
+    "adaptive.py": "a475a2cba23d1dd2fc352dc7f68fab54ef3fe6013b6195c92afb4649eaba74d1",
+    "ambient.py": "5665fc37849c2cb293d57e9c218c06a03ef435c68b58b6d96f12450c39b20e2a",
+    "dependency.py": "3c9f9e375d67d3a232244729b076dbcc13b0a57bf9adbb679eb38d3d2d2228d3",
+    "mutations.py": "3ec84f234c3dabd403420ac3c92e915d4cb27dcc8dee439331b614a6ef327864",
+    "prove.py": "42ae8d745301c0fb5d76714baaa8bc6f1d3a20d60715f11c0eaaf5121483f00d"
+  },
+  "method": "coverage",
+  "seconds": 7.244851,
+  "runs": 6,
+  "states": {
+    "a7e06328eda31e128b260ae6": [
+      "survived",
+      "survived"
+    ],
+    "f85e22f83625fad755eded38": [
+      "killed",
+      "survived"
+    ]
+  },
+  "details": {
+    "independent_full_reconfirmation": false
+  },
+  "cases": 18,
+  "initial_s": 2.958293,
+  "records": [
+    {
+      "line": 0,
+      "seconds": 1.447995,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9"
+    },
+    {
+      "line": 0,
+      "seconds": 1.510298,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9"
+    },
+    {
+      "line": 5107,
+      "seconds": 1.01218,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "mutation": "a7e06328eda31e128b260ae6",
+      "selection_source": "contexts",
+      "line_contexts": 3
+    },
+    {
+      "line": 5107,
+      "seconds": 1.080883,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "mutation": "a7e06328eda31e128b260ae6",
+      "selection_source": "contexts",
+      "line_contexts": 3
+    },
+    {
+      "line": 5107,
+      "seconds": 1.10622,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "mutation": "f85e22f83625fad755eded38",
+      "selection_source": "contexts",
+      "line_contexts": 3
+    },
+    {
+      "line": 5107,
+      "seconds": 1.086819,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "e38e39549744f35eeb2ee86b9e68e86184fdaf8605322e3e18d0ecf7e78a5df9",
+      "mutation": "f85e22f83625fad755eded38",
+      "selection_source": "contexts",
+      "line_contexts": 3
+    }
+  ]
+}

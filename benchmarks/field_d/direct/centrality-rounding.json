@@ -1,0 +1,78 @@
+{
+  "case": "centrality-rounding",
+  "base": "8be33580d8e1a95c11d894d8acd4bc46889401a8",
+  "head": "ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+  "verdict": "wider_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1176739229af4bad91f0c04fa3121ddeab922a4ad425c14f47261caa6864cddd",
+        "count": 80,
+        "passed": 80,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7f19dc4e8e3a416f383827ce73c1c874a19101c367e491ee1ec57467967dc448"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1176739229af4bad91f0c04fa3121ddeab922a4ad425c14f47261caa6864cddd",
+        "count": 80,
+        "passed": 79,
+        "failed": [
+          "networkx/algorithms/tests/test_threshold.py::TestGeneratorThreshold::test_fast_versions_properties_threshold_graphs"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "02ae19f1cfb5ffbee0d3ba4d83988ddc87d177530eedc582adccb0f617d7dcc5"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1176739229af4bad91f0c04fa3121ddeab922a4ad425c14f47261caa6864cddd",
+        "count": 80,
+        "passed": 80,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7f19dc4e8e3a416f383827ce73c1c874a19101c367e491ee1ec57467967dc448"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "1176739229af4bad91f0c04fa3121ddeab922a4ad425c14f47261caa6864cddd",
+        "count": 80,
+        "passed": 80,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "02ae19f1cfb5ffbee0d3ba4d83988ddc87d177530eedc582adccb0f617d7dcc5"
+      }
+    ]
+  },
+  "expected_old_digest": "e596fc644d4555dfd54508ae203380acb72af1a99ba277439bb484793c93c4af",
+  "tests": [
+    "networkx/algorithms/tests/test_threshold.py",
+    "networkx/algorithms/tests/test_cluster.py",
+    "networkx/generators/tests/test_degree_seq.py"
+  ],
+  "status": "MATCH"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.3.0",
+  "command": "diff",
+  "created_at": "2026-12-26T03:18:53.000+00:00",
+  "run_id": "2450f90b5fba4bc884e4fe15fcdeb07e",
+  "status": "NO_SIGNAL",
+  "counts": {
+    "high": 0,
+    "review": 0,
+    "unknown": 0,
+    "info": 1
+  },
+  "findings": [
+    {
+      "rule": "redundant_removed",
+      "severity": "info",
+      "path": "tests/test_idna.py",
+      "test": "IDNATests::test_check_bidi",
+      "line": null,
+      "previous_line": 141,
+      "title": "\u91cd\u590d\u68c0\u67e5\u51cf\u5c11",
+      "advice": "\u4ecd\u6709\u76f8\u540c\u7ed3\u6784\u7684\u68c0\u67e5\uff0c\u6ce8\u610f\u8c03\u7528\u662f\u5426\u6709\u526f\u4f5c\u7528",
+      "before": "truth"
+    }
+  ],
+  "old_tests": 25,
+  "new_tests": 25,
+  "matched_moves": 0,
+  "scanned_files": 1,
+  "local_checks": [],
+  "witnesses": [],
+  "bounded_priority": false,
+  "base": "b907913f854d26cc714f721c6c2cb626d41ac468",
+  "head": "ef30feeed3a758e96286fdab0315a551f7f5e7d6",
+  "files": [
+    {
+      "path": "tests/test_idna.py",
+      "change": "modified"
+    }
+  ]
+}

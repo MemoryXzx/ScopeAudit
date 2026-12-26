@@ -1,0 +1,142 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 4,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "test": "CarriageReturnTest::test_line_ending_before_spaces",
+        "line": null,
+        "previous_line": 25,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "test": "CarriageReturnTest::test_pattern_matching",
+        "line": null,
+        "previous_line": 38,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "test": "CarriageReturnTest::test_spec_matching",
+        "line": null,
+        "previous_line": 53,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "test": "CarriageReturnTest::test_negation",
+        "line": null,
+        "previous_line": 65,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      }
+    ],
+    "old_tests": 13,
+    "new_tests": 11,
+    "matched_moves": 0,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "files": [
+      {
+        "path": "tests/test_02_gitignore_base.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "change": "deleted"
+      }
+    ],
+    "command": "diff",
+    "run_id": "7f46373092bc45a9b36a41a75e4ae858",
+    "created_at": "2026-12-26T07:24:31.119+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "line": null,
+        "old_line": 25,
+        "test": "CarriageReturnTest::test_line_ending_before_spaces",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": true
+      },
+      {
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "line": null,
+        "old_line": 38,
+        "test": "CarriageReturnTest::test_pattern_matching",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": true
+      },
+      {
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "line": null,
+        "old_line": 53,
+        "test": "CarriageReturnTest::test_spec_matching",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": true
+      },
+      {
+        "path": "tests/test_10_gitignore_carriage_return.py",
+        "line": null,
+        "old_line": 65,
+        "test": "CarriageReturnTest::test_negation",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": true
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "4",
+        "findings": "4",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed::tests/test_10_gitignore_carriage_return.py 旧行 25 CarriageReturnTest::test_line_ending_before_spaces 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed::tests/test_10_gitignore_carriage_return.py 旧行 38 CarriageReturnTest::test_pattern_matching 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed::tests/test_10_gitignore_carriage_return.py 旧行 53 CarriageReturnTest::test_spec_matching 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed::tests/test_10_gitignore_carriage_return.py 旧行 65 CarriageReturnTest::test_negation 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "ScopeAudit REVIEW findings 4 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `851792e845e3` → `02973371e871`。共 2 个相关文件、4 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_10_gitignore_carriage_return.py 旧 25` | `CarriageReturnTest::test_line_ending_before_spaces` |\n| high | `test_removed` | `tests/test_10_gitignore_carriage_return.py 旧 38` | `CarriageReturnTest::test_pattern_matching` |\n| high | `test_removed` | `tests/test_10_gitignore_carriage_return.py 旧 53` | `CarriageReturnTest::test_spec_matching` |\n| high | `test_removed` | `tests/test_10_gitignore_carriage_return.py 旧 65` | `CarriageReturnTest::test_negation` |\n"
+}

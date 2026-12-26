@@ -1,0 +1,46 @@
+{
+  "case": "yes-hint",
+  "base": "a391797d00d2ef32ebc4fb0034462a2ec5e6d3d4",
+  "head": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+  "verdict": "compensated",
+  "python": "3.11.18",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "5cb332c2b09630bb4c0e59db193565e4dac64d17cd29da897da23449dd4e9422",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "567f5e866ad097ddb3dbfe91e1b5593ac1d423a8fc2eb4fcbb44733595290af6"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "5cb332c2b09630bb4c0e59db193565e4dac64d17cd29da897da23449dd4e9422",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/test_utils_2/test_confirm.py::test_prompts"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "9bd614f89ce608d769b2eb9fa3677b152b148ea8419240f3a5f3a501b04aca4e"
+      }
+    ]
+  },
+  "witness": "tests/test_utils_2/test_confirm.py::test_prompts",
+  "tests": [
+    "tests/test_utils_2/test_confirm.py::test_prompts"
+  ],
+  "status": "MATCH"
+}

@@ -1,0 +1,78 @@
+{
+  "status": "INCONCLUSIVE",
+  "reason": "clean_runs_not_comparable",
+  "available": 1,
+  "tested": 0,
+  "results": [],
+  "counts": {},
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 2,
+      "valid": false,
+      "problem": "invalid_collection_or_run",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 2,
+      "valid": false,
+      "problem": "invalid_collection_or_run",
+      "passed": 0,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945",
+    "site": 620,
+    "edit_digest": "77b366d40f6c5facf4f35857d66e765dfb56bd56a6e9422578734a7c78ab6db2"
+  },
+  "runs": 2,
+  "controls_digest": "faf49996252f5acbbda06850ec239e0dc6176dc631ce5232a8cbd35b077711a7",
+  "case_reports": 0,
+  "elapsed_s": 2.8816,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+  "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+  "target": "src/click/types.py",
+  "operator": "uuid-string",
+  "selector": [
+    "tests/test_basic.py"
+  ],
+  "line_range": null,
+  "sites": [
+    620
+  ],
+  "timeout": 150,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "project": "click",
+  "case": "uuid-pytest9",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7",
+  "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945"
+}

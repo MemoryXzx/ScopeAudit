@@ -1,0 +1,578 @@
+[
+  {
+    "name": "po-error",
+    "project": "babel",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "link": "https://github.com/python-babel/babel/commit/6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "tests": [
+      "tests/messages/test_pofile.py::test_issue_1134"
+    ],
+    "edit": {
+      "operator": "po-error",
+      "before": "super().__init__(f'{message} on {lineno}')",
+      "after": "super().__init__(f'{message} on {lineno}.')",
+      "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+      "site": 131,
+      "target": "babel/messages/pofile.py"
+    },
+    "note": "翻译文件的错误信息结尾多出标点。",
+    "changes": [
+      "tests/messages/test_pofile.py",
+      "tests/test_core.py",
+      "tests/test_numbers.py",
+      "tests/test_support.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "negative-year",
+    "project": "dateutil",
+    "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+    "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "link": "https://github.com/dateutil/dateutil/commit/6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "tests": [
+      "dateutil/test/test_parser.py"
+    ],
+    "edit": {
+      "operator": "negative-year",
+      "before": "assert year >= 0",
+      "after": "year = abs(year)",
+      "source_sha256": "65b09da4307e8427752c611b663fc79425b701f4cbc9e94188a9e4f9f9f9a9f6",
+      "site": 373,
+      "target": "dateutil/parser/_parser.py"
+    },
+    "note": "负年份由显式拒绝变为取绝对值。",
+    "changes": [
+      "dateutil/test/property/test_parser_prop.py",
+      "dateutil/test/test_parser.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "domain-file",
+    "project": "flask",
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "link": "https://github.com/pallets/flask/commit/04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "edit": {
+      "operator": "domain-file",
+      "before": "rv = f\".{rv}\"",
+      "after": "rv = rv.lstrip(\".\")",
+      "source_sha256": "ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317",
+      "site": 236,
+      "target": "src/flask/sessions.py"
+    },
+    "note": "完整基础测试文件中核验兼容表示变化。",
+    "changes": [
+      "src/flask/testing.py",
+      "tests/test_basic.py",
+      "tests/test_json.py",
+      "tests/test_testing.py"
+    ],
+    "environment": "v7flask",
+    "plugins": [],
+    "duplicate": "leading-fallback",
+    "set": "remainder"
+  },
+  {
+    "name": "route-class",
+    "project": "flask",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "link": "https://github.com/pallets/flask/commit/d98eb69a354158252854ed4a5c9778e03d089191",
+    "tests": [
+      "tests/test_cli.py::TestRoutes"
+    ],
+    "edit": {
+      "operator": "route-class",
+      "before": "else {\"HEAD\", \"OPTIONS\"}",
+      "after": "else {\"OPTIONS\"}",
+      "source_sha256": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af",
+      "site": 1069,
+      "target": "src/flask/cli.py"
+    },
+    "note": "路由列表的完整命令测试类复验。",
+    "changes": [
+      "tests/test_cli.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "route-methods",
+    "set": "remainder"
+  },
+  {
+    "name": "event-error",
+    "project": "h2",
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "link": "https://github.com/python-hyper/h2/commit/8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "tests": [
+      "test/test_basic_logic.py::TestBasicClient"
+    ],
+    "edit": {
+      "operator": "event-error",
+      "before": "frames, events = self.streams[stream_id].send_data(data, end_stream)",
+      "after": "try:\n            frames, events = self.streams[stream_id].send_data(data, end_stream)\n        except ProtocolError:\n            return []",
+      "source_sha256": "0a3c239e8fc1f8cfc83a8c2569fc632fbe53800915e06f91e5b247d44989471d",
+      "site": 298,
+      "target": "h2/connection.py"
+    },
+    "note": "把状态机的发送异常误当成没有事件。",
+    "changes": [
+      "test/test_basic_logic.py",
+      "test/test_invalid_frame_sequences.py"
+    ],
+    "environment": "v7proto",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "window-frame",
+    "project": "h2",
+    "base": "4263192bb5ef69e2503e5e6b3def64ac728b99b7",
+    "head": "07d40707d03f4a57743e3d2f47c728f1fbfa8481",
+    "link": "https://github.com/python-hyper/h2/commit/07d40707d03f4a57743e3d2f47c728f1fbfa8481",
+    "tests": [
+      "test/test_basic_logic.py"
+    ],
+    "edit": {
+      "operator": "window-frame",
+      "before": "b''.join(f.serialize() for f in frames)",
+      "after": "b''.join(f.serialize() for f in frames if not isinstance(f, WindowUpdateFrame))",
+      "source_sha256": "8a013daf34f1849eeb0d9433c8f052a8a505f6fbf5edb9508bd572ab2040254c",
+      "site": 251,
+      "target": "h2/connection.py"
+    },
+    "note": "组装二进制帧时遗漏窗口更新帧。",
+    "changes": [
+      "test/test_basic_logic.py",
+      "test/test_flow_control_window.py"
+    ],
+    "environment": "v7frames",
+    "plugins": [
+      "legacy_collections"
+    ],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "awareness-detail",
+    "project": "marshmallow",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_rfc_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_iso_datetime_field_deserialization"
+    ],
+    "edit": {
+      "operator": "awareness-detail",
+      "before": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}.\"",
+      "after": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}. Invalid timezone.\"",
+      "source_sha256": "5dcbe2354b83a14d754ae4e18c985d8e93040ff58d1ba743d6e4044ca53bc9c6",
+      "site": 1067,
+      "target": "src/marshmallow/fields.py"
+    },
+    "note": "时区感知错误提示误附加另一个原因；原检查限制完整消息，新版只做正则匹配。",
+    "changes": [
+      "tests/test_deserialization.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "equality-message",
+    "project": "marshmallow",
+    "base": "1b9d6afacdd268a5a8b820fa0720cf59f52410e2",
+    "head": "15c304948d16c6560e362117efdb9d85ceef4e6a",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/15c304948d16c6560e362117efdb9d85ceef4e6a",
+    "tests": [
+      "tests/test_validate.py"
+    ],
+    "edit": {
+      "operator": "equality-message",
+      "before": "return self.error.format(input=value, other=self.comparable)",
+      "after": "return self.error.format(input=value, other=self.comparable).replace('.', '!')",
+      "source_sha256": "c769924b49f1dafc8f660c78141073ffc2a7f2bdeaf690db2056a79432f65b5d",
+      "site": 328,
+      "target": "src/marshmallow/validate.py"
+    },
+    "note": "相等性验证器破坏了调用方提供的消息标点。",
+    "changes": [
+      "tests/test_decorators.py",
+      "tests/test_deserialization.py",
+      "tests/test_registry.py",
+      "tests/test_schema.py",
+      "tests/test_serialization.py",
+      "tests/test_validate.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "missing-field",
+    "project": "marshmallow",
+    "base": "8e4f7a9c71f38a2019ed239c5a837f03c6febbba",
+    "head": "a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "tests": [
+      "tests/test_decorators.py"
+    ],
+    "edit": {
+      "operator": "missing-field",
+      "before": "\"{0}\" field does not exist.",
+      "after": "\"{0}\" field does not exist!",
+      "source_sha256": "16cb98e9fbc9ef785d1797a72be1bc7cafe796568e97c59d366376964d57c971",
+      "site": 874,
+      "target": "src/marshmallow/schema.py"
+    },
+    "note": "字段不存在错误的结尾标点发生变化。旧断言按字面比较，新正则的点可匹配任意字符。",
+    "changes": [
+      "tests/test_decorators.py",
+      "tests/test_deserialization.py",
+      "tests/test_marshalling.py",
+      "tests/test_registry.py",
+      "tests/test_schema.py",
+      "tests/test_serialization.py",
+      "tests/test_validate.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "centrality-rounding",
+    "project": "networkx",
+    "base": "8be33580d8e1a95c11d894d8acd4bc46889401a8",
+    "head": "ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+    "link": "https://github.com/networkx/networkx/commit/ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "edit": {
+      "operator": "centrality-rounding",
+      "before": "return seq",
+      "after": "return [round(x, 10) for x in seq]",
+      "source_sha256": "7f19dc4e8e3a416f383827ce73c1c874a19101c367e491ee1ec57467967dc448",
+      "site": 703,
+      "target": "networkx/algorithms/threshold.py"
+    },
+    "note": "对归一化的介数中心性过早舍入。新版容差由 1e-14 放宽到 1e-7。",
+    "changes": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "clustering-precision",
+    "project": "networkx",
+    "base": "1f1fb4245fd02cb414bfedd2880c7d85a02004ab",
+    "head": "e7a38bdc2874ec697ec28fc048a4d3204190c002",
+    "link": "https://github.com/networkx/networkx/commit/e7a38bdc2874ec697ec28fc048a4d3204190c002",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "edit": {
+      "operator": "clustering-precision",
+      "before": "cseq.append(float(tri) / float(max_size))",
+      "after": "cseq.append(round(float(tri) / float(max_size), 7))",
+      "source_sha256": "1ff38895a61039ec09dd21289771c7c78afe46db578e3e6c1cf58940036c2420",
+      "site": 495,
+      "target": "networkx/algorithms/threshold.py"
+    },
+    "note": "过早将每个聚类系数保留七位小数。旧版按合计误差四舍五入，新版绝对容差为 1e-7。",
+    "changes": [
+      "doc/developer/deprecations.rst",
+      "doc/release/release_dev.rst",
+      "networkx/algorithms/assortativity/tests/test_connectivity.py",
+      "networkx/algorithms/assortativity/tests/test_neighbor_degree.py",
+      "networkx/algorithms/bipartite/tests/test_centrality.py",
+      "networkx/algorithms/bipartite/tests/test_spectral_bipartivity.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_closeness.py",
+      "networkx/algorithms/centrality/tests/test_degree_centrality.py",
+      "networkx/algorithms/centrality/tests/test_eigenvector_centrality.py",
+      "networkx/algorithms/centrality/tests/test_harmonic_centrality.py",
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+      "networkx/algorithms/centrality/tests/test_load_centrality.py",
+      "networkx/algorithms/centrality/tests/test_percolation_centrality.py",
+      "networkx/algorithms/centrality/tests/test_reaching.py",
+      "networkx/algorithms/centrality/tests/test_second_order_centrality.py",
+      "networkx/algorithms/centrality/tests/test_subgraph.py",
+      "networkx/algorithms/centrality/tests/test_trophic.py",
+      "networkx/algorithms/community/tests/test_quality.py",
+      "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+      "networkx/algorithms/link_analysis/tests/test_hits.py",
+      "networkx/algorithms/link_analysis/tests/test_pagerank.py",
+      "networkx/algorithms/shortest_paths/tests/test_generic.py",
+      "networkx/algorithms/tests/test_boundary.py",
+      "networkx/algorithms/tests/test_communicability.py",
+      "networkx/algorithms/tests/test_link_prediction.py",
+      "networkx/algorithms/tests/test_structuralholes.py",
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/conftest.py",
+      "networkx/drawing/tests/test_layout.py",
+      "networkx/generators/tests/test_internet_as_graphs.py",
+      "networkx/linalg/tests/test_algebraic_connectivity.py",
+      "networkx/readwrite/tests/test_graphml.py",
+      "networkx/testing/utils.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "louvain-threshold",
+    "project": "networkx",
+    "base": "8f1e3a72a22c0e3c81e880671051a53825f4540d",
+    "head": "bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "link": "https://github.com/networkx/networkx/commit/bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "tests": [
+      "networkx/algorithms/community/tests/test_louvain.py"
+    ],
+    "edit": {
+      "operator": "louvain-threshold",
+      "before": "if new_mod - mod <= threshold:",
+      "after": "if new_mod - mod <= 0.0000001:",
+      "source_sha256": "ce1e61d7a8515b3813bfd214a968a224a167b598506c1fc41cd6081958b03dab",
+      "site": 216,
+      "target": "networkx/algorithms/community/louvain.py"
+    },
+    "note": "忽略调用方传入的社区优化停止阈值，把用户指定参数硬化成默认值。",
+    "changes": [
+      "networkx/algorithms/community/tests/test_louvain.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "partition-round",
+    "project": "networkx",
+    "base": "215470ae23a3f39b2c73da307260819921635921",
+    "head": "3bdf3bbf2f34d6cbcac9261ceddb53d0858fe070",
+    "link": "https://github.com/networkx/networkx/commit/3bdf3bbf2f34d6cbcac9261ceddb53d0858fe070",
+    "tests": [
+      "networkx/algorithms/community/tests/test_divisive.py"
+    ],
+    "edit": {
+      "operator": "partition-round",
+      "before": "edge = max(ranking, key=ranking.get)",
+      "after": "edge = max(ranking, key=lambda e: round(ranking[e], 8))",
+      "source_sha256": "6f19d9cff7d99df66a2925e6e8bca1d953c87f4d990b4e5fcea51379d8e847cc",
+      "site": 168,
+      "target": "networkx/algorithms/community/divisive.py"
+    },
+    "note": "比较边排序分数时过早舍入，触发等权候选的另一种划分。",
+    "changes": [
+      "networkx/algorithms/community/tests/test_divisive.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "short-token",
+    "project": "parso",
+    "base": "966d5446eb62f3b4b54113d77f61b1d21a10ed27",
+    "head": "cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "link": "https://github.com/davidhalter/parso/commit/cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "tests": [
+      "test/test_pgen2.py::test_ambiguities"
+    ],
+    "edit": {
+      "operator": "short-token",
+      "before": "transition,",
+      "after": "str(transition).split(\".\")[-1],",
+      "source_sha256": "e644b97818f3f6c0dd6af50cc0dcb0e85b433e1bfe3d55e2bb20d4342f0a88b4",
+      "site": 345,
+      "target": "parso/pgen2/generator.py"
+    },
+    "note": "歧义错误提示只输出枚举名，不再包含类型限定。新版正则允许省略限定名。",
+    "changes": [
+      "test/test_pgen2.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "deprecated-tag",
+    "project": "poetry-core",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "link": "https://github.com/python-poetry/poetry-core/commit/060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "tests": [
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation"
+    ],
+    "edit": {
+      "operator": "deprecated-tag",
+      "before": "if short:",
+      "after": "if short:\n            raise TypeError('short is unsupported')",
+      "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+      "site": 117,
+      "target": "src/poetry/core/version/pep440/segments.py"
+    },
+    "note": "发布标签方法提前拒绝弃用参数。全模块参数身份漂移，限规范化参数组。",
+    "changes": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "obsolete-keyword",
+    "set": "remainder"
+  },
+  {
+    "name": "template-lexer",
+    "project": "rich",
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "link": "https://github.com/Textualize/rich/commit/e2332480eba780be2090b5cc98bee21874d13f33",
+    "tests": [
+      "tests/test_traceback.py::test_guess_lexer",
+      "tests/test_traceback.py::test_guess_lexer_yaml_j2"
+    ],
+    "edit": {
+      "operator": "template-lexer",
+      "before": "return \"text\"",
+      "after": "return \"YAML+Jinja\" if ext else \"text\"",
+      "source_sha256": "dd09b53da2412697fd84b10172d242187f3622e9dd0502233bd1b2821eaf2ef1",
+      "site": 530,
+      "target": "rich/traceback.py"
+    },
+    "note": "扩展名无法识别时错误推断模板词法器。",
+    "changes": [
+      "poetry.lock",
+      "tests/test_traceback.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "canonical-alias",
+    "project": "sphinx",
+    "base": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "head": "7800bf00dcab9543c83059cf355f6d5e4485baac",
+    "link": "https://github.com/sphinx-doc/sphinx/commit/7800bf00dcab9543c83059cf355f6d5e4485baac",
+    "tests": [
+      "tests/test_domains/test_domain_py.py"
+    ],
+    "edit": {
+      "operator": "canonical-alias",
+      "before": "canonical_name = self.options.get('canonical')",
+      "after": "canonical_name = None",
+      "source_sha256": "6293bf6180a51df5b53e699663883fa60f3547c88919f620f5f6ec1721e75453",
+      "site": 866,
+      "target": "sphinx/domains/python.py"
+    },
+    "note": "遗漏指令给出的规范名称，别名不再注册。",
+    "changes": [
+      "tests/test_domains/test_domain_py.py",
+      "tests/test_domains/test_domain_py_canonical.py",
+      "tests/test_domains/test_domain_py_fields.py",
+      "tests/test_domains/test_domain_py_pyfunction.py",
+      "tests/test_domains/test_domain_py_pyobject.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  },
+  {
+    "name": "download-prefix",
+    "project": "sphinx",
+    "base": "462404cb25b3c4e858f95ab25ba0997b3a93173e",
+    "head": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "link": "https://github.com/sphinx-doc/sphinx/commit/1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "tests": [
+      "tests/test_builders/test_build_html.py"
+    ],
+    "edit": {
+      "operator": "download-prefix",
+      "before": "self.dlpath = relative_uri(self.get_target_uri(docname), '_downloads')",
+      "after": "self.dlpath = relative_uri(self.get_target_uri(docname), 'downloads')",
+      "source_sha256": "8f5653cd858ac8f9b975bf5e9ca9c63fa34013b3b4f34aff2ab267fbd55aaf71",
+      "site": 655,
+      "target": "sphinx/builders/html/__init__.py"
+    },
+    "note": "下载链接的输出目录前缀丢失下划线。",
+    "changes": [
+      "tests/test_builders/conftest.py",
+      "tests/test_builders/test_build_html.py",
+      "tests/test_builders/test_build_html_5_output.py",
+      "tests/test_builders/test_build_html_assets.py",
+      "tests/test_builders/test_build_html_code.py",
+      "tests/test_builders/test_build_html_download.py",
+      "tests/test_builders/test_build_html_highlight.py",
+      "tests/test_builders/test_build_html_image.py",
+      "tests/test_builders/test_build_html_maths.py",
+      "tests/test_builders/test_build_html_numfig.py",
+      "tests/test_builders/test_build_html_tocdepth.py",
+      "tests/test_directives/test_directive_option.py",
+      "tests/test_domains/test_domain_std.py",
+      "tests/test_theming/test_html_theme.py"
+    ],
+    "environment": "v7sphinx",
+    "plugins": [],
+    "duplicate": null,
+    "timeout": 300,
+    "set": "remainder"
+  },
+  {
+    "name": "force-signature",
+    "project": "sphinx",
+    "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+    "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+    "link": "https://github.com/sphinx-doc/sphinx/commit/8ca7120987e3304242f1759e81c211062fa03e76",
+    "tests": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+    ],
+    "edit": {
+      "operator": "force-signature",
+      "before": "autodoc_typehints=config.autodoc_typehints,",
+      "after": "autodoc_typehints='signature',",
+      "source_sha256": "756912fc4f161010f33d073751dec469adcd3cff74454045cc3a2cc736fe6abc",
+      "site": 166,
+      "target": "sphinx/ext/autodoc/_generate.py"
+    },
+    "note": "忽略用户配置，只在签名模式展示注解。",
+    "changes": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc/test_ext_autodoc_typehints.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": null,
+    "set": "remainder"
+  }
+]

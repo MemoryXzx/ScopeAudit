@@ -1,0 +1,75 @@
+{
+  "status": "REVIEW",
+  "counts": {
+    "high": 0,
+    "review": 1,
+    "unknown": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "rule": "assertion_changed",
+      "severity": "review",
+      "path": "jupyter_core/tests/test_command.py",
+      "test": "test_subcommand_not_found",
+      "line": 115,
+      "previous_line": 115,
+      "title": "\u68c0\u67e5\u88ab\u6539\u5199",
+      "advice": "\u65e0\u6cd5\u4ec5\u51ed\u8bed\u6cd5\u5224\u65ad\u5f3a\u5f31\uff0c\u8bf7\u67e5\u770b\u6539\u52a8",
+      "before": "Eq",
+      "after": "In"
+    }
+  ],
+  "old_tests": 12,
+  "new_tests": 12,
+  "matched_moves": 0,
+  "scanned_files": 1,
+  "cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "predicate_changes": [
+    {
+      "path": "jupyter_core/tests/test_command.py",
+      "relation": "wider",
+      "family": "text_affix",
+      "assumption": "text_concatenation",
+      "test": "test_subcommand_not_found",
+      "previous_line": 115,
+      "line": 115,
+      "scope": "local_predicate"
+    }
+  ],
+  "directional_priority": true,
+  "local_checks": [],
+  "witnesses": [],
+  "bounded_priority": true,
+  "base": "5d1bfab9f197075e8e3fc9d1b25beb3f8d73bf32",
+  "head": "f26eff3d8747ab570d10582699c7a915124c06b0",
+  "files": [
+    {
+      "path": "jupyter_core/tests/test_command.py",
+      "change": "modified"
+    }
+  ],
+  "focus": "jupyter_core/tests/test_command.py",
+  "command": "diff",
+  "run_id": "4a434eb149654e2a89ea4cff954bd3f1",
+  "created_at": "2026-12-26T12:33:34.425+00:00",
+  "schema_version": 1,
+  "plugin_version": "0.9.0",
+  "signals": [
+    {
+      "path": "jupyter_core/tests/test_command.py",
+      "line": 115,
+      "old_line": 115,
+      "test": "test_subcommand_not_found",
+      "rule": "assertion_changed",
+      "severity": "review",
+      "priority": true,
+      "direction": "text_affix",
+      "message": "\u68c0\u67e5\u88ab\u6539\u5199 \u00b7 \u53ef\u80fd\u653e\u5bbd\uff08\u56fa\u5b9a\u6587\u672c\u7247\u6bb5\uff09\u3002\u65e0\u6cd5\u4ec5\u51ed\u8bed\u6cd5\u5224\u65ad\u5f3a\u5f31\uff0c\u8bf7\u67e5\u770b\u6539\u52a8",
+      "deleted": false
+    }
+  ]
+}

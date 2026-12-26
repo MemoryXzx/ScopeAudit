@@ -1,0 +1,104 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 2
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "test/test_invalid_frame_sequences.py",
+        "test": "TestInvalidFrameSequences::test_cannot_send_on_closed_stream",
+        "line": 30,
+        "previous_line": 106,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "test/test_basic_logic.py",
+        "previous_test": "TestBasicClient::test_cannot_send_on_closed_stream"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "test/test_invalid_frame_sequences.py",
+        "test": "TestInvalidFrameSequences::test_missing_preamble_errors",
+        "line": 41,
+        "previous_line": 357,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "test/test_basic_logic.py",
+        "previous_test": "TestBasicServer::test_no_preamble_errors"
+      }
+    ],
+    "old_tests": 35,
+    "new_tests": 35,
+    "matched_moves": 2,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "files": [
+      {
+        "path": "test/test_basic_logic.py",
+        "change": "modified"
+      },
+      {
+        "path": "test/test_invalid_frame_sequences.py",
+        "change": "added"
+      }
+    ],
+    "command": "diff",
+    "run_id": "dc01a5acb5f3489abf7846b7fa218fe5",
+    "created_at": "2026-12-26T06:58:41.022+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "test/test_invalid_frame_sequences.py",
+        "line": 30,
+        "old_line": 106,
+        "test": "TestInvalidFrameSequences::test_cannot_send_on_closed_stream",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "test/test_invalid_frame_sequences.py",
+        "line": 41,
+        "old_line": 357,
+        "test": "TestInvalidFrameSequences::test_missing_preamble_errors",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "2",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=test/test_invalid_frame_sequences.py,line=30::TestInvalidFrameSequences::test_cannot_send_on_closed_stream 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=test/test_invalid_frame_sequences.py,line=41::TestInvalidFrameSequences::test_missing_preamble_errors 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 2 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `71af13976e7d` → `8e0fa5b7d079`。共 2 个相关文件、2 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `test/test_invalid_frame_sequences.py 30` | `TestInvalidFrameSequences::test_cannot_send_on_closed_stream` |\n| info | `test_moved` | `test/test_invalid_frame_sequences.py 41` | `TestInvalidFrameSequences::test_missing_preamble_errors` |\n"
+}

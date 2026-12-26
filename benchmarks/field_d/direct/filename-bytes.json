@@ -1,0 +1,46 @@
+{
+  "case": "filename-bytes",
+  "base": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+  "head": "18400b2495347c684c8182f775b4aaec0838cc0e",
+  "verdict": "compensated",
+  "python": "3.11.18",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "3f233074a813494e21d3346a779f718f6902c64beeb42c5cab46e4a79db8f130",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "5f0ac3c4ecd4fffae71e7fabbc9989703ede71bca950a31e0c94118cdd85f8e0"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "3f233074a813494e21d3346a779f718f6902c64beeb42c5cab46e4a79db8f130",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/test_utils_2/test_format_filename.py::test_filename_formatting"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "8d9173ff6410979f5c5b7b32124f9c8db8276e5a9f721c0a92499d4cc1ecdf6d"
+      }
+    ]
+  },
+  "witness": "tests/test_utils_2/test_format_filename.py::test_filename_formatting",
+  "tests": [
+    "tests/test_utils_2/test_format_filename.py::test_filename_formatting"
+  ],
+  "status": "MATCH"
+}

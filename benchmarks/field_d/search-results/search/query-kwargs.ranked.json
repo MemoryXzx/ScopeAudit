@@ -1,0 +1,316 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "query-kwargs",
+      "line": 764,
+      "column": 17,
+      "change": "query-kwargs",
+      "id": "a42b07913e1730de7a9d42eb",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 227,
+        "skipped": 1,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 206,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 229,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 206,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 227,
+          "skipped": 1,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 206,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_url.py::test_with_query_kwargs",
+        "tests/test_url.py::test_with_query_multidict"
+      ],
+      "old_witness_digest": "23713c3e290a77aa93e19f4a169adf660a64a8f86af7d58a41766b6cc65f2169",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "INCONCLUSIVE",
+        "candidate_count": 9,
+        "attempts": [
+          {
+            "path": "tests/test_update_query.py",
+            "score": 203,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 14,
+                  "skipped": 0,
+                  "failed": 9,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "c8798cca21095744c10c4ae8d767e1c8824ff014118c6207894ccf4db7602cbd",
+                "result": "invalid_control"
+              }
+            ],
+            "result": "inconclusive"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_update_query.py",
+            "score": 203,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_build.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_query.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_update_netloc.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_cmp_and_hash.py",
+            "score": 58,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_pickle.py",
+            "score": 46,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_cached_property.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_normalize_path.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_quoting.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          }
+        ],
+        "untried": 8
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 229,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 206,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "59b543e6c847bd6f6fe80b60ae866053879ddd9fbb5b11f12acc895f7c31cfed",
+    "site": 764,
+    "edit_digest": "c08024a1720c428c5b27688fb66b0a172fd7f5476114d9eebe72c6e797bbb341"
+  },
+  "runs": 8,
+  "controls_digest": "a93478a203ac15bd780719f87ff486249bc2a9fc5add53c2f15d5cbba8aa48c4",
+  "case_reports": 1748,
+  "elapsed_s": 8.1089,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 1,
+    "case_reports": 23,
+    "elapsed_s": 0.52354,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+  "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+  "target": "yarl/__init__.py",
+  "operator": "query-kwargs",
+  "selector": [
+    "tests/test_url.py"
+  ],
+  "line_range": null,
+  "sites": [
+    764
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 8.877,
+  "project": "yarl",
+  "case": "query-kwargs",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

@@ -1,0 +1,173 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "locale-reuse",
+      "line": 220,
+      "column": 5,
+      "change": "locale-reuse",
+      "id": "24a78e039663137a91447bbd",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 8,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 6,
+          "skipped": 0,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_date_formatting.py::test_force_locale",
+        "tests/test_date_formatting.py::test_refresh_during_force_locale"
+      ],
+      "old_witness_digest": "e2b309b528c80079a143ee38801374fde6c6026348ef2fe34e2af39b468aee7c",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 8,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "bc98db95b0db4b227929eef2bea56463719103f1b5e5d62665884542a46efddf",
+    "site": 220,
+    "edit_digest": "9bc3352d18e87fd6f33adcac0436dab19c8b85e15ea39b39f212e9c5c782dee2"
+  },
+  "runs": 8,
+  "controls_digest": "1f69757c1e88fc1d59157b7df70d7c624fbbf6b046248a823f397a89c49eb17f",
+  "case_reports": 52,
+  "elapsed_s": 9.5977,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "0847cc628460df1777143818fa117ce87d5dce30",
+  "head": "a49f6b1ae67f3a13a3953daca365e4790f07b462",
+  "target": "flask_babel/__init__.py",
+  "operator": "locale-reuse",
+  "selector": [
+    "tests/test_date_formatting.py"
+  ],
+  "line_range": null,
+  "sites": [
+    220
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 10.0105,
+  "project": "flask-babel",
+  "case": "locale-reuse",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

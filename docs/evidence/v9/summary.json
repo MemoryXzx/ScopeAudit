@@ -1,0 +1,1096 @@
+{
+  "first_blind": {
+    "primary": {
+      "n": 362,
+      "projects": 50,
+      "positive_projects": 26,
+      "labels": {
+        "W": 59,
+        "E": 48,
+        "C": 108,
+        "U": 113,
+        "S": 34
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 51,
+        "fp": 1,
+        "fn": 8,
+        "tn": 189,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 0.980769,
+        "recall": 0.864407,
+        "fpr": 0.005263,
+        "f1": 0.918919,
+        "accuracy": 0.963855
+      },
+      "v8": {
+        "tp": 51,
+        "fp": 2,
+        "fn": 8,
+        "tn": 188,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 0.962264,
+        "recall": 0.864407,
+        "fpr": 0.010526,
+        "f1": 0.910714,
+        "accuracy": 0.959839
+      }
+    },
+    "no_deletion": {
+      "n": 342,
+      "projects": 50,
+      "positive_projects": 20,
+      "labels": {
+        "W": 39,
+        "E": 48,
+        "C": 108,
+        "U": 113,
+        "S": 34
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 32,
+        "fp": 1,
+        "fn": 7,
+        "tn": 189,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 0.969697,
+        "recall": 0.820513,
+        "fpr": 0.005263,
+        "f1": 0.888889,
+        "accuracy": 0.965066
+      },
+      "v8": {
+        "tp": 32,
+        "fp": 2,
+        "fn": 7,
+        "tn": 188,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 0.941176,
+        "recall": 0.820513,
+        "fpr": 0.010526,
+        "f1": 0.876712,
+        "accuracy": 0.960699
+      }
+    },
+    "only_isolated": {
+      "n": 218,
+      "projects": 46,
+      "positive_projects": 26,
+      "labels": {
+        "W": 49,
+        "E": 30,
+        "U": 59,
+        "C": 66,
+        "S": 14
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 6,
+        "tn": 110,
+        "unknown": 59,
+        "unknown_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.877551,
+        "fpr": 0.0,
+        "f1": 0.934783,
+        "accuracy": 0.962264
+      },
+      "v8": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 6,
+        "tn": 110,
+        "unknown": 59,
+        "unknown_alerts": 0,
+        "precision": 1.0,
+        "recall": 0.877551,
+        "fpr": 0.0,
+        "f1": 0.934783,
+        "accuracy": 0.962264
+      }
+    },
+    "dedup": {
+      "n": 361,
+      "projects": 50,
+      "positive_projects": 26,
+      "labels": {
+        "W": 59,
+        "E": 48,
+        "C": 108,
+        "U": 112,
+        "S": 34
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 51,
+        "fp": 1,
+        "fn": 8,
+        "tn": 189,
+        "unknown": 112,
+        "unknown_alerts": 2,
+        "precision": 0.980769,
+        "recall": 0.864407,
+        "fpr": 0.005263,
+        "f1": 0.918919,
+        "accuracy": 0.963855
+      },
+      "v8": {
+        "tp": 51,
+        "fp": 2,
+        "fn": 8,
+        "tn": 188,
+        "unknown": 112,
+        "unknown_alerts": 2,
+        "precision": 0.962264,
+        "recall": 0.864407,
+        "fpr": 0.010526,
+        "f1": 0.910714,
+        "accuracy": 0.959839
+      }
+    },
+    "buckets": {
+      "deleted": {
+        "n": 20,
+        "projects": 14,
+        "positive_projects": 14,
+        "labels": {
+          "W": 20
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.95,
+          "fpr": null,
+          "f1": 0.974359,
+          "accuracy": 0.95
+        },
+        "v8": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.95,
+          "fpr": null,
+          "f1": 0.974359,
+          "accuracy": 0.95
+        }
+      },
+      "message": {
+        "n": 17,
+        "projects": 13,
+        "positive_projects": 1,
+        "labels": {
+          "S": 13,
+          "E": 1,
+          "W": 1,
+          "U": 2
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "unknown": 2,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "unknown": 2,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "numeric": {
+        "n": 27,
+        "projects": 13,
+        "positive_projects": 7,
+        "labels": {
+          "W": 12,
+          "S": 6,
+          "U": 6,
+          "C": 1,
+          "E": 2
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 3,
+          "tn": 9,
+          "unknown": 6,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "fpr": 0.0,
+          "f1": 0.857143,
+          "accuracy": 0.857143
+        },
+        "v8": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 3,
+          "tn": 9,
+          "unknown": 6,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "fpr": 0.0,
+          "f1": 0.857143,
+          "accuracy": 0.857143
+        }
+      },
+      "predicate": {
+        "n": 130,
+        "projects": 37,
+        "positive_projects": 15,
+        "labels": {
+          "W": 21,
+          "U": 48,
+          "E": 22,
+          "C": 27,
+          "S": 12
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 4,
+          "tn": 60,
+          "unknown": 48,
+          "unknown_alerts": 2,
+          "precision": 0.944444,
+          "recall": 0.809524,
+          "fpr": 0.016393,
+          "f1": 0.871795,
+          "accuracy": 0.939024
+        },
+        "v8": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 4,
+          "tn": 60,
+          "unknown": 48,
+          "unknown_alerts": 2,
+          "precision": 0.944444,
+          "recall": 0.809524,
+          "fpr": 0.016393,
+          "f1": 0.871795,
+          "accuracy": 0.939024
+        }
+      },
+      "text": {
+        "n": 36,
+        "projects": 16,
+        "positive_projects": 3,
+        "labels": {
+          "C": 31,
+          "W": 3,
+          "E": 1,
+          "S": 1
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 33,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 33,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "throws": {
+        "n": 46,
+        "projects": 30,
+        "positive_projects": 2,
+        "labels": {
+          "E": 1,
+          "U": 34,
+          "C": 7,
+          "S": 2,
+          "W": 2
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "unknown": 34,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "unknown": 34,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "value": {
+        "n": 86,
+        "projects": 45,
+        "positive_projects": 0,
+        "labels": {
+          "C": 42,
+          "E": 21,
+          "U": 23
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 63,
+          "unknown": 23,
+          "unknown_alerts": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 62,
+          "unknown": 23,
+          "unknown_alerts": 0,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.015873,
+          "f1": 0.0,
+          "accuracy": 0.984127
+        }
+      }
+    },
+    "bootstrap": {
+      "recall": [
+        0.757576,
+        0.946667
+      ],
+      "recall_delta": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        0.930233,
+        1.0
+      ],
+      "precision_delta": [
+        0.0,
+        0.068182
+      ],
+      "fpr": [
+        0.0,
+        0.017544
+      ],
+      "fpr_delta": [
+        -0.018405,
+        0.0
+      ]
+    },
+    "paired": {
+      "better": 1,
+      "worse": 0,
+      "exact_p_ignoring_clustering": 1.0
+    },
+    "repositories": 60,
+    "excluded": {
+      "distutils": {
+        "setuptools": 4715
+      }
+    },
+    "histories": 22039,
+    "candidates": 5239
+  },
+  "final_blind": {
+    "primary": {
+      "n": 422,
+      "projects": 74,
+      "positive_projects": 37,
+      "labels": {
+        "S": 34,
+        "C": 136,
+        "W": 71,
+        "E": 70,
+        "U": 111
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 64,
+        "fp": 3,
+        "fn": 7,
+        "tn": 237,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.955224,
+        "recall": 0.901408,
+        "fpr": 0.0125,
+        "f1": 0.927536,
+        "accuracy": 0.967846
+      },
+      "v8": {
+        "tp": 64,
+        "fp": 4,
+        "fn": 7,
+        "tn": 236,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.941176,
+        "recall": 0.901408,
+        "fpr": 0.016667,
+        "f1": 0.920863,
+        "accuracy": 0.96463
+      }
+    },
+    "no_deletion": {
+      "n": 390,
+      "projects": 74,
+      "positive_projects": 29,
+      "labels": {
+        "S": 34,
+        "C": 136,
+        "W": 39,
+        "E": 70,
+        "U": 111
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 32,
+        "fp": 3,
+        "fn": 7,
+        "tn": 237,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.914286,
+        "recall": 0.820513,
+        "fpr": 0.0125,
+        "f1": 0.864865,
+        "accuracy": 0.964158
+      },
+      "v8": {
+        "tp": 32,
+        "fp": 4,
+        "fn": 7,
+        "tn": 236,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.888889,
+        "recall": 0.820513,
+        "fpr": 0.016667,
+        "f1": 0.853333,
+        "accuracy": 0.960573
+      }
+    },
+    "only_isolated": {
+      "n": 266,
+      "projects": 66,
+      "positive_projects": 33,
+      "labels": {
+        "S": 25,
+        "C": 71,
+        "W": 57,
+        "E": 48,
+        "U": 65
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 53,
+        "fp": 1,
+        "fn": 4,
+        "tn": 143,
+        "unknown": 65,
+        "unknown_alerts": 1,
+        "precision": 0.981481,
+        "recall": 0.929825,
+        "fpr": 0.006944,
+        "f1": 0.954955,
+        "accuracy": 0.975124
+      },
+      "v8": {
+        "tp": 53,
+        "fp": 1,
+        "fn": 4,
+        "tn": 143,
+        "unknown": 65,
+        "unknown_alerts": 1,
+        "precision": 0.981481,
+        "recall": 0.929825,
+        "fpr": 0.006944,
+        "f1": 0.954955,
+        "accuracy": 0.975124
+      }
+    },
+    "dedup": {
+      "n": 417,
+      "projects": 74,
+      "positive_projects": 37,
+      "labels": {
+        "S": 34,
+        "C": 133,
+        "W": 70,
+        "E": 69,
+        "U": 111
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 63,
+        "fp": 3,
+        "fn": 7,
+        "tn": 233,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.954545,
+        "recall": 0.9,
+        "fpr": 0.012712,
+        "f1": 0.926471,
+        "accuracy": 0.96732
+      },
+      "v8": {
+        "tp": 63,
+        "fp": 4,
+        "fn": 7,
+        "tn": 232,
+        "unknown": 111,
+        "unknown_alerts": 5,
+        "precision": 0.940299,
+        "recall": 0.9,
+        "fpr": 0.016949,
+        "f1": 0.919708,
+        "accuracy": 0.964052
+      }
+    },
+    "buckets": {
+      "deleted": {
+        "n": 32,
+        "projects": 21,
+        "positive_projects": 21,
+        "labels": {
+          "W": 32
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": null,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unknown": 0,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": null,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "message": {
+        "n": 19,
+        "projects": 12,
+        "positive_projects": 3,
+        "labels": {
+          "S": 14,
+          "W": 3,
+          "U": 1,
+          "E": 1
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 15,
+          "unknown": 1,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "fpr": 0.0,
+          "f1": 0.8,
+          "accuracy": 0.944444
+        },
+        "v8": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 15,
+          "unknown": 1,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "fpr": 0.0,
+          "f1": 0.8,
+          "accuracy": 0.944444
+        }
+      },
+      "numeric": {
+        "n": 23,
+        "projects": 12,
+        "positive_projects": 5,
+        "labels": {
+          "S": 3,
+          "U": 9,
+          "C": 2,
+          "W": 8,
+          "E": 1
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "unknown": 9,
+          "unknown_alerts": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "unknown": 9,
+          "unknown_alerts": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "predicate": {
+        "n": 131,
+        "projects": 50,
+        "positive_projects": 16,
+        "labels": {
+          "S": 13,
+          "W": 19,
+          "E": 40,
+          "C": 22,
+          "U": 37
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 16,
+          "fp": 2,
+          "fn": 3,
+          "tn": 73,
+          "unknown": 37,
+          "unknown_alerts": 2,
+          "precision": 0.888889,
+          "recall": 0.842105,
+          "fpr": 0.026667,
+          "f1": 0.864865,
+          "accuracy": 0.946809
+        },
+        "v8": {
+          "tp": 16,
+          "fp": 3,
+          "fn": 3,
+          "tn": 72,
+          "unknown": 37,
+          "unknown_alerts": 2,
+          "precision": 0.842105,
+          "recall": 0.842105,
+          "fpr": 0.04,
+          "f1": 0.842105,
+          "accuracy": 0.93617
+        }
+      },
+      "text": {
+        "n": 46,
+        "projects": 23,
+        "positive_projects": 7,
+        "labels": {
+          "C": 33,
+          "S": 3,
+          "U": 2,
+          "W": 7,
+          "E": 1
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "tn": 37,
+          "unknown": 2,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.571429,
+          "fpr": 0.0,
+          "f1": 0.727273,
+          "accuracy": 0.931818
+        },
+        "v8": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "tn": 37,
+          "unknown": 2,
+          "unknown_alerts": 0,
+          "precision": 1.0,
+          "recall": 0.571429,
+          "fpr": 0.0,
+          "f1": 0.727273,
+          "accuracy": 0.931818
+        }
+      },
+      "throws": {
+        "n": 60,
+        "projects": 39,
+        "positive_projects": 2,
+        "labels": {
+          "W": 2,
+          "U": 32,
+          "C": 22,
+          "S": 1,
+          "E": 3
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "tn": 25,
+          "unknown": 32,
+          "unknown_alerts": 0,
+          "precision": 0.666667,
+          "recall": 1.0,
+          "fpr": 0.038462,
+          "f1": 0.8,
+          "accuracy": 0.964286
+        },
+        "v8": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "tn": 25,
+          "unknown": 32,
+          "unknown_alerts": 0,
+          "precision": 0.666667,
+          "recall": 1.0,
+          "fpr": 0.038462,
+          "f1": 0.8,
+          "accuracy": 0.964286
+        }
+      },
+      "value": {
+        "n": 111,
+        "projects": 62,
+        "positive_projects": 0,
+        "labels": {
+          "C": 57,
+          "U": 30,
+          "E": 24
+        },
+        "partial": 0,
+        "v9": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 81,
+          "unknown": 30,
+          "unknown_alerts": 2,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "v8": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 81,
+          "unknown": 30,
+          "unknown_alerts": 2,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "bootstrap": {
+      "recall": [
+        0.823529,
+        0.961538
+      ],
+      "recall_delta": [
+        0.0,
+        0.0
+      ],
+      "precision": [
+        0.897059,
+        1.0
+      ],
+      "precision_delta": [
+        0.0,
+        0.048333
+      ],
+      "fpr": [
+        0.0,
+        0.027907
+      ],
+      "fpr_delta": [
+        -0.014019,
+        0.0
+      ]
+    },
+    "paired": {
+      "better": 1,
+      "worse": 0,
+      "exact_p_ignoring_clustering": 1.0
+    },
+    "repositories": 87,
+    "excluded": {
+      "jupyter_client": {
+        "nbformat": 1
+      },
+      "jupyter_console": {
+        "nbformat": 2
+      },
+      "nbclassic": {
+        "nbconvert": 1
+      },
+      "qtconsole": {
+        "nbformat": 1
+      },
+      "traitlets": {
+        "nbformat": 1
+      }
+    },
+    "histories": 30447,
+    "candidates": 6878
+  },
+  "regression": {
+    "archive": {
+      "n": 215,
+      "projects": 26,
+      "positive_projects": 14,
+      "labels": {
+        "S": 38,
+        "C": 75,
+        "W": 30,
+        "U": 45,
+        "E": 27
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "tn": 140,
+        "unknown": 45,
+        "unknown_alerts": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "v8": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "tn": 140,
+        "unknown": 45,
+        "unknown_alerts": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      }
+    },
+    "prior": {
+      "n": 362,
+      "projects": 44,
+      "positive_projects": 28,
+      "labels": {
+        "C": 119,
+        "U": 104,
+        "S": 34,
+        "E": 35,
+        "W": 70
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 70,
+        "fp": 0,
+        "fn": 0,
+        "tn": 188,
+        "unknown": 104,
+        "unknown_alerts": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "v8": {
+        "tp": 67,
+        "fp": 3,
+        "fn": 3,
+        "tn": 185,
+        "unknown": 104,
+        "unknown_alerts": 2,
+        "precision": 0.957143,
+        "recall": 0.957143,
+        "fpr": 0.015957,
+        "f1": 0.957143,
+        "accuracy": 0.976744
+      }
+    },
+    "candidate": {
+      "n": 362,
+      "projects": 50,
+      "positive_projects": 26,
+      "labels": {
+        "W": 59,
+        "E": 48,
+        "C": 108,
+        "U": 113,
+        "S": 34
+      },
+      "partial": 0,
+      "v9": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 1,
+        "tn": 190,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 1.0,
+        "recall": 0.983051,
+        "fpr": 0.0,
+        "f1": 0.991453,
+        "accuracy": 0.995984
+      },
+      "v8": {
+        "tp": 51,
+        "fp": 2,
+        "fn": 8,
+        "tn": 188,
+        "unknown": 113,
+        "unknown_alerts": 2,
+        "precision": 0.962264,
+        "recall": 0.864407,
+        "fpr": 0.010526,
+        "f1": 0.910714,
+        "accuracy": 0.959839
+      }
+    }
+  },
+  "queue": {
+    "v8": {
+      "directional": 143,
+      "high": 133,
+      "findings": 2475
+    },
+    "v9": {
+      "directional": 139,
+      "high": 128,
+      "findings": 2354
+    }
+  },
+  "time": {
+    "cold": {
+      "v8_ms": 1770.69,
+      "v9_ms": 1252.673,
+      "reduction": 0.29255
+    },
+    "repeat": {
+      "v8_ms": 1612.337,
+      "v9_ms": 344.712,
+      "reduction": 0.7862
+    },
+    "edit": {
+      "v8_ms": 1712.275,
+      "v9_ms": 634.331,
+      "reduction": 0.62954
+    },
+    "cli": {
+      "v8_ms": 1849.675,
+      "v9_ms": 1144.409,
+      "reduction": 0.38129
+    }
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "extension-priority",
+      "line": 132,
+      "column": 9,
+      "change": "extension-priority",
+      "id": "98b09e8f7d34b972a714b8d6",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 86,
+        "skipped": 0,
+        "failed": 4,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 25,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 90,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 86,
+          "skipped": 0,
+          "failed": 4,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/unit/test_style_guide.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+        "tests/unit/test_style_guide.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+        "tests/unit/test_style_guide.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+        "tests/unit/test_style_guide.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+      ],
+      "old_witness_digest": "10e5d1ad8a242916dc17daebc28fe86ba77c17bb776078391c725a05771b92ab",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 26,
+        "attempts": [
+          {
+            "path": "tests/unit/test_decision_engine.py",
+            "score": 211,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 65,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "e5156f10dd2ff0683f53ac7e0c56990bec4dc7f7f33da153205b1b845f73236e",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 61,
+                  "skipped": 0,
+                  "failed": 4,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "5d87728e022e9c0b5f3b882e3b666dfbc78859423fa3bdc065a76c08240084d0",
+                "failures": [
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "4f209f54b3112ece3920bfa3c8fbf3781b825a39400a90529e6d1b1ac5b0c099",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "482b9d162ef57e793370237ca357fcafeec63c7df1cee0e29d9e0ad368103a43",
+                "failures": [
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 90,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "7d641de68d87ec713735881e2edf6174b2344eab2e2b236cc63a0ff4515b1448",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 4,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "0ac578742ed14bfe9d931115c53816f7f4c4bb64609f5b2f1c28250bcfe7df39",
+                "failures": [
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 90,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "c0ab5ceba833fe68085b687ad07244538f65e44e4dd9f1d6c379530c359d281d",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 4,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "5a12877539bf025e15e2574721d25c3a0ea077abafaa3a6a24512256c71d9c49",
+                "failures": [
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 90,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "7d641de68d87ec713735881e2edf6174b2344eab2e2b236cc63a0ff4515b1448",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 4,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "0ac578742ed14bfe9d931115c53816f7f4c4bb64609f5b2f1c28250bcfe7df39",
+                "failures": [
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+                  "tests/unit/test_style_guide.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 90,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "c0ab5ceba833fe68085b687ad07244538f65e44e4dd9f1d6c379530c359d281d",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 86,
+                  "skipped": 0,
+                  "failed": 4,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "5a12877539bf025e15e2574721d25c3a0ea077abafaa3a6a24512256c71d9c49",
+                "failures": [
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select16-ignore16-extend_select16-enabled_extensions16-G101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select2-ignore2-extend_select2-enabled_extensions2-I101-Decision.Selected]",
+                  "tests/unit/test_decision_engine.py::test_decision_for_logic[select4-ignore4-extend_select4-enabled_extensions4-I101-Decision.Selected]"
+                ]
+              }
+            ],
+            "candidate": "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/unit/test_style_guide.py"
+              ],
+              "new": [
+                "tests/unit/test_style_guide.py",
+                "tests/unit/test_decision_engine.py"
+              ]
+            },
+            "witness": "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/unit/test_decision_engine.py",
+            "score": 211,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/unit/test_statistics.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/unit/test_base_formatter.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/unit/test_filenameonly_formatter.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/unit/test_nothing_formatter.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/unit/test_legacy_api.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/unit/test_application.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/integration/test_checker.py",
+            "score": 8,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_checker_manager.py",
+            "score": 8,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_git.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/unit/test_setuptools_command.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/unit/test_file_processor.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_notifier.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_plugin.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_plugin_type_manager.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_utils.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/integration/test_aggregator.py",
+            "score": 3,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/unit/test_config_file_finder.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_debug.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_file_checker.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_merged_config_parser.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_option.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_option_manager.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_plugin_manager.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_pyflakes_codes.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/unit/test_trie.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          }
+        ],
+        "witness_line": 167,
+        "witness": "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+        "module": "tests/unit/test_decision_engine.py",
+        "rank": 1,
+        "untried": 25
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 90,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 25,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "e7348ac0d24e3e2705e9d7b75fa71c91d98df8a44400aa58c258a5070476c87e",
+    "site": 132,
+    "edit_digest": "5458c678a10e0c9f063310668bce74eba2aa6275e0e3e98faa18d483a35b829b"
+  },
+  "runs": 8,
+  "controls_digest": "f4ef44ff144d008b09d0577be8dc83d788001d801a581793302dfe6bfebff1f6",
+  "case_reports": 460,
+  "elapsed_s": 12.0909,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 852,
+    "elapsed_s": 13.97014,
+    "files_unparsed": 1,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "7fef0af0f5521a8cec8451cb8dd01952acd78408",
+  "head": "583fda7a70eb49dcf3b7b83dba0dd646d224592f",
+  "target": "src/flake8/style_guide.py",
+  "operator": "extension-priority",
+  "selector": [
+    "tests/unit/test_style_guide.py"
+  ],
+  "line_range": null,
+  "sites": [
+    132
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 26.5614,
+  "project": "flake8",
+  "case": "extension-priority",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

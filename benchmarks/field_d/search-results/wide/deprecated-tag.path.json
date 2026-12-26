@@ -1,0 +1,466 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "deprecated-tag",
+      "line": 117,
+      "column": 9,
+      "change": "deprecated-tag",
+      "id": "b9acc6dcc451181e6f2d55f5",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 0,
+        "skipped": 0,
+        "failed": 10,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 0,
+          "skipped": 0,
+          "failed": 10,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 10,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts0-result0]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts1-result1]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts2-result2]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts3-result3]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts4-result4]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts5-result5]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts6-result6]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts7-result7]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts8-result8]",
+        "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation[parts9-result9]"
+      ],
+      "old_witness_digest": "a312c8f88a1d37fb47e04a04ba67b0412dafcd303501b54f3fc4eb1de3362f3d",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "INCONCLUSIVE",
+        "candidate_count": 37,
+        "attempts": [
+          {
+            "path": "tests/integration/test_pep517.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 2,
+                  "valid": false,
+                  "problem": "invalid_collection_or_run",
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": false
+                },
+                "inventory": "210e130878aabaf46f1fe72749a263f9eb71c6a262b80f13882ed08d472c0ecd",
+                "result": "invalid_control"
+              }
+            ],
+            "result": "inconclusive"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/integration/test_pep517.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/json/test_poetry_schema.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/masonry/builders/test_builder.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/masonry/builders/test_complete.py",
+            "score": 4,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/masonry/builders/test_sdist.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/masonry/builders/test_wheel.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/masonry/test_api.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/masonry/utils/test_package_include.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/packages/constraints/test_constraint.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/packages/constraints/test_main.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/packages/constraints/test_multi_constraint.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/packages/constraints/test_union_constraint.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/packages/test_dependency.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/test_dependency_group.py",
+            "score": 4,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/test_directory_dependency.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/test_file_dependency.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/test_main.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/packages/test_package.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/test_url_dependency.py",
+            "score": 7,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/packages/test_vcs_dependency.py",
+            "score": 7,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/packages/utils/test_utils.py",
+            "score": 4,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/packages/utils/test_utils_link.py",
+            "score": 3,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/packages/utils/test_utils_urls.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/pyproject/test_pyproject_toml.py",
+            "score": 7,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/pyproject/test_pyproject_toml_file.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          },
+          {
+            "path": "tests/semver/test_helpers.py",
+            "score": 46,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/semver/test_parse_constraint.py",
+            "score": 46,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/semver/test_version.py",
+            "score": 46,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/semver/test_version_range.py",
+            "score": 8,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/spdx/test_helpers.py",
+            "score": 0,
+            "reasons": [],
+            "distance": null
+          }
+        ],
+        "untried": 36
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+    "site": 117,
+    "edit_digest": "6f5109cfc01fb4e253a6597fe47b0e5e8965d0840ce8b14d7e81a0fd2fddd5f5"
+  },
+  "runs": 8,
+  "controls_digest": "f0ea8c55979db9e6d9a541b5fbacdc7d2f80139fc675c259aa0a456d05f17280",
+  "case_reports": 80,
+  "elapsed_s": 11.6846,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "path",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 1,
+    "case_reports": 0,
+    "elapsed_s": 2.07961,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "54b1e5af7210de822585525c4a47955b01392413",
+  "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+  "target": "src/poetry/core/version/pep440/segments.py",
+  "operator": "deprecated-tag",
+  "selector": [
+    "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation"
+  ],
+  "line_range": null,
+  "sites": [
+    117
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 14.1216,
+  "project": "poetry-core",
+  "case": "deprecated-tag",
+  "mode": "path",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

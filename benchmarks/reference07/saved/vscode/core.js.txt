@@ -1,0 +1,104 @@
+'use strict';
+const path = require('node:path');
+const {spawn} = require('node:child_process');
+
+function rel(value) {
+  return typeof value === 'string' && value.length > 0 && !/[\0-\x1f\\:]/.test(value) &&
+    value.split('/').every(s => s && s !== '..' && s !== '.' && s.toLowerCase() !== '.git');
+}
+
+function interpreter(setting) {
+  if (!setting) return process.platform === 'win32' ? 'python' : 'python3';
+  if (!path.isAbsolute(setting) || /[\0\r\n]/.test(setting) || /\.(cmd|bat|ps1)$/i.test(setting)) {
+    throw Error('请在 ScopeAudit 的用户设置中使用 Python 可执行文件的绝对路径。');
+  }
+  return setting;
+}
+
+function run(python, runtime, mode, args, token) {
+  const dynamic = mode === 'dynamic';
+  const prefix = dynamic ? ['-I','-B'] : ['-I','-S','-B'];
+  const env = {...process.env};
+  for (const key of Object.keys(env)) {
+    if (/^(PYTHON|GIT_|PYTEST_|COVERAGE_|NODE_OPTIONS)/i.test(key)) delete env[key];
+  }
+  return new Promise((resolve,reject) => {
+    const child=spawn(interpreter(python), [...prefix,'-X','utf8',path.join(runtime,'engine.py'),mode,...args],
+      {cwd:runtime,env,shell:false,windowsHide:true,stdio:['ignore','pipe','pipe']});
+    let length=0, stderr='', trouble='', finished=false;
+    const data=[];
+    function stop(reason) {
+      if (finished || trouble) return;
+      trouble=reason;
+      if (process.platform==='win32' && child.pid) {
+        const killer=spawn(path.join(process.env.SystemRoot || 'C:\\Windows','System32','taskkill.exe'),
+          ['/PID',String(child.pid),'/T','/F'], {shell:false,windowsHide:true,stdio:'ignore'});
+        killer.on('error',()=>child.kill());
+      } else child.kill();
+    }
+    const timeout=setTimeout(()=>stop('运行超时，已停止本次审查。'),dynamic ? 600000 : 90000);
+    const cancel=token?.onCancellationRequested(()=>stop('已取消。'));
+    if (token?.isCancellationRequested) stop('已取消。');
+    child.on('error',e=>{trouble='无法启动 Python 3.11+，请检查 scopeaudit.pythonPath。'+e.message;});
+    child.stdout.on('data',chunk=>{
+      length+=chunk.length;
+      if (length>32*1024*1024) stop('报告超过 32 MiB，请缩小范围。');
+      else data.push(chunk);
+    });
+    child.stderr.on('data',chunk=>{if (stderr.length<3000) stderr+=chunk.toString('utf8');});
+    child.on('close',code=>{
+      finished=true;clearTimeout(timeout);cancel?.dispose();
+      if (trouble) return reject(Error(trouble));
+      try {
+        const report=JSON.parse(Buffer.concat(data).toString('utf8'));
+        if (report.status==='ERROR') return reject(Error(String(report.error)));
+        if (![0,1,2].includes(code)) throw Error('exit '+code);
+        return resolve(report);
+      } catch (err) {reject(Error('未能读取 ScopeAudit 结果。'+(stderr || err.message).slice(0,500)));}
+    });
+  });
+}
+
+function staticArgs(repo,mode,base,roots=[]) {
+  const args=['--repo',repo,'--base',base||'HEAD'];
+  if(mode==='staged')args.push('--staged');
+  if(mode==='branch')args.push('--head','HEAD','--merge-base');
+  for(const root of roots){if(!rel(root))throw Error('无效测试目录');args.push('--test-root',root);}
+  return args;
+}
+
+function proofArgs(repo,file,line,selector,budget,roots=[],commit='HEAD') {
+  if(!/^(?:HEAD|[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit))throw Error('无效提交');
+  if (!rel(file)||!file.endsWith('.py')||!Number.isInteger(line)||line<1) throw Error('请选择产品代码的可变异行。');
+  if(!selector || selector.startsWith('-') || selector.startsWith('@') || /[\0\r\n]/.test(selector) || !rel(selector.split('::')[0]))throw Error('请输入仓库内的测试文件、目录或 nodeid。');
+  if(!Number.isInteger(budget)||budget<1||budget>10)throw Error('搜索预算应在 1–10 之间。');
+  const args=['prove','--repo',repo,'--base',commit+'~1','--head',commit,'--target',file+':'+line,'--select',selector,
+    '--max-mutants','1','--timeout','45','--compensate','--search-limit',String(budget),'--trust','--json'];
+  for(const root of roots){if(!rel(root))throw Error('无效测试目录');args.push('--test-root',root);}
+  return args;
+}
+
+function reportText(d) {
+  const lines=['# ScopeAudit '+d.plugin_version+' · '+d.status,'',d.base+' → '+d.head,''];
+  if (d.command==='diff') {
+    lines.push('静态分析，未执行仓库代码。','');
+    for (const r of d.signals||[]) {
+      lines.push('['+r.severity+'] '+r.rule+' · '+r.path+' '+(r.line||'旧行 '+(r.old_line||'–')),r.test||'',r.message,'');
+    }
+    if(!d.signals?.length)lines.push('没有静态提示。这不能证明所有行为都有保护。');
+  } else {
+    lines.push('本地选择范围：'+d.selector.join(', '),'目标：'+d.target,'');
+    lines.push('局部结论只对这次比较成立。未找到补偿用例不能说明整个项目失去保护。',d.reason,'');
+    for (const r of d.results||[]) {
+      lines.push('L'+r.line+' '+r.change+' · '+r.outcome,...(r.old_witnesses||[]).map(w=>'旧版失败　'+w));
+      const c=r.compensation;
+      if (c) {
+        lines.push('补偿搜索　'+c.status,c.witness?'独立复验通过　'+c.witness:'没有确认独立替代测试');
+        for(const a of c.attempts)lines.push('  '+a.path+' · '+a.result+' · '+a.reasons.join(', '));
+      }
+    }
+    if (d.search) lines.push('', '搜索开销　'+d.search.runs+' 个进程，'+d.search.case_reports+' 条用例记录。');
+  }
+  return lines.join('\n');
+}
+module.exports={rel,run,interpreter,staticArgs,proofArgs,reportText};

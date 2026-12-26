@@ -1,0 +1,2808 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "stable-merge",
+      "line": 1882,
+      "column": 17,
+      "change": "stable-merge",
+      "id": "643aa71e21c4954de0358483",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 55,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 55,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 56,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+      ],
+      "old_witness_digest": "6923166afef1daac6efd1d43a78cc4d6d302f0929efc2b0d420c8a63cc85bd2b",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 56,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 55,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72",
+    "site": 1882,
+    "edit_digest": "911835768f315b72f27d4a8fa17e1a202601f25c8383e2cc103e5be2c58a9942"
+  },
+  "graphs": {
+    "old": {
+      "nodes": [
+        "tests/test_coverage_sortedkeylist_negate.py::test_alias",
+        "tests/test_coverage_sortedkeylist_negate.py::test_identity",
+        "tests/test_coverage_sortedkeylist_negate.py::test_init",
+        "tests/test_coverage_sortedkeylist_negate.py::test_key",
+        "tests/test_coverage_sortedkeylist_negate.py::test_add",
+        "tests/test_coverage_sortedkeylist_negate.py::test_update",
+        "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency",
+        "tests/test_coverage_sortedkeylist_negate.py::test_contains",
+        "tests/test_coverage_sortedkeylist_negate.py::test_discard",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delete",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slice_big",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slicezero",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delitem",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delitem_slice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_iter",
+        "tests/test_coverage_sortedkeylist_negate.py::test_reversed",
+        "tests/test_coverage_sortedkeylist_negate.py::test_reverse",
+        "tests/test_coverage_sortedkeylist_negate.py::test_islice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_irange",
+        "tests/test_coverage_sortedkeylist_negate.py::test_len",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect_left",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect_right",
+        "tests/test_coverage_sortedkeylist_negate.py::test_copy",
+        "tests/test_coverage_sortedkeylist_negate.py::test_copy_copy",
+        "tests/test_coverage_sortedkeylist_negate.py::test_count",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop_indexerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop_indexerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror4",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror5",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror6",
+        "tests/test_coverage_sortedkeylist_negate.py::test_mul",
+        "tests/test_coverage_sortedkeylist_negate.py::test_imul",
+        "tests/test_coverage_sortedkeylist_negate.py::test_op_add",
+        "tests/test_coverage_sortedkeylist_negate.py::test_eq",
+        "tests/test_coverage_sortedkeylist_negate.py::test_lt",
+        "tests/test_coverage_sortedkeylist_negate.py::test_lte",
+        "tests/test_coverage_sortedkeylist_negate.py::test_gt",
+        "tests/test_coverage_sortedkeylist_negate.py::test_gte",
+        "tests/test_coverage_sortedkeylist_negate.py::test_repr",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pickle",
+        "tests/test_coverage_sortedkeylist_negate.py::test_check"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "via": [
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedListWithKey"
+          ]
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 13,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 21,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "via": [
+            "attr:_getitem",
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 23,
+          "to": 24,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 24,
+          "to": 25,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 25,
+          "to": 27,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 27,
+          "to": 28,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 29,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 27,
+          "to": 29,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 29,
+          "to": 30,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 30,
+          "to": 31,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 31,
+          "to": 32,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 32,
+          "to": 33,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 31,
+          "to": 34,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 34,
+          "to": 35,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 35,
+          "to": 36,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 36,
+          "to": 37,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 37,
+          "to": 38,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 38,
+          "to": 39,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 39,
+          "to": 40,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 40,
+          "to": 41,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 41,
+          "to": 42,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 42,
+          "to": 43,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 42,
+          "to": 44,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 43,
+          "to": 44,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 45,
+          "via": [
+            "global:sortedcontainers/sortedlist.py:Sequence"
+          ]
+        },
+        {
+          "from": 35,
+          "to": 45,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 44,
+          "to": 45,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 45,
+          "to": 46,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 46,
+          "to": 47,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 47,
+          "to": 48,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 48,
+          "to": 49,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 50,
+          "via": [
+            "attr:_getitem"
+          ]
+        },
+        {
+          "from": 49,
+          "to": 50,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 50,
+          "to": 51,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 50,
+          "to": 52,
+          "via": [
+            "attr:_getitem"
+          ]
+        },
+        {
+          "from": 51,
+          "to": 52,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 52,
+          "to": 53,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 52,
+          "to": 54,
+          "via": [
+            "global:sortedcontainers/sortedlist.py:Sequence"
+          ]
+        },
+        {
+          "from": 53,
+          "to": 54,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 46,
+          "to": 55,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 54,
+          "to": 55,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        }
+      ],
+      "uncertain": [
+        {
+          "node": 4,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 14,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 15,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 21,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "1882": {
+          "seeds": [
+            5,
+            6,
+            29,
+            30,
+            31,
+            47
+          ],
+          "closure": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "added": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "max_depth": 10,
+          "reason": "uncertain_dependency",
+          "unknown": [
+            "ambient:random"
+          ],
+          "scheduled": 56
+        }
+      },
+      "scheduler": {
+        "startup_s": 1.440617,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0005967214,
+        "phase_s": 0.558483,
+        "scalable_gap_s": 0.033416,
+        "full_s": 2.032516,
+        "reserve": 0.1,
+        "window": 8,
+        "groups": []
+      }
+    },
+    "new": {
+      "nodes": [
+        "tests/test_coverage_sortedkeylist_negate.py::test_alias",
+        "tests/test_coverage_sortedkeylist_negate.py::test_identity",
+        "tests/test_coverage_sortedkeylist_negate.py::test_init",
+        "tests/test_coverage_sortedkeylist_negate.py::test_key",
+        "tests/test_coverage_sortedkeylist_negate.py::test_add",
+        "tests/test_coverage_sortedkeylist_negate.py::test_update",
+        "tests/test_coverage_sortedkeylist_negate.py::test_contains",
+        "tests/test_coverage_sortedkeylist_negate.py::test_discard",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_remove_valueerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delete",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slice_big",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_slicezero",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_getitem_indexerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delitem",
+        "tests/test_coverage_sortedkeylist_negate.py::test_delitem_slice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_iter",
+        "tests/test_coverage_sortedkeylist_negate.py::test_reversed",
+        "tests/test_coverage_sortedkeylist_negate.py::test_reverse",
+        "tests/test_coverage_sortedkeylist_negate.py::test_islice",
+        "tests/test_coverage_sortedkeylist_negate.py::test_irange",
+        "tests/test_coverage_sortedkeylist_negate.py::test_len",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect_left",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect",
+        "tests/test_coverage_sortedkeylist_negate.py::test_bisect_right",
+        "tests/test_coverage_sortedkeylist_negate.py::test_copy",
+        "tests/test_coverage_sortedkeylist_negate.py::test_copy_copy",
+        "tests/test_coverage_sortedkeylist_negate.py::test_count",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop_indexerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pop_indexerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror1",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror2",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror3",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror4",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror5",
+        "tests/test_coverage_sortedkeylist_negate.py::test_index_valueerror6",
+        "tests/test_coverage_sortedkeylist_negate.py::test_mul",
+        "tests/test_coverage_sortedkeylist_negate.py::test_imul",
+        "tests/test_coverage_sortedkeylist_negate.py::test_op_add",
+        "tests/test_coverage_sortedkeylist_negate.py::test_eq",
+        "tests/test_coverage_sortedkeylist_negate.py::test_lt",
+        "tests/test_coverage_sortedkeylist_negate.py::test_lte",
+        "tests/test_coverage_sortedkeylist_negate.py::test_gt",
+        "tests/test_coverage_sortedkeylist_negate.py::test_gte",
+        "tests/test_coverage_sortedkeylist_negate.py::test_repr",
+        "tests/test_coverage_sortedkeylist_negate.py::test_pickle",
+        "tests/test_coverage_sortedkeylist_negate.py::test_check"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "via": [
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 18,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 20,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "via": [
+            "attr:_getitem",
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 23,
+          "to": 24,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 24,
+          "to": 26,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 26,
+          "to": 27,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 28,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 26,
+          "to": 28,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 27,
+          "to": 28,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 29,
+          "to": 30,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 30,
+          "to": 31,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 31,
+          "to": 32,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 30,
+          "to": 33,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 32,
+          "to": 33,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 33,
+          "to": 34,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 34,
+          "to": 35,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 35,
+          "to": 36,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 36,
+          "to": 37,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 37,
+          "to": 38,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 38,
+          "to": 39,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 39,
+          "to": 40,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 40,
+          "to": 41,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 41,
+          "to": 42,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 41,
+          "to": 43,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values"
+          ]
+        },
+        {
+          "from": 42,
+          "to": 43,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 3,
+          "to": 44,
+          "via": [
+            "global:sortedcontainers/sortedlist.py:Sequence"
+          ]
+        },
+        {
+          "from": 34,
+          "to": 44,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 43,
+          "to": 44,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 44,
+          "to": 45,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 45,
+          "to": 46,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 46,
+          "to": 47,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 47,
+          "to": 48,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 49,
+          "via": [
+            "attr:_getitem"
+          ]
+        },
+        {
+          "from": 48,
+          "to": 49,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 49,
+          "to": 50,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 49,
+          "to": 51,
+          "via": [
+            "attr:_getitem"
+          ]
+        },
+        {
+          "from": 50,
+          "to": 51,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:sortedcontainers/sortedlist.py:Sequence",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 51,
+          "to": 52,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 51,
+          "to": 53,
+          "via": [
+            "global:sortedcontainers/sortedlist.py:Sequence"
+          ]
+        },
+        {
+          "from": 52,
+          "to": 53,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        },
+        {
+          "from": 45,
+          "to": 54,
+          "via": [
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList._check:double"
+          ]
+        },
+        {
+          "from": 53,
+          "to": 54,
+          "via": [
+            "attr:_index",
+            "attr:_key",
+            "attr:_keys",
+            "attr:_len",
+            "attr:_lists",
+            "attr:_load",
+            "attr:_maxes",
+            "attr:_offset",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:_load",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:self",
+            "cell:sortedcontainers/sortedlist.py:SortedKeyList.update:values",
+            "global:tests/test_coverage_sortedkeylist_negate.py:SortedKeyList"
+          ]
+        }
+      ],
+      "uncertain": [
+        {
+          "node": 4,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 13,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 14,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 20,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "1882": {
+          "seeds": [
+            5,
+            28,
+            29,
+            30,
+            46
+          ],
+          "closure": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "added": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "max_depth": 10,
+          "reason": "uncertain_dependency",
+          "unknown": [
+            "ambient:random"
+          ],
+          "scheduled": 55
+        }
+      },
+      "scheduler": {
+        "startup_s": 1.224353,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004845691,
+        "phase_s": 0.499153,
+        "scalable_gap_s": 0.026651,
+        "full_s": 1.750157,
+        "reserve": 0.1,
+        "window": 8,
+        "groups": []
+      }
+    }
+  },
+  "runs": 8,
+  "controls_digest": "ec4d4677df058f6a393daa02a26e543286d38cce8687d3f5069d72f2c1d75b0e",
+  "case_reports": 444,
+  "elapsed_s": 14.5153,
+  "strategy": {
+    "incremental": false,
+    "impact": true,
+    "impact_mode": "adaptive",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "audit": {
+    "state": "MATCH",
+    "differences": [],
+    "different_controls": false,
+    "different_witnesses": [],
+    "candidate_status": "LOSS",
+    "full_status": "LOSS",
+    "full_outcomes": {
+      "643aa71e21c4954de0358483": "loss"
+    },
+    "full_runs": 8,
+    "full_case_reports": 444,
+    "full_elapsed_s": 14.3173,
+    "combined_runs": 16,
+    "full_losses": [
+      {
+        "operator": "stable-merge",
+        "line": 1882,
+        "column": 17,
+        "change": "stable-merge",
+        "id": "643aa71e21c4954de0358483",
+        "selection_notes": [],
+        "initial_sources": [
+          "full",
+          "full"
+        ],
+        "old": "killed",
+        "new": "survived",
+        "old_run": {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "new_run": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "sources": [
+          "full",
+          "full"
+        ],
+        "repeat_clean": [
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 56,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 55,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          }
+        ],
+        "repeat_mutated": [
+          {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 55,
+            "skipped": 0,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 55,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          }
+        ],
+        "confirmed": true,
+        "outcome": "loss",
+        "old_witnesses": [
+          "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+        ],
+        "old_witness_digest": "6923166afef1daac6efd1d43a78cc4d6d302f0929efc2b0d420c8a63cc85bd2b",
+        "new_witnesses": [],
+        "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  },
+  "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+  "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+  "target": "sortedcontainers/sortedlist.py",
+  "operator": "stable-merge",
+  "selector": [
+    "tests/test_coverage_sortedkeylist_negate.py"
+  ],
+  "line_range": null,
+  "sites": [
+    1882
+  ],
+  "timeout": 140,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "project": "python-sortedcontainers",
+  "case": "stable-merge",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

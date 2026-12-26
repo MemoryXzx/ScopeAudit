@@ -1,0 +1,391 @@
+"""Pair tests and individual checks; report review evidence, never developer intent."""
+
+from __future__ import annotations
+
+import json
+import operator
+from collections import Counter, defaultdict, deque
+from collections.abc import Callable
+from difflib import SequenceMatcher
+from typing import Any
+
+from .facts import Fact
+
+# Severity is a review priority, not a probability of a bug.
+RULES = {
+    "loop_cases_reduced": (
+        "review",
+        "断言循环的样例减少",
+        "复核被移除的显式枚举值是否仍在其他用例中覆盖",
+    ),
+    "test_removed": ("high", "原测试标识消失", "查找替代用例或确认对应行为是否已经移除"),
+    "test_moved": ("info", "测试移动或改名", "函数体、参数和修饰器相同，请核对上下文"),
+    "duplicate_definition": (
+        "high",
+        "同一作用域有重名测试",
+        "后面的定义可能覆盖前者，核对两段代码",
+    ),
+    "skip_added": ("high", "新增跳过标记", "检查跳过原因和恢复测试的条件"),
+    "skipif_added": ("review", "新增条件跳过", "确认当前平台和 CI 矩阵下仍会执行"),
+    "skip_call_added": ("review", "新增运行期跳过", "检查跳过分支是否符合预期"),
+    "xfail_added": ("review", "新增预期失败", "核对失败条件与严格模式"),
+    "assertion_removed": ("high", "原有检查不再出现", "检查是否改用等价的辅助断言"),
+    "redundant_removed": ("info", "重复检查减少", "仍有相同结构的检查，注意调用是否有副作用"),
+    "key_presence_changed": (
+        "review",
+        "字段存在性要求反转",
+        "旧检查读取字段，新检查要求缺失，或反之。核对规格及接口版本",
+    ),
+    "vacuous": ("high", "恒真检查", "核对表达式是否应该比较实际结果"),
+    "unused_comparison": (
+        "review",
+        "比较结果未被使用",
+        "若要检查计算结果，请补上 assert 或相应的断言方法",
+    ),
+    "generator_assert": (
+        "high",
+        "断言只检查生成器对象",
+        "按意图使用 all 或 any，并确认是否允许空集合",
+    ),
+    "tuple_assert": ("high", "非空元组始终为真", "检查是否误把错误消息写进了元组"),
+    "uncalled_mock": ("review", "没有调用 mock 断言方法", "确认是否遗漏了调用括号或参数"),
+    "exact_to_type": ("high", "精确值改为类型检查", "验证取值错误但类型正确时能否失败"),
+    "exact_to_truth": ("high", "精确比较改为真值检查", "检查其他真值是否也被接受"),
+    "constraint_relaxed": ("high", "约束放宽", "核对新增允许的取值，必要时验证边界"),
+    "exception_broadened": ("high", "异常类型扩大", "确认其他错误不会被当成预期异常"),
+    "exception_match_removed": ("review", "异常消息匹配消失", "核查异常消息约束是否仍有意义"),
+    "tolerance_relaxed": ("high", "数值容差增大", "复核误差上限与计算精度"),
+    "parameter_removed": ("review", "参数化样例减少或替换", "检查关键边界是否仍有对应样例"),
+    "input_changed": ("review", "被测调用或输入发生变化", "核查原边界值是否仍被测试"),
+    "expectation_changed": ("review", "比较条件或预期值改变", "核对规格，有可能是合理修正"),
+    "assertion_changed": ("review", "检查被改写", "无法仅凭语法判断强弱，请查看改动"),
+    "support_changed": ("review", "测试配置或共享准备代码变化", "复查测试发现规则和共享依赖"),
+    "parse_error": ("unknown", "无法解析 Python 源码", "先处理语法或编码问题再核对"),
+    "analysis_limit": ("unknown", "该文件无法完整分析", "请手动审查，不能据此认定无风险"),
+    "file_unavailable": ("unknown", "源码不可读或类型不支持", "请确认文件可用并使用普通文件"),
+}
+ORDER = {"high": 0, "review": 1, "unknown": 2, "info": 3}
+
+
+def _stable(f: Fact) -> str:
+    return json.dumps({k: v for k, v in f.items() if k != "line"}, sort_keys=True)
+
+
+def _change(a: Fact, b: Fact) -> str | None:
+    old, new = a["kind"], b["kind"]
+    if (
+        a.get("slot")
+        and a.get("slot") == b.get("slot")
+        and a.get("requires") != b.get("requires")
+    ):
+        return "key_presence_changed"
+    if (
+        a.get("boolean")
+        and b.get("boolean")
+        and old in {"Eq", "Is"}
+        and new == "truth"
+        and a.get("true")
+    ):
+        return None
+    if b.get("hazard") and a.get("hazard") != b["hazard"]:
+        return str(b["hazard"])
+    if b.get("vacuous") and not a.get("vacuous"):
+        return "vacuous"
+    if old == new == "raises":
+        if not a["broad"] and b["broad"] and (not b["right"] or a["right"] == b["right"]):
+            return "exception_broadened"
+        if a["right"] and not b["right"] and a["left"] == b["left"]:
+            return "exception_match_removed"
+        if a["broad"] and not b["broad"]:
+            return None
+        if a["left"] == b["left"] and not a["right"] and b["right"]:
+            return None
+        return "expectation_changed"
+    if a["left"] != b["left"]:
+        if a.get("callee") and a.get("callee") == b.get("callee"):
+            return "input_changed"
+        return "assertion_changed"
+    if old == new == "approx" and a["right"] == b["right"]:
+        for tol in ("abs", "rel"):
+            if a.get(tol) is not None and b.get(tol) is not None and b[tol] > a[tol]:
+                return "tolerance_relaxed"
+        if a.get("abs") == b.get("abs") and a.get("rel") == b.get("rel"):
+            return None
+        return "expectation_changed"
+    eq = {"Eq", "Is"}
+    if old in eq and new == "type":
+        return "exact_to_type"
+    if old in eq and new == "truth" and a.get("truth"):
+        return "exact_to_truth"
+    if (
+        old in eq
+        and new == "In"
+        and a["right"] in b.get("allowed", [])
+        and len(b["allowed"]) > 1
+    ):
+        return "constraint_relaxed"
+    if (
+        old in eq
+        and not a.get("none")
+        and new == "IsNot"
+        and b.get("none")
+        and a.get("literal")
+    ):
+        return "constraint_relaxed"
+    if (
+        old == "Eq"
+        and new == "NotEq"
+        and a.get("literal")
+        and a.get("rhs_type") == b.get("rhs_type")
+        and a["right"] != b["right"]
+    ):
+        return "constraint_relaxed"
+    if old == "Eq" and new == "approx" and a["right"] == b["right"]:
+        return "constraint_relaxed"
+    if (
+        old == "In"
+        and new == "In"
+        and set(a.get("allowed", [])) < set(b.get("allowed", []))
+        and a.get("allowed")
+    ):
+        return "constraint_relaxed"
+    if old in ("truth", "type") and new in eq and b.get("truth"):
+        return None
+    rel: dict[str, Callable[[float, float], bool]] = {
+        "Gt": operator.gt,
+        "GtE": operator.ge,
+        "Lt": operator.lt,
+        "LtE": operator.le,
+    }
+    x, y = a.get("number"), b.get("number")
+    if x is not None and y is not None:
+        if old == "Eq" and new in rel and rel[new](x, y):
+            return "constraint_relaxed"
+        if new == "Eq" and old in rel and rel[old](y, x):
+            return None
+        for strict, weak, op in [("Gt", "GtE", operator.gt), ("Lt", "LtE", operator.lt)]:
+            if old in (strict, weak) and new in (strict, weak):
+                if op(x, y) or (x == y and old == strict and new == weak):
+                    return "constraint_relaxed"
+                return None
+    if old == new and a["right"] == b["right"]:
+        return None
+    return "expectation_changed"
+
+
+def _pair(
+    a: list[Fact], b: list[Fact]
+) -> tuple[list[tuple[Fact, Fact]], list[Fact], list[Fact]]:
+    """Match unchanged checks before modified ones. No positional zip after reordering."""
+    old = dict(enumerate(a))
+    new = dict(enumerate(b))
+    # Preserve the surrounding sequence before matching the remaining checks
+    # as a multiset. Otherwise deleting the second of three identical asserts
+    # incorrectly points to the last one, possibly in another section.
+    if max(len(a), len(b)) <= 500:
+        left, right = list(map(_stable, a)), list(map(_stable, b))
+        if len(set(left)) < len(left) or len(set(right)) < len(right):
+            prefix = 0
+            while prefix < min(len(left), len(right)) and left[prefix] == right[prefix]:
+                old.pop(prefix)
+                new.pop(prefix)
+                prefix += 1
+            for i0, j0, size in SequenceMatcher(
+                None, left[prefix:], right[prefix:], autojunk=False
+            ).get_matching_blocks():
+                for off in range(size):
+                    old.pop(prefix + i0 + off)
+                    new.pop(prefix + j0 + off)
+    matches = []
+    # Pair a literal lookup to its explicit absence check before generic
+    # callee matching. Repeated uses of the same key remain ambiguous.
+    slot_counts = Counter(x["slot"] for x in (*a, *b) if "slot" in x)
+    rules: list[Callable[[Fact], str]] = [
+        _stable,
+        lambda f: f.get("slot", "") if slot_counts[f.get("slot", "")] == 2 else "",
+        lambda f: f["left"],
+        lambda f: f.get("callee", ""),
+        lambda f: f["kind"] if f["kind"] == "raises" else "",
+        lambda f: f["kind"] + ":" + f["right"] if f["kind"] in {"In", "NotIn"} else "",
+    ]
+    for i, rule in enumerate(rules):
+        index: dict[str, deque[int]] = defaultdict(deque)
+        for j, f in new.items():
+            if key := rule(f):
+                index[key].append(j)
+        for j, f in list(old.items()):
+            if indexes := index.get(rule(f)):
+                g = new.pop(indexes.popleft())
+                old.pop(j)
+                if i:
+                    matches.append((f, g))
+    if len(old) == len(new) == 1:
+        matches.append((old.popitem()[1], new.popitem()[1]))
+    return matches, list(old.values()), list(new.values())
+
+
+def compare_sources(
+    before: dict[str, Fact], after: dict[str, Fact], *, support: tuple[str, ...] = ()
+) -> Fact:
+    findings: list[Fact] = []
+
+    def emit(
+        rule: str,
+        path: str,
+        test: str = "",
+        line: int | None = None,
+        previous: int | None = None,
+        **details: Any,
+    ) -> None:
+        severity, title, hint = RULES[rule]
+        findings.append(
+            {
+                "rule": rule,
+                "severity": severity,
+                "path": path,
+                "test": test,
+                "line": line,
+                "previous_line": previous,
+                "title": title,
+                "advice": hint,
+                **details,
+            }
+        )
+
+    for path in support:
+        emit("support_changed", path)
+    old: dict[tuple[str, str], Fact] = {}
+    new: dict[tuple[str, str], Fact] = {}
+    for path in sorted(before.keys() | after.keys()):
+        left, right = before.get(path, {}), after.get(path, {})
+        if "error" in left or "error" in right:
+            bad = right if "error" in right else left
+            emit(bad["error"], path, line=right.get("line"), previous=left.get("line"))
+            continue
+        for catalog, src in [(old, left), (new, right)]:
+            catalog.update(
+                {(path, name): facts for name, facts in src.get("tests", {}).items()}
+            )
+
+    def shape(f: Fact) -> str:
+        return str((f["body"], f["signature"], f["decorators"], f["async"]))
+
+    added = set(new) - set(old)
+    missing = set(old) - set(new)
+    candidates: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for k in added:
+        candidates[shape(new[k])].append(k)
+    removed_counts = Counter(shape(old[k]) for k in missing)
+    moved = 0
+    moves = set()
+    for key in sorted(missing):
+        path, name = key
+        was = old[key]
+        peers = candidates[shape(was)]
+        if len(peers) == 1 and removed_counts[shape(was)] == 1:
+            dest = peers[0]
+            emit(
+                "test_moved",
+                dest[0],
+                dest[1],
+                new[dest]["line"],
+                was["line"],
+                previous_path=path,
+                previous_test=name,
+            )
+            moved += 1
+            moves.add(dest)
+        else:
+            emit("test_removed", path, name, None, was["line"])
+    for key, now in sorted(new.items()):
+        path, name = key
+        prev = old.get(key)
+        if len(now["lines"]) > 1 and (not prev or len(now["lines"]) > len(prev["lines"])):
+            emit("duplicate_definition", path, name, now["line"], occurrences=now["lines"])
+        if key in moves:
+            continue
+        for mark, loc in now["marks"].items():
+            if not prev or mark not in prev["marks"]:
+                emit(mark + "_added", path, name, loc)
+        unused = Counter(a["key"] for a in (prev or {}).get("unused", []))
+        for statement in now.get("unused", []):
+            if unused[statement["key"]]:
+                unused[statement["key"]] -= 1
+            else:
+                emit("unused_comparison", path, name, statement["line"])
+        if not prev:
+            for atom in now["checks"]:
+                if atom.get("hazard") or atom.get("vacuous"):
+                    emit(atom.get("hazard", "vacuous"), path, name, atom["line"])
+            continue
+        if now == prev:
+            continue
+        for label, prior_loops in prev.get("loops", {}).items():
+            current_loops = now.get("loops", {}).get(label, [])
+            if len(prior_loops) == len(current_loops) == 1:
+                a0, b0 = prior_loops[0], current_loops[0]
+                removed_values = set(a0["values"]) - set(b0["values"])
+                if removed_values and len(set(b0["values"])) < len(set(a0["values"])):
+                    emit(
+                        "loop_cases_reduced",
+                        path,
+                        name,
+                        b0["line"],
+                        a0["line"],
+                        removed=len(removed_values),
+                    )
+        for subject, assignment in now.get("bindings", {}).items():
+            prior = prev.get("bindings", {}).get(subject)
+            if prior and assignment["value"] != prior["value"]:
+                emit(
+                    "input_changed",
+                    path,
+                    name,
+                    assignment["line"],
+                    prior["line"],
+                    via="local_assignment",
+                )
+        for marker, values in prev["params"].items():
+            current = now["params"].get(marker, [])
+            dropped = sum((Counter(values) - Counter(current)).values())
+            if dropped:
+                emit(
+                    "parameter_removed", path, name, now["line"], prev["line"], removed=dropped
+                )
+        matches, removed, inserted = _pair(prev["checks"], now["checks"])
+        for a, b in matches:
+            rule = _change(a, b)
+            if rule:
+                emit(rule, path, name, b["line"], a["line"], before=a["kind"], after=b["kind"])
+        retained = {_stable(f) for f in now["checks"]}
+        for atom in removed:
+            rule = "redundant_removed" if _stable(atom) in retained else "assertion_removed"
+            emit(rule, path, name, None, atom["line"], before=atom["kind"])
+        for atom in inserted:
+            if atom.get("hazard") or atom.get("vacuous"):
+                emit(atom.get("hazard", "vacuous"), path, name, atom["line"])
+    findings.sort(
+        key=lambda f: (
+            ORDER[f["severity"]],
+            f["path"],
+            f["line"] or f["previous_line"] or 0,
+            f["rule"],
+        )
+    )
+    counts = Counter(f["severity"] for f in findings)
+    state = (
+        "PARTIAL"
+        if counts["unknown"]
+        else "REVIEW"
+        if counts["high"] or counts["review"]
+        else "NO_SIGNAL"
+    )
+    return {
+        "status": state,
+        "counts": {k: counts[k] for k in ORDER},
+        "findings": findings,
+        "old_tests": len(old),
+        "new_tests": len(new),
+        "matched_moves": moved,
+        "scanned_files": len(before.keys() | after.keys()),
+    }

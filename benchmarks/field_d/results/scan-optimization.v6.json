@@ -1,0 +1,172 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "disable-reverse",
+      "line": 52,
+      "column": 51,
+      "change": "disable-reverse",
+      "id": "ce5870a651e1abdf6cd740fd",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 328,
+        "skipped": 18,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 328,
+        "skipped": 18,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 329,
+          "skipped": 18,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 328,
+          "skipped": 18,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 328,
+          "skipped": 18,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 328,
+          "skipped": 18,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_06_gitignore.py::AncestorNegationTest::test_reverse_scan_stops_at_file_match_but_checks_parent"
+      ],
+      "old_witness_digest": "b340aea9206b9143cc94fee100f76764c6b89ec18738bef949e78fbe3c2bd879",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 329,
+      "skipped": 18,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "872569bfd42e870c155ed8b5fe66dad82c52412c034ef9985a87da5bbc144e5e",
+    "site": 52,
+    "edit_digest": "e860e4fcac4d9be90fb2df6bcf1f3643fcffd9fb385563a738c8197928bdf951"
+  },
+  "runs": 8,
+  "controls_digest": "0278ef1613f87785a3ac98d62ddb4858819e25c9f6eb67c299279023db7cd124",
+  "case_reports": 2772,
+  "elapsed_s": 18.5929,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+  "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+  "target": "pathspec/_backends/simple/gitignore.py",
+  "operator": "disable-reverse",
+  "selector": [
+    "tests"
+  ],
+  "line_range": null,
+  "sites": [
+    52
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 19.0152,
+  "project": "python-pathspec",
+  "case": "scan-optimization",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

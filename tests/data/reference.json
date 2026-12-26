@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "control",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "filter",
+    "args": [
+      "-k",
+      "top"
+    ],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "total": 1,
+      "collected": 2,
+      "deselected": 1
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        true
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top"
+      ],
+      "deselected": [
+        "test_grade.py::test_edge"
+      ],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "misnamed",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "total": 1,
+      "collected": 1
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "skip",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "skipped": 1,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "skipped"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [
+        "test_grade.py::test_edge"
+      ],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "replace",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_low",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_low",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_low",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_low",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_low"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_low"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "rename",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_sixty",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_sixty",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_sixty",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_sixty",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_sixty"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_sixty"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "weaker",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "shadow",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "changed_input",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 2,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "node",
+    "args": [
+      "test_grade.py::test_top"
+    ],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "total": 1,
+      "collected": 1
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "early",
+    "args": [
+      "-x"
+    ],
+    "rc": 1,
+    "summary": {
+      "failed": 1,
+      "total": 1,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "failed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "setup_err",
+    "args": [],
+    "rc": 1,
+    "summary": {
+      "passed": 1,
+      "error": 1,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "failed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "xfail",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "xfailed": 1,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "skipped"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [
+        "test_grade.py::test_edge"
+      ],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "skip_call",
+    "args": [],
+    "rc": 0,
+    "summary": {
+      "passed": 1,
+      "skipped": 1,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "skipped"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "passed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [
+        "test_grade.py::test_edge"
+      ],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  },
+  {
+    "id": "empty",
+    "args": [
+      "-k",
+      "nonexist"
+    ],
+    "rc": 5,
+    "summary": {
+      "total": 0,
+      "collected": 2,
+      "deselected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        true
+      ],
+      [
+        "test_grade.py::test_edge",
+        true
+      ]
+    ],
+    "log_calls": [],
+    "hooks": {
+      "selected": [],
+      "deselected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "skipped": [],
+      "called": []
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart"
+    ]
+  },
+  {
+    "id": "collect",
+    "args": [
+      "--collect-only"
+    ],
+    "rc": 0,
+    "summary": {
+      "total": 0,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": []
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart"
+    ]
+  },
+  {
+    "id": "broken",
+    "args": [],
+    "rc": 2,
+    "summary": {
+      "total": 0,
+      "collected": 0
+    },
+    "json_ids": [],
+    "log_calls": [],
+    "hooks": {
+      "selected": [],
+      "deselected": [],
+      "skipped": [],
+      "called": []
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart"
+    ]
+  },
+  {
+    "id": "teardown",
+    "args": [],
+    "rc": 1,
+    "summary": {
+      "passed": 1,
+      "error": 1,
+      "total": 2,
+      "collected": 2
+    },
+    "json_ids": [
+      [
+        "test_grade.py::test_top",
+        false
+      ],
+      [
+        "test_grade.py::test_edge",
+        false
+      ]
+    ],
+    "log_calls": [
+      [
+        "test_grade.py::test_top",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_top",
+        "teardown",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "setup",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "call",
+        "passed"
+      ],
+      [
+        "test_grade.py::test_edge",
+        "teardown",
+        "failed"
+      ]
+    ],
+    "hooks": {
+      "selected": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ],
+      "deselected": [],
+      "skipped": [],
+      "called": [
+        "test_grade.py::test_top",
+        "test_grade.py::test_edge"
+      ]
+    },
+    "log_types": [
+      "CollectReport",
+      "SessionFinish",
+      "SessionStart",
+      "TestReport"
+    ]
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "status": "NO_LOSS_OBSERVED",
+  "reason": "sample_only",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "strip-decoded-pattern",
+      "line": 220,
+      "column": 4,
+      "change": "strip-decoded-pattern",
+      "id": "ad170f4a921a7ebe4a3058e8",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "killed",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 287,
+        "skipped": 17,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 286,
+        "skipped": 17,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "both_killed",
+      "old_witnesses": [
+        "tests/test_04_gitignore_spec.py::GitIgnoreSpecPatternIssue150Test::test_2_bytes",
+        "tests/test_10_gitignore_carriage_return.py::CarriageReturnTest::test_pattern_matching"
+      ],
+      "old_witness_digest": "ad863835f3ac9faa2c90d3abf6f55daac38f906c7009c05ddd1afc654842c0d2",
+      "new_witnesses": [
+        "tests/test_04_gitignore_spec.py::GitIgnoreSpecPatternIssue150Test::test_2_bytes"
+      ],
+      "new_witness_digest": "c0c8db2aa237ef93337417b1e35375d94fbdcf8ead135acff0f8b5e28c0ab807"
+    }
+  ],
+  "counts": {
+    "both_killed": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 289,
+      "skipped": 17,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 287,
+      "skipped": 17,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15",
+    "site": 220,
+    "edit_digest": "2da0ae67e46c7ba0af1b904ac2a4cdd14747c4807ce8442870917e98443e085c"
+  },
+  "runs": 4,
+  "controls_digest": "a02201926f371b5cea6594a0d04abb1525f2eb96860dbba35c502df2ec065249",
+  "case_reports": 1220,
+  "elapsed_s": 11.3805,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+  "head": "02973371e87133a709e13507f863db7afdba3779",
+  "target": "pathspec/patterns/gitignore/spec.py",
+  "operator": "strip-decoded-pattern",
+  "selector": [
+    "tests"
+  ],
+  "line_range": null,
+  "sites": [
+    220
+  ],
+  "timeout": 150,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "project": "python-pathspec",
+  "case": "bytes-spaces",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7",
+  "source_sha256": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15"
+}

@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.8.0",
+  "command": "diff",
+  "created_at": "2026-12-26T09:09:54.822+00:00",
+  "run_id": "af1f6bf4b1184be2a22d15779ec9690e",
+  "status": "REVIEW",
+  "counts": {
+    "high": 1,
+    "review": 0,
+    "unknown": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "rule": "generator_assert",
+      "severity": "high",
+      "path": "tests/providers/test_lorem.py",
+      "test": "TestLoremProvider::test_get_words_list_part_of_speech",
+      "line": 864,
+      "previous_line": null,
+      "title": "\u65ad\u8a00\u53ea\u68c0\u67e5\u751f\u6210\u5668\u5bf9\u8c61",
+      "advice": "\u6309\u610f\u56fe\u4f7f\u7528 all \u6216 any\uff0c\u5e76\u786e\u8ba4\u662f\u5426\u5141\u8bb8\u7a7a\u96c6\u5408"
+    }
+  ],
+  "old_tests": 0,
+  "new_tests": 1977,
+  "matched_moves": 0,
+  "scanned_files": 64,
+  "base": "SNAPSHOT",
+  "head": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+  "files": [
+    {
+      "path": "setup.cfg",
+      "change": "added"
+    },
+    {
+      "path": "tests/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/mymodule/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/mymodule/en_US/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_address.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_automotive.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_bank.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_barcode.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_color.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_company.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_credit_card.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_currency.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_date_time.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_doi.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_dynamic.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_emoji.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_enum.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_file.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_geo.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_internet.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_isbn.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_job.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_lorem.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_misc.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_passport.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_person.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_phone_number.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_profile.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_python.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_sbn.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_ssn.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/providers/test_user_agent.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/session_locale/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/session_locale/conftest.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/session_locale/test_autouse_faker_locale.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/session_locale/test_autouse_faker_seed.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/session_overrides/session_locale/test_manual_injection.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/test_autouse_faker_locale.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/test_autouse_faker_seed.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/test_manual_injection.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/pytest/test_unique_clear.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/sphinx/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/sphinx/test_autodoc.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/sphinx/test_docstring.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/sphinx/test_validator.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_cli_arg_parsing.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_decode.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_documentor.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_factory.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_generator.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_generator_fork.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_optional.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_providers_formats.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_proxy.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_unique.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_unique_exclude.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/utils/__init__.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/utils/test_text_utils_slugify.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/utils/test_utils.py",
+      "change": "added"
+    },
+    {
+      "path": "tox.ini",
+      "change": "added"
+    }
+  ],
+  "snapshot": true
+}

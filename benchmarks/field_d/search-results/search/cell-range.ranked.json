@@ -1,0 +1,651 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "cell-range",
+      "line": 10,
+      "column": 1,
+      "change": "cell-range",
+      "id": "864b2961630996a919c894c3",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 59,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 59,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 60,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 59,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 59,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 59,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "test_segment.py::test_is_single_cell_widths"
+      ],
+      "old_witness_digest": "13d243c6eb15efd0dc9419cd18a9591a5b53daf34df23c46d216527e9f725d81",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 61,
+        "attempts": [
+          {
+            "path": "tests/test_cells.py",
+            "score": 185,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 8,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "5fcd68cc0ccd089ec541d51cfff6406c9f9f4043dc7eee5af46ae7410b054a4c",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 7,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "e25ffd4a0ed024533b35b34474472c413a53e4357a2eb8cf3b61a848669903d7",
+                "failures": [
+                  "test_cells.py::test_is_single_cell_widths"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "5db3d1768dbf3f9ae91b43473936e5921233ab2207d864f9f474d65c2b7f0c17",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "3d8ec57355aa2f24c296535ad7657e8df49d3cffb831b10a5b9c5d387f622dde",
+                "failures": [
+                  "test_cells.py::test_is_single_cell_widths"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 67,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "fa9ff2bc95054b69f196922537c89f4f48f2175452caa41ec1bd686bbf740541",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 66,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ac32de611b5ae3ce988206813e43dc4ef9c3cfe2cc6757bd65648f10bd40822b",
+                "failures": [
+                  "test_segment.py::test_is_single_cell_widths"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 67,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "f70191d47a2329be143ad872ac8499689290684f1c9c092f425beb5d8fc3acb3",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 66,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "0cef92727c6a68f46c03306ee5c30249e5b6808b2334a5851c9da76b0677389e",
+                "failures": [
+                  "test_cells.py::test_is_single_cell_widths"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 67,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "fa9ff2bc95054b69f196922537c89f4f48f2175452caa41ec1bd686bbf740541",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 66,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ac32de611b5ae3ce988206813e43dc4ef9c3cfe2cc6757bd65648f10bd40822b",
+                "failures": [
+                  "test_segment.py::test_is_single_cell_widths"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 67,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "f70191d47a2329be143ad872ac8499689290684f1c9c092f425beb5d8fc3acb3",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 66,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "0cef92727c6a68f46c03306ee5c30249e5b6808b2334a5851c9da76b0677389e",
+                "failures": [
+                  "test_cells.py::test_is_single_cell_widths"
+                ]
+              }
+            ],
+            "candidate": "test_cells.py::test_is_single_cell_widths",
+            "hit_kind": "shared_line",
+            "expansion": {
+              "old": [
+                "tests/test_segment.py",
+                "tests/test_cells.py"
+              ],
+              "new": [
+                "tests/test_segment.py",
+                "tests/test_cells.py"
+              ]
+            },
+            "witness": "test_cells.py::test_is_single_cell_widths",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_cells.py",
+            "score": 185,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_windows_renderer.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_console.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_inspect.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_markdown.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_progress.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_text.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_tree.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_align.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ansi.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_bar.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_block_bar.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_box.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_card.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_color.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_columns.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_columns_align.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_constrain.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_containers.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_control.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_file_proxy.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_highlighter.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_jupyter.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_layout.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_live.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_live_render.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_log.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_logging.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_markdown_no_hyperlinks.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_markup.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          }
+        ],
+        "witness": "test_cells.py::test_is_single_cell_widths",
+        "module": "tests/test_cells.py",
+        "rank": 1,
+        "untried": 60
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 60,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 59,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "73040ed178915e9bdafbddfda8db4c5f5362276853ddd3be1c3c1ea22b3917a5",
+    "site": 10,
+    "edit_digest": "dd0ab70f85a8ad8d9cd5681d40fefa7ade153c1e148eccc247969d1356541543"
+  },
+  "runs": 8,
+  "controls_digest": "680ae32dde2b73f75dac1a9cad9c8a166e3cefbe03931732eb6cc4e423a905f2",
+  "case_reports": 476,
+  "elapsed_s": 11.002,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 554,
+    "elapsed_s": 15.67182,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "be42f1b082477f1ec4bdf5d05da7145c78418cda",
+  "head": "b93d3b6d98547b88320a5c82c362d5825bcdca4b",
+  "target": "rich/cells.py",
+  "operator": "cell-range",
+  "selector": [
+    "tests/test_segment.py"
+  ],
+  "line_range": null,
+  "sites": [
+    10
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 27.3581,
+  "project": "rich",
+  "case": "cell-range",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

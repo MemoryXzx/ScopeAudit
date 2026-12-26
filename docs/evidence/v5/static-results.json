@@ -1,0 +1,414 @@
+{
+  "dev": {
+    "projects": 12,
+    "labels": {
+      "E": 14,
+      "U": 16,
+      "C": 22,
+      "W": 9,
+      "S": 6
+    },
+    "metrics": {
+      "high": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 0.777778,
+        "f1": 0.875
+      },
+      "high_or_example": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 0.777778,
+        "f1": 0.875
+      },
+      "bounded_priority": {
+        "tp": 9,
+        "fp": 36,
+        "fn": 0,
+        "tn": 6,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 16,
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.333333
+      },
+      "review": {
+        "tp": 9,
+        "fp": 37,
+        "fn": 0,
+        "tn": 5,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 16,
+        "precision": 0.195652,
+        "recall": 1.0,
+        "f1": 0.327273
+      },
+      "directional": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "no_scalar": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "no_text": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "no_identity": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 0.888889,
+        "f1": 0.941176
+      },
+      "no_message": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 0.888889,
+        "f1": 0.941176
+      },
+      "no_exception": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "n": 51,
+        "unresolved": 16,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "holdout": {
+    "projects": 26,
+    "labels": {
+      "S": 38,
+      "C": 75,
+      "W": 30,
+      "U": 45,
+      "E": 27
+    },
+    "metrics": {
+      "high": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 12,
+        "tn": 140,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "high_or_example": {
+        "tp": 20,
+        "fp": 1,
+        "fn": 10,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.952381,
+        "recall": 0.666667,
+        "f1": 0.784314
+      },
+      "bounded_priority": {
+        "tp": 30,
+        "fp": 114,
+        "fn": 0,
+        "tn": 26,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 45,
+        "precision": 0.208333,
+        "recall": 1.0,
+        "f1": 0.344828
+      },
+      "review": {
+        "tp": 30,
+        "fp": 116,
+        "fn": 0,
+        "tn": 24,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 45,
+        "precision": 0.205479,
+        "recall": 1.0,
+        "f1": 0.340909
+      },
+      "directional": {
+        "tp": 24,
+        "fp": 1,
+        "fn": 6,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.96,
+        "recall": 0.8,
+        "f1": 0.872727
+      },
+      "no_scalar": {
+        "tp": 22,
+        "fp": 1,
+        "fn": 8,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.956522,
+        "recall": 0.733333,
+        "f1": 0.830189
+      },
+      "no_text": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 8,
+        "tn": 140,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 1.0,
+        "recall": 0.733333,
+        "f1": 0.846154
+      },
+      "no_identity": {
+        "tp": 23,
+        "fp": 1,
+        "fn": 7,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.958333,
+        "recall": 0.766667,
+        "f1": 0.851852
+      },
+      "no_message": {
+        "tp": 23,
+        "fp": 1,
+        "fn": 7,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.958333,
+        "recall": 0.766667,
+        "f1": 0.851852
+      },
+      "no_exception": {
+        "tp": 24,
+        "fp": 1,
+        "fn": 6,
+        "tn": 139,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.96,
+        "recall": 0.8,
+        "f1": 0.872727
+      }
+    },
+    "paired_vs_high": {
+      "fixed": 6,
+      "regressed": 1,
+      "two_sided_p": 0.125,
+      "recall_delta_project_bootstrap": [
+        0.06452,
+        0.33333
+      ]
+    },
+    "paired_vs_examples": {
+      "fixed": 5,
+      "regressed": 1,
+      "two_sided_p": 0.21875,
+      "recall_delta_project_bootstrap": [
+        0.03226,
+        0.25806
+      ]
+    },
+    "full_files": {
+      "high": {
+        "tp": 17,
+        "fp": 3,
+        "fn": 13,
+        "tn": 137,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 2,
+        "precision": 0.85,
+        "recall": 0.566667,
+        "f1": 0.68
+      },
+      "directional": {
+        "tp": 22,
+        "fp": 3,
+        "fn": 8,
+        "tn": 137,
+        "n": 170,
+        "unresolved": 45,
+        "alerts_unresolved": 2,
+        "precision": 0.88,
+        "recall": 0.733333,
+        "f1": 0.8
+      }
+    },
+    "partial": 0,
+    "whole_paired": {
+      "fixed": 5,
+      "regressed": 0,
+      "two_sided_p": 0.0625,
+      "recall_delta_project_bootstrap": [
+        0.03448,
+        0.30612
+      ]
+    },
+    "unchanged_context": {
+      "high": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 9,
+        "tn": 76,
+        "n": 102,
+        "unresolved": 23,
+        "alerts_unresolved": 1,
+        "precision": 1.0,
+        "recall": 0.653846,
+        "f1": 0.790698
+      },
+      "directional": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 4,
+        "tn": 76,
+        "n": 102,
+        "unresolved": 23,
+        "alerts_unresolved": 1,
+        "precision": 1.0,
+        "recall": 0.846154,
+        "f1": 0.916667
+      }
+    },
+    "without_deletions": {
+      "high": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 12,
+        "tn": 140,
+        "n": 156,
+        "unresolved": 44,
+        "alerts_unresolved": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "directional": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 6,
+        "tn": 139,
+        "n": 156,
+        "unresolved": 44,
+        "alerts_unresolved": 0,
+        "precision": 0.909091,
+        "recall": 0.625,
+        "f1": 0.740741
+      }
+    },
+    "excluding_boolean_return_examples": {
+      "high": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 12,
+        "tn": 140,
+        "n": 168,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 1.0,
+        "recall": 0.571429,
+        "f1": 0.727273
+      },
+      "directional": {
+        "tp": 22,
+        "fp": 1,
+        "fn": 6,
+        "tn": 139,
+        "n": 168,
+        "unresolved": 45,
+        "alerts_unresolved": 1,
+        "precision": 0.956522,
+        "recall": 0.785714,
+        "f1": 0.862745
+      }
+    },
+    "misses": [
+      "3065799c93ab",
+      "9621d6608422",
+      "1fda63514ca8",
+      "0ae7f8eb340c",
+      "38d8ebe81e3a",
+      "3f8d5cb67de5"
+    ],
+    "false_positives": [
+      "3d48bfd8e7c6"
+    ]
+  },
+  "mining": {
+    "commits": 20404,
+    "candidates": 3869,
+    "projects": 38
+  }
+}

@@ -1,0 +1,1507 @@
+[
+  {
+    "id": "2a0f34835a30",
+    "order": 0,
+    "first": "U",
+    "second": "U",
+    "reason": "两个自定义异常的继承关系未知。"
+  },
+  {
+    "id": "cc438a43dc4d",
+    "order": 1,
+    "first": "C",
+    "second": "C",
+    "reason": "首项的精确版本从 17.0.0 换成 18.0.0。"
+  },
+  {
+    "id": "15c0ef7fe723",
+    "order": 2,
+    "first": "U",
+    "second": "U",
+    "reason": "PydanticUserError 与 TypeError 的关系未知，同时取消了消息匹配。"
+  },
+  {
+    "id": "033963c7e6ac",
+    "order": 3,
+    "first": "C",
+    "second": "C",
+    "reason": "期望列表的唯一元素从 py 换成 py3。"
+  },
+  {
+    "id": "05d25ad5264e",
+    "order": 4,
+    "first": "S",
+    "second": "S",
+    "reason": "新子串包含原文，还必须带指定版本号 999.3。"
+  },
+  {
+    "id": "492ea5e1a6d3",
+    "order": 5,
+    "first": "C",
+    "second": "C",
+    "reason": "同一返回值的要求从 2 换成 5。"
+  },
+  {
+    "id": "333b6cdfa3e5",
+    "order": 6,
+    "first": "S",
+    "second": "U",
+    "reason": "expected 的类型未知，字符串包含和容器成员关系有不同含义。"
+  },
+  {
+    "id": "06449761c1ae",
+    "order": 7,
+    "first": "E",
+    "second": "E",
+    "reason": "对可哈希的路径值，元组和集合列出相同的允许项。"
+  },
+  {
+    "id": "2ca78cadd476",
+    "order": 8,
+    "first": "E",
+    "second": "E",
+    "reason": "在内置类型下，与 None 相等和就是 None 一致。"
+  },
+  {
+    "id": "295d8a854085",
+    "order": 9,
+    "first": "S",
+    "second": "S",
+    "reason": "从只比元素和重数改为必须按指定顺序等于元组。"
+  },
+  {
+    "id": "293d2603c5d6",
+    "order": 10,
+    "first": "U",
+    "second": "U",
+    "reason": "两个 HTTP 异常的继承关系未知，且去掉了消息条件。"
+  },
+  {
+    "id": "02459f5ef11f",
+    "order": 11,
+    "first": "E",
+    "second": "E",
+    "reason": "Python 3 中去掉 u 前缀不改变此字符串。"
+  },
+  {
+    "id": "b537c57611b6",
+    "order": 12,
+    "first": "C",
+    "second": "C",
+    "reason": "两条命令报错文案互不包含。"
+  },
+  {
+    "id": "31123ea5a7cc",
+    "order": 13,
+    "first": "C",
+    "second": "C",
+    "reason": "改为排除另一段字节串，原禁用文本可以出现。"
+  },
+  {
+    "id": "0d0e8b27fa9b",
+    "order": 14,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确定版本变量和包元数据是否给出同一值。"
+  },
+  {
+    "id": "00c76cba9879",
+    "order": 15,
+    "first": "W",
+    "second": "W",
+    "reason": "删除了两个模型字段必须相等的断言。"
+  },
+  {
+    "id": "6b34b76d2d3c",
+    "order": 16,
+    "first": "C",
+    "second": "C",
+    "reason": "完整注释的类名从 Test 换成带局部作用域的名称。"
+  },
+  {
+    "id": "0805c73ad3ff",
+    "order": 17,
+    "first": "C",
+    "second": "C",
+    "reason": "新选项插入在右括号前，两个必需片段互不包含。"
+  },
+  {
+    "id": "e1fd175f3d44",
+    "order": 18,
+    "first": "S",
+    "second": "S",
+    "reason": "限定同一异常的消息还须匹配 dummy。"
+  },
+  {
+    "id": "4fe26a0dca0e",
+    "order": 19,
+    "first": "C",
+    "second": "U",
+    "reason": "无法确定 black.Changed.NO 的真值及其他可返回值。"
+  },
+  {
+    "id": "2a2ad73efade",
+    "order": 20,
+    "first": "C",
+    "second": "C",
+    "reason": "允许时间区间由约 0.04 至 0.06 改为 0.08 至 0.12。"
+  },
+  {
+    "id": "320f805b029f",
+    "order": 21,
+    "first": "U",
+    "second": "U",
+    "reason": "检查对象从异常包装对象改为其 value，字符串可能不同。"
+  },
+  {
+    "id": "0b2fb8df8dca",
+    "order": 22,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确认两种写法的 UnknownType 是否指向同一异常。"
+  },
+  {
+    "id": "02d2c97a9673",
+    "order": 23,
+    "first": "U",
+    "second": "U",
+    "reason": "调用的解析方法改变，无法确认两者是否为别名。"
+  },
+  {
+    "id": "b4e0ba90692f",
+    "order": 24,
+    "first": "S",
+    "second": "U",
+    "reason": "没有给出 exc_info.value 是否一定为非空异常实例。"
+  },
+  {
+    "id": "2dd4c6f94244",
+    "order": 25,
+    "first": "C",
+    "second": "U",
+    "reason": "未知 project.path 的值，不能确认与 None 的关系。"
+  },
+  {
+    "id": "7a284e158ae8",
+    "order": 26,
+    "first": "C",
+    "second": "C",
+    "reason": "两种依赖声明的必需文本互不包含。"
+  },
+  {
+    "id": "fa0eeba520f6",
+    "order": 27,
+    "first": "C",
+    "second": "C",
+    "reason": "上传文件名中的连字符换成下划线，两段文本互不包含。"
+  },
+  {
+    "id": "6547c3889dd3",
+    "order": 28,
+    "first": "C",
+    "second": "C",
+    "reason": "期望由单元素列表改为空列表，长度互斥。"
+  },
+  {
+    "id": "6f4d879d478c",
+    "order": 29,
+    "first": "S",
+    "second": "U",
+    "reason": "未提供 ForbiddenExtraKeysError 是否派生自 Exception。"
+  },
+  {
+    "id": "03cfcf7ff4e6",
+    "order": 30,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确认两个模块的 StreamConsumed 是否相同或有继承关系。"
+  },
+  {
+    "id": "094248c89451",
+    "order": 31,
+    "first": "C",
+    "second": "C",
+    "reason": "图片替代文本变化，原结束引号使两个片段互不包含。"
+  },
+  {
+    "id": "c7bc7a1d9ded",
+    "order": 32,
+    "first": "E",
+    "second": "E",
+    "reason": "两种断言都要求 r.ok 为真值。"
+  },
+  {
+    "id": "937689ff9de8",
+    "order": 33,
+    "first": "C",
+    "second": "C",
+    "reason": "返回值从空列表换成 None，两者互斥。"
+  },
+  {
+    "id": "054e784b15e2",
+    "order": 34,
+    "first": "U",
+    "second": "U",
+    "reason": "未提供两种日期格式化函数对该输入的结果。"
+  },
+  {
+    "id": "068ae040add7",
+    "order": 35,
+    "first": "U",
+    "second": "U",
+    "reason": "PoetryError 与 RuntimeError 的继承关系未知。"
+  },
+  {
+    "id": "de7eca617348",
+    "order": 36,
+    "first": "C",
+    "second": "C",
+    "reason": "判别器文本从 LookupKey 换成 LookupPaths。"
+  },
+  {
+    "id": "0c36aadd6db9",
+    "order": 37,
+    "first": "S",
+    "second": "S",
+    "reason": "同一异常还须匹配 age，去除变量绑定不影响通过条件。"
+  },
+  {
+    "id": "0d2a8c99de22",
+    "order": 38,
+    "first": "S",
+    "second": "S",
+    "reason": "原逗号后为失败提示，新条件要求值恰为指定非空字符串。"
+  },
+  {
+    "id": "0e26982c4a1f",
+    "order": 39,
+    "first": "E",
+    "second": "E",
+    "reason": "两种写法均对 str(value) 取 repr 并拼入相同模板。"
+  },
+  {
+    "id": "28533ee76d17",
+    "order": 40,
+    "first": "C",
+    "second": "C",
+    "reason": "验证器名称改动使两个消息片段互不包含。"
+  },
+  {
+    "id": "2d69680a4d42",
+    "order": 41,
+    "first": "W",
+    "second": "W",
+    "reason": "删除读取结果必须为空字节串的断言。"
+  },
+  {
+    "id": "443dc28c8a96",
+    "order": 42,
+    "first": "C",
+    "second": "C",
+    "reason": "表单名称换成另一段不同的转义字节串。"
+  },
+  {
+    "id": "12ed2125d64a",
+    "order": 43,
+    "first": "U",
+    "second": "U",
+    "reason": "读取文件时改用显式 UTF-8，默认解码与其是否一致未知。"
+  },
+  {
+    "id": "89f3be500d38",
+    "order": 44,
+    "first": "E",
+    "second": "E",
+    "reason": "对内置值，等于 None 与身份为 None 等价。"
+  },
+  {
+    "id": "423781bc94ea",
+    "order": 45,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 KeyError 并要求消息完整匹配指定键名。"
+  },
+  {
+    "id": "0db50a54c236",
+    "order": 46,
+    "first": "W",
+    "second": "W",
+    "reason": "删除版本条件或当前线程为主线程的断言。"
+  },
+  {
+    "id": "862dbcff28ef",
+    "order": 47,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 RemoteProtocolError 与 ProtocolError 的继承关系。"
+  },
+  {
+    "id": "010b7a50071e",
+    "order": 48,
+    "first": "C",
+    "second": "C",
+    "reason": "断言逐字比较模式文本，新旧模式字符串不同。"
+  },
+  {
+    "id": "fa5de07928ad",
+    "order": 49,
+    "first": "C",
+    "second": "C",
+    "reason": "网址中要求的两个域名片段互不包含。"
+  },
+  {
+    "id": "10d9cb2abeb2",
+    "order": 50,
+    "first": "C",
+    "second": "C",
+    "reason": "必需的配置来源文本从 Ini 改为 ToxIni。"
+  },
+  {
+    "id": "7dce994952a4",
+    "order": 51,
+    "first": "S",
+    "second": "S",
+    "reason": "禁止 Hyp 同时禁止 HypClass，还排除其他包含 Hyp 的表示。"
+  },
+  {
+    "id": "1ce9cb567862",
+    "order": 52,
+    "first": "C",
+    "second": "C",
+    "reason": "空列表与布尔单例 False 不是同一接受值。"
+  },
+  {
+    "id": "8183298da1cc",
+    "order": 53,
+    "first": "U",
+    "second": "U",
+    "reason": "从异常的 message 属性改查包装对象的字符串，观察值不同。"
+  },
+  {
+    "id": "4988a67b6220",
+    "order": 54,
+    "first": "E",
+    "second": "E",
+    "reason": "两种模板都在相同位置插入 exc 的 repr。"
+  },
+  {
+    "id": "1607a993ef6b",
+    "order": 55,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 TypeError 并增加对参数数量消息的匹配要求。"
+  },
+  {
+    "id": "268c6849b57f",
+    "order": 56,
+    "first": "C",
+    "second": "U",
+    "reason": "未知枚举成员 black.Changed.NO 是否为假值。"
+  },
+  {
+    "id": "39d6f09f3b2a",
+    "order": 57,
+    "first": "W",
+    "second": "W",
+    "reason": "删除反序列化结果必须为空字符串的断言。"
+  },
+  {
+    "id": "b2a830af4d2f",
+    "order": 58,
+    "first": "U",
+    "second": "U",
+    "reason": "改查 e.value 的字符串，不能假定与 e 的字符串相同。"
+  },
+  {
+    "id": "633552af89a8",
+    "order": 59,
+    "first": "E",
+    "second": "E",
+    "reason": "内置值中只有 None 与 None 相等。"
+  },
+  {
+    "id": "3b5de27761dd",
+    "order": 60,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 black.InvalidInput 是否继承 ValueError。"
+  },
+  {
+    "id": "da9915b31933",
+    "order": 61,
+    "first": "S",
+    "second": "U",
+    "reason": "EnvNotSetError 与 EnvError 的继承关系未给出。"
+  },
+  {
+    "id": "298d82bd983d",
+    "order": 62,
+    "first": "W",
+    "second": "W",
+    "reason": "原完整请求头含 gzip，新条件也接受只含 gzip 的值。"
+  },
+  {
+    "id": "070807d807ae",
+    "order": 63,
+    "first": "W",
+    "second": "E",
+    "reason": "inspect.isfunction 返回布尔值，判真等价于检查 True 身份。"
+  },
+  {
+    "id": "065e9eb611d9",
+    "order": 64,
+    "first": "E",
+    "second": "E",
+    "reason": "两者都对同一字节串和 data 作相等比较。"
+  },
+  {
+    "id": "0093e6231c01",
+    "order": 65,
+    "first": "E",
+    "second": "E",
+    "reason": "同一容器中均要求不存在 Authorization。"
+  },
+  {
+    "id": "0246c96eda45",
+    "order": 66,
+    "first": "U",
+    "second": "U",
+    "reason": "未给出 _EXECUTABLE_NAME 是否等于原平台选择结果。"
+  },
+  {
+    "id": "bc63862327a6",
+    "order": 67,
+    "first": "S",
+    "second": "U",
+    "reason": "TTLCache.ExpiredError 和 KeyError 的继承关系未知。"
+  },
+  {
+    "id": "3cb03489322c",
+    "order": 68,
+    "first": "W",
+    "second": "W",
+    "reason": "删除代理查询结果不得等于空字典的断言。"
+  },
+  {
+    "id": "0ee70e01eb03",
+    "order": 69,
+    "first": "E",
+    "second": "E",
+    "reason": "两种写法按相同参数构造时间并与 res 比较相等。"
+  },
+  {
+    "id": "08b0b8a0ec48",
+    "order": 70,
+    "first": "U",
+    "second": "U",
+    "reason": "输出从 get_display(True) 改为 fetch_output()，范围未必相同。"
+  },
+  {
+    "id": "031929b33ccb",
+    "order": 71,
+    "first": "C",
+    "second": "C",
+    "reason": "对字典整体作相等比较，邮件错误文案已替换。"
+  },
+  {
+    "id": "01a7c45e169b",
+    "order": 72,
+    "first": "U",
+    "second": "U",
+    "reason": "未知 auth_str 与新函数所得认证值是否相同。"
+  },
+  {
+    "id": "62501c7fd8b2",
+    "order": 73,
+    "first": "U",
+    "second": "U",
+    "reason": "两个片段上限的大小关系未知，无法确定门槛变化。"
+  },
+  {
+    "id": "26c320a69262",
+    "order": 74,
+    "first": "W",
+    "second": "W",
+    "reason": "指定列表必非空，新条件还接受其他任意非空列表。"
+  },
+  {
+    "id": "0ff896707012",
+    "order": 75,
+    "first": "C",
+    "second": "C",
+    "reason": "输出中必需的错误名从 ValueError 换成 MatchRecursionError。"
+  },
+  {
+    "id": "ece1e5b645f7",
+    "order": 76,
+    "first": "S",
+    "second": "U",
+    "reason": "无法确认 LocationParseError 与 ValueError 的继承关系。"
+  },
+  {
+    "id": "c0203fc68344",
+    "order": 77,
+    "first": "C",
+    "second": "C",
+    "reason": "同一错误中要求的两段消息互不包含。"
+  },
+  {
+    "id": "050edc2ed6e2",
+    "order": 78,
+    "first": "C",
+    "second": "C",
+    "reason": "等待次数的精确要求从 7 换成 0。"
+  },
+  {
+    "id": "00eccf5002e0",
+    "order": 79,
+    "first": "C",
+    "second": "C",
+    "reason": "完整网址末尾的百分号编码变化，两个要求互斥。"
+  },
+  {
+    "id": "e49e851e16bf",
+    "order": 80,
+    "first": "U",
+    "second": "W",
+    "reason": "删除了 ce 与其属性必须为不同对象的断言。"
+  },
+  {
+    "id": "0e22622c8761",
+    "order": 81,
+    "first": "C",
+    "second": "C",
+    "reason": "整个字典必须精确相等，增加键后原字典不再通过。"
+  },
+  {
+    "id": "b8f6b868bcc8",
+    "order": 82,
+    "first": "C",
+    "second": "C",
+    "reason": "端口要求从 None 改为 0，两个值互斥。"
+  },
+  {
+    "id": "1941f2b4bcca",
+    "order": 83,
+    "first": "C",
+    "second": "C",
+    "reason": "端口要求从 80 改为 None，两个值互斥。"
+  },
+  {
+    "id": "02c04472570e",
+    "order": 84,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 ValidationError 并增加范围错误消息匹配。"
+  },
+  {
+    "id": "08baf3487bdc",
+    "order": 85,
+    "first": "C",
+    "second": "C",
+    "reason": "输出需完整相等，加入两段数值后新旧要求互斥。"
+  },
+  {
+    "id": "0ae7f8eb340c",
+    "order": 86,
+    "first": "W",
+    "second": "W",
+    "reason": "内置字符串身份相同必等值，改后也允许等值的不同对象。"
+  },
+  {
+    "id": "3f8d5cb67de5",
+    "order": 87,
+    "first": "W",
+    "second": "U",
+    "reason": "未给 TOLERANCE 的符号及是否为零，无法确定下限方向。"
+  },
+  {
+    "id": "517c83b918b4",
+    "order": 88,
+    "first": "W",
+    "second": "W",
+    "reason": "删除版本条件或主线程类型检查这一断言。"
+  },
+  {
+    "id": "303106ea19c5",
+    "order": 89,
+    "first": "C",
+    "second": "C",
+    "reason": "同一格式化结果的末尾要求由换行符换成回车符。"
+  },
+  {
+    "id": "212a8f1f068a",
+    "order": 90,
+    "first": "U",
+    "second": "U",
+    "reason": "UnmarshallingError 与 ValidationError 的继承关系未知。"
+  },
+  {
+    "id": "2eb6cee80faf",
+    "order": 91,
+    "first": "W",
+    "second": "W",
+    "reason": "删除配置项必须为假值的断言。"
+  },
+  {
+    "id": "0121fb02c2cf",
+    "order": 92,
+    "first": "C",
+    "second": "C",
+    "reason": "插入实际换行，两个完整脚注片段互不包含。"
+  },
+  {
+    "id": "8258fbebfad3",
+    "order": 93,
+    "first": "U",
+    "second": "U",
+    "reason": "两种自定义校验异常的继承关系未知。"
+  },
+  {
+    "id": "039f6b8c0ad4",
+    "order": 94,
+    "first": "S",
+    "second": "S",
+    "reason": "等于指定文本必然包含它，带其他前后文的文本不再通过。"
+  },
+  {
+    "id": "3119d6b6d49f",
+    "order": 95,
+    "first": "W",
+    "second": "W",
+    "reason": "删除了检测出的编码必须与预期一致的断言。"
+  },
+  {
+    "id": "3301929edfab",
+    "order": 96,
+    "first": "C",
+    "second": "C",
+    "reason": "在同一错误项中要求出现的成员从 email 换成 balance。"
+  },
+  {
+    "id": "064073be4ccc",
+    "order": 97,
+    "first": "U",
+    "second": "U",
+    "reason": "无法判断两个模块中的同名异常是否同类或有继承关系。"
+  },
+  {
+    "id": "00657edb6ee0",
+    "order": 98,
+    "first": "U",
+    "second": "U",
+    "reason": "未知路径运算结果的类型及其与字符串表示的相等关系。"
+  },
+  {
+    "id": "3f106cc1aac4",
+    "order": 99,
+    "first": "W",
+    "second": "W",
+    "reason": "删除对字段精确类型的检查。"
+  },
+  {
+    "id": "12d25badfc56",
+    "order": 100,
+    "first": "W",
+    "second": "W",
+    "reason": "允许列表保留原文本并额外接受另一种布尔类型表示。"
+  },
+  {
+    "id": "767318c83a14",
+    "order": 101,
+    "first": "S",
+    "second": "S",
+    "reason": "AssertionError 是 Exception 的子类，其他异常不再普遍通过。"
+  },
+  {
+    "id": "3d48bfd8e7c6",
+    "order": 102,
+    "first": "C",
+    "second": "C",
+    "reason": "按列表成员比较，有无前导斜杠对应两个不同文件名。"
+  },
+  {
+    "id": "002a6f556c8a",
+    "order": 103,
+    "first": "C",
+    "second": "C",
+    "reason": "排序后的列表需精确相等，新增 OPTIONS 排除原来的两项列表。"
+  },
+  {
+    "id": "010d7d92f566",
+    "order": 104,
+    "first": "C",
+    "second": "C",
+    "reason": "模块名中加入下划线，两个日志片段互不包含。"
+  },
+  {
+    "id": "2cde419b9360",
+    "order": 105,
+    "first": "W",
+    "second": "W",
+    "reason": "删除了禁止特定模块名出现在标准错误中的断言。"
+  },
+  {
+    "id": "17ef712e1048",
+    "order": 106,
+    "first": "C",
+    "second": "C",
+    "reason": "精确退出码从 0 换成 1。"
+  },
+  {
+    "id": "1466a15b302d",
+    "order": 107,
+    "first": "C",
+    "second": "C",
+    "reason": "精确状态码从 201 换成 200。"
+  },
+  {
+    "id": "0a48e65998c4",
+    "order": 108,
+    "first": "S",
+    "second": "S",
+    "reason": "相同校验异常还需匹配 less than 2。"
+  },
+  {
+    "id": "972fd3fe387c",
+    "order": 109,
+    "first": "S",
+    "second": "S",
+    "reason": "禁止纯消息也会禁止包裹它的段落，并排除无标签的消息。"
+  },
+  {
+    "id": "94584846c5b1",
+    "order": 110,
+    "first": "U",
+    "second": "U",
+    "reason": "未知 PackageType 成员与 pkg_type 的相等关系。"
+  },
+  {
+    "id": "114eb3d4bb0f",
+    "order": 111,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 ValueError 并增加 out of range 消息条件。"
+  },
+  {
+    "id": "3a9d238f3dfe",
+    "order": 112,
+    "first": "U",
+    "second": "U",
+    "reason": "未提供自定义时区断言的实现，无法确认其比较逻辑。"
+  },
+  {
+    "id": "10fa8e21a538",
+    "order": 113,
+    "first": "S",
+    "second": "S",
+    "reason": "精确八进制文本符合原后缀要求，并排除更长的同后缀表示。"
+  },
+  {
+    "id": "01a96508e000",
+    "order": 114,
+    "first": "C",
+    "second": "C",
+    "reason": "比较的是正则源码字符串，局部模式替换改变了精确期望。"
+  },
+  {
+    "id": "2cffc135bd7b",
+    "order": 115,
+    "first": "C",
+    "second": "C",
+    "reason": "禁止内容从 garbage 换成 wat，两个片段互不包含。"
+  },
+  {
+    "id": "23ec9e43f415",
+    "order": 116,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确认限定名和短名 ExpiredError 是否为同一异常。"
+  },
+  {
+    "id": "08faeac66147",
+    "order": 117,
+    "first": "C",
+    "second": "U",
+    "reason": "消息要求相同，但 PydanticUserError 与 TypeError 的继承关系未知。"
+  },
+  {
+    "id": "2808183a522e",
+    "order": 118,
+    "first": "U",
+    "second": "U",
+    "reason": "未知路径类型、绝对路径及字符串形式是否重合。"
+  },
+  {
+    "id": "268e6f983173",
+    "order": 119,
+    "first": "C",
+    "second": "C",
+    "reason": "报错中的包环境名称换了，两个必需片段互不包含。"
+  },
+  {
+    "id": "2a0974fa0dcb",
+    "order": 120,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 ValueError 并增加登录规则相关的消息匹配。"
+  },
+  {
+    "id": "2af408fadc2b",
+    "order": 121,
+    "first": "W",
+    "second": "W",
+    "reason": "按数值比较，正数均为真，新条件还允许负数。"
+  },
+  {
+    "id": "1a248e10f784",
+    "order": 122,
+    "first": "E",
+    "second": "E",
+    "reason": "内置类型对象与 ValueError 相等即为同一类型对象。"
+  },
+  {
+    "id": "4d7bb09a54ba",
+    "order": 123,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确认 text_type 与 str 的转换行为一致。"
+  },
+  {
+    "id": "1fda63514ca8",
+    "order": 124,
+    "first": "W",
+    "second": "W",
+    "reason": "零时长仍通过，额外允许所有正时长。"
+  },
+  {
+    "id": "ecea7891d091",
+    "order": 125,
+    "first": "S",
+    "second": "U",
+    "reason": "未知枚举成员是否支持与其他值等值，无法确认身份检查是否更严。"
+  },
+  {
+    "id": "6a3821e08f26",
+    "order": 126,
+    "first": "U",
+    "second": "U",
+    "reason": "未给出自定义 assert_true 方法，无法确认其真值判定规则。"
+  },
+  {
+    "id": "1212623e1281",
+    "order": 127,
+    "first": "W",
+    "second": "W",
+    "reason": "删除了连接池不得有默认值的断言。"
+  },
+  {
+    "id": "31bb19a9aea6",
+    "order": 128,
+    "first": "U",
+    "second": "U",
+    "reason": "新消息包含原片段，但 HandledError 与 ValueError 的继承关系未知。"
+  },
+  {
+    "id": "3157e540bbcd",
+    "order": 129,
+    "first": "U",
+    "second": "U",
+    "reason": "未提供 Outer 的默认参数与相等规则，无法判断新增实参是否改变期望。"
+  },
+  {
+    "id": "005c054fa836",
+    "order": 130,
+    "first": "E",
+    "second": "E",
+    "reason": "两种格式化方式选用相同后缀并拼出相同文件名。"
+  },
+  {
+    "id": "4c1776c21ced",
+    "order": 131,
+    "first": "C",
+    "second": "C",
+    "reason": "次数由必须为零改成必须大于零，互斥。"
+  },
+  {
+    "id": "ff9d4f240f92",
+    "order": 132,
+    "first": "C",
+    "second": "C",
+    "reason": "形参表中要求的名称从 x_alias 换成 foo。"
+  },
+  {
+    "id": "027b43733d38",
+    "order": 133,
+    "first": "U",
+    "second": "U",
+    "reason": "标记来源从 package.requires 改为 required，未确认指向同一数据。"
+  },
+  {
+    "id": "250ac6cac19b",
+    "order": 134,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 ValueError 并要求消息匹配指定行号错误。"
+  },
+  {
+    "id": "9621d6608422",
+    "order": 135,
+    "first": "W",
+    "second": "W",
+    "reason": "按标准 Union 语义，成员顺序不同的联合类型也能等值而非同一对象。"
+  },
+  {
+    "id": "1ab25c0c7f39",
+    "order": 136,
+    "first": "C",
+    "second": "C",
+    "reason": "脚本标签要求的属性从 async 换成 defer。"
+  },
+  {
+    "id": "3ef31c9b3ed9",
+    "order": 137,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 app 的类型及等值规则，不能确认同值异对象是否可能。"
+  },
+  {
+    "id": "00fa9356784d",
+    "order": 138,
+    "first": "E",
+    "second": "E",
+    "reason": "unittest 的 assertEquals 与 assertEqual 执行同样的相等检查。"
+  },
+  {
+    "id": "38d8ebe81e3a",
+    "order": 139,
+    "first": "W",
+    "second": "U",
+    "reason": "未知错误项和 expected_msg 的类型，子串包含与成员检查含义不同。"
+  },
+  {
+    "id": "039a5cf8f7f4",
+    "order": 140,
+    "first": "W",
+    "second": "W",
+    "reason": "TypeError 属于 Exception，新检查还允许其他普通异常。"
+  },
+  {
+    "id": "2d3ce34018be",
+    "order": 141,
+    "first": "E",
+    "second": "E",
+    "reason": "对内置值，等于 None 和判为 None 等价。"
+  },
+  {
+    "id": "36e0f29c2df3",
+    "order": 142,
+    "first": "C",
+    "second": "C",
+    "reason": "同一对对象的身份条件完全取反。"
+  },
+  {
+    "id": "05f371233911",
+    "order": 143,
+    "first": "W",
+    "second": "W",
+    "reason": "对内置值，等于 True 的值均为真，其他如 2 也能通过新检查。"
+  },
+  {
+    "id": "00f243ed7e78",
+    "order": 144,
+    "first": "U",
+    "second": "U",
+    "reason": "状态码常量只有大小写不同，未给出它们的绑定值。"
+  },
+  {
+    "id": "3d17c891d829",
+    "order": 145,
+    "first": "C",
+    "second": "C",
+    "reason": "按列表成员比较，新增前导斜杠改变了所需文件名。"
+  },
+  {
+    "id": "00c4d14e4d07",
+    "order": 146,
+    "first": "U",
+    "second": "U",
+    "reason": "检查对象从响应内容改为解码文本，未确认类型和内容一致。"
+  },
+  {
+    "id": "1216efd53827",
+    "order": 147,
+    "first": "C",
+    "second": "C",
+    "reason": "编码从必须为 None 改为必须等于 utf-8。"
+  },
+  {
+    "id": "f0d163dd1121",
+    "order": 148,
+    "first": "E",
+    "second": "E",
+    "reason": "只有一个格式参数时，显式索引 0 与自动索引相同。"
+  },
+  {
+    "id": "ae9c9bedd4a6",
+    "order": 149,
+    "first": "C",
+    "second": "C",
+    "reason": "错误消息拼写由 occured 改成 occurred，两段文本互不包含。"
+  },
+  {
+    "id": "00639a6cec74",
+    "order": 150,
+    "first": "E",
+    "second": "E",
+    "reason": "两种模板都把首个参数的 repr 放在同一位置。"
+  },
+  {
+    "id": "05a6ada66e27",
+    "order": 151,
+    "first": "C",
+    "second": "C",
+    "reason": "同一缓存查找值的精确期望从 1 换成 2。"
+  },
+  {
+    "id": "51d723ca4209",
+    "order": 152,
+    "first": "C",
+    "second": "C",
+    "reason": "列表相等要求由一项变为两项，不能同时通过。"
+  },
+  {
+    "id": "1316ebee9907",
+    "order": 153,
+    "first": "E",
+    "second": "E",
+    "reason": "两者都要求同一调用的返回值为假。"
+  },
+  {
+    "id": "a11f130167ec",
+    "order": 154,
+    "first": "S",
+    "second": "S",
+    "reason": "长度下限从 2 提至 3，原先允许的 2 被排除。"
+  },
+  {
+    "id": "38f0611045c5",
+    "order": 155,
+    "first": "C",
+    "second": "C",
+    "reason": "邮件错误要求的两段文本互不包含。"
+  },
+  {
+    "id": "08c8e807f81d",
+    "order": 156,
+    "first": "C",
+    "second": "U",
+    "reason": "未给出 HTTPBIN_URL，无法确认它是否包含所需域名。"
+  },
+  {
+    "id": "44c3af7777ce",
+    "order": 157,
+    "first": "E",
+    "second": "E",
+    "reason": "两者均判断迭代所得首项的真值。"
+  },
+  {
+    "id": "2322d95b5c5b",
+    "order": 158,
+    "first": "C",
+    "second": "C",
+    "reason": "ValueError 与 TypeError 为不同的内置异常分支，双方各有独有实例。"
+  },
+  {
+    "id": "334bbd795f3f",
+    "order": 159,
+    "first": "W",
+    "second": "W",
+    "reason": "删除首个请求标志必须为假的断言。"
+  },
+  {
+    "id": "5c79aa606821",
+    "order": 160,
+    "first": "W",
+    "second": "W",
+    "reason": "删除禁止指定模块出现在已导入集合中的断言。"
+  },
+  {
+    "id": "17673a90aaa3",
+    "order": 161,
+    "first": "U",
+    "second": "U",
+    "reason": "无法确认 UTC 常量与 tz.tzutc() 的返回值是否相等。"
+  },
+  {
+    "id": "1183b6f5a586",
+    "order": 162,
+    "first": "C",
+    "second": "C",
+    "reason": "环境对象的精确表示由字典形式改为参数形式。"
+  },
+  {
+    "id": "4bc46cc0a37b",
+    "order": 163,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 ParserError 与 ValueError 的继承关系。"
+  },
+  {
+    "id": "1bb2ad3d47a6",
+    "order": 164,
+    "first": "C",
+    "second": "C",
+    "reason": "文档字符串精确期望已换成另一段含引号的内容。"
+  },
+  {
+    "id": "dc4f30a0f03a",
+    "order": 165,
+    "first": "W",
+    "second": "W",
+    "reason": "保留 TypeError，移除必须匹配 is not iterable 的要求。"
+  },
+  {
+    "id": "a0d90b622991",
+    "order": 166,
+    "first": "C",
+    "second": "C",
+    "reason": "同一属性的期望从空字符串改为布尔单例 True。"
+  },
+  {
+    "id": "3787e6585bcf",
+    "order": 167,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 EnvError 并增加对环境变量错误消息的匹配。"
+  },
+  {
+    "id": "d9d1e205f216",
+    "order": 168,
+    "first": "E",
+    "second": "E",
+    "reason": "空正则能匹配任意消息，未缩小 ValueError 的范围。"
+  },
+  {
+    "id": "150fac1b6f84",
+    "order": 169,
+    "first": "U",
+    "second": "U",
+    "reason": "消息不变，但未知 HandledError 与 TypeError 的继承关系。"
+  },
+  {
+    "id": "4bd955136342",
+    "order": 170,
+    "first": "C",
+    "second": "C",
+    "reason": "SyntaxError 与 TypeError 是不同的内置异常分支。"
+  },
+  {
+    "id": "58a8f364213f",
+    "order": 171,
+    "first": "C",
+    "second": "C",
+    "reason": "localhost 两侧的引号由双引号换成单引号，必需片段互不包含。"
+  },
+  {
+    "id": "16491cda9735",
+    "order": 172,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 expected 是字符串还是候选集合，无法对包含和相等排序。"
+  },
+  {
+    "id": "52ddcf8f7a9e",
+    "order": 173,
+    "first": "U",
+    "second": "U",
+    "reason": "未知 SSLError 与 RequestsSSLError 是否同类或有继承关系。"
+  },
+  {
+    "id": "0fec43e82641",
+    "order": 174,
+    "first": "E",
+    "second": "E",
+    "reason": "比较的两个值未变，只有诊断消息的格式化写法改变。"
+  },
+  {
+    "id": "a002d1ad0934",
+    "order": 175,
+    "first": "C",
+    "second": "C",
+    "reason": "对同一成员的要求从不存在反转为存在。"
+  },
+  {
+    "id": "16a7c3551f1c",
+    "order": 176,
+    "first": "C",
+    "second": "C",
+    "reason": "方法名的精确期望从小写改为大写。"
+  },
+  {
+    "id": "59a9a826ae2c",
+    "order": 177,
+    "first": "C",
+    "second": "C",
+    "reason": "编码从 EUC-JP 改为 None，两个值互斥。"
+  },
+  {
+    "id": "6e6da434b291",
+    "order": 178,
+    "first": "C",
+    "second": "C",
+    "reason": "含空值的字典与 None 本身是两种互斥的结果。"
+  },
+  {
+    "id": "05161b670ce1",
+    "order": 179,
+    "first": "E",
+    "second": "E",
+    "reason": "两种构造方式产生相同的三元素集合。"
+  },
+  {
+    "id": "426365f6a980",
+    "order": 180,
+    "first": "W",
+    "second": "W",
+    "reason": "标准 Union 按成员比较，等值而身份不同的联合类型也能通过。"
+  },
+  {
+    "id": "011713fcacbd",
+    "order": 181,
+    "first": "C",
+    "second": "C",
+    "reason": "触发重建的原因文案替换，两个完整片段互不包含。"
+  },
+  {
+    "id": "4ab5bd9b62eb",
+    "order": 182,
+    "first": "E",
+    "second": "E",
+    "reason": "对标准时间类型对象，相等和同一身份给出相同结果。"
+  },
+  {
+    "id": "14befebe821f",
+    "order": 183,
+    "first": "S",
+    "second": "S",
+    "reason": "保留 ValueError 并限定消息匹配关闭文件的读行错误。"
+  },
+  {
+    "id": "94e2b06c0f61",
+    "order": 184,
+    "first": "E",
+    "second": "E",
+    "reason": "移除能匹配任意消息的空正则，不改变异常通过条件。"
+  },
+  {
+    "id": "3065799c93ab",
+    "order": 185,
+    "first": "W",
+    "second": "W",
+    "reason": "完整相等必有该前缀，新条件还接受末尾有附加字节的输出。"
+  },
+  {
+    "id": "9355bfedbb08",
+    "order": 186,
+    "first": "S",
+    "second": "S",
+    "reason": "只允许 False 本身，原先接受的零及空容器不再通过。"
+  },
+  {
+    "id": "1547e8afdeea",
+    "order": 187,
+    "first": "U",
+    "second": "U",
+    "reason": "未知短名 ZoneInfo 是否指向 zoneinfo.ZoneInfo。"
+  },
+  {
+    "id": "1a875aa56147",
+    "order": 188,
+    "first": "E",
+    "second": "E",
+    "reason": "字典有键时检查相同，缺键时原式报错、新式断言失败，均不通过。"
+  },
+  {
+    "id": "232dd8a58222",
+    "order": 189,
+    "first": "C",
+    "second": "C",
+    "reason": "空字符串与 None 是两个不同且互斥的要求。"
+  },
+  {
+    "id": "e2199ad719d6",
+    "order": 190,
+    "first": "U",
+    "second": "U",
+    "reason": "未知 RecursivePathError 与 RecursionError 的继承关系。"
+  },
+  {
+    "id": "194afd9b64a6",
+    "order": 191,
+    "first": "U",
+    "second": "U",
+    "reason": "取值从输出流换为错误流，消息检查对象改变。"
+  },
+  {
+    "id": "8d0677d5e360",
+    "order": 192,
+    "first": "C",
+    "second": "U",
+    "reason": "未给出 DONE 的值和 Paused 的相等规则，无法确认两项是否相同。"
+  },
+  {
+    "id": "21d0b30b9649",
+    "order": 193,
+    "first": "C",
+    "second": "C",
+    "reason": "嵌套错误中要求存在的成员从 _field 换成 _schema。"
+  },
+  {
+    "id": "42c75cd80f56",
+    "order": 194,
+    "first": "S",
+    "second": "U",
+    "reason": "未提供 SHORT_SELECT 相对于 0.1 的大小。"
+  },
+  {
+    "id": "00744fdffbbc",
+    "order": 195,
+    "first": "C",
+    "second": "C",
+    "reason": "从要求包含消息和零的二元组改为消息本身，括号不构成单元素元组。"
+  },
+  {
+    "id": "2a6524877997",
+    "order": 196,
+    "first": "S",
+    "second": "U",
+    "reason": "WSMessageTypeError 与 TypeError 的继承关系未知。"
+  },
+  {
+    "id": "64c59dd9ef20",
+    "order": 197,
+    "first": "W",
+    "second": "W",
+    "reason": "删除连接池必须是指定类实例的断言。"
+  },
+  {
+    "id": "7cf07ecbbc72",
+    "order": 198,
+    "first": "C",
+    "second": "C",
+    "reason": "同一对值的相等比较改为不等比较。"
+  },
+  {
+    "id": "232863c6e2d0",
+    "order": 199,
+    "first": "E",
+    "second": "E",
+    "reason": "Python 3 中去掉 u 前缀不改变传入 Markup 的文本。"
+  },
+  {
+    "id": "b7cf1418d86d",
+    "order": 200,
+    "first": "S",
+    "second": "U",
+    "reason": "未知 UndefinedEnvironmentName 是否继承 ValueError。"
+  },
+  {
+    "id": "54c606024424",
+    "order": 201,
+    "first": "U",
+    "second": "U",
+    "reason": "清洗输出的函数不同，无法确定送入包含检查的文本相同。"
+  },
+  {
+    "id": "09f6cd447aaa",
+    "order": 202,
+    "first": "E",
+    "second": "E",
+    "reason": "Python 3 中两种字符串写法对 Unicode 转义的解释相同。"
+  },
+  {
+    "id": "0c02b9db29e7",
+    "order": 203,
+    "first": "U",
+    "second": "U",
+    "reason": "未知 PoetryRuntimeError 与 RuntimeError 的继承关系。"
+  },
+  {
+    "id": "009083258771",
+    "order": 204,
+    "first": "U",
+    "second": "U",
+    "reason": "未确认 string_content 是否就是 content.as_string() 的值。"
+  },
+  {
+    "id": "3fd940f33790",
+    "order": 205,
+    "first": "W",
+    "second": "W",
+    "reason": "新必需片段是旧片段的真前缀，省略实际大小提示也能通过。"
+  },
+  {
+    "id": "030955709381",
+    "order": 206,
+    "first": "C",
+    "second": "C",
+    "reason": "长度精确要求从 7 换成 8。"
+  },
+  {
+    "id": "86ffd12a3dbb",
+    "order": 207,
+    "first": "S",
+    "second": "S",
+    "reason": "耗时上限从 250 降至 200，原先允许的 200 不再通过。"
+  },
+  {
+    "id": "b47aa6ef0578",
+    "order": 208,
+    "first": "U",
+    "second": "U",
+    "reason": "改为检查异常的 value 字符串，与包装对象的文本可能不同。"
+  },
+  {
+    "id": "2bd56510b8f1",
+    "order": 209,
+    "first": "C",
+    "second": "C",
+    "reason": "同一对对象从必须不同改为必须相同。"
+  },
+  {
+    "id": "19910b65c9ff",
+    "order": 210,
+    "first": "C",
+    "second": "C",
+    "reason": "缺右括号的两段提示互不包含，接受的文本发生替换。"
+  },
+  {
+    "id": "079b3dad35fc",
+    "order": 211,
+    "first": "U",
+    "second": "U",
+    "reason": "未确认 text_type 是否为 str 的别名。"
+  },
+  {
+    "id": "2b8795f9ada4",
+    "order": 212,
+    "first": "U",
+    "second": "U",
+    "reason": "两个大小常量没有给出，不能确定长度下限如何变化。"
+  },
+  {
+    "id": "289ffbf50141",
+    "order": 213,
+    "first": "C",
+    "second": "C",
+    "reason": "返回值从指定字符串改为 None，两种要求互斥。"
+  },
+  {
+    "id": "02cbf59bb171",
+    "order": 214,
+    "first": "S",
+    "second": "U",
+    "reason": "d2 类型未知，无法确认相等的不同对象能否出现。"
+  }
+]

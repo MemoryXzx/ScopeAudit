@@ -1,0 +1,380 @@
+[
+  {
+    "name": "annotation-mode",
+    "project": "sphinx",
+    "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+    "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+    "link": "https://github.com/sphinx-doc/sphinx/commit/8ca7120987e3304242f1759e81c211062fa03e76",
+    "tests": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+    ],
+    "edit": {
+      "operator": "annotation-mode",
+      "before": "autodoc_typehints=config.autodoc_typehints,",
+      "after": "autodoc_typehints='none',",
+      "source_sha256": "756912fc4f161010f33d073751dec469adcd3cff74454045cc3a2cc736fe6abc",
+      "site": 166,
+      "target": "sphinx/ext/autodoc/_generate.py"
+    },
+    "note": "生成文档的类型注解模式控制失效。",
+    "changes": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py",
+      "tests/test_ext_autodoc/test_ext_autodoc_typehints.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "century-edge",
+    "project": "dateutil",
+    "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+    "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "link": "https://github.com/dateutil/dateutil/commit/6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "tests": [
+      "dateutil/test/test_parser.py"
+    ],
+    "edit": {
+      "operator": "century-edge",
+      "before": "if year >= self._year + 50:",
+      "after": "if year > self._year + 50:",
+      "source_sha256": "65b09da4307e8427752c611b663fc79425b701f4cbc9e94188a9e4f9f9f9a9f6",
+      "site": 381,
+      "target": "dateutil/parser/_parser.py"
+    },
+    "note": "两位年份向未来扩展五十年的临界点误差。",
+    "changes": [
+      "dateutil/test/property/test_parser_prop.py",
+      "dateutil/test/test_parser.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "factory-context",
+    "project": "attrs",
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "link": "https://github.com/python-attrs/attrs/commit/1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "tests": [
+      "tests/test_make.py"
+    ],
+    "edit": {
+      "operator": "factory-context",
+      "before": "maybe_self = \"self\" if has_factory and a.default.takes_self else \"\"",
+      "after": "maybe_self = \"\"",
+      "source_sha256": "e4e137af5332e92e2c04e57f8197e47441f453ce9b964ef3076c038c78ef0425",
+      "site": 2347,
+      "target": "src/attr/_make.py"
+    },
+    "note": "生成初始化函数时，丢失传入实例的工厂参数。",
+    "changes": [
+      "tests/test_dunders.py",
+      "tests/test_make.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "iteration-context",
+    "project": "networkx",
+    "base": "6acdc535f885978a0729355833472abda82266f5",
+    "head": "3c9951d3c7f7b10cbda30c254b78de2716680ce9",
+    "link": "https://github.com/networkx/networkx/commit/3c9951d3c7f7b10cbda30c254b78de2716680ce9",
+    "tests": [
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py::TestKatzCentrality::test_maxiter"
+    ],
+    "edit": {
+      "operator": "iteration-context",
+      "before": "msg = f\"power iteration failed to converge within {num_iterations} iterations\"",
+      "after": "msg = \"power iteration failed to converge\"",
+      "source_sha256": "e6ff2d3d3a5872ebb73858128ad802f3ec0c5063707e0c59a20da0b0135e44f9",
+      "site": 122,
+      "target": "networkx/exception.py"
+    },
+    "note": "迭代失败异常丢失迭代次数。旧版显式检查次数，现仅检查异常类型。",
+    "changes": [
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+      "networkx/algorithms/isomorphism/tests/test_ismags.py",
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "post-bound",
+    "project": "poetry-core",
+    "base": "d97577e664d59173482a78f70e8f743cc5468851",
+    "head": "c6102809d369cffcdb2b1dbd1b850802ae3de0c9",
+    "link": "https://github.com/python-poetry/poetry-core/commit/c6102809d369cffcdb2b1dbd1b850802ae3de0c9",
+    "tests": [
+      "tests/constraints/version/test_version_range.py"
+    ],
+    "edit": {
+      "operator": "post-bound",
+      "before": "if not _this.is_postrelease() and _other.is_postrelease():",
+      "after": "if _other.is_postrelease():",
+      "source_sha256": "01a8defd743d17f4143a0917dbed6533a9587c96abac8f9b1b370ce842c9e243",
+      "site": 67,
+      "target": "src/poetry/core/constraints/version/version_range.py"
+    },
+    "note": "处理后发布版本约束时错误去除后发布标记。",
+    "changes": [
+      "tests/constraints/version/test_version_range.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [
+      "pytest_mock.plugin"
+    ],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "url-empty-user",
+    "project": "yarl",
+    "base": "9942d5b24d2f34c1783e6f8ef8da89b3f987bf03",
+    "head": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "link": "https://github.com/aio-libs/yarl/commit/d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "edit": {
+      "operator": "url-empty-user",
+      "before": "if user:",
+      "after": "if user is not None:",
+      "source_sha256": "6e185e865937032bb6bec87ca24123d6f9349963cc5369ae0b07e58357105c53",
+      "site": 596,
+      "target": "yarl/__init__.py"
+    },
+    "note": "网络位置生成器将空用户名当成需要写入分隔符。",
+    "changes": [
+      "tests/test_url.py",
+      "tests/test_url_update_netloc.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "NO_LOSS_OBSERVED"
+  },
+  {
+    "name": "comb-count",
+    "project": "more-itertools",
+    "base": "6ac11b10aa78b3334a05b9c7fd8ed070d7c2ec87",
+    "head": "d830cc2860f51e0e3104bfbac697dc2d8174dec1",
+    "link": "https://github.com/more-itertools/more-itertools/commit/d830cc2860f51e0e3104bfbac697dc2d8174dec1",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "edit": {
+      "operator": "comb-count",
+      "before": "c = factorial(n + r - 1) // (factorial(r) * factorial(n - 1))",
+      "after": "c = factorial(n) // (factorial(r) * factorial(n - r))",
+      "source_sha256": "5cf6ea1b7e4dd750e1649d56a4baed849e8ef8a9f40fd33f4c4acdf431cf7025",
+      "site": 3894,
+      "target": "more_itertools/more.py"
+    },
+    "note": "计算可重复选取的组合总数时误用不重复公式。",
+    "changes": [
+      "tests/test_more.py",
+      "tests/test_recipes.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "uuid-format",
+    "project": "flask",
+    "base": "7c20611cdded4176cb4d17e3292137b96feec356",
+    "head": "a0e2aca770c756d9f7de53339e2cf9067a52df11",
+    "link": "https://github.com/pallets/flask/commit/a0e2aca770c756d9f7de53339e2cf9067a52df11",
+    "tests": [
+      "tests/test_helpers.py"
+    ],
+    "edit": {
+      "operator": "uuid-format",
+      "before": "return str(o)",
+      "after": "return o.hex",
+      "source_sha256": "07a0ae240daa3e13715f64ae8f32eab36b7e619043438c7792acb2677bbd4fb8",
+      "site": 49,
+      "target": "src/flask/json/__init__.py"
+    },
+    "note": "UUID 输出丢失格式分隔符。",
+    "changes": [
+      "tests/test_helpers.py",
+      "tests/test_json.py"
+    ],
+    "environment": "v7vintage",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "empty-let",
+    "project": "glom",
+    "base": "ca7bbf1a72892cfcf42e916aac2012d5a2230f01",
+    "head": "5484cf2179054a9870e72ac8064bc320122bb3f7",
+    "link": "https://github.com/mahmoud/glom/commit/5484cf2179054a9870e72ac8064bc320122bb3f7",
+    "tests": [
+      "glom/test/test_basic.py"
+    ],
+    "edit": {
+      "operator": "empty-let",
+      "before": "if not kw:",
+      "after": "if kw is None:",
+      "source_sha256": "e9753472202e0c544dd4dc012ef9b03fb8c789b4f86000060e6f821067720ee7",
+      "site": 1549,
+      "target": "glom/core.py"
+    },
+    "note": "丢失空作用域绑定的参数校验。",
+    "changes": [
+      "glom/test/test_basic.py",
+      "glom/test/test_let_vars.py"
+    ],
+    "environment": "v7plus",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "display-line",
+    "project": "icecream",
+    "base": "1c5d01f9348f9ee773741f5a8076b5f2458ade47",
+    "head": "b8aafc27a3b322c9033e6b9888d8f6cd2d911281",
+    "link": "https://github.com/gruns/icecream/commit/b8aafc27a3b322c9033e6b9888d8f6cd2d911281",
+    "tests": [
+      "tests/test_icecream.py"
+    ],
+    "edit": {
+      "operator": "display-line",
+      "before": "s = s.replace('\\\\n', '\\n')",
+      "after": "s = s.replace('\\\\n', '\\n', 1)",
+      "source_sha256": "ed552a36c82778344adec12ad7a0c7591ec44c1a3a23ed0330fd077c51fbc477",
+      "site": 179,
+      "target": "icecream/icecream.py"
+    },
+    "note": "输出调试对象时仅还原第一个换行符。",
+    "changes": [
+      "tests/test_icecream.py"
+    ],
+    "environment": "v7plus",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "po-file",
+    "project": "babel",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "link": "https://github.com/python-babel/babel/commit/6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "tests": [
+      "tests/messages/test_pofile.py"
+    ],
+    "edit": {
+      "operator": "po-file",
+      "before": "super().__init__(f'{message} on {lineno}')",
+      "after": "super().__init__(f'{message} on {lineno}.')",
+      "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+      "site": 131,
+      "target": "babel/messages/pofile.py"
+    },
+    "note": "扩大翻译错误消息检查至完整模块。",
+    "changes": [
+      "tests/messages/test_pofile.py",
+      "tests/test_core.py",
+      "tests/test_numbers.py",
+      "tests/test_support.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": "po-error",
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "syntax-hint",
+    "project": "textual",
+    "base": "79f287a42eb7d85e1e50acfd85058a49f03e6388",
+    "head": "3c5791b2327ccbfc5184223e68289f0af2774f65",
+    "link": "https://github.com/Textualize/textual/commit/3c5791b2327ccbfc5184223e68289f0af2774f65",
+    "tests": [
+      "tests/test_highlight.py"
+    ],
+    "edit": {
+      "operator": "syntax-hint",
+      "before": "if code:",
+      "after": "if not path and code:",
+      "source_sha256": "99cfa3c46c0e7ca256574f64eb0051c86b56a9532061a35d67e9ec1f807c133f",
+      "site": 69,
+      "target": "src/textual/highlight.py"
+    },
+    "note": "有路径时仅根据扩展名选择语法高亮，忽略文件首行的解释器信息。",
+    "changes": [
+      "tests/test_highlight.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "awareness-file",
+    "project": "marshmallow",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "tests": [
+      "tests/test_deserialization.py"
+    ],
+    "edit": {
+      "operator": "awareness-file",
+      "before": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}.\"",
+      "after": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}. Invalid timezone.\"",
+      "source_sha256": "5dcbe2354b83a14d754ae4e18c985d8e93040ff58d1ba743d6e4044ca53bc9c6",
+      "site": 1067,
+      "target": "src/marshmallow/fields.py"
+    },
+    "note": "扩大日期时间错误消息检查至完整模块。",
+    "changes": [
+      "tests/test_deserialization.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": "awareness-detail",
+    "expected": "INCONCLUSIVE"
+  },
+  {
+    "name": "obsolete-keyword",
+    "project": "poetry-core",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "link": "https://github.com/python-poetry/poetry-core/commit/060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "tests": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "edit": {
+      "operator": "obsolete-keyword",
+      "before": "if short:",
+      "after": "if short:\n            raise TypeError('short is unsupported')",
+      "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+      "site": 117,
+      "target": "src/poetry/core/version/pep440/segments.py"
+    },
+    "note": "提前停止支持仍处于弃用期的 short 参数。",
+    "changes": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": null,
+    "expected": "INCONCLUSIVE"
+  }
+]

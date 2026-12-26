@@ -1,0 +1,132 @@
+{
+  "status": "NO_LOSS_OBSERVED",
+  "reason": "sample_only",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "factory-context",
+      "line": 2347,
+      "column": 9,
+      "change": "factory-context",
+      "id": "ab88b4bcb85c684f1fb4f982",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "killed",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 255,
+        "skipped": 1,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 254,
+        "skipped": 1,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "both_killed",
+      "old_witnesses": [
+        "tests/test_make.py::TestConverter::test_factory_takes_self",
+        "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute",
+        "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute_with_inheritance"
+      ],
+      "old_witness_digest": "451b6b25ef25cc1e1eb4807dfba6e45da4fe971418b56798f874004ab5b96fbe",
+      "new_witnesses": [
+        "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute",
+        "tests/test_make.py::TestKeywordOnlyAttributes::test_init_false_attribute_after_keyword_attribute_with_inheritance"
+      ],
+      "new_witness_digest": "cf1c2af0c422751be795f68b0923e3e71c060f605ea445004be3c4580c3b502a"
+    }
+  ],
+  "counts": {
+    "both_killed": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 258,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 256,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "e4e137af5332e92e2c04e57f8197e47441f453ce9b964ef3076c038c78ef0425",
+    "site": 2347,
+    "edit_digest": "924ba52f54da42bac84562a65210f1fbb74ccb8548cd087ce81c8a080950ea8e"
+  },
+  "runs": 4,
+  "controls_digest": "52ee45dd3f5546b241da7a9b496dc8650d0ace21832a77eb23f250bb161b9606",
+  "case_reports": 1032,
+  "elapsed_s": 37.7063,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+  "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+  "target": "src/attr/_make.py",
+  "operator": "factory-context",
+  "selector": [
+    "tests/test_make.py"
+  ],
+  "line_range": null,
+  "sites": [
+    2347
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 37.956,
+  "project": "attrs",
+  "case": "factory-context",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

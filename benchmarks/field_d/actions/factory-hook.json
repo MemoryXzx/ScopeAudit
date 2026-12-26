@@ -1,0 +1,104 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 2
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_dunders.py",
+        "test": "TestAddInit::test_factory_takes_self",
+        "line": 839,
+        "previous_line": 1339,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_make.py",
+        "previous_test": "TestConverter::test_factory_takes_self"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_dunders.py",
+        "test": "TestAddInit::test_factory_hashable",
+        "line": 856,
+        "previous_line": 1356,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_make.py",
+        "previous_test": "TestConverter::test_factory_hashable"
+      }
+    ],
+    "old_tests": 189,
+    "new_tests": 189,
+    "matched_moves": 2,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "files": [
+      {
+        "path": "tests/test_dunders.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_make.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "49b4ef829c8c4b9db4f36296061c26c9",
+    "created_at": "2026-12-26T06:58:31.634+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_dunders.py",
+        "line": 839,
+        "old_line": 1339,
+        "test": "TestAddInit::test_factory_takes_self",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_dunders.py",
+        "line": 856,
+        "old_line": 1356,
+        "test": "TestAddInit::test_factory_hashable",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "2",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_dunders.py,line=839::TestAddInit::test_factory_takes_self 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_dunders.py,line=856::TestAddInit::test_factory_hashable 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 2 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `189ab7f806af` → `1967be0eb6a4`。共 2 个相关文件、2 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_dunders.py 839` | `TestAddInit::test_factory_takes_self` |\n| info | `test_moved` | `tests/test_dunders.py 856` | `TestAddInit::test_factory_hashable` |\n"
+}

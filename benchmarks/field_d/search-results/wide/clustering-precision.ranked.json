@@ -1,0 +1,471 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "clustering-precision",
+      "line": 495,
+      "column": 9,
+      "change": "clustering-precision",
+      "id": "ae48b33f0870bc212e9af961",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 18,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 18,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 18,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 17,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 18,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "networkx/algorithms/tests/test_threshold.py::TestGeneratorThreshold::test_fast_versions_properties_threshold_graphs"
+      ],
+      "old_witness_digest": "e596fc644d4555dfd54508ae203380acb72af1a99ba277439bb484793c93c4af",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "INCONCLUSIVE",
+        "candidate_count": 247,
+        "attempts": [
+          {
+            "path": "networkx/generators/tests/test_random_graphs.py",
+            "score": 32,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": false,
+                  "problem": "local_target_not_loaded",
+                  "passed": 8,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": false,
+                  "line_hit": false
+                },
+                "inventory": "b56987736a8b376ada059f40b874b64f6db211e9d44f08a1add0d0ea54a3a664",
+                "result": "invalid_control"
+              }
+            ],
+            "result": "inconclusive"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "networkx/generators/tests/test_random_graphs.py",
+            "score": 32,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/tests/test_all_random_functions.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "networkx/generators/tests/test_internet_as_graphs.py",
+            "score": 28,
+            "reasons": [
+              "changed_tests",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/bipartite/tests/test_cluster.py",
+            "score": 16,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+            "score": 16,
+            "reasons": [
+              "changed_tests",
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/tests/test_cluster.py",
+            "score": 16,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/tests/test_link_prediction.py",
+            "score": 16,
+            "reasons": [
+              "changed_tests",
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/linalg/tests/test_algebraic_connectivity.py",
+            "score": 16,
+            "reasons": [
+              "changed_tests",
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/readwrite/tests/test_graphml.py",
+            "score": 16,
+            "reasons": [
+              "changed_tests",
+              "token_overlap"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/utils/tests/test_random_sequence.py",
+            "score": 16,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/assortativity/tests/test_connectivity.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/assortativity/tests/test_neighbor_degree.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/bipartite/tests/test_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/bipartite/tests/test_spectral_bipartivity.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality_subset.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_current_flow_closeness.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_degree_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_eigenvector_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_harmonic_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_load_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_percolation_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_reaching.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_second_order_centrality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_subgraph.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/centrality/tests/test_trophic.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          },
+          {
+            "path": "networkx/algorithms/community/tests/test_quality.py",
+            "score": 12,
+            "reasons": [
+              "changed_tests"
+            ],
+            "distance": null
+          }
+        ],
+        "untried": 246
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 18,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 18,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "1ff38895a61039ec09dd21289771c7c78afe46db578e3e6c1cf58940036c2420",
+    "site": 495,
+    "edit_digest": "4d17acd6573e0bc3be47118f22f38e8f06caf6c6da44b5aca56070e91b5a50c7"
+  },
+  "runs": 8,
+  "controls_digest": "b8264956ec1c8351436058d59219dbdd5319272d3bc32f38814568c7cba729a5",
+  "case_reports": 144,
+  "elapsed_s": 36.4364,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 1,
+    "case_reports": 8,
+    "elapsed_s": 6.75662,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "1f1fb4245fd02cb414bfedd2880c7d85a02004ab",
+  "head": "e7a38bdc2874ec697ec28fc048a4d3204190c002",
+  "target": "networkx/algorithms/threshold.py",
+  "operator": "clustering-precision",
+  "selector": [
+    "networkx/algorithms/tests/test_threshold.py"
+  ],
+  "line_range": null,
+  "sites": [
+    495
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 36,
+  "wall_s": 43.59,
+  "project": "networkx",
+  "case": "clustering-precision",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

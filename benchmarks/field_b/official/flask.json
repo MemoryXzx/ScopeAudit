@@ -1,0 +1,140 @@
+{
+  "head": "411dbb37e2e37943b6282365049c2a8cee4ac9e6",
+  "url": "https://github.com/pallets/flask",
+  "file": "src/flask/cli.py",
+  "tests": [
+    "tests/test_cli.py"
+  ],
+  "before": "    cli.main()\n",
+  "after": "    cli.run()\n",
+  "expect": "UNCOVERED",
+  "project": "flask",
+  "base": "5334e28f6e107e1b021bc9655e9a308c80826593",
+  "line": 985,
+  "changed": [
+    "tests/test_cli.py"
+  ],
+  "platform": "win32",
+  "python": "3.11.18",
+  "identity": "d6b7444bb4e6230ca35c5bb5b403e6c319c0d6181b4d917292e1b177673c49a7",
+  "mutated": "136d63221bf29b1a016879dda882610a122c45aabdffc6a3ce94692374f0257e",
+  "records": [
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "629a102a245d6784d245c08ab316b6c737e792f83e69a97e541d33f6eab9f28b",
+        "executed_at": [
+          "tests/test_cli.py::test_click_7_deprecated"
+        ],
+        "loaded": true,
+        "source_hash": "d6b7444bb4e6230ca35c5bb5b403e6c319c0d6181b4d917292e1b177673c49a7",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "629a102a245d6784d245c08ab316b6c737e792f83e69a97e541d33f6eab9f28b",
+        "executed_at": [
+          "tests/test_cli.py::test_click_7_deprecated"
+        ],
+        "loaded": true,
+        "source_hash": "136d63221bf29b1a016879dda882610a122c45aabdffc6a3ce94692374f0257e",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "dae52da7efdd8996f669c2b3c32815121a8697adb706ffdd1d71a885caca9838",
+        "executed_at": [],
+        "loaded": true,
+        "source_hash": "d6b7444bb4e6230ca35c5bb5b403e6c319c0d6181b4d917292e1b177673c49a7",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "dae52da7efdd8996f669c2b3c32815121a8697adb706ffdd1d71a885caca9838",
+        "executed_at": [],
+        "loaded": true,
+        "source_hash": "136d63221bf29b1a016879dda882610a122c45aabdffc6a3ce94692374f0257e",
+        "pytest": "8.4.2"
+      }
+    },
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "629a102a245d6784d245c08ab316b6c737e792f83e69a97e541d33f6eab9f28b",
+        "executed_at": [
+          "tests/test_cli.py::test_click_7_deprecated"
+        ],
+        "loaded": true,
+        "source_hash": "d6b7444bb4e6230ca35c5bb5b403e6c319c0d6181b4d917292e1b177673c49a7",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "629a102a245d6784d245c08ab316b6c737e792f83e69a97e541d33f6eab9f28b",
+        "executed_at": [
+          "tests/test_cli.py::test_click_7_deprecated"
+        ],
+        "loaded": true,
+        "source_hash": "136d63221bf29b1a016879dda882610a122c45aabdffc6a3ce94692374f0257e",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "dae52da7efdd8996f669c2b3c32815121a8697adb706ffdd1d71a885caca9838",
+        "executed_at": [],
+        "loaded": true,
+        "source_hash": "d6b7444bb4e6230ca35c5bb5b403e6c319c0d6181b4d917292e1b177673c49a7",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "dae52da7efdd8996f669c2b3c32815121a8697adb706ffdd1d71a885caca9838",
+        "executed_at": [],
+        "loaded": true,
+        "source_hash": "136d63221bf29b1a016879dda882610a122c45aabdffc6a3ce94692374f0257e",
+        "pytest": "8.4.2"
+      }
+    }
+  ],
+  "verdict": "UNCOVERED"
+}

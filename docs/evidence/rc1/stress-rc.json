@@ -1,0 +1,3365 @@
+{
+  "version": "1.0.0rc1",
+  "records": [
+    {
+      "project": "python-graphblas",
+      "context": "001f8a387bf7",
+      "sha256": [
+        "84ca201579c8195c13843b149da1de488727eaf8afa0401461e5b1425aece9c3",
+        "e33970bcaa30c0ede859b66064dfba4c19f688ccce64299c9b8b5cfee1bff045"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "dulwich",
+      "context": "008fb1fded5e",
+      "sha256": [
+        "db0902e7355bc0806bf0d9bb4aade3aec83a0dce4a348e730a350289ced46029",
+        "0eb76acfec48de4df93acae6f419229cc9846ca30aca4de8d3a3b2a4756a8ec9"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "pikepdf",
+      "context": "0091b7bb5b34",
+      "sha256": [
+        "570679f64e875e416e6e559a54bb421f11d7219bead36d3a45f0abda122c3ea8",
+        "219002108624b7afe8afb1151ec8ee86cd93efa5424bc4cfa3d97b625a7e526a"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "photutils",
+      "context": "009598e11dd4",
+      "sha256": [
+        "ff135f168bfb20f54714bac6672e848101f8fa6fba54d159a230d87b1f036cd8",
+        "454d29e91c10fcb843220aa86555c76de8ec13046d46742631cc0ed2ae64b81e"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-haystack",
+      "context": "00d546f1408b",
+      "sha256": [
+        "8ba43543f63f96255fe5feb41d40cfa564a3981ffa9f2275626621fbe4b7cf2d",
+        "430301a138f485f463aed1c0a9e2859f694ffd13c819c4c5aeec122b891daa7d"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "py-filelock",
+      "context": "01176e6a5e20",
+      "sha256": [
+        "e18a2a6e8d302142fbecdbad5dc291b851458feab66466752f8186f26a23b341",
+        "070edf28d9bb4013be35d3efb2b173ae383f3f33105c72f1b927889326d93256"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "boost-histogram",
+      "context": "012d00b1d929",
+      "sha256": [
+        "980df171888c4d3c3bea54704001bfd2a89647df0c501d36eef54eb6f4e98ffe",
+        "15620ce3cd5a565d9116aad1e9855fe8b463472adbd8be54fb28b9685f71a0b6"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-parler",
+      "context": "01721b4a5153",
+      "sha256": [
+        "a3d4c3f82074536bf28bd546828a7f64c9f5bf94fe35a36514fcc40fb1e5ab5e",
+        "fe1ac524c381212285f3a25246d8d660c78615bd855c3c5e2b9b7c3d80ea5483"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "awkward",
+      "context": "019ee3cb7661",
+      "sha256": [
+        "66393fb47169a343972c27cd92410ae7eef0717fc69beff4ca50002d1042ad16",
+        "26b98d1a8d281dad601bce004451f7df2c4a8802e41e6de50ac031f0322651c0"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "python-kasa",
+      "context": "020838817844",
+      "sha256": [
+        "93c9b48aecaefc789d1d1bde933ce0cba6aa16c7f1dc0823f96b21a369fa2beb",
+        "12c4cf54ee89d35b37c7f9cb906616d971b7b1950339b44a3595e51f425d9553"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-cache-machine",
+      "context": "029f196604e4",
+      "sha256": [
+        "a1194bc4d5506dd92a232f0e5945196025731b70ae825bdfd2885eb37064d3ed",
+        "a03fd751fb6481fab60c2ca3b611fe5c0fdd5fdd42a3fdb352e48493d7932947"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "iminuit",
+      "context": "047a85ee3ef1",
+      "sha256": [
+        "750785211c9dae02e61f9dfef3ede4188014ef0b63550e48c08896432e610b80",
+        "5388549b28502c65ced73ef571fe6ed9efbe01fba268d98cbf26798f40af2871"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "GitPython",
+      "context": "04db24edaf6a",
+      "sha256": [
+        "e7a20029498c33a1961c1784f8a018bd38b55a5b39e2c292f272661248bb2375",
+        "498ed60001ada898f79171714ee5f753422a48a79448728c0ca9ede402922c5c"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": false,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": false,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": true,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-redis",
+      "context": "05ff25c21182",
+      "sha256": [
+        "5d1fd3e8f3e964c5a17089fe99ae9a4e15407cbb1ffcaa0580e508328f47ecbf",
+        "72654a4cfdc91b8cb679c2d0b73312bccc92f6132813b9c9ad091838a3f219a2"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "WeasyPrint",
+      "context": "06509fe42370",
+      "sha256": [
+        "d59b54ea7980952d9b7b570a6391e666152620e17927d237de8008c6ae701515",
+        "26500b16eddd7c70b0c14b63ef3b12e1bb62dd135e90420c983d89cb94799b2c"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "nibabel",
+      "context": "0764a487dfc5",
+      "sha256": [
+        "da951852670c5f37780cc6712c43eb4ea23c16c77c2910e3b2d91985cdca71d9",
+        "904a19cdf05ba66f48320454a15079102a2a4c93f8bba3944610761400cf469f"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "lektor",
+      "context": "0878530cd12c",
+      "sha256": [
+        "14cea934b1f62f6f3c9e0f06bdb604f174361cd2767cb303506a7f6d7c530fd0",
+        "0cf382a847d8f804476d26f2e8b54c17af6d7b3933c0b189f52098371d1306f8"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "elastic-transport-python",
+      "context": "0a3b5910a774",
+      "sha256": [
+        "db33b5bb1b085958104231a668922390cf9c3da70ad434fe49aca4667a9a3b16",
+        "4fb26b52a5b49cac26f96df2c20f8182242e92248a1ae19bf8b493c1c6989c04"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "uproot5",
+      "context": "0aa5baa44035",
+      "sha256": [
+        "316f7226ba899500df8ab1402cfdab1c51b7d6033a3d0559d6476439e0e64761",
+        "781807d3d3d20f8f510cb552d4ae3a3fd47745dfad2df3217a6c35930af81e79"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "aiohttp-client-cache",
+      "context": "0b018fdbd6ee",
+      "sha256": [
+        "2841168cd9038aa756dc92c75ff4ab216972cc2ee5074076f5faa8c7cefbda7f",
+        "8c0dcaf866a94b020d8004f3a1152b7bdfcef068114a7425069747805417ca80"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "full-stack-fastapi-template",
+      "context": "0c8f0c25e6c1",
+      "sha256": [
+        "c873ec7fdfb06f78676f65cea5a5c548f6657e39aa85b7f18004582d6c6524fe",
+        "e4f27ad112df036c704cfc545bb23282a0bea67e4a7037e6a8292740750261f2"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "asyncpg",
+      "context": "0d0a7f63ac77",
+      "sha256": [
+        "8570162a75800d01587ae7888a4ebdf200737a4b8c8a7cb1ee16368ee5189558",
+        "e89094a0cf7b858988ceb6bf268551d3de48b140bae37eb3f6f739d2fff1c6f0"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "reorder-python-imports",
+      "context": "0d486ce444a8",
+      "sha256": [
+        "0ad2ff5d8d386980abe7d67c785c7ab38f2d74a75583d861365db1d70ad5fff8",
+        "d9b927a339597cd9041b2d37976b10f60b1da9e4c991051d0da4ab2f8c0fdfed"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "flower",
+      "context": "0d4f70530219",
+      "sha256": [
+        "26e215d8155265a660ffece1e46d117c35d562d8eadbe70ce9e9f30b2ec4481b",
+        "1958e4a2f8558b1039d746daa785a87738a15986319cf2cdf4190382260d311c"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "LibCST",
+      "context": "0ef57143efa4",
+      "sha256": [
+        "80c3e058565ae7998ffd7662ed856bb885573d6580d2c5820e48d7193cb3e6e7",
+        "d2e087652cea8b4f623f959b6a3b323a48fdf286ba0420f90828767342ee1f04"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-pipeline",
+      "context": "11518559c382",
+      "sha256": [
+        "f79ffbb4fec97d6e4d514b43f7f45e85dce2f35fd39fae0ffe151d50d099a4f3",
+        "d5cafa136f6b14f41e9cb838333a0db0b6b894dc5393974444ad3fd62bdfcead"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "pytest-order",
+      "context": "17b923688e4a",
+      "sha256": [
+        "e3238eccd2dceaee62d404307f04bc2fd5967c0e6b55a694e4aa6329d83d0175",
+        "b373d626cf5b56124aa0feffd6834da628007a360e018be8e2ca6fb1c7b2848b"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-localflavor",
+      "context": "19bd9bc31a76",
+      "sha256": [
+        "6b1bd002975fbb138801b4d0574ffb05604a2a5a87baf66ec7c398788e7f8886",
+        "94a1c8c85ea2db83a07d3e56d7e1fa54dea8fe1c6db9194f9ff3892214000d3e"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "pysolr",
+      "context": "19c0283017e9",
+      "sha256": [
+        "19d321f83647ce6f65e8d8dca643c7e5d4b4ff764df961e10d281d1c033d3cbb",
+        "0fac72b93fd5150853e73fee67942f662a66563b36bfc8671b9d2f17ddb0aff8"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-silk",
+      "context": "1a1d9d65ee0b",
+      "sha256": [
+        "ac83b0151a1c4c55ce21aa6c14b812d74c3336b0ea37c70edbc9ebd5287cf102",
+        "2ccd3d20e11d455c2de1930debbbc927a3f63027af86f216a89ce22e9d3aa911"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-cors-headers",
+      "context": "1e72133d261b",
+      "sha256": [
+        "7177c7ebd3db9e92af82bafec51eb4c90d2604a06b58779c4501bdde9d6ccfeb",
+        "9e11ca372a378bbf6f5b44efa9be3f7c5eba605b1c4b0b3ed63cb5a3bedb9199"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "python-pytest-cases",
+      "context": "1e752eed3cad",
+      "sha256": [
+        "fa3b3006cd1cbb3016524201ab38eda43219866c290bc29b09c96e79199654b6",
+        "4490f54bc61d7ed488825519b00933504bffd1c10ff1416654c961ebc3c4c0a1"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "hist",
+      "context": "2069aa4782b1",
+      "sha256": [
+        "97df375c66cfb57adc5a59df6471d43ad6a13bcce91ffcd0768c3ad6c30efc83",
+        "4f67a36afb2b170d75af610d0c0ab6722caaeb9ea35acb8196fe9435dd966727"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "pdfplumber",
+      "context": "270290a95492",
+      "sha256": [
+        "cf94310735a13f001656a770b21b9ac59f5919bc47ca711a4c84e2595db376af",
+        "cd7a7146a45e3e21f94086bb5e456bea5b5c4c8a1e04dd0ab805b2fda7409c79"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "snowflake-connector-python",
+      "context": "2750aae4cd02",
+      "sha256": [
+        "481592f5ec0d21a576daf76ea2057256987d8f4d4eec212489d928858ef1b1b2",
+        "61d7c339bbb22628ac80e9c7cdb94dd61a153765b04b8fca469cc66592bd7730"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-helpdesk",
+      "context": "40d565003aa1",
+      "sha256": [
+        "cd4965b3defa85b3536006e7c4f791bf1c50d8cea7a60341c3888acb744bfc85",
+        "573c48526a88519093ba4902e6b0dabe63bcd17a0451e5d6b74d18e1471c0630"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "vector",
+      "context": "448a46162a0f",
+      "sha256": [
+        "dcd676e76a151d21b9f7a2821adf958cc554c5442453a17c91a76046f6361e1b",
+        "d2ddc969ffa617a74acf0e7bd67da6f4fb7cf5de2bc9fa0ad9c6fec9fe44ec82"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "uvloop",
+      "context": "464f00b0b471",
+      "sha256": [
+        "7f59a720c4bf42f222b6f0182f27584934bc0cc58517692b26155876d4f67b12",
+        "17b2c3b39f52fb5ea9b4d1789aa010ee13de9c74141084c8be1410cfe81b0e32"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "check-jsonschema",
+      "context": "474ea09dc55b",
+      "sha256": [
+        "296a174b395368f0a20cf2d15607eb30893a8fa2f7c106a94a8118776e4a5dfb",
+        "ac50b25e3411b498fa5f085e6754237319f0a306170eb607a15d011d4b5bc96e"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "watchfiles",
+      "context": "4779f646f731",
+      "sha256": [
+        "4e7ce435eee5b675968e66210beaf59a742ac6267b67835af08d8f2e037e969e",
+        "8072abd597e989938d2c093d07a08379dd4c7e7aba726dcc9892bf9fb4ee37d5"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "djangocms-text-ckeditor",
+      "context": "4de973b7f0ba",
+      "sha256": [
+        "f16c1aa80b3497d400fca9c5a5dd7efb8f5694c5fff2a61540ee74ea8772d63c",
+        "65cd73e725174f3779ff2378f359aefddd44d434f9a836016d71126f0a9e7625"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-configurations",
+      "context": "8c24e7d4d4eb",
+      "sha256": [
+        "84d242439f75f531a6e8be9dcc90a9a0bc6032713d101ad790c2b1039ab17f1f",
+        "936096f26c52cf0c4378a6eedc0dd3cbd9f883c8ebf7fd8cb58317166043edfa"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "tox-conda",
+      "context": "93c0cae762a1",
+      "sha256": [
+        "916d0046cdce9726ec0a99f67c9357b4b93560be050d8512779394a361d2e5c8",
+        "578ab81588ecf6ca22058d24869f4a89800c74ef4be68c364deef2501fd34e24"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "aiohttp-remotes",
+      "context": "a44728c828fd",
+      "sha256": [
+        "ae1565aaf3d93e2f8daf078f577cb388beb731cceff8f3429c507b23049ae77a",
+        "d17a5f59d49b5171a6964ead3ca42959971128a98cb4ba59e878233c88d46e30"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "pycln",
+      "context": "ad2a2fe1d9cc",
+      "sha256": [
+        "a8c6a5fe1981fece89954f3d87ec33598bbeda67bc3e09375e05f17a22b24d9b",
+        "fb768bb58d43743256c3468b5f19b7a4ea3f98f377e59f7bfa811e8621bd92c8"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "hypothesis-jsonschema",
+      "context": "c74e08a0dad7",
+      "sha256": [
+        "623ff16300f0b09b30b9991ed12a842f0491317beaf455e741bd8afeb001c735",
+        "ac2a426e8619a0b97c96891d22dccb63f6d3677195d8e0954224fa1155b97d3a"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "django-waffle",
+      "context": "c8ecab46d11d",
+      "sha256": [
+        "7b4a49615f871b5ca768759d2077ad864ea9ff8e972ffd9bb722869f18301cf3",
+        "8a1d3fb6c06947d93d3ae27e6954be9e3ddf98415b4c8c7eff4b60c569a85a3f"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    },
+    {
+      "project": "tox-uv",
+      "context": "ffda26ff83c0",
+      "sha256": [
+        "21186efc580a3e2c00a8764ada1880f4c2f6843a7455939a48dae54d99f35c43",
+        "e8058ce0748155ac97597e123a853c771df65068c2231cdf8c344656f2d785b1"
+      ],
+      "results": {
+        "threshold_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "threshold_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "order_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "order_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "counts_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "counts_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "member_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "member_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "boolean_helper_loss": {
+          "directional": true,
+          "label": "W"
+        },
+        "boolean_helper_gain": {
+          "directional": false,
+          "label": "S"
+        },
+        "typed": {
+          "directional": false,
+          "label": "E"
+        },
+        "same_values": {
+          "directional": false,
+          "label": "C"
+        },
+        "typed_container": {
+          "directional": false,
+          "label": "C"
+        }
+      }
+    }
+  ]
+}

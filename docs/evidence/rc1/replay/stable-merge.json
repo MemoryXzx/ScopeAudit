@@ -1,0 +1,482 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "stable-merge",
+      "line": 1882,
+      "column": 17,
+      "change": "stable-merge",
+      "id": "643aa71e21c4954de0358483",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 55,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 55,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 56,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 55,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+      ],
+      "old_witness_digest": "6923166afef1daac6efd1d43a78cc4d6d302f0929efc2b0d420c8a63cc85bd2b",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 8,
+        "attempts": [
+          {
+            "path": "tests/test_coverage_sortedkeylist_modulo.py",
+            "score": 113,
+            "reasons": [
+              "same_test_name",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 69,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "ec39d8f27eb26c4c7761ae4f0ec8bd71ab9536c672cb7ac4be6f9dd7d9530b9a",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 68,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "f04a2a90fcfdfbac6a7c93fcfd98c13ccd793646ea679894cb5641d5e245e1d6",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "2413b51d469517f2fea0781ee596f6d734945bc27ef1da48fc4a8ec9e6f65ccb",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "5af2537fb338f4ee73a874bcacf81d84fa01ce0dd47d4c3a8b659544450bb1b6",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 125,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "a68eba2265a4bbbc41449680588c1f10eb337d61668381039f7f8f8c1b7ce140",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 123,
+                  "skipped": 0,
+                  "failed": 2,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "e4b1737645a2a5cf2c9e4c2552ee0a98d70a7ffdcf8fd218dd895f2fae78dc8b",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+                  "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 124,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "057beaf1e2c110d5e2d36dea1ef1bcad132652927331bb7a07c43f280b5641de",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 123,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "d32b69280f568896a2041362f17eff215a64824dae23e428100384587106948f",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 125,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "a68eba2265a4bbbc41449680588c1f10eb337d61668381039f7f8f8c1b7ce140",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 123,
+                  "skipped": 0,
+                  "failed": 2,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "e4b1737645a2a5cf2c9e4c2552ee0a98d70a7ffdcf8fd218dd895f2fae78dc8b",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+                  "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 124,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "057beaf1e2c110d5e2d36dea1ef1bcad132652927331bb7a07c43f280b5641de",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 123,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "d32b69280f568896a2041362f17eff215a64824dae23e428100384587106948f",
+                "failures": [
+                  "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency"
+                ]
+              }
+            ],
+            "candidate": "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/test_coverage_sortedkeylist_negate.py",
+                "tests/test_coverage_sortedkeylist_modulo.py"
+              ],
+              "new": [
+                "tests/test_coverage_sortedkeylist_negate.py",
+                "tests/test_coverage_sortedkeylist_modulo.py"
+              ]
+            },
+            "witness": "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_coverage_sortedkeylist_modulo.py",
+            "score": 113,
+            "reasons": [
+              "same_test_name",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_coverage_sortedlist.py",
+            "score": 70,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_stress_sortedlist.py",
+            "score": 66,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_coverage_sorteddict.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_coverage_sortedset.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_stress_sortedkeylist.py",
+            "score": 54,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_stress_sortedset.py",
+            "score": 50,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_stress_sorteddict.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 2
+          }
+        ],
+        "witness_line": 111,
+        "witness": "tests/test_coverage_sortedkeylist_modulo.py::test_update_order_consistency",
+        "module": "tests/test_coverage_sortedkeylist_modulo.py",
+        "rank": 1,
+        "untried": 7
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 56,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 55,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72",
+    "site": 1882,
+    "edit_digest": "911835768f315b72f27d4a8fa17e1a202601f25c8383e2cc103e5be2c58a9942"
+  },
+  "runs": 8,
+  "controls_digest": "ec4d4677df058f6a393daa02a26e543286d38cce8687d3f5069d72f2c1d75b0e",
+  "case_reports": 444,
+  "elapsed_s": 14.1179,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 3,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 1136,
+    "elapsed_s": 25.0115,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+  "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+  "target": "sortedcontainers/sortedlist.py",
+  "operator": "stable-merge",
+  "selector": [
+    "tests/test_coverage_sortedkeylist_negate.py"
+  ],
+  "line_range": null,
+  "sites": [
+    1882
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "case": "stable-merge",
+  "group": "search",
+  "version": "1.0.0rc1",
+  "project": "python-sortedcontainers",
+  "pytest": "9.2.0",
+  "python": "3.14.7",
+  "wall_s": 39.6459
+}

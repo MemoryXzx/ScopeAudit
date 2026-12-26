@@ -1,0 +1,166 @@
+{
+  "project": "guid-limits",
+  "method": "testmon",
+  "inputs": {
+    "project": "boltons",
+    "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+    "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+    "operator": "boundary",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "site": 1475,
+    "target": "boltons/iterutils.py",
+    "source_sha256": "7fb67f49dc1d895051549b523c2e21161e3c1f4e21590fa7fd09039386d08510"
+  },
+  "signatures": [
+    "d580241e1c711c0578b47ccd1d6ab8263b04868c7ffb2aef6197a5476793aa7a",
+    "6f15d2e574c426d2fe4ea66b0f940a64e397d556ad71d37ee802e288a26b1156"
+  ],
+  "mutants": {
+    "57cc0382b0a5148585385ec6": {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 17,
+      "change": "< \u2192 <=",
+      "sha256": "04c2beecbf2aec247f91658d44e46ce343f492bd233961bd3028eae0444793d5"
+    },
+    "09cd5958b8c86c476dafe5d3": {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 30,
+      "change": "> \u2192 >=",
+      "sha256": "e22d005dd0e5df3e87ae78fb4b39744474b9a1c5ff0da1034abbb517d7a7fa7f"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-testmon": "2.4.2",
+    "coverage": "7.18.0",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "seconds": 8.724083,
+  "states": {
+    "57cc0382b0a5148585385ec6": [
+      "killed",
+      "survived"
+    ],
+    "09cd5958b8c86c476dafe5d3": [
+      "survived",
+      "survived"
+    ]
+  },
+  "records": [
+    {
+      "line": 0,
+      "seconds": 1.641655,
+      "passed": 51,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "e5225d7bdd6d51c84f381480fc96632fcfed0b088b1ef1f5a2c40cc5af04400f",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "f8a8a3ce754f475928fd742874d7c9e3e81f956f543730b4dbfb83c407b17dd7",
+      "database_bytes": 40960
+    },
+    {
+      "line": 0,
+      "seconds": 1.497702,
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "157c6644dee9ea86a1637b252f109cdae8301b801bb7910415304991ead789b1",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5003a24de1e2a6d2791b7893d0725844f5f7915fba0a2fd6baad1cf1eaa51237",
+      "database_bytes": 40960
+    },
+    {
+      "line": 1475,
+      "seconds": 1.337084,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "5486997407efb43b09aadb1d758fca24d50e40ef7f096e9954469632612abd63",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "e6dc77ac9178cfc60cf8bff8e05a73dbdbf7bf052f979c5b5d35f9d15f5f9dd4",
+      "order": "5486997407efb43b09aadb1d758fca24d50e40ef7f096e9954469632612abd63",
+      "mutation": "57cc0382b0a5148585385ec6"
+    },
+    {
+      "line": 1475,
+      "seconds": 1.434556,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "dd0494739dd65dacaccd3cc705ab05cf9d52e77bde2f30b19a84d69facbe61e6",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "dd0494739dd65dacaccd3cc705ab05cf9d52e77bde2f30b19a84d69facbe61e6",
+      "mutation": "57cc0382b0a5148585385ec6"
+    },
+    {
+      "line": 1475,
+      "seconds": 1.390213,
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "5486997407efb43b09aadb1d758fca24d50e40ef7f096e9954469632612abd63",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5486997407efb43b09aadb1d758fca24d50e40ef7f096e9954469632612abd63",
+      "mutation": "09cd5958b8c86c476dafe5d3"
+    },
+    {
+      "line": 1475,
+      "seconds": 1.42237,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "dd0494739dd65dacaccd3cc705ab05cf9d52e77bde2f30b19a84d69facbe61e6",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "dd0494739dd65dacaccd3cc705ab05cf9d52e77bde2f30b19a84d69facbe61e6",
+      "mutation": "09cd5958b8c86c476dafe5d3"
+    }
+  ],
+  "details": {
+    "independent_full_reconfirmation": false
+  },
+  "runs": 6,
+  "initial_s": 3.139357,
+  "cases": 111
+}

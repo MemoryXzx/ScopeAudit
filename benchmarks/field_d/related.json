@@ -1,0 +1,289 @@
+[
+  {
+    "name": "query-kwargs",
+    "project": "yarl",
+    "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+    "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "link": "https://github.com/aio-libs/yarl/commit/eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "edit": {
+      "operator": "query-kwargs",
+      "before": "query = '&'.join(lst)",
+      "after": "query = ''.join(lst)",
+      "source_sha256": "59b543e6c847bd6f6fe80b60ae866053879ddd9fbb5b11f12acc895f7c31cfed",
+      "site": 764,
+      "target": "yarl/__init__.py"
+    },
+    "note": "查询参数序列化时漏掉与号。",
+    "changes": [
+      "tests/test_update_query.py",
+      "tests/test_url.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_url.py",
+      "tests/test_url_build.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "call-signature",
+    "project": "toolz",
+    "base": "d7b8c40b4db4ebe3f6d1d488a9373b8a37fa187d",
+    "head": "3ef3de765f435d841026d66ea8cddf5b43be73fb",
+    "link": "https://github.com/pytoolz/toolz/commit/3ef3de765f435d841026d66ea8cddf5b43be73fb",
+    "tests": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "edit": {
+      "operator": "call-signature",
+      "before": "last = inspect.signature(self.funcs[-1])",
+      "after": "try:\n                last = inspect.signature(self.funcs[-1])\n            except ValueError:\n                return base",
+      "source_sha256": "1006efad317cbd0e6c6f76376f748b2a7ec090b6bba378e1b2d6d9114d375972",
+      "site": 541,
+      "target": "toolz/functoolz.py"
+    },
+    "note": "下游可调用对象的签名不可见时，静默返回输入函数签名。",
+    "changes": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "environment": "v7plus",
+    "plugins": [],
+    "duplicate": null,
+    "set": "additional",
+    "wider": [
+      "toolz/tests/test_functoolz.py",
+      "toolz/tests/test_serialization.py",
+      "toolz/tests/test_curried.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "uuid-type",
+    "project": "click",
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "link": "https://github.com/pallets/click/commit/ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "environment": "611",
+    "set": "legacy",
+    "edit": {
+      "target": "src/click/types.py",
+      "operator": "uuid-string",
+      "site": 620,
+      "before": "return uuid.UUID(value)",
+      "after": "return str(uuid.UUID(value))",
+      "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945"
+    },
+    "wider": [
+      "tests/test_basic.py",
+      "tests/test_types.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "dateutil",
+    "project": "dateutil",
+    "base": "24a28128b450947c699197d4dfd903990018f603",
+    "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "link": "https://github.com/dateutil/dateutil/commit/9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "tests": [
+      "tests/test_tz.py::TZTest"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+      "target": "src/dateutil/tz/tz.py",
+      "site": 622,
+      "before": "tti.isstd = (ttisstdcnt > i and isstd[i] != 0)",
+      "after": "tti.isstd = False",
+      "operator": "historical-dateutil"
+    },
+    "plugins": [
+      "pytest_cov.plugin"
+    ],
+    "zoneinfo_data": "02471d071dd7904670312a52fd398e11fac41472ef8313cd0d5230195c5355a2",
+    "wider": [
+      "tests/test_tz.py::TZTest",
+      "tests/test_tz.py::TZStrTest",
+      "tests/test_tz.py::TZRangeTest",
+      "tests/test_tz.py::ZoneInfoGettzTest"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "marshmallow-ip",
+    "project": "marshmallow",
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "9f8207df21c41c70c2fed0d428598a9df9a183ec91984f67869d29a38d98cbf3",
+      "target": "src/marshmallow/fields.py",
+      "site": 1648,
+      "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+      "after": "if not isinstance(value, str):\n                # ip_address",
+      "operator": "historical-marshmallow-ip"
+    },
+    "plugins": [],
+    "wider": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ipv4_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ipv4_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ipv6_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ipv6_deserialization"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "po-error",
+    "project": "babel",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "link": "https://github.com/python-babel/babel/commit/6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "tests": [
+      "tests/messages/test_pofile.py::test_issue_1134"
+    ],
+    "edit": {
+      "operator": "po-error",
+      "before": "super().__init__(f'{message} on {lineno}')",
+      "after": "super().__init__(f'{message} on {lineno}.')",
+      "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+      "site": 131,
+      "target": "babel/messages/pofile.py"
+    },
+    "note": "翻译文件的错误信息结尾多出标点。",
+    "changes": [
+      "tests/messages/test_pofile.py",
+      "tests/test_core.py",
+      "tests/test_numbers.py",
+      "tests/test_support.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/messages/test_pofile.py::test_issue_1134",
+      "tests/messages/test_pofile.py::test_extract_locations_valid_location_comment",
+      "tests/messages/test_pofile.py::test_extract_locations_invalid_location_comment",
+      "tests/messages/test_pofile.py::test_enclose_filename_if_necessary_no_change",
+      "tests/messages/test_pofile.py::test_enclose_filename_if_necessary_enclosed"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "awareness-detail",
+    "project": "marshmallow",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_rfc_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_iso_datetime_field_deserialization"
+    ],
+    "edit": {
+      "operator": "awareness-detail",
+      "before": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}.\"",
+      "after": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}. Invalid timezone.\"",
+      "source_sha256": "5dcbe2354b83a14d754ae4e18c985d8e93040ff58d1ba743d6e4044ca53bc9c6",
+      "site": 1067,
+      "target": "src/marshmallow/fields.py"
+    },
+    "note": "时区感知错误提示误附加另一个原因；原检查限制完整消息，新版只做正则匹配。",
+    "changes": [
+      "tests/test_deserialization.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_rfc_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_iso_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_datetime_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_naive_datetime_with_timezone",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_aware_datetime_default_timezone",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_date_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_date_field_deserialization"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "route-class",
+    "project": "flask",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "link": "https://github.com/pallets/flask/commit/d98eb69a354158252854ed4a5c9778e03d089191",
+    "tests": [
+      "tests/test_cli.py::TestRoutes"
+    ],
+    "edit": {
+      "operator": "route-class",
+      "before": "else {\"HEAD\", \"OPTIONS\"}",
+      "after": "else {\"OPTIONS\"}",
+      "source_sha256": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af",
+      "site": 1069,
+      "target": "src/flask/cli.py"
+    },
+    "note": "路由列表的完整命令测试类复验。",
+    "changes": [
+      "tests/test_cli.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "route-methods",
+    "wider": [
+      "tests/test_cli.py::TestRoutes",
+      "tests/test_cli.py::test_cli_name",
+      "tests/test_cli.py::test_cli_blueprints",
+      "tests/test_cli.py::test_cli_empty"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "deprecated-tag",
+    "project": "poetry-core",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "link": "https://github.com/python-poetry/poetry-core/commit/060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "tests": [
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation"
+    ],
+    "edit": {
+      "operator": "deprecated-tag",
+      "before": "if short:",
+      "after": "if short:\n            raise TypeError('short is unsupported')",
+      "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+      "site": 117,
+      "target": "src/poetry/core/version/pep440/segments.py"
+    },
+    "note": "发布标签方法提前拒绝弃用参数。全模块参数身份漂移，限规范化参数组。",
+    "changes": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "obsolete-keyword",
+    "wider": [
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation",
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_next_phase",
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_next"
+    ],
+    "timeout": 180
+  }
+]

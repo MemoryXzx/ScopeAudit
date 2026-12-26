@@ -1,0 +1,190 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 2,
+      "review": 4,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_commandline",
+        "line": null,
+        "previous_line": 290,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_commandline",
+        "line": null,
+        "previous_line": 291,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_default",
+        "line": 269,
+        "previous_line": 269,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "Eq",
+        "after": "Eq"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_default_map",
+        "line": 280,
+        "previous_line": 279,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "Eq",
+        "after": "Eq"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_environment",
+        "line": 304,
+        "previous_line": 302,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "Eq",
+        "after": "Eq"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_context.py",
+        "test": "test_parameter_source_environment_variable_specified",
+        "line": 315,
+        "previous_line": 313,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "Eq",
+        "after": "Eq"
+      }
+    ],
+    "old_tests": 18,
+    "new_tests": 18,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+    "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "files": [
+      {
+        "path": "tests/test_context.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "fcefeb10e0904e469f078de1eee0ff37",
+    "created_at": "2026-12-26T07:24:34.429+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_context.py",
+        "line": null,
+        "old_line": 290,
+        "test": "test_parameter_source_commandline",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "line": null,
+        "old_line": 291,
+        "test": "test_parameter_source_commandline",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "line": 269,
+        "old_line": 269,
+        "test": "test_parameter_source_default",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "line": 280,
+        "old_line": 279,
+        "test": "test_parameter_source_default_map",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "line": 304,
+        "old_line": 302,
+        "test": "test_parameter_source_environment",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_context.py",
+        "line": 315,
+        "old_line": 313,
+        "test": "test_parameter_source_environment_variable_specified",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "2",
+        "findings": "6",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_context.py::旧行 290 test_parameter_source_commandline 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_context.py::旧行 291 test_parameter_source_commandline 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_context.py,line=269::test_parameter_source_default 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_context.py,line=280::test_parameter_source_default_map 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_context.py,line=304::test_parameter_source_environment 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_context.py,line=315::test_parameter_source_environment_variable_specified 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "ScopeAudit REVIEW findings 6 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `efa6b4f4389d` → `1be658d5cbdf`。共 1 个相关文件、6 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_context.py 旧 290` | `test_parameter_source_commandline` |\n| high | `assertion_removed` | `tests/test_context.py 旧 291` | `test_parameter_source_commandline` |\n| review | `assertion_changed` | `tests/test_context.py 269` | `test_parameter_source_default` |\n| review | `assertion_changed` | `tests/test_context.py 280` | `test_parameter_source_default_map` |\n| review | `assertion_changed` | `tests/test_context.py 304` | `test_parameter_source_environment` |\n| review | `assertion_changed` | `tests/test_context.py 315` | `test_parameter_source_environment_variable_specified` |\n"
+}

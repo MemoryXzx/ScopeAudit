@@ -1,0 +1,155 @@
+{
+  "head": "6bf975ca45481e700bceadcf153ba046d92afecc",
+  "url": "https://github.com/sloria/environs",
+  "file": "environs/__init__.py",
+  "tests": [
+    "tests/test_environs.py::TestEnvFileReading"
+  ],
+  "before": "load_dotenv(start, verbose=verbose, override=override)",
+  "after": "load_dotenv(start, verbose=False, override=override)",
+  "project": "environs",
+  "base": "31b085b2c095095aa0da1992ed1867040aaed57b",
+  "line": 279,
+  "changed": [
+    "tests/test_environs.py"
+  ],
+  "platform": "win32",
+  "python": "3.11.18",
+  "identity": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+  "mutated": "9988172fbeb7dfdfd8f1427bd6ce92695327c6f383c75cb874f5dda5ba82c948",
+  "records": [
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 4,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "3ebe1e09bd636b963164a4fea21a0f8856e6e05d2c4b8f17484ac79f84e6696f",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse",
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "loaded": true,
+        "source_hash": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "invalid": [],
+        "inventory": "3ebe1e09bd636b963164a4fea21a0f8856e6e05d2c4b8f17484ac79f84e6696f",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse",
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "loaded": true,
+        "source_hash": "9988172fbeb7dfdfd8f1427bd6ce92695327c6f383c75cb874f5dda5ba82c948",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "0300c1e68cf1371f0e15883dd00281159dd221244ce27c3e2e6455bdfa5e9738",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse"
+        ],
+        "loaded": true,
+        "source_hash": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "0300c1e68cf1371f0e15883dd00281159dd221244ce27c3e2e6455bdfa5e9738",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse"
+        ],
+        "loaded": true,
+        "source_hash": "9988172fbeb7dfdfd8f1427bd6ce92695327c6f383c75cb874f5dda5ba82c948",
+        "pytest": "8.4.2"
+      }
+    },
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 4,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "3ebe1e09bd636b963164a4fea21a0f8856e6e05d2c4b8f17484ac79f84e6696f",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse",
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "loaded": true,
+        "source_hash": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "invalid": [],
+        "inventory": "3ebe1e09bd636b963164a4fea21a0f8856e6e05d2c4b8f17484ac79f84e6696f",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse",
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+        ],
+        "loaded": true,
+        "source_hash": "9988172fbeb7dfdfd8f1427bd6ce92695327c6f383c75cb874f5dda5ba82c948",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "0300c1e68cf1371f0e15883dd00281159dd221244ce27c3e2e6455bdfa5e9738",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse"
+        ],
+        "loaded": true,
+        "source_hash": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 3,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "0300c1e68cf1371f0e15883dd00281159dd221244ce27c3e2e6455bdfa5e9738",
+        "executed_at": [
+          "tests/test_environs.py::TestEnvFileReading::test_read_env_non_recurse"
+        ],
+        "loaded": true,
+        "source_hash": "9988172fbeb7dfdfd8f1427bd6ce92695327c6f383c75cb874f5dda5ba82c948",
+        "pytest": "8.4.2"
+      }
+    }
+  ],
+  "verdict": "LOSS"
+}

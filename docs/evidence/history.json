@@ -1,0 +1,1377 @@
+{
+  "attrs": [
+    {
+      "base": "71bcb936281a8649cc2fd29caa3c89bd5666af77",
+      "head": "bc28ba9b990378ae74de9243aba5adcad562f9f7",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "input_changed": 1
+      },
+      "files": 4,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "48e79a8f89ca6b930b7b8524265d82613dfcabec",
+      "head": "71bcb936281a8649cc2fd29caa3c89bd5666af77",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "677ed4001c84f77c2ebc6ac36445334a8bb23ea6",
+      "head": "272d2fc8c97358967a49f0b015caf3d8236e8239",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 3,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "79a3d3605cb2efe72cd74058d5256b191353d1ca",
+      "head": "677ed4001c84f77c2ebc6ac36445334a8bb23ea6",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "89350d09c3756e115917cf5c472cdb1313a239fd",
+      "head": "35eb9d15f8ed9523426c4179016e82fb40b29ea0",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "f5e1e68893daa4186f2a099979c23527347f6998",
+      "head": "c9efbf15a44d364989286658100390849db5aa72",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "36484c6fb5cf4d6f3436a17f0d81c67776f811c8",
+      "head": "e32316162a57d19f6ad84034f5eea31a5c853624",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 3,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "f830e60f9c6485aa7037a52f03fdd28428dfbfc4",
+      "head": "319c53cc178afe980362c1bd59d8109019e344bd",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "f38b8a3f1625060aa4245930822c34c11c252f83",
+      "head": "f53fc5440d7f86aac4328aec7a563eb48634177f",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "skipif_added": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "c1c1e0e25f855be68caf1d1a1dfa832a25acbf58",
+      "head": "9b98a730bf71cabae9bcedb8a3aac72289c23733",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 2,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1,
+        "support_changed": 2
+      },
+      "files": 10,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "blinker": [
+    {
+      "base": "8f9e2450e67e824300d72a3ca44f57096195bd76",
+      "head": "facf2c3814859d23a8b264e5348b6f105cde0b3a",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "3f9f1c9dd560588c118d5b5e23bce2e47f8fbf9d",
+      "head": "e27fc051ed0338e76ee967d4bdcf16527d84f4ce",
+      "status": "REVIEW",
+      "counts": {
+        "high": 2,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "assertion_removed": 2
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "56e95fd35ce1892f98995378dc842115d1249835",
+      "head": "2187112ac63592f557e60d611185fed71ffb3549",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "7e2c85ab3a3084fc72262fa62df8ab337477ea55",
+      "head": "9bc4890b7b54f6f32dd64669b9c026f2da7de00e",
+      "status": "REVIEW",
+      "counts": {
+        "high": 6,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 6
+      },
+      "files": 4,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "8a6693cf7c985ec67062399143c70aff156a2ed6",
+      "head": "4aa8531375bbd7d645b93a3e0352d304ad20bce5",
+      "status": "REVIEW",
+      "counts": {
+        "high": 2,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 2
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "5476a438f8d6d20e6fbacf5e1720fadb4cc88160",
+      "head": "e6c88d65585d8c7a644e6c23a719689b28ad3ea8",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 3,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "input_changed": 3
+      },
+      "files": 4,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "200786de5a67c42d206217253d9f8e4a475ef2aa",
+      "head": "d32c27a9fcc825e22f5993b30f35b20f515a9f9d",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "fe3ec897fa67e5f86ec41cbc8b5f43773b4d5dc1",
+      "head": "5ad0039fac16e99b4207996903b51052e401ab9e",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "e7a10d998c1b8f3cfaa30c26f32c6726cbc2e2b1",
+      "head": "00e3d22781e0bc7a2b88b0815b0d41846e93f10e",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "cff9a5ab34311737b4a4cdd3b677313ab442071c",
+      "head": "5eb00b67608d16ace34445b35353d1cafd0f4bb5",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "click": [
+    {
+      "base": "4b302e62fd7b8bb3904209876d4ad3938172c87e",
+      "head": "b55b5e23b195bd63c63610333f8fe16fa5b71791",
+      "status": "REVIEW",
+      "counts": {
+        "high": 5,
+        "review": 1,
+        "unknown": 0,
+        "info": 1
+      },
+      "rules": {
+        "test_removed": 5,
+        "parameter_removed": 1,
+        "test_moved": 1
+      },
+      "files": 2,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "4f776f287abe8ccccad8085ecfd8e1dbf33466f0",
+      "head": "4b302e62fd7b8bb3904209876d4ad3938172c87e",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "parameter_removed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "1ef22c0d2d94b7d52c0d17a80f09ee2e0a85e8f4",
+      "head": "7a81527cb44fad28614e214b9c1089a6b0757659",
+      "status": "REVIEW",
+      "counts": {
+        "high": 4,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 4
+      },
+      "files": 6,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "0fde8db332b13ea7e9218d895b70ea16ce301930",
+      "head": "4e32cda76eaf0026f58cf70d060a255ebd486e0a",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "c12397bcc06f923e45b1779031ea91365f07b19e",
+      "head": "0fde8db332b13ea7e9218d895b70ea16ce301930",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "d77c32b28743b93111a2835133605d4a2abfe949",
+      "head": "9016a2b6766da05538b22f44ca3d82b863024676",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "51054b8472203ddb65c607945d007344be1301d8",
+      "head": "d77c32b28743b93111a2835133605d4a2abfe949",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259",
+      "head": "23c6b93077936e08d82f69a65d78deb274e1d6b1",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 2,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "parameter_removed": 2
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "6ca1f700e9d8c79517b04f6b004d92f6271c9183",
+      "head": "7e2545f4d99bf0233020e6e1c04d2f4e2f46b259",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "50b6889be925ae4959814d09749f7fcdfaa9a1ff",
+      "head": "6ca1f700e9d8c79517b04f6b004d92f6271c9183",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 3,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "idna": [
+    {
+      "base": "afd11ea4d4be2164a64a948dfc335f478495f864",
+      "head": "b453740f79e8199df4e8ef25d758f72def440c5f",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "e126349a7c68e9621f830a7d2504c5f7d15c9d9d",
+      "head": "6b6ffacb750c0e6a4f116b50038de898f5bf8f57",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "b43aca9f94f2a6dc523c63f8797aff3d63704451",
+      "head": "e126349a7c68e9621f830a7d2504c5f7d15c9d9d",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "8413aacf36325379e5d9a5dbb0993367a2a76deb",
+      "head": "b43aca9f94f2a6dc523c63f8797aff3d63704451",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 3,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "f25ed4a2eee3237444a75d40e42748bdc5bc7d92",
+      "head": "c3d1ff34c9ef3791faec51539f43a8b3b0970237",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "d357725082245ff90f5cf8800a3fc297b1f2319a",
+      "head": "8010970a08773bf640f9f1997cfe83696235fd75",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "950ea49fbd6add8e94e8d03107b328e18450b8d1",
+      "head": "d2851df1e0341db9371c0b670e77cf8cbf55a0e7",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 2,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "input_changed": 2
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "3f512e8065dbffa9ead596085d74588025e64d54",
+      "head": "3cc5d599f6be7f2da49b2ae3c06afa048de801da",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 2,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "input_changed": 2
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "9470c2f69353b2e675f101bd840bec46f206676d",
+      "head": "3265d0bd50666cbe2424a05f537457e59e0cc475",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 4,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "ad116d30568302bfc7e3b4009fe7c03392b68f13",
+      "head": "205baad310d45fe6a9d9279ed5e7e87ccf2421d3",
+      "status": "REVIEW",
+      "counts": {
+        "high": 2,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "assertion_removed": 2,
+        "assertion_changed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "itsdangerous": [
+    {
+      "base": "117218e006641644a038772e557a3ae6cb1448a1",
+      "head": "7edfa12ed562c5d5e9d6faa06812e42f02efb0e0",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "93ae366874bbd4f69d90495c45b2cd336387496c",
+      "head": "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "expectation_changed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "7c6286ed2125c87662eeb102b32fb3d68611a5d6",
+      "head": "9a25d989cd65c4991c2c8ac46ef55e0e8dfe49ab",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "support_changed": 1
+      },
+      "files": 3,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "37f09970fa32a330a6660ded3abdb264086531b5",
+      "head": "177196d3a5c7ad37b8ccbd0f88445aced07f1ca0",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "3b762645dab2250933311f8612989a4075100659",
+      "head": "85b1e3b76e0e37473dc286450ada725cd02981b4",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "skipif_added": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "7443b9119b9ea29865c41f61e7f6e4e10873f301",
+      "head": "506ca21d8cc1d16313270c37b6990c9e7762f68e",
+      "status": "REVIEW",
+      "counts": {
+        "high": 11,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 11
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "b2ac67e17e82657b38a7cd8fdcea093977bcaafc",
+      "head": "aed5b260111c19e91af839c2c64d771c794250a0",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "input_changed": 1
+      },
+      "files": 7,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "9b7b635a46d83288fd91a455c7b5cb402166edb1",
+      "head": "a0872fc4928b250d8b05d8c1b53a2e21957aacd9",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "b11475aa0e1534f1fe7736d56140d81e872b1f5f",
+      "head": "526b1ea02934f529606dcbf3c3340ab429dcde04",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "981ade6e73ff9ce420aa29143039de0aaccb9770",
+      "head": "53f34c9a8fed28aa0f58502001ed2d75d23d3104",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "more-itertools": [
+    {
+      "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+      "head": "9cb9bf106364ece6ec66890398dc82a723c850de",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "1f0053e0d9663cb5a30061e4cbe9d4bade5b40e2",
+      "head": "a3d5d2ebf3a0b2ff7f3e0c895e3c775bcc810572",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "expectation_changed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "c3bad73b8338ef3a16fc80f87499c81e5a67973f",
+      "head": "1f0053e0d9663cb5a30061e4cbe9d4bade5b40e2",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "a6df84dc0cc1ba03a7e54f8e6c5a5450b1bfffe5",
+      "head": "4348a0ec0bae76c537765599e2229d6272daabb0",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+      "head": "a59ba81be87f92e6b75067837da1e21d8f5dd15e",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "1161f9c729a5cfa5a3f3dfedb4448f0706057a84",
+      "head": "98f4b51e548431f5c22812adeb287351c487e566",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "73b4b905e7f8333c5bb3247a3a7dd48a0a3c3a03",
+      "head": "1161f9c729a5cfa5a3f3dfedb4448f0706057a84",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "89a867c5191f53519d1823f595bc3081247fa256",
+      "head": "bd73996e0d25377a7e7ba88aaa333bae691e374d",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "b891e1ff2f13d33dad577a6c99f17044712e6db3",
+      "head": "9b2f584333716a1e3b6b545e82f76ab1568b3094",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+      "head": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+      "status": "REVIEW",
+      "counts": {
+        "high": 5,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 5
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "pluggy": [
+    {
+      "base": "e4bca5b594d9c25a627961f057388bce8cf21256",
+      "head": "56057c8cce522b55ee1fcaff4187975b5e1a18ff",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 3,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "2812c0c25701604a52158dd5e278ad3b21bbf1dd",
+      "head": "463c151ec8625a30bfe5b6c53be1f7e1d88e6dac",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+      "head": "9d42e9d14edf93cbecdea30b50c89699185ed020",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "be9d471a480b1a1044209f0ccb7c044382167f2e",
+      "head": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "93de545c3a31880feaf0f6bb8870b30d602cf681",
+      "head": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 2,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "0224f79fc75efadaafe24dbab9deee2ff616ecd7",
+      "head": "4d6b10d28b7af1b0a64e19cd2a709d519f2e06f4",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "09fabb162b8f84af0292b827c94e0149b82d448a",
+      "head": "d57da1442a474789b2b7a09dfbcddeba3482aabc",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "78e3f45d6c18a6efe6c46a2a79b63073f45a44bd",
+      "head": "50585e07949e7d48f89a21e8e200fdcb2cfe8617",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "8242055e7a41a0a8f3cde5cde059a19383af4489",
+      "head": "8051a4dd7612aaf91944d1e16f8b644da3372184",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "expectation_changed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "00ae36aebba6ac22386fa202df7987575eaa2332",
+      "head": "742393e78e441a6e05249237295a79f3a37dbe01",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ],
+  "six": [
+    {
+      "base": "86f89c5da1488463a00bd090c8f9e29aeabf6a10",
+      "head": "8cb688f32f24b6ebe94938b15e92ec5c75dd8f12",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "ceddaf2d0a45cf3a19ce0ac63a24ca4ffc76ba7c",
+      "head": "06430b9fc66e3912bea2c0a2d13b22d7054a9ac7",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 1,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "constraint_relaxed": 1,
+        "input_changed": 1
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": [
+        {
+          "path": "test_six.py",
+          "test": "test_getoutput",
+          "subject": "observed",
+          "line": 237,
+          "tried": 22,
+          "lost": 12,
+          "gained": 0,
+          "example": {
+            "string_length": 1
+          },
+          "previous_line": 237,
+          "assumption": "same_scalar_at_this_assertion_only",
+          "string_only": true
+        }
+      ]
+    },
+    {
+      "base": "3b7efbcca41857da03fb01f004ccc425ab82dfbf",
+      "head": "02c3bcab0b94eb7a86f6606bc8b02e3ee0a72860",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "b62044778caf2c5a910915feb15d1138d6f91f00",
+      "head": "3974f0c4f6700a5821b451abddff8b3ba6b2a04f",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "5cd83db203a9f4bffd401e77a48543669548a94e",
+      "head": "10a2b75b8be7b68eacfa168834d9938b77d2d7e3",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "422fc7a2fe4c254316b29c0b5a7bbecbb3b45b5e",
+      "head": "ac4bdc52093f030ae9f69eafb5dc684ef3aa06aa",
+      "status": "REVIEW",
+      "counts": {
+        "high": 1,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "test_removed": 1
+      },
+      "files": 2,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "a4d9af96b122e98b7be3649b6545e0f6a04c8335",
+      "head": "1988faf3f7a7f77c0eccbbc5192f365400d44deb",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "33b584b2c551548021adb92a028ceaf892deb5be",
+      "head": "a4d9af96b122e98b7be3649b6545e0f6a04c8335",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "4309e8058147dd235c60b04d98afa3891bef014a",
+      "head": "33b584b2c551548021adb92a028ceaf892deb5be",
+      "status": "NO_SIGNAL",
+      "counts": {
+        "high": 0,
+        "review": 0,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {},
+      "files": 1,
+      "bounded_priority": false,
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "base": "ebb0db59f8cc221209876307d069c7c204fbb69a",
+      "head": "10538f7217d7aad3976bb379f6af3187da61eb30",
+      "status": "REVIEW",
+      "counts": {
+        "high": 0,
+        "review": 3,
+        "unknown": 0,
+        "info": 0
+      },
+      "rules": {
+        "skip_call_added": 3
+      },
+      "files": 1,
+      "bounded_priority": true,
+      "witnesses": [],
+      "local_checks": []
+    }
+  ]
+}

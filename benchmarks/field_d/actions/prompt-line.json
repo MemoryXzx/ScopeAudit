@@ -1,0 +1,148 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 1,
+      "review": 0,
+      "unknown": 0,
+      "info": 3
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_utils.py",
+        "test": "test_confirm_repeat",
+        "line": null,
+        "previous_line": 71,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_prompt.py",
+        "test": "test_prompts_abort",
+        "line": 18,
+        "previous_line": 80,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_prompts_abort"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_prompt.py",
+        "test": "test_full_prompt_passed_to_readline",
+        "line": 45,
+        "previous_line": 107,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_full_prompt_passed_to_readline"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_prompt.py",
+        "test": "test_prompts_eof",
+        "line": 64,
+        "previous_line": 126,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_prompts_eof"
+      }
+    ],
+    "old_tests": 20,
+    "new_tests": 19,
+    "matched_moves": 3,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+    "head": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+    "files": [
+      {
+        "path": "tests/test_utils.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_utils_2/test_prompt.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "aae23e214598471a92b0401124fa95a9",
+    "created_at": "2026-12-26T06:58:35.386+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_utils.py",
+        "line": null,
+        "old_line": 71,
+        "test": "test_confirm_repeat",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_prompt.py",
+        "line": 18,
+        "old_line": 80,
+        "test": "test_prompts_abort",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_prompt.py",
+        "line": 45,
+        "old_line": 107,
+        "test": "test_full_prompt_passed_to_readline",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_prompt.py",
+        "line": 64,
+        "old_line": 126,
+        "test": "test_prompts_eof",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "1",
+        "findings": "4",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/test_utils.py::旧行 71 test_confirm_repeat 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_prompt.py,line=18::test_prompts_abort 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_prompt.py,line=45::test_full_prompt_passed_to_readline 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_prompt.py,line=64::test_prompts_eof 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit REVIEW findings 4 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `182944f90a01` → `1103c5cac2a9`。共 2 个相关文件、4 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_utils.py 旧 71` | `test_confirm_repeat` |\n| info | `test_moved` | `tests/test_utils_2/test_prompt.py 18` | `test_prompts_abort` |\n| info | `test_moved` | `tests/test_utils_2/test_prompt.py 45` | `test_full_prompt_passed_to_readline` |\n| info | `test_moved` | `tests/test_utils_2/test_prompt.py 64` | `test_prompts_eof` |\n"
+}

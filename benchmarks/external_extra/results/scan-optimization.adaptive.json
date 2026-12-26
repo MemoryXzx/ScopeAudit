@@ -1,0 +1,209 @@
+{
+  "project": "scan-optimization",
+  "method": "adaptive",
+  "inputs": {
+    "project": "python-pathspec",
+    "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+    "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+    "operator": "disable-reverse",
+    "tests": [
+      "tests"
+    ],
+    "site": 52,
+    "target": "pathspec/_backends/simple/gitignore.py",
+    "source_sha256": "872569bfd42e870c155ed8b5fe66dad82c52412c034ef9985a87da5bbc144e5e"
+  },
+  "signatures": [
+    "c3964cbe673e447fd4d1074ffc11ba6a2cc56618eb178640cae3bb68210b5cee",
+    "ce58ea7393a705ad24af1f4102a1207493cbc808a6356f838f4a4e173e1595d7"
+  ],
+  "mutants": {
+    "ce5870a651e1abdf6cd740fd": {
+      "operator": "disable-reverse",
+      "line": 52,
+      "column": 51,
+      "change": "disable-reverse",
+      "sha256": "4f236d105b1dafc186865652dbe255c250be9b39959679cdbdf12abcbb368669"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-testmon": "2.4.2",
+    "coverage": "7.18.0",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "seconds": 20.82359,
+  "states": {
+    "ce5870a651e1abdf6cd740fd": [
+      "killed",
+      "survived"
+    ]
+  },
+  "records": [
+    {
+      "line": 0,
+      "seconds": 2.630749,
+      "passed": 329,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "c0327d01daf015ec2bb06ece231c17e6df3b2e65455c5c27e839c041f1244f0b",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "278d24d6c181f7ce261c3043fa006b7ec6aa2da39db3cf2ec742fca89eb2884a"
+    },
+    {
+      "line": 0,
+      "seconds": 2.730802,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "e84512e7c77558dab2dcfbb02632d10093f4760086d847f7e1d11250d0dfa835",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5ac667123e1ed854b483c0e4da95d6b0a6a4cb87d7503170501b5ea27196a204"
+    },
+    {
+      "line": 52,
+      "seconds": 2.58139,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "c0327d01daf015ec2bb06ece231c17e6df3b2e65455c5c27e839c041f1244f0b",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "b340aea9206b9143cc94fee100f76764c6b89ec18738bef949e78fbe3c2bd879",
+      "order": "278d24d6c181f7ce261c3043fa006b7ec6aa2da39db3cf2ec742fca89eb2884a"
+    },
+    {
+      "line": 52,
+      "seconds": 2.312284,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e84512e7c77558dab2dcfbb02632d10093f4760086d847f7e1d11250d0dfa835",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5ac667123e1ed854b483c0e4da95d6b0a6a4cb87d7503170501b5ea27196a204"
+    },
+    {
+      "line": 0,
+      "seconds": 2.152826,
+      "passed": 329,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "c0327d01daf015ec2bb06ece231c17e6df3b2e65455c5c27e839c041f1244f0b",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "278d24d6c181f7ce261c3043fa006b7ec6aa2da39db3cf2ec742fca89eb2884a"
+    },
+    {
+      "line": 0,
+      "seconds": 2.29537,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "e84512e7c77558dab2dcfbb02632d10093f4760086d847f7e1d11250d0dfa835",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5ac667123e1ed854b483c0e4da95d6b0a6a4cb87d7503170501b5ea27196a204"
+    },
+    {
+      "line": 52,
+      "seconds": 3.124087,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "c0327d01daf015ec2bb06ece231c17e6df3b2e65455c5c27e839c041f1244f0b",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "b340aea9206b9143cc94fee100f76764c6b89ec18738bef949e78fbe3c2bd879",
+      "order": "278d24d6c181f7ce261c3043fa006b7ec6aa2da39db3cf2ec742fca89eb2884a"
+    },
+    {
+      "line": 52,
+      "seconds": 2.974833,
+      "passed": 328,
+      "skipped": 18,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "e84512e7c77558dab2dcfbb02632d10093f4760086d847f7e1d11250d0dfa835",
+      "skipped_digest": "2c2dcfe538531cf90438a000b095bbf37e981e12b9b8cbfa9ba0e35dacb092ca",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5ac667123e1ed854b483c0e4da95d6b0a6a4cb87d7503170501b5ea27196a204"
+    }
+  ],
+  "details": {
+    "status": "LOSS",
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "monitoring",
+        "monitoring"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    },
+    "independent_full_reconfirmation": true,
+    "decisions": [
+      {
+        "id": "ce5870a651e1abdf6cd740fd",
+        "outcome": "loss",
+        "sources": [
+          "full",
+          "full"
+        ],
+        "confirmed": true
+      }
+    ]
+  },
+  "runs": 8,
+  "initial_s": 5.361551,
+  "cases": 2772
+}

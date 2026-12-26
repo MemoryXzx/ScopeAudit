@@ -1,0 +1,183 @@
+{
+  "rounds": 8,
+  "paths": [
+    "dask/dataframe/dask_expr/tests/test_collection.py",
+    "tests/test_agent_setup_prompt.py",
+    "test_sqlalchemy.py",
+    "tests/test_requests_html.py",
+    "jupyter_core/tests/test_command.py",
+    "tests/test_responses.py"
+  ],
+  "ids": [
+    "1890b80c3771",
+    "e948056865ed",
+    "0c1dce1d6a3c",
+    "dd875fcdbb64",
+    "ec595797d834",
+    "48c79ee35f58"
+  ],
+  "baseline_bytes": 173463,
+  "new_bytes": 170144,
+  "vsix": [
+    "d044bc9a991c7bfead02f67792b99df241b8a0c27b98ed7512a13b6d2d2141b8",
+    "16ce601dc1a899264b3436094dea2eeed1fdf100af8706753171f28ec1b08e24"
+  ],
+  "python": [
+    "3.14.7",
+    "3.14.7"
+  ],
+  "records": [
+    {
+      "version": 8,
+      "round": 0,
+      "cold": 2044.595,
+      "repeat": 1628.338,
+      "edit": 1680.649,
+      "cli": 2120.865
+    },
+    {
+      "version": 9,
+      "round": 0,
+      "cold": 1434.816,
+      "coldHits": 0,
+      "repeat": 363.126,
+      "repeatHits": 6,
+      "edit": 644.721,
+      "editHits": 5,
+      "cli": 1180.027
+    },
+    {
+      "version": 9,
+      "round": 1,
+      "cold": 1236.208,
+      "coldHits": 0,
+      "repeat": 343.614,
+      "repeatHits": 6,
+      "edit": 590.544,
+      "editHits": 5,
+      "cli": 1108.791
+    },
+    {
+      "version": 8,
+      "round": 1,
+      "cold": 1695.238,
+      "repeat": 1609.514,
+      "edit": 1701.51,
+      "cli": 2115.11
+    },
+    {
+      "version": 8,
+      "round": 2,
+      "cold": 1883.492,
+      "repeat": 1615.16,
+      "edit": 1852.966,
+      "cli": 1859.464
+    },
+    {
+      "version": 9,
+      "round": 2,
+      "cold": 1173.489,
+      "coldHits": 0,
+      "repeat": 340.658,
+      "repeatHits": 6,
+      "edit": 669.652,
+      "editHits": 5,
+      "cli": 1011.732
+    },
+    {
+      "version": 9,
+      "round": 3,
+      "cold": 1055.115,
+      "coldHits": 0,
+      "repeat": 356.384,
+      "repeatHits": 6,
+      "edit": 595.039,
+      "editHits": 5,
+      "cli": 1106.01
+    },
+    {
+      "version": 8,
+      "round": 3,
+      "cold": 1753.146,
+      "repeat": 1579.147,
+      "edit": 1723.041,
+      "cli": 1802.183
+    },
+    {
+      "version": 8,
+      "round": 4,
+      "cold": 2003.069,
+      "repeat": 1602.583,
+      "edit": 1660.002,
+      "cli": 1778.43
+    },
+    {
+      "version": 9,
+      "round": 4,
+      "cold": 1200.515,
+      "coldHits": 0,
+      "repeat": 345.809,
+      "repeatHits": 6,
+      "edit": 651.436,
+      "editHits": 5,
+      "cli": 1184.182
+    },
+    {
+      "version": 9,
+      "round": 5,
+      "cold": 1609.848,
+      "coldHits": 0,
+      "repeat": 354.225,
+      "repeatHits": 6,
+      "edit": 632.982,
+      "editHits": 5,
+      "cli": 1230.116
+    },
+    {
+      "version": 8,
+      "round": 5,
+      "cold": 1768.741,
+      "repeat": 1660.235,
+      "edit": 2052.505,
+      "cli": 1839.887
+    },
+    {
+      "version": 8,
+      "round": 6,
+      "cold": 1577.07,
+      "repeat": 1337.152,
+      "edit": 1618.748,
+      "cli": 2041.973
+    },
+    {
+      "version": 9,
+      "round": 6,
+      "cold": 1269.138,
+      "coldHits": 0,
+      "repeat": 297.676,
+      "repeatHits": 6,
+      "edit": 532.226,
+      "editHits": 5,
+      "cli": 1090.723
+    },
+    {
+      "version": 9,
+      "round": 7,
+      "cold": 1280.752,
+      "coldHits": 0,
+      "repeat": 326.498,
+      "repeatHits": 6,
+      "edit": 635.679,
+      "editHits": 5,
+      "cli": 1563.237
+    },
+    {
+      "version": 8,
+      "round": 7,
+      "cold": 1772.639,
+      "repeat": 1701.422,
+      "edit": 1733.971,
+      "cli": 1731.569
+    }
+  ]
+}

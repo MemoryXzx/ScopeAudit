@@ -1,0 +1,121 @@
+{
+  "project": "stable-merge",
+  "method": "testmon",
+  "inputs": {
+    "project": "python-sortedcontainers",
+    "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+    "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "operator": "stable-merge",
+    "tests": [
+      "tests/test_coverage_sortedkeylist_negate.py"
+    ],
+    "site": 1882,
+    "target": "sortedcontainers/sortedlist.py",
+    "source_sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72"
+  },
+  "signatures": [
+    "4634856f75e3882e3ffe40aaf0370de2b946df082a1fdb233b195938d07297c8",
+    "fc61cfff371ec2ec0b9d305cab95c6f7c86dbfd43e1a4e26f7fdec4d4a181c6f"
+  ],
+  "mutants": {
+    "643aa71e21c4954de0358483": {
+      "operator": "stable-merge",
+      "line": 1882,
+      "column": 17,
+      "change": "stable-merge",
+      "sha256": "379a8f365719adf2b07e02a747808f7821444c74fa6e5ab5864e59095a0b5546"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-testmon": "2.4.2",
+    "coverage": "7.18.0",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "seconds": 12.314717,
+  "states": {
+    "643aa71e21c4954de0358483": [
+      "killed",
+      "survived"
+    ]
+  },
+  "records": [
+    {
+      "line": 0,
+      "seconds": 3.267369,
+      "passed": 56,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "beab8c3ccef58ad9b33dd96541e4e8ff5514e178f682009afea69b0ce5c8bd53",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "3b7ead26aef076b2563d34b1a8c9ed22ef2daaee91f260f89e8c32415e97e6c4",
+      "database_bytes": 40960
+    },
+    {
+      "line": 0,
+      "seconds": 3.311492,
+      "passed": 55,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "a2025ec8f9399173c07687c26389922d6068a033d10dcd42d13f07d4397f2c9f",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "45352ab8838215d6a231e9b5ed6dd126a3bee52a79b3157b6f5c43875f258ec4",
+      "database_bytes": 40960
+    },
+    {
+      "line": 1882,
+      "seconds": 2.70015,
+      "passed": 48,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "ffbf54121b98a34efd29db139cac54befce23de772b8e8c1a57bf83b23410087",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "6923166afef1daac6efd1d43a78cc4d6d302f0929efc2b0d420c8a63cc85bd2b",
+      "order": "737c1b11b7adb901b59bed8ae3939aa1e036092af0f4ab54e406e7afce342e22",
+      "mutation": "643aa71e21c4954de0358483"
+    },
+    {
+      "line": 1882,
+      "seconds": 3.035145,
+      "passed": 48,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": true,
+      "inventory": "89ef0675a2aea4d4d0432eaf4af1fd92db6192ee3e5cbfad6774c3ad7ecff10e",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "59faecb781b7c2d5cdb7752e2527a840702ec47d1b1d2918b93f9125135c130e",
+      "mutation": "643aa71e21c4954de0358483"
+    }
+  ],
+  "details": {
+    "independent_full_reconfirmation": false
+  },
+  "runs": 4,
+  "initial_s": 6.578861,
+  "cases": 208
+}

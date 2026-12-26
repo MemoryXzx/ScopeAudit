@@ -1,0 +1,227 @@
+{
+  "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+  "url": "https://github.com/dateutil/dateutil",
+  "file": "src/dateutil/tz/tz.py",
+  "tests": [
+    "tests/test_tz.py::TZTest"
+  ],
+  "before": "tti.isstd = (ttisstdcnt > i and isstd[i] != 0)",
+  "after": "tti.isstd = False",
+  "plugins": [
+    "pytest_cov.plugin"
+  ],
+  "extra_data": {
+    "file": "src/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz",
+    "sha256": "02471d071dd7904670312a52fd398e11fac41472ef8313cd0d5230195c5355a2",
+    "from": "python-dateutil==2.8.2"
+  },
+  "project": "dateutil",
+  "base": "24a28128b450947c699197d4dfd903990018f603",
+  "line": 622,
+  "changed": [
+    "tests/test_tz.py"
+  ],
+  "platform": "win32",
+  "python": "3.11.18",
+  "identity": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+  "mutated": "64795922af02e892731f1f5522a07beb6c3d51349ec1f6957a8205d3e313f371",
+  "records": [
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 8,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "4d045ac9941d53b46fafaddb8e1fa75a617388d5834f0d41c98fdd661b817233",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testIsStd",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [
+          "tests/test_tz.py::TZTest::testIsStd"
+        ],
+        "invalid": [],
+        "inventory": "4d045ac9941d53b46fafaddb8e1fa75a617388d5834f0d41c98fdd661b817233",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testIsStd",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "64795922af02e892731f1f5522a07beb6c3d51349ec1f6957a8205d3e313f371",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "02c8bc9328ed4f9c21b70c969d105dfb6d5d6fe576db59e04d62ea83999196c7",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "02c8bc9328ed4f9c21b70c969d105dfb6d5d6fe576db59e04d62ea83999196c7",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "64795922af02e892731f1f5522a07beb6c3d51349ec1f6957a8205d3e313f371",
+        "pytest": "8.4.2"
+      }
+    },
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 8,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "4d045ac9941d53b46fafaddb8e1fa75a617388d5834f0d41c98fdd661b817233",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testIsStd",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [
+          "tests/test_tz.py::TZTest::testIsStd"
+        ],
+        "invalid": [],
+        "inventory": "4d045ac9941d53b46fafaddb8e1fa75a617388d5834f0d41c98fdd661b817233",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testIsStd",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "64795922af02e892731f1f5522a07beb6c3d51349ec1f6957a8205d3e313f371",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "02c8bc9328ed4f9c21b70c969d105dfb6d5d6fe576db59e04d62ea83999196c7",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 7,
+        "skipped": [
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "failed": [],
+        "invalid": [],
+        "inventory": "02c8bc9328ed4f9c21b70c969d105dfb6d5d6fe576db59e04d62ea83999196c7",
+        "executed_at": [
+          "<outside>",
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly"
+        ],
+        "loaded": true,
+        "source_hash": "64795922af02e892731f1f5522a07beb6c3d51349ec1f6957a8205d3e313f371",
+        "pytest": "8.4.2"
+      }
+    }
+  ],
+  "verdict": "LOSS"
+}

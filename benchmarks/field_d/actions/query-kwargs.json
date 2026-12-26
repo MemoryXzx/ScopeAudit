@@ -1,0 +1,587 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 23
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query",
+        "line": 11,
+        "previous_line": 516,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_update_query",
+        "line": 16,
+        "previous_line": 521,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_update_query"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_update_query_with_args_and_kwargs",
+        "line": 28,
+        "previous_line": 533,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_update_query_with_args_and_kwargs"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_update_query_with_multiple_args",
+        "line": 35,
+        "previous_line": 540,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_update_query_with_multiple_args"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_list_of_pairs",
+        "line": 42,
+        "previous_line": 547,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_list_of_pairs"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_kwargs",
+        "line": 47,
+        "previous_line": 552,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_kwargs"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_kwargs_and_args_are_mutually_exclusive",
+        "line": 53,
+        "previous_line": 558,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_kwargs_and_args_are_mutually_exclusive"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_only_single_arg_is_supported",
+        "line": 60,
+        "previous_line": 565,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_only_single_arg_is_supported"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_empty_dict",
+        "line": 69,
+        "previous_line": 574,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_empty_dict"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_empty_str",
+        "line": 74,
+        "previous_line": 579,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_empty_str"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_str",
+        "line": 79,
+        "previous_line": 584,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_str"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_str_non_ascii_and_spaces",
+        "line": 84,
+        "previous_line": 589,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_str_non_ascii_and_spaces"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_int",
+        "line": 91,
+        "previous_line": 596,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_int"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_non_str",
+        "line": 96,
+        "previous_line": 601,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_non_str"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_multidict",
+        "line": 102,
+        "previous_line": 607,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_multidict"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_multidict_with_spaces_and_non_ascii",
+        "line": 108,
+        "previous_line": 613,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_multidict_with_spaces_and_non_ascii"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_multidict_with_unsafe",
+        "line": 114,
+        "previous_line": 619,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_multidict_with_unsafe"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_None",
+        "line": 122,
+        "previous_line": 627,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_None"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_bad_type",
+        "line": 127,
+        "previous_line": 632,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_bad_type"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_bytes",
+        "line": 133,
+        "previous_line": 638,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_bytes"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_bytearray",
+        "line": 139,
+        "previous_line": 644,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_bytearray"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_memoryview",
+        "line": 145,
+        "previous_line": 650,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_memoryview"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_update_query.py",
+        "test": "test_with_query_params",
+        "line": 151,
+        "previous_line": 656,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_with_query_params"
+      }
+    ],
+    "old_tests": 191,
+    "new_tests": 191,
+    "matched_moves": 23,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+    "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "files": [
+      {
+        "path": "tests/test_update_query.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_url.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "6fcd86ed566347dab7e921af1d72d5c4",
+    "created_at": "2026-12-26T06:58:58.749+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_update_query.py",
+        "line": 11,
+        "old_line": 516,
+        "test": "test_with_query",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 16,
+        "old_line": 521,
+        "test": "test_update_query",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 28,
+        "old_line": 533,
+        "test": "test_update_query_with_args_and_kwargs",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 35,
+        "old_line": 540,
+        "test": "test_update_query_with_multiple_args",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 42,
+        "old_line": 547,
+        "test": "test_with_query_list_of_pairs",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 47,
+        "old_line": 552,
+        "test": "test_with_query_kwargs",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 53,
+        "old_line": 558,
+        "test": "test_with_query_kwargs_and_args_are_mutually_exclusive",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 60,
+        "old_line": 565,
+        "test": "test_with_query_only_single_arg_is_supported",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 69,
+        "old_line": 574,
+        "test": "test_with_query_empty_dict",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 74,
+        "old_line": 579,
+        "test": "test_with_query_empty_str",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 79,
+        "old_line": 584,
+        "test": "test_with_query_str",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 84,
+        "old_line": 589,
+        "test": "test_with_query_str_non_ascii_and_spaces",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 91,
+        "old_line": 596,
+        "test": "test_with_query_int",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 96,
+        "old_line": 601,
+        "test": "test_with_query_non_str",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 102,
+        "old_line": 607,
+        "test": "test_with_query_multidict",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 108,
+        "old_line": 613,
+        "test": "test_with_multidict_with_spaces_and_non_ascii",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 114,
+        "old_line": 619,
+        "test": "test_with_query_multidict_with_unsafe",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 122,
+        "old_line": 627,
+        "test": "test_with_query_None",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 127,
+        "old_line": 632,
+        "test": "test_with_query_bad_type",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 133,
+        "old_line": 638,
+        "test": "test_with_query_bytes",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 139,
+        "old_line": 644,
+        "test": "test_with_query_bytearray",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 145,
+        "old_line": 650,
+        "test": "test_with_query_memoryview",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_update_query.py",
+        "line": 151,
+        "old_line": 656,
+        "test": "test_with_query_params",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "23",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=11::test_with_query 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=16::test_update_query 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=28::test_update_query_with_args_and_kwargs 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=35::test_update_query_with_multiple_args 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=42::test_with_query_list_of_pairs 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=47::test_with_query_kwargs 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=53::test_with_query_kwargs_and_args_are_mutually_exclusive 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=60::test_with_query_only_single_arg_is_supported 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=69::test_with_query_empty_dict 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=74::test_with_query_empty_str 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=79::test_with_query_str 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=84::test_with_query_str_non_ascii_and_spaces 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=91::test_with_query_int 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=96::test_with_query_non_str 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=102::test_with_query_multidict 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=108::test_with_multidict_with_spaces_and_non_ascii 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=114::test_with_query_multidict_with_unsafe 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=122::test_with_query_None 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=127::test_with_query_bad_type 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=133::test_with_query_bytes 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=139::test_with_query_bytearray 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=145::test_with_query_memoryview 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_update_query.py,line=151::test_with_query_params 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 23 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `b6e5a91a7e9e` → `eb6cc0f1f9b2`。共 2 个相关文件、23 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_update_query.py 11` | `test_with_query` |\n| info | `test_moved` | `tests/test_update_query.py 16` | `test_update_query` |\n| info | `test_moved` | `tests/test_update_query.py 28` | `test_update_query_with_args_and_kwargs` |\n| info | `test_moved` | `tests/test_update_query.py 35` | `test_update_query_with_multiple_args` |\n| info | `test_moved` | `tests/test_update_query.py 42` | `test_with_query_list_of_pairs` |\n| info | `test_moved` | `tests/test_update_query.py 47` | `test_with_query_kwargs` |\n| info | `test_moved` | `tests/test_update_query.py 53` | `test_with_query_kwargs_and_args_are_mutually_exclusive` |\n| info | `test_moved` | `tests/test_update_query.py 60` | `test_with_query_only_single_arg_is_supported` |\n| info | `test_moved` | `tests/test_update_query.py 69` | `test_with_query_empty_dict` |\n| info | `test_moved` | `tests/test_update_query.py 74` | `test_with_query_empty_str` |\n| info | `test_moved` | `tests/test_update_query.py 79` | `test_with_query_str` |\n| info | `test_moved` | `tests/test_update_query.py 84` | `test_with_query_str_non_ascii_and_spaces` |\n| info | `test_moved` | `tests/test_update_query.py 91` | `test_with_query_int` |\n| info | `test_moved` | `tests/test_update_query.py 96` | `test_with_query_non_str` |\n| info | `test_moved` | `tests/test_update_query.py 102` | `test_with_query_multidict` |\n| info | `test_moved` | `tests/test_update_query.py 108` | `test_with_multidict_with_spaces_and_non_ascii` |\n| info | `test_moved` | `tests/test_update_query.py 114` | `test_with_query_multidict_with_unsafe` |\n| info | `test_moved` | `tests/test_update_query.py 122` | `test_with_query_None` |\n| info | `test_moved` | `tests/test_update_query.py 127` | `test_with_query_bad_type` |\n| info | `test_moved` | `tests/test_update_query.py 133` | `test_with_query_bytes` |\n| info | `test_moved` | `tests/test_update_query.py 139` | `test_with_query_bytearray` |\n| info | `test_moved` | `tests/test_update_query.py 145` | `test_with_query_memoryview` |\n| info | `test_moved` | `tests/test_update_query.py 151` | `test_with_query_params` |\n"
+}

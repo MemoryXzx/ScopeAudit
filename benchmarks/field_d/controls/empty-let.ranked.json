@@ -1,0 +1,139 @@
+{
+  "status": "INCONCLUSIVE",
+  "reason": "incomplete_evidence",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "empty-let",
+      "line": 1549,
+      "column": 9,
+      "change": "empty-let",
+      "id": "dbf1fe5e3618797e457fa1e8",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "not_exercised",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 23,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 21,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "inconclusive",
+      "old_witnesses": [
+        "glom/test/test_basic.py::test_let"
+      ],
+      "old_witness_digest": "4867e433d6a0c1e377bf6a0d4f6694681340e6ed02fa238626abba6d287a7ed8",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "inconclusive": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 24,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 21,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "e9753472202e0c544dd4dc012ef9b03fb8c789b4f86000060e6f821067720ee7",
+    "site": 1549,
+    "edit_digest": "e878e5570b2fa32b326ce626b4a641efa4985021586d40caa18b32847d6d5bd5"
+  },
+  "runs": 4,
+  "controls_digest": "248722402d89292f9a69a1613bbf973113cbdab48e902afe3c0570df23816456",
+  "case_reports": 90,
+  "elapsed_s": 3.9021,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 3,
+    "roots": [],
+    "attempted": 0,
+    "runs": 0,
+    "case_reports": 0,
+    "elapsed_s": 0.0,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "ca7bbf1a72892cfcf42e916aac2012d5a2230f01",
+  "head": "5484cf2179054a9870e72ac8064bc320122bb3f7",
+  "target": "glom/core.py",
+  "operator": "empty-let",
+  "selector": [
+    "glom/test/test_basic.py"
+  ],
+  "line_range": null,
+  "sites": [
+    1549
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 4.2977,
+  "project": "glom",
+  "case": "empty-let",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

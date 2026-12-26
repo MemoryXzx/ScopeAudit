@@ -1,0 +1,101 @@
+{
+  "dateutil": {
+    "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "url": "https://github.com/dateutil/dateutil",
+    "file": "src/dateutil/tz/tz.py",
+    "tests": [
+      "tests/test_tz.py::TZTest"
+    ],
+    "before": "tti.isstd = (ttisstdcnt > i and isstd[i] != 0)",
+    "after": "tti.isstd = False",
+    "plugins": [
+      "pytest_cov.plugin"
+    ]
+  },
+  "iniconfig": {
+    "head": "9741850397e6f96a242a6f37c32de548ce55bc16",
+    "url": "https://github.com/pytest-dev/iniconfig",
+    "file": "src/iniconfig/__init__.py",
+    "tests": [
+      "testing/test_iniconfig.py"
+    ],
+    "before": "            return default\n",
+    "after": "            return default() if callable(default) else default\n"
+  },
+  "tomli": {
+    "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "url": "https://github.com/hukkin/tomli",
+    "file": "src/tomli/__init__.py",
+    "tests": [
+      "tests"
+    ],
+    "before": "__version__ = \"2.0.0\"",
+    "after": "__version__ = \"2.0.1\""
+  },
+  "environs": {
+    "head": "6bf975ca45481e700bceadcf153ba046d92afecc",
+    "url": "https://github.com/sloria/environs",
+    "file": "environs/__init__.py",
+    "tests": [
+      "tests/test_environs.py::TestEnvFileReading"
+    ],
+    "before": "load_dotenv(start, verbose=verbose, override=override)",
+    "after": "load_dotenv(start, verbose=False, override=override)"
+  },
+  "flask": {
+    "head": "411dbb37e2e37943b6282365049c2a8cee4ac9e6",
+    "url": "https://github.com/pallets/flask",
+    "file": "src/flask/cli.py",
+    "tests": [
+      "tests/test_cli.py"
+    ],
+    "before": "    cli.main()\n",
+    "after": "    cli.run()\n",
+    "expect": "UNCOVERED"
+  },
+  "marshmallow": {
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "url": "https://github.com/marshmallow-code/marshmallow",
+    "file": "src/marshmallow/fields.py",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization"
+    ],
+    "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+    "after": "if not isinstance(value, str):\n                # ip_address"
+  },
+  "flask-instance": {
+    "repo": "flask",
+    "head": "b06df0a792ceb5506da47e0c8fea09902c1058f9",
+    "url": "https://github.com/pallets/flask",
+    "file": "src/flask/scaffold.py",
+    "tests": [
+      "tests/test_instance_config.py"
+    ],
+    "before": "        return os.getcwd()",
+    "after": "        return os.path.dirname(os.getcwd())"
+  },
+  "marshmallow-ip": {
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "url": "https://github.com/marshmallow-code/marshmallow",
+    "file": "src/marshmallow/fields.py",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+    "after": "if not isinstance(value, str):\n                # ip_address",
+    "repo": "marshmallow"
+  },
+  "marshmallow-control": {
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "url": "https://github.com/marshmallow-code/marshmallow",
+    "file": "src/marshmallow/fields.py",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+    "after": "if not isinstance(value, bytes):\n                # ip_address",
+    "repo": "marshmallow"
+  }
+}

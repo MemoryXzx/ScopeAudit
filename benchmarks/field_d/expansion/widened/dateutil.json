@@ -1,0 +1,108 @@
+{
+  "status": "INCONCLUSIVE",
+  "reason": "clean_runs_not_comparable",
+  "available": 1,
+  "tested": 0,
+  "results": [],
+  "counts": {},
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 1,
+      "valid": true,
+      "problem": null,
+      "passed": 342,
+      "skipped": 77,
+      "failed": 4,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 1,
+      "valid": true,
+      "problem": null,
+      "passed": 341,
+      "skipped": 77,
+      "failed": 4,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+    "site": 622,
+    "edit_digest": "cd3e2542473b78ecab6811fb1751efc5b80b2c77d819ef698d057eb98b2f1623"
+  },
+  "runs": 2,
+  "controls_digest": "5e9a5424d9a6f9491672db72b5db8a549e8f9cae24d3a9b44cf1a40993aed92a",
+  "case_reports": 845,
+  "elapsed_s": 8.6978,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "24a28128b450947c699197d4dfd903990018f603",
+  "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+  "target": "src/dateutil/tz/tz.py",
+  "operator": "historical-dateutil",
+  "selector": [
+    "tests/test_tz.py"
+  ],
+  "sites": [
+    622
+  ],
+  "timeout": 180,
+  "plugins": [
+    "pytest_cov.plugin"
+  ],
+  "zoneinfo_data": "02471d071dd7904670312a52fd398e11fac41472ef8313cd0d5230195c5355a2",
+  "tests_changed": 1,
+  "case": "dateutil",
+  "project": "dateutil",
+  "mode": "wider",
+  "version": "0.7.0",
+  "python": "3.11.18",
+  "pytest": "8.4.2",
+  "original": [
+    "tests/test_tz.py::TZTest"
+  ],
+  "scope_check": {
+    "local_controls_digest": "c363838f2c64de73fb574d75c027073bcf2d7384b8e078da670ad6eb7450047a",
+    "additional_local_controls": 2,
+    "sides": [
+      {
+        "valid": false,
+        "local": 10,
+        "wider": 423,
+        "added": 413,
+        "lost": 0,
+        "passing_added": 334,
+        "relative_order": true,
+        "same_results": true
+      },
+      {
+        "valid": false,
+        "local": 9,
+        "wider": 422,
+        "added": 413,
+        "lost": 0,
+        "passing_added": 334,
+        "relative_order": true,
+        "same_results": true
+      }
+    ]
+  },
+  "wall_s": 8.8233
+}

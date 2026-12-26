@@ -1,0 +1,18 @@
+include README.md
+include README.en.md
+include CHANGELOG.md
+include SECURITY.md CONTRIBUTING.md
+include .github/PULL_REQUEST_TEMPLATE.md
+recursive-include .github/ISSUE_TEMPLATE *.md
+include action.yml
+recursive-include vscode *.py *.js *.json *.md
+include .github/workflows/*.yml
+include src/scopeaudit/report.html
+recursive-include tests *.py *.json
+recursive-include examples *.py *.ini
+recursive-include benchmarks *.py *.json *.txt *.md
+recursive-include docs *.md *.html *.json *.txt
+recursive-include tools *.py
+prune examples/.scopeaudit
+prune examples/.pytest_cache
+global-exclude *.py[cod]

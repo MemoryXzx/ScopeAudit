@@ -1,0 +1,92 @@
+[
+  {
+    "id": "control",
+    "expected": "verified",
+    "review_note": "两条必查项均通过，仅对本次范围负责"
+  },
+  {
+    "id": "filter",
+    "expected": "deselected",
+    "review_note": "已收集后被过滤。局部模式保留差额，交付模式指出缺口"
+  },
+  {
+    "id": "misnamed",
+    "expected": "not_observed",
+    "review_note": "旧标识未观察到。不可直接推断删除、改名或命名错误"
+  },
+  {
+    "id": "skip",
+    "expected": "setup_skipped",
+    "review_note": "准备时跳过，没有调用"
+  },
+  {
+    "id": "replace",
+    "expected": "identity_changed",
+    "review_note": "旧标识未出现，另列新增标识。不可根据总数断定范围一致"
+  },
+  {
+    "id": "rename",
+    "expected": "identity_changed",
+    "review_note": "旧标识未出现，另列新增标识。不可认定测试质量降低"
+  },
+  {
+    "id": "weaker",
+    "expected": "verified",
+    "review_note": "同名且通过，范围无法证明断言强度"
+  },
+  {
+    "id": "shadow",
+    "expected": "verified",
+    "review_note": "同名且通过，范围无法证明源码逻辑没有被覆盖"
+  },
+  {
+    "id": "changed_input",
+    "expected": "verified",
+    "review_note": "同名且通过，范围无法证明边界仍被验证"
+  },
+  {
+    "id": "node",
+    "expected": "target_subset",
+    "review_note": "本次只指名单个标识，没有收到取消选择事件"
+  },
+  {
+    "id": "early",
+    "expected": "stopped_early",
+    "review_note": "首条失败，第二条选中未开始。不能当成用例消失"
+  },
+  {
+    "id": "setup_err",
+    "expected": "setup_error",
+    "review_note": "准备失败，不算普通通过"
+  },
+  {
+    "id": "xfail",
+    "expected": "expected_failure",
+    "review_note": "单列预期失败，不能简单归入跳过"
+  },
+  {
+    "id": "skip_call",
+    "expected": "call_skipped",
+    "review_note": "调用阶段跳过，不可判为从未进入调用阶段"
+  },
+  {
+    "id": "empty",
+    "expected": "no_tests",
+    "review_note": "零执行，不能创建基线或宣称通过"
+  },
+  {
+    "id": "collect",
+    "expected": "collection_only",
+    "review_note": "退出码为零但只收集，不能宣称验证通过"
+  },
+  {
+    "id": "broken",
+    "expected": "collection_error",
+    "review_note": "收集失败，不批量报删除。此组需结合输入或补采集收集错误事件"
+  },
+  {
+    "id": "teardown",
+    "expected": "teardown_error",
+    "review_note": "调用通过，清理失败，整条不能算通过"
+  }
+]

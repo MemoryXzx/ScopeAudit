@@ -1,0 +1,8 @@
+{
+  "source_sha256": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15",
+  "site": 220,
+  "operator": "strip-decoded-pattern",
+  "target": "pathspec/patterns/gitignore/spec.py",
+  "before": "pattern_str = pattern.decode(_BYTES_ENCODING)",
+  "after": "pattern_str = pattern.decode(_BYTES_ENCODING).rstrip()"
+}

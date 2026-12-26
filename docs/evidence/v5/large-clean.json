@@ -1,0 +1,97 @@
+{
+  "tag": "25.0",
+  "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+  "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+  "target": "src/packaging/specifiers.py",
+  "tests": [
+    "tests/test_specifiers.py",
+    "tests/test_version.py",
+    "tests/test_requirements.py",
+    "tests/test_utils.py"
+  ],
+  "latest_test": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+  "release": "f58537628042c7f29780b9d33f31597e7fc9d664",
+  "operator": "condition",
+  "attempts": [
+    {
+      "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+      "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+      "clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 24204,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 24206,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "reason": "ready"
+    }
+  ],
+  "sites": [
+    306,
+    605,
+    922
+  ],
+  "common": [
+    27,
+    236,
+    252,
+    259,
+    262,
+    267,
+    306,
+    352,
+    357,
+    390,
+    423,
+    451,
+    458,
+    459,
+    475,
+    482,
+    483,
+    488,
+    489,
+    547,
+    557,
+    598,
+    605,
+    609,
+    622,
+    645,
+    719,
+    739,
+    745,
+    771,
+    803,
+    805,
+    811,
+    813,
+    815,
+    844,
+    846,
+    916,
+    922,
+    931,
+    934,
+    987,
+    993,
+    1009,
+    1010,
+    1017
+  ]
+}

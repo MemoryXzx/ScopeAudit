@@ -1,0 +1,482 @@
+{
+  "version": "0.6.0",
+  "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+  "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+  "changed": [
+    "tests/test_deserialization.py"
+  ],
+  "edit": {
+    "source_sha256": "9f8207df21c41c70c2fed0d428598a9df9a183ec91984f67869d29a38d98cbf3",
+    "target": "src/marshmallow/fields.py",
+    "site": 1648,
+    "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+    "after": "if not isinstance(value, bytes):\n                # ip_address",
+    "operator": "historical-marshmallow-control"
+  },
+  "result": {
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "available": 1,
+    "tested": 1,
+    "results": [
+      {
+        "operator": "historical-marshmallow-control",
+        "line": 1648,
+        "column": 13,
+        "change": "historical-marshmallow-control",
+        "id": "413f415d09b70770da0fbf67",
+        "selection_notes": [],
+        "initial_sources": [
+          "full",
+          "full"
+        ],
+        "old": "killed",
+        "new": "killed",
+        "old_run": {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "new_run": {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "sources": [
+          "full",
+          "full"
+        ],
+        "outcome": "both_killed",
+        "old_witnesses": [
+          "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization"
+        ],
+        "old_witness_digest": "03cab1bf3b08dda05c73b555e51558a8530e47d76cba9a32780a83ab1b3311b3",
+        "new_witnesses": [
+          "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization"
+        ],
+        "new_witness_digest": "03cab1bf3b08dda05c73b555e51558a8530e47d76cba9a32780a83ab1b3311b3"
+      }
+    ],
+    "counts": {
+      "both_killed": 1
+    },
+    "limited": false,
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "explicit_edit": {
+      "source_sha256": "9f8207df21c41c70c2fed0d428598a9df9a183ec91984f67869d29a38d98cbf3",
+      "site": 1648,
+      "edit_digest": "b238405d9fb042740acbc38511640d9775ec3053abb3a759f77a1cc7b27eb8fc"
+    },
+    "graphs": {
+      "old": {
+        "nodes": [
+          "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[malformed]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[123]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[\\x01\\x02\\x03]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[192.168]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[ff::aa:1::2]"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:load_only",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          }
+        ],
+        "uncertain": [],
+        "plans": {
+          "1648": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "closure": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "added": [],
+            "max_depth": 0,
+            "reason": "dense_closure",
+            "unknown": [],
+            "scheduled": 6
+          }
+        },
+        "scheduler": {
+          "startup_s": 2.096952,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.0008096,
+          "phase_s": 0.010157,
+          "scalable_gap_s": 0.004858,
+          "full_s": 2.111966,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      },
+      "new": {
+        "nodes": [
+          "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[malformed]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[123]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[\\x01\\x02\\x03]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[192.168]",
+          "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization[ff::aa:1::2]"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:load_only",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_creation_index",
+              "attr:allow_none",
+              "attr:attribute",
+              "attr:data",
+              "attr:data_key",
+              "attr:default",
+              "attr:dump_only",
+              "attr:error_messages",
+              "attr:exploded",
+              "attr:field_name",
+              "attr:kwargs",
+              "attr:load_only",
+              "attr:messages",
+              "attr:metadata",
+              "attr:missing",
+              "attr:required",
+              "attr:valid_data",
+              "attr:validate",
+              "attr:validators",
+              "global:src/marshmallow/fields.py:Field",
+              "global:src/marshmallow/fields.py:missing_"
+            ]
+          }
+        ],
+        "uncertain": [],
+        "plans": {
+          "1648": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "closure": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "added": [],
+            "max_depth": 0,
+            "reason": "dense_closure",
+            "unknown": [],
+            "scheduled": 6
+          }
+        },
+        "scheduler": {
+          "startup_s": 1.864684,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.0005671167,
+          "phase_s": 0.007626,
+          "scalable_gap_s": 0.003403,
+          "full_s": 1.875712,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      }
+    },
+    "runs": 4,
+    "controls_digest": "04fe6f031143edac4659c8bdc55e0af2d26e5967edafe0a8ea134b541237552d",
+    "case_reports": 24,
+    "elapsed_s": 7.7881,
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "settrace",
+        "settrace"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    }
+  }
+}

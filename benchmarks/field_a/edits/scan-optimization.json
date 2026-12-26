@@ -1,0 +1,8 @@
+{
+  "source_sha256": "872569bfd42e870c155ed8b5fe66dad82c52412c034ef9985a87da5bbc144e5e",
+  "site": 52,
+  "operator": "disable-reverse",
+  "target": "pathspec/_backends/simple/gitignore.py",
+  "before": "no_reverse=no_reverse",
+  "after": "no_reverse=True"
+}

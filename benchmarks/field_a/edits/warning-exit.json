@@ -1,0 +1,8 @@
+{
+  "source_sha256": "4bd23ea6ca409491f746f6495834282576fe3349eb0042735dc533ad55ec4f7e",
+  "site": 709,
+  "operator": "alter-exit",
+  "target": "src/click/testing.py",
+  "before": "exit_code = 1",
+  "after": "exit_code = 2"
+}

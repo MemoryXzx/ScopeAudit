@@ -1,0 +1,28 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const core=require('../core');
+test('static never authorizes project execution',()=>{
+ for(const mode of ['review','staged','branch']){
+   const a=core.staticArgs('C:\\a b',mode,'topic',['qa']);
+   assert.equal(a.includes('--trust'),false);assert.ok(a.includes('C:\\a b'));
+   assert.equal(a.includes('--merge-base'),mode==='branch');
+   assert.equal(a.includes('--staged'),mode==='staged');
+ }
+});
+test('paths and refs are arguments, never shell commands',()=>{
+ for(const s of ['/etc/test.py','../escape.py','C:\\bad.py','a/.git/config','x\nfile'])assert.ok(!core.rel(s));
+ assert.throws(()=>core.interpreter('run script'),/Python/);
+ assert.throws(()=>core.proofArgs('root','m.py',2,'-p',4));
+ assert.throws(()=>core.proofArgs('root','m.py',2,'tests',4,[],'HEAD & next'));
+ assert.equal(core.interpreter(path.resolve('python')),path.resolve('python'));
+ const pinned='9'.repeat(40);
+ const a=core.proofArgs('root','m.py',2,'tests/test ok.py::test_x',2,[],pinned);
+ assert.ok(a.includes('tests/test ok.py::test_x') && a.includes(pinned+'~1'));
+ assert.equal(a.filter(x=>x==='--trust').length,1);
+});
+test('report preserves scoped loss and independent witness',()=>{
+ const s=core.reportText({base:'a',head:'b',status:'LOSS',command:'prove',target:'m.py',selector:['test_a.py'],results:[{line:1,outcome:'loss',compensation:{status:'COMPENSATED',witness:'test_b.py::test_extra',attempts:[]}}]});
+ assert.match(s,/LOSS/);assert.match(s,/COMPENSATED/);assert.match(s,/test_b/);
+});

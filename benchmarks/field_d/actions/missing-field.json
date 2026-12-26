@@ -1,0 +1,843 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 35,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_decorators.py",
+        "test": "TestValidatesDecorator::test_field_not_present",
+        "line": null,
+        "previous_line": 310,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestDeserializingNone::test_fields_dont_allow_none_by_default",
+        "line": null,
+        "previous_line": 43,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_invalid_datetime_deserialization",
+        "line": null,
+        "previous_line": 317,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+        "line": null,
+        "previous_line": 334,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+        "line": null,
+        "previous_line": 339,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_field_deserialization_with_user_validator_class_that_returns_bool",
+        "line": null,
+        "previous_line": 672,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_field_deserialization_with_user_validators",
+        "line": null,
+        "previous_line": 715,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestFieldDeserialization::test_field_deserialization_with_custom_error_message",
+        "line": null,
+        "previous_line": 722,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "TestValidation::test_method_validator",
+        "line": null,
+        "previous_line": 1241,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_deserialization.py",
+        "test": "test_deserialize_raises_exception_if_strict_is_true_and_input_type_is_incorrect",
+        "line": null,
+        "previous_line": 1317,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_registry.py",
+        "test": "test_invalid_class_name_in_nested_field_raises_error",
+        "line": null,
+        "previous_line": 136,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_registry.py",
+        "test": "test_multiple_classes_with_same_name_raises_error",
+        "line": null,
+        "previous_line": 156,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_schema.py",
+        "test": "test_fields_must_be_declared_as_instances",
+        "line": null,
+        "previous_line": 554,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_schema.py",
+        "test": "TestNestedSchema::test_nested_strict",
+        "line": null,
+        "previous_line": 1775,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_schema.py",
+        "test": "TestNestedSchema::test_nested_dump_strict",
+        "line": null,
+        "previous_line": 1790,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_schema.py",
+        "test": "TestContext::test_function_field_raises_error_when_context_not_available",
+        "line": null,
+        "previous_line": 2133,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_serialization.py",
+        "test": "TestFieldSerialization::test_bad_list_field",
+        "line": null,
+        "previous_line": 712,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_url_custom_message",
+        "line": null,
+        "previous_line": 136,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_email_custom_message",
+        "line": null,
+        "previous_line": 192,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_range_custom_message",
+        "line": null,
+        "previous_line": 233,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_range_custom_message",
+        "line": null,
+        "previous_line": 238,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_range_custom_message",
+        "line": null,
+        "previous_line": 243,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_length_custom_message",
+        "line": null,
+        "previous_line": 317,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_length_custom_message",
+        "line": null,
+        "previous_line": 322,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_length_custom_message",
+        "line": null,
+        "previous_line": 327,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_length_custom_message",
+        "line": null,
+        "previous_line": 332,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_equal_custom_message",
+        "line": null,
+        "previous_line": 367,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_regexp_custom_message",
+        "line": null,
+        "previous_line": 420,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_predicate",
+        "line": null,
+        "previous_line": 462,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_predicate_custom_message",
+        "line": null,
+        "previous_line": 482,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_noneof",
+        "line": null,
+        "previous_line": 507,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_noneof_custom_message",
+        "line": null,
+        "previous_line": 518,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_noneof_custom_message",
+        "line": null,
+        "previous_line": 526,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_oneof",
+        "line": null,
+        "previous_line": 550,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_validate.py",
+        "test": "test_contains_only_invalid",
+        "line": null,
+        "previous_line": 694,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      }
+    ],
+    "old_tests": 483,
+    "new_tests": 483,
+    "matched_moves": 0,
+    "scanned_files": 7,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "8e4f7a9c71f38a2019ed239c5a837f03c6febbba",
+    "head": "a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "files": [
+      {
+        "path": "tests/test_decorators.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_marshalling.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_registry.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_schema.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_serialization.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_validate.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "89d9f324edec46e0a7d64d6e6ee3b0ea",
+    "created_at": "2026-12-26T06:58:46.461+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_decorators.py",
+        "line": null,
+        "old_line": 310,
+        "test": "TestValidatesDecorator::test_field_not_present",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 43,
+        "test": "TestDeserializingNone::test_fields_dont_allow_none_by_default",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 317,
+        "test": "TestFieldDeserialization::test_invalid_datetime_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 334,
+        "test": "TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 339,
+        "test": "TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 672,
+        "test": "TestFieldDeserialization::test_field_deserialization_with_user_validator_class_that_returns_bool",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 715,
+        "test": "TestFieldDeserialization::test_field_deserialization_with_user_validators",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 722,
+        "test": "TestFieldDeserialization::test_field_deserialization_with_custom_error_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 1241,
+        "test": "TestValidation::test_method_validator",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_deserialization.py",
+        "line": null,
+        "old_line": 1317,
+        "test": "test_deserialize_raises_exception_if_strict_is_true_and_input_type_is_incorrect",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_registry.py",
+        "line": null,
+        "old_line": 136,
+        "test": "test_invalid_class_name_in_nested_field_raises_error",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_registry.py",
+        "line": null,
+        "old_line": 156,
+        "test": "test_multiple_classes_with_same_name_raises_error",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_schema.py",
+        "line": null,
+        "old_line": 554,
+        "test": "test_fields_must_be_declared_as_instances",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_schema.py",
+        "line": null,
+        "old_line": 1775,
+        "test": "TestNestedSchema::test_nested_strict",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_schema.py",
+        "line": null,
+        "old_line": 1790,
+        "test": "TestNestedSchema::test_nested_dump_strict",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_schema.py",
+        "line": null,
+        "old_line": 2133,
+        "test": "TestContext::test_function_field_raises_error_when_context_not_available",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_serialization.py",
+        "line": null,
+        "old_line": 712,
+        "test": "TestFieldSerialization::test_bad_list_field",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 136,
+        "test": "test_url_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 192,
+        "test": "test_email_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 233,
+        "test": "test_range_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 238,
+        "test": "test_range_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 243,
+        "test": "test_range_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 317,
+        "test": "test_length_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 322,
+        "test": "test_length_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 327,
+        "test": "test_length_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 332,
+        "test": "test_length_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 367,
+        "test": "test_equal_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 420,
+        "test": "test_regexp_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 462,
+        "test": "test_predicate",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 482,
+        "test": "test_predicate_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 507,
+        "test": "test_noneof",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 518,
+        "test": "test_noneof_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 526,
+        "test": "test_noneof_custom_message",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 550,
+        "test": "test_oneof",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_validate.py",
+        "line": null,
+        "old_line": 694,
+        "test": "test_contains_only_invalid",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "35",
+        "findings": "35",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_decorators.py::旧行 310 TestValidatesDecorator::test_field_not_present 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 43 TestDeserializingNone::test_fields_dont_allow_none_by_default 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 317 TestFieldDeserialization::test_invalid_datetime_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 334 TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 339 TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 672 TestFieldDeserialization::test_field_deserialization_with_user_validator_class_that_returns_bool 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 715 TestFieldDeserialization::test_field_deserialization_with_user_validators 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 722 TestFieldDeserialization::test_field_deserialization_with_custom_error_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 1241 TestValidation::test_method_validator 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_deserialization.py::旧行 1317 test_deserialize_raises_exception_if_strict_is_true_and_input_type_is_incorrect 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_registry.py::旧行 136 test_invalid_class_name_in_nested_field_raises_error 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_registry.py::旧行 156 test_multiple_classes_with_same_name_raises_error 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_schema.py::旧行 554 test_fields_must_be_declared_as_instances 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_schema.py::旧行 1775 TestNestedSchema::test_nested_strict 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_schema.py::旧行 1790 TestNestedSchema::test_nested_dump_strict 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_schema.py::旧行 2133 TestContext::test_function_field_raises_error_when_context_not_available 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_serialization.py::旧行 712 TestFieldSerialization::test_bad_list_field 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 136 test_url_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 192 test_email_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 233 test_range_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 238 test_range_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 243 test_range_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 317 test_length_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 322 test_length_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 327 test_length_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 332 test_length_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 367 test_equal_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 420 test_regexp_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 462 test_predicate 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_validate.py::旧行 482 test_predicate_custom_message 原有检查不再出现。检查是否改用等价的辅助断言",
+        "ScopeAudit REVIEW findings 35 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `8e4f7a9c71f3` → `a7014176a7f2`。共 7 个相关文件、35 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_decorators.py 旧 310` | `TestValidatesDecorator::test_field_not_present` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 43` | `TestDeserializingNone::test_fields_dont_allow_none_by_default` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 317` | `TestFieldDeserialization::test_invalid_datetime_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 334` | `TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 339` | `TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 672` | `TestFieldDeserialization::test_field_deserialization_with_user_validator_class_that_returns_bool` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 715` | `TestFieldDeserialization::test_field_deserialization_with_user_validators` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 722` | `TestFieldDeserialization::test_field_deserialization_with_custom_error_message` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 1241` | `TestValidation::test_method_validator` |\n| high | `assertion_removed` | `tests/test_deserialization.py 旧 1317` | `test_deserialize_raises_exception_if_strict_is_true_and_input_type_is_incorrect` |\n| high | `assertion_removed` | `tests/test_registry.py 旧 136` | `test_invalid_class_name_in_nested_field_raises_error` |\n| high | `assertion_removed` | `tests/test_registry.py 旧 156` | `test_multiple_classes_with_same_name_raises_error` |\n| high | `assertion_removed` | `tests/test_schema.py 旧 554` | `test_fields_must_be_declared_as_instances` |\n| high | `assertion_removed` | `tests/test_schema.py 旧 1775` | `TestNestedSchema::test_nested_strict` |\n| high | `assertion_removed` | `tests/test_schema.py 旧 1790` | `TestNestedSchema::test_nested_dump_strict` |\n| high | `assertion_removed` | `tests/test_schema.py 旧 2133` | `TestContext::test_function_field_raises_error_when_context_not_available` |\n| high | `assertion_removed` | `tests/test_serialization.py 旧 712` | `TestFieldSerialization::test_bad_list_field` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 136` | `test_url_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 192` | `test_email_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 233` | `test_range_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 238` | `test_range_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 243` | `test_range_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 317` | `test_length_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 322` | `test_length_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 327` | `test_length_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 332` | `test_length_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 367` | `test_equal_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 420` | `test_regexp_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 462` | `test_predicate` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 482` | `test_predicate_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 507` | `test_noneof` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 518` | `test_noneof_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 526` | `test_noneof_custom_message` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 550` | `test_oneof` |\n| high | `assertion_removed` | `tests/test_validate.py 旧 694` | `test_contains_only_invalid` |\n"
+}

@@ -1,0 +1,1107 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 2,
+  "tested": 2,
+  "results": [
+    {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 17,
+      "change": "< \u2192 <=",
+      "id": "57cc0382b0a5148585385ec6",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 51,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 50,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_iterutils.py::test_guiderator_size_bounds"
+      ],
+      "old_witness_digest": "e6dc77ac9178cfc60cf8bff8e05a73dbdbf7bf052f979c5b5d35f9d15f5f9dd4",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "operator": "boundary",
+      "line": 1475,
+      "column": 30,
+      "change": "> \u2192 >=",
+      "id": "09cd5958b8c86c476dafe5d3",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "survived",
+      "new": "survived",
+      "old_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 51,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 50,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "both_survived",
+      "old_witnesses": [],
+      "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1,
+    "both_survived": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 51,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "graphs": {
+    "old": {
+      "nodes": [
+        "tests/test_iterutils.py::TestSplit::test_maxsplit_zero_returns_unsplit_values",
+        "tests/test_iterutils.py::TestFirst::test_empty_iterables",
+        "tests/test_iterutils.py::TestFirst::test_default_value",
+        "tests/test_iterutils.py::TestFirst::test_selection",
+        "tests/test_iterutils.py::TestRemap::test_basic_clone",
+        "tests/test_iterutils.py::TestRemap::test_empty",
+        "tests/test_iterutils.py::TestRemap::test_unremappable",
+        "tests/test_iterutils.py::TestRemap::test_basic_upper",
+        "tests/test_iterutils.py::TestRemap::test_item_drop",
+        "tests/test_iterutils.py::TestRemap::test_noncallables",
+        "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+        "tests/test_iterutils.py::TestRemap::test_root_selfref",
+        "tests/test_iterutils.py::TestRemap::test_duperef",
+        "tests/test_iterutils.py::TestRemap::test_namedtuple",
+        "tests/test_iterutils.py::TestRemap::test_path",
+        "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+        "tests/test_iterutils.py::TestRemap::test_drop_nones",
+        "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+        "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+        "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+        "tests/test_iterutils.py::TestRemap::test_add_length",
+        "tests/test_iterutils.py::TestRemap::test_prepop",
+        "tests/test_iterutils.py::TestRemap::test_remap_set",
+        "tests/test_iterutils.py::TestRemap::test_remap_file",
+        "tests/test_iterutils.py::TestGetPath::test_depth_one",
+        "tests/test_iterutils.py::TestGetPath::test_depth_two",
+        "tests/test_iterutils.py::test_research",
+        "tests/test_iterutils.py::test_research_custom_enter",
+        "tests/test_iterutils.py::test_backoff_basic",
+        "tests/test_iterutils.py::test_backoff_repeat",
+        "tests/test_iterutils.py::test_backoff_zero_start",
+        "tests/test_iterutils.py::test_backoff_validation",
+        "tests/test_iterutils.py::test_backoff_constant_factor",
+        "tests/test_iterutils.py::test_backoff_jitter",
+        "tests/test_iterutils.py::test_guiderator",
+        "tests/test_iterutils.py::test_guiderator_size_bounds",
+        "tests/test_iterutils.py::test_seqguiderator",
+        "tests/test_iterutils.py::test_chunked_bytes",
+        "tests/test_iterutils.py::test_chunk_ranges",
+        "tests/test_iterutils.py::test_lstrip",
+        "tests/test_iterutils.py::test_rstrip",
+        "tests/test_iterutils.py::test_strip",
+        "tests/test_iterutils.py::test_pairwise_filled",
+        "tests/test_iterutils.py::test_windowed_filled",
+        "tests/test_iterutils.py::test_partition_default",
+        "tests/test_iterutils.py::test_partition_multiple",
+        "tests/test_iterutils.py::test_xfrange_descending",
+        "tests/test_iterutils.py::test_xfrange_wrong_direction",
+        "tests/test_iterutils.py::test_frange_inexact_boundary_counts",
+        "tests/test_iterutils.py::test_xfrange_matches_frange",
+        "tests/test_iterutils.py::test_frange_xfrange_zero_step"
+      ],
+      "edges": [
+        {
+          "from": 4,
+          "to": 5,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "via": [
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "via": [
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 24,
+          "to": 25,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        },
+        {
+          "from": 23,
+          "to": 26,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 26,
+          "to": 27,
+          "via": [
+            "cell:boltons/iterutils.py:research:ret",
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 34,
+          "via": [
+            "attr:join"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 35,
+          "via": [
+            "attr:join"
+          ]
+        },
+        {
+          "from": 34,
+          "to": 35,
+          "via": [
+            "attr:_sha1",
+            "attr:count",
+            "attr:pid",
+            "attr:salt",
+            "attr:size"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 36,
+          "via": [
+            "attr:join"
+          ]
+        },
+        {
+          "from": 35,
+          "to": 36,
+          "via": [
+            "attr:_sha1",
+            "attr:count",
+            "attr:pid",
+            "attr:salt",
+            "attr:size"
+          ]
+        },
+        {
+          "from": 25,
+          "to": 42,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        },
+        {
+          "from": 42,
+          "to": 43,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        }
+      ],
+      "uncertain": [
+        {
+          "node": 13,
+          "why": [
+            "opaque:exec"
+          ]
+        },
+        {
+          "node": 23,
+          "why": [
+            "opaque:open"
+          ]
+        },
+        {
+          "node": 28,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 29,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 30,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 31,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 32,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 33,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "1475": {
+          "seeds": [
+            34,
+            35,
+            36
+          ],
+          "closure": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            34,
+            35,
+            36
+          ],
+          "added": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "max_depth": 9,
+          "reason": "shared_line",
+          "unknown": [
+            "opaque:exec"
+          ],
+          "scheduled": 51
+        }
+      },
+      "scheduler": {
+        "startup_s": 1.076653,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004798431,
+        "phase_s": 0.228942,
+        "scalable_gap_s": 0.024472,
+        "full_s": 1.330067,
+        "reserve": 0.1,
+        "window": 8,
+        "groups": []
+      }
+    },
+    "new": {
+      "nodes": [
+        "tests/test_iterutils.py::TestSplit::test_maxsplit_zero_returns_unsplit_values",
+        "tests/test_iterutils.py::TestFirst::test_empty_iterables",
+        "tests/test_iterutils.py::TestFirst::test_default_value",
+        "tests/test_iterutils.py::TestFirst::test_selection",
+        "tests/test_iterutils.py::TestRemap::test_basic_clone",
+        "tests/test_iterutils.py::TestRemap::test_empty",
+        "tests/test_iterutils.py::TestRemap::test_unremappable",
+        "tests/test_iterutils.py::TestRemap::test_basic_upper",
+        "tests/test_iterutils.py::TestRemap::test_item_drop",
+        "tests/test_iterutils.py::TestRemap::test_noncallables",
+        "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+        "tests/test_iterutils.py::TestRemap::test_root_selfref",
+        "tests/test_iterutils.py::TestRemap::test_duperef",
+        "tests/test_iterutils.py::TestRemap::test_namedtuple",
+        "tests/test_iterutils.py::TestRemap::test_path",
+        "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+        "tests/test_iterutils.py::TestRemap::test_drop_nones",
+        "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+        "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+        "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+        "tests/test_iterutils.py::TestRemap::test_add_length",
+        "tests/test_iterutils.py::TestRemap::test_prepop",
+        "tests/test_iterutils.py::TestRemap::test_remap_set",
+        "tests/test_iterutils.py::TestRemap::test_remap_file",
+        "tests/test_iterutils.py::TestGetPath::test_depth_one",
+        "tests/test_iterutils.py::TestGetPath::test_depth_two",
+        "tests/test_iterutils.py::test_research",
+        "tests/test_iterutils.py::test_research_custom_enter",
+        "tests/test_iterutils.py::test_backoff_basic",
+        "tests/test_iterutils.py::test_backoff_repeat",
+        "tests/test_iterutils.py::test_backoff_zero_start",
+        "tests/test_iterutils.py::test_backoff_validation",
+        "tests/test_iterutils.py::test_backoff_constant_factor",
+        "tests/test_iterutils.py::test_backoff_jitter",
+        "tests/test_iterutils.py::test_guiderator",
+        "tests/test_iterutils.py::test_seqguiderator",
+        "tests/test_iterutils.py::test_chunked_bytes",
+        "tests/test_iterutils.py::test_chunk_ranges",
+        "tests/test_iterutils.py::test_lstrip",
+        "tests/test_iterutils.py::test_rstrip",
+        "tests/test_iterutils.py::test_strip",
+        "tests/test_iterutils.py::test_pairwise_filled",
+        "tests/test_iterutils.py::test_windowed_filled",
+        "tests/test_iterutils.py::test_partition_default",
+        "tests/test_iterutils.py::test_partition_multiple",
+        "tests/test_iterutils.py::test_xfrange_descending",
+        "tests/test_iterutils.py::test_xfrange_wrong_direction",
+        "tests/test_iterutils.py::test_frange_inexact_boundary_counts",
+        "tests/test_iterutils.py::test_xfrange_matches_frange",
+        "tests/test_iterutils.py::test_frange_xfrange_zero_step"
+      ],
+      "edges": [
+        {
+          "from": 4,
+          "to": 5,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "via": [
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "via": [
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 24,
+          "to": 25,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        },
+        {
+          "from": 23,
+          "to": 26,
+          "via": [
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 26,
+          "to": 27,
+          "via": [
+            "cell:boltons/iterutils.py:research:ret",
+            "global:boltons/iterutils.py:ItemsView",
+            "global:boltons/iterutils.py:Mapping",
+            "global:boltons/iterutils.py:Sequence",
+            "global:boltons/iterutils.py:Set",
+            "global:boltons/iterutils.py:_REMAP_EXIT"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 34,
+          "via": [
+            "attr:join"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 35,
+          "via": [
+            "attr:join"
+          ]
+        },
+        {
+          "from": 34,
+          "to": 35,
+          "via": [
+            "attr:_sha1",
+            "attr:count",
+            "attr:pid",
+            "attr:salt",
+            "attr:size"
+          ]
+        },
+        {
+          "from": 25,
+          "to": 41,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        },
+        {
+          "from": 41,
+          "to": 42,
+          "via": [
+            "global:boltons/iterutils.py:_UNSET"
+          ]
+        }
+      ],
+      "uncertain": [
+        {
+          "node": 13,
+          "why": [
+            "opaque:exec"
+          ]
+        },
+        {
+          "node": 23,
+          "why": [
+            "opaque:open"
+          ]
+        },
+        {
+          "node": 28,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 29,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 30,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 31,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 32,
+          "why": [
+            "ambient:random"
+          ]
+        },
+        {
+          "node": 33,
+          "why": [
+            "ambient:random"
+          ]
+        }
+      ],
+      "plans": {
+        "1475": {
+          "seeds": [
+            34,
+            35
+          ],
+          "closure": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            34,
+            35
+          ],
+          "added": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "max_depth": 9,
+          "reason": "shared_line",
+          "unknown": [
+            "opaque:exec"
+          ],
+          "scheduled": 50
+        }
+      },
+      "scheduler": {
+        "startup_s": 1.095652,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.000574956,
+        "phase_s": 0.230198,
+        "scalable_gap_s": 0.028748,
+        "full_s": 1.354597,
+        "reserve": 0.1,
+        "window": 8,
+        "groups": []
+      }
+    }
+  },
+  "runs": 10,
+  "controls_digest": "387db314ece615fc7b8091ad4ce2280b525f68e0ab46df166978946a8e74a64e",
+  "case_reports": 505,
+  "elapsed_s": 12.6,
+  "strategy": {
+    "incremental": false,
+    "impact": true,
+    "impact_mode": "adaptive",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+  "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+  "target": "boltons/iterutils.py",
+  "operator": "boundary",
+  "selector": [
+    "tests/test_iterutils.py"
+  ],
+  "line_range": null,
+  "sites": [
+    1475
+  ],
+  "timeout": 150,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "project": "boltons",
+  "case": "guid-limits",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7",
+  "source_sha256": "7fb67f49dc1d895051549b523c2e21161e3c1f4e21590fa7fd09039386d08510"
+}

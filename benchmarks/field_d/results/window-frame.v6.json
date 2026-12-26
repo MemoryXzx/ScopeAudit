@@ -1,0 +1,175 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "window-frame",
+      "line": 251,
+      "column": 31,
+      "change": "window-frame",
+      "id": "f677df312abc77fe6e57a6b2",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 101,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 99,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 103,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 99,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 101,
+          "skipped": 0,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 99,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "test/test_basic_logic.py::TestBasicClient::test_we_can_increment_connection_flow_control",
+        "test/test_basic_logic.py::TestBasicClient::test_we_can_increment_stream_flow_control"
+      ],
+      "old_witness_digest": "1e7b399d0bc5ff0446a2a562614915c3c486a3d1b861de57b387458f513679fc",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 103,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 99,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "8a013daf34f1849eeb0d9433c8f052a8a505f6fbf5edb9508bd572ab2040254c",
+    "site": 251,
+    "edit_digest": "6ae68dadb6e55fc5228f8c446c8ddca0b4a273e7171533427112a56f9af36ec0"
+  },
+  "runs": 8,
+  "controls_digest": "7ef60b25e34be8c2ad4fdaa86270b3f417bd1a278b2074ee9d9c72a7493ee4f6",
+  "case_reports": 808,
+  "elapsed_s": 8.0557,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "4263192bb5ef69e2503e5e6b3def64ac728b99b7",
+  "head": "07d40707d03f4a57743e3d2f47c728f1fbfa8481",
+  "target": "h2/connection.py",
+  "operator": "window-frame",
+  "selector": [
+    "test/test_basic_logic.py"
+  ],
+  "line_range": null,
+  "sites": [
+    251
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [
+    "legacy_collections"
+  ],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 8.3898,
+  "project": "h2",
+  "case": "window-frame",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

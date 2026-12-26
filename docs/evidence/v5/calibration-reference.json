@@ -1,0 +1,67 @@
+{
+  "version": "0.4.0",
+  "project": null,
+  "method": null,
+  "time": 132.8309,
+  "wall": null,
+  "cases": 7250,
+  "runs": 10,
+  "status": "LOSS",
+  "fallback": 0,
+  "subset_runs": 0,
+  "normal_subsets": 0,
+  "controls_digest": "29ad9afbd16e002515bfc67713fb42a570c72db5e21d97ede165c6d90afa1e96",
+  "outcomes": {
+    "a7e06328eda31e128b260ae6": "both_survived",
+    "f85e22f83625fad755eded38": "loss"
+  },
+  "witnesses": {
+    "f85e22f83625fad755eded38": [
+      "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      true
+    ]
+  },
+  "sources": [
+    [
+      "full",
+      "full"
+    ],
+    [
+      "full",
+      "full"
+    ]
+  ],
+  "plan": {},
+  "base": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+  "head": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+  "target": "more_itertools/more.py",
+  "selector": [],
+  "sites": [
+    5107
+  ],
+  "pytest": null,
+  "python": null,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 725,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 725,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  }
+}

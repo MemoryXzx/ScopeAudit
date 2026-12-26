@@ -1,0 +1,254 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 8
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_file_not_delayed",
+        "line": 4,
+        "previous_line": 71,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_add_option_kwargs.py",
+        "previous_test": "test_file_not_delayed"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_file_delayed",
+        "line": 13,
+        "previous_line": 80,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_add_option_kwargs.py",
+        "previous_test": "test_file_delayed"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_compression",
+        "line": 21,
+        "previous_line": 18,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_compression.py",
+        "previous_test": "test_delayed"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_compression_early_remove",
+        "line": 30,
+        "previous_line": 27,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_compression.py",
+        "previous_test": "test_delayed_early_remove"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_retention",
+        "line": 36,
+        "previous_line": 48,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_retention.py",
+        "previous_test": "test_delayed"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_retention_early_remove",
+        "line": 47,
+        "previous_line": 59,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_retention.py",
+        "previous_test": "test_delayed_early_remove"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_rotation",
+        "line": 57,
+        "previous_line": 143,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_rotation.py",
+        "previous_test": "test_delayed"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_filesink_delay.py",
+        "test": "test_rotation_early_remove",
+        "line": 68,
+        "previous_line": 154,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_filesink_rotation.py",
+        "previous_test": "test_delayed_early_remove"
+      }
+    ],
+    "old_tests": 58,
+    "new_tests": 58,
+    "matched_moves": 8,
+    "scanned_files": 5,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "ff2fe7b9876cbec88b4cdf278faa1824a56bf6c1",
+    "head": "828298020d87bf295b028f01fe67b804c885326b",
+    "files": [
+      {
+        "path": "tests/test_add_option_kwargs.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_filesink_compression.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_filesink_retention.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_filesink_rotation.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "6679ab5605354694a46b4021e3409b59",
+    "created_at": "2026-12-26T07:24:44.209+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 4,
+        "old_line": 71,
+        "test": "test_file_not_delayed",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 13,
+        "old_line": 80,
+        "test": "test_file_delayed",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 21,
+        "old_line": 18,
+        "test": "test_compression",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 30,
+        "old_line": 27,
+        "test": "test_compression_early_remove",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 36,
+        "old_line": 48,
+        "test": "test_retention",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 47,
+        "old_line": 59,
+        "test": "test_retention_early_remove",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 57,
+        "old_line": 143,
+        "test": "test_rotation",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_filesink_delay.py",
+        "line": 68,
+        "old_line": 154,
+        "test": "test_rotation_early_remove",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "8",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=4::test_file_not_delayed 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=13::test_file_delayed 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=21::test_compression 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=30::test_compression_early_remove 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=36::test_retention 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=47::test_retention_early_remove 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=57::test_rotation 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_filesink_delay.py,line=68::test_rotation_early_remove 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 8 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `ff2fe7b9876c` → `828298020d87`。共 5 个相关文件、8 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_filesink_delay.py 4` | `test_file_not_delayed` |\n| info | `test_moved` | `tests/test_filesink_delay.py 13` | `test_file_delayed` |\n| info | `test_moved` | `tests/test_filesink_delay.py 21` | `test_compression` |\n| info | `test_moved` | `tests/test_filesink_delay.py 30` | `test_compression_early_remove` |\n| info | `test_moved` | `tests/test_filesink_delay.py 36` | `test_retention` |\n| info | `test_moved` | `tests/test_filesink_delay.py 47` | `test_retention_early_remove` |\n| info | `test_moved` | `tests/test_filesink_delay.py 57` | `test_rotation` |\n| info | `test_moved` | `tests/test_filesink_delay.py 68` | `test_rotation_early_remove` |\n"
+}

@@ -1,0 +1,46 @@
+{
+  "case": "parameter-exit",
+  "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+  "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+  "verdict": "compensated",
+  "python": "3.14.7",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "9629fb22e584db83922d836417d7298c9c59587a79d6a2bb0cf8e9f2235866a0",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "84062c4754687a42974aa2075317481bd84e4e0fdde2fbb0447b4f4a69908a9e"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "9629fb22e584db83922d836417d7298c9c59587a79d6a2bb0cf8e9f2235866a0",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/test_context.py::test_exit_not_standalone"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "51a3e68b9216449d2d8aca8f2f1e4ddf65a3352509a9ab7345e27e8161f39238"
+      }
+    ]
+  },
+  "witness": "tests/test_context.py::test_exit_not_standalone",
+  "tests": [
+    "tests/test_context.py::test_exit_not_standalone"
+  ],
+  "status": "MATCH"
+}

@@ -1,0 +1,107 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 1,
+      "review": 0,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "constraint_relaxed",
+        "severity": "high",
+        "path": "tests/test_traceback.py",
+        "test": "test_guess_lexer_yaml_j2",
+        "line": 280,
+        "previous_line": 280,
+        "title": "约束放宽",
+        "advice": "核对新增允许的取值，必要时验证边界",
+        "before": "Eq",
+        "after": "In"
+      }
+    ],
+    "old_tests": 18,
+    "new_tests": 18,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [
+      {
+        "path": "tests/test_traceback.py",
+        "test": "test_guess_lexer_yaml_j2",
+        "subject": "observed",
+        "line": 280,
+        "tried": 28,
+        "lost": 1,
+        "gained": 0,
+        "example": {
+          "string_length": 10
+        },
+        "previous_line": 280,
+        "assumption": "same_scalar_at_this_assertion_only",
+        "string_only": false
+      }
+    ],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [
+      {
+        "path": "tests/test_traceback.py",
+        "relation": "wider",
+        "family": "scalar",
+        "example": {
+          "type": "str",
+          "length": 10
+        },
+        "test": "test_guess_lexer_yaml_j2",
+        "previous_line": 280,
+        "line": 280,
+        "scope": "local_predicate"
+      }
+    ],
+    "directional_priority": true,
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "files": [
+      {
+        "path": "tests/test_traceback.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "39010d699b2e4f95800220a7271bb222",
+    "created_at": "2026-12-26T06:58:55.831+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_traceback.py",
+        "line": 280,
+        "old_line": 280,
+        "test": "test_guess_lexer_yaml_j2",
+        "rule": "constraint_relaxed",
+        "severity": "high",
+        "message": "约束放宽 · 可能放宽。核对新增允许的取值，必要时验证边界",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "1",
+        "findings": "1",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · constraint_relaxed,file=tests/test_traceback.py,line=280::test_guess_lexer_yaml_j2 约束放宽 · 可能放宽。核对新增允许的取值，必要时验证边界",
+        "ScopeAudit REVIEW findings 1 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `95049662d6bc` → `e2332480eba7`。共 1 个相关文件、1 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `constraint_relaxed` | `tests/test_traceback.py 280` | `test_guess_lexer_yaml_j2` |\n"
+}

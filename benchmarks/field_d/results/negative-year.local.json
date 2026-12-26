@@ -1,0 +1,172 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "negative-year",
+      "line": 373,
+      "column": 9,
+      "change": "negative-year",
+      "id": "8471237348e2160daeb6a4d3",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 181,
+        "skipped": 16,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 179,
+        "skipped": 16,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 182,
+          "skipped": 16,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 179,
+          "skipped": 16,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 181,
+          "skipped": 16,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 179,
+          "skipped": 16,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "dateutil/test/test_parser.py::TestConvertyear::test_assert_non_negative"
+      ],
+      "old_witness_digest": "24f1e6b1d00c41bd4f3c5a37170edbc458f914eae532453586db9fd62dd9aeea",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 182,
+      "skipped": 16,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 179,
+      "skipped": 16,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "65b09da4307e8427752c611b663fc79425b701f4cbc9e94188a9e4f9f9f9a9f6",
+    "site": 373,
+    "edit_digest": "d18b2e11d1fd6fd8f2fc34caf45f48efc40c980f68457081342db85ee0096336"
+  },
+  "runs": 8,
+  "controls_digest": "a4607c1624bde1227eb85e196c1a7807017bc11fca11121cfe6f2d3a22fd6c00",
+  "case_reports": 1572,
+  "elapsed_s": 13.1903,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+  "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+  "target": "dateutil/parser/_parser.py",
+  "operator": "negative-year",
+  "selector": [
+    "dateutil/test/test_parser.py"
+  ],
+  "line_range": null,
+  "sites": [
+    373
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 13.4381,
+  "project": "dateutil",
+  "case": "negative-year",
+  "mode": "local",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

@@ -1,0 +1,1286 @@
+[
+  {
+    "repository": "idna",
+    "kind": "cold",
+    "index": 0,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 1,
+      "tested": 1,
+      "results": [
+        {
+          "operator": "condition",
+          "line": 273,
+          "column": 8,
+          "change": "negate condition",
+          "id": "ed132bbc080a34f478e7e7b2",
+          "initial_sources": [
+            "full",
+            "full"
+          ],
+          "old": "killed",
+          "new": "killed",
+          "old_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "full",
+            "full"
+          ],
+          "outcome": "both_killed",
+          "old_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "old_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc",
+          "new_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "new_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc"
+        }
+      ],
+      "counts": {
+        "both_killed": 1
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 4,
+      "controls_digest": "ca65205c8ccc5ba56a969bf6c135dd434f9112ffd78ea4e75e02de0c214ef0c1",
+      "case_reports": 100,
+      "elapsed_s": 3.2713,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 0,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 2,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 2,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "ed132bbc080a34f478e7e7b2": "both_killed"
+        },
+        "full_runs": 4,
+        "full_case_reports": 100,
+        "full_elapsed_s": 3.4934,
+        "combined_runs": 8,
+        "full_losses": []
+      },
+      "base": "6204cbe343ef438df7c58bc80b94d0f960991d90",
+      "head": "b907913f854d26cc714f721c6c2cb626d41ac468",
+      "target": "idna/core.py",
+      "operator": "condition",
+      "selector": [
+        "tests/test_idna.py"
+      ],
+      "line_range": [
+        273,
+        273
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 0
+    }
+  },
+  {
+    "repository": "idna",
+    "kind": "next",
+    "index": 1,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 1,
+      "tested": 1,
+      "results": [
+        {
+          "operator": "condition",
+          "line": 273,
+          "column": 8,
+          "change": "negate condition",
+          "id": "ed132bbc080a34f478e7e7b2",
+          "initial_sources": [
+            "full",
+            "full"
+          ],
+          "old": "killed",
+          "new": "killed",
+          "old_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "full",
+            "full"
+          ],
+          "outcome": "both_killed",
+          "old_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "old_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc",
+          "new_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "new_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc"
+        }
+      ],
+      "counts": {
+        "both_killed": 1
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 4,
+      "controls_digest": "ca65205c8ccc5ba56a969bf6c135dd434f9112ffd78ea4e75e02de0c214ef0c1",
+      "case_reports": 100,
+      "elapsed_s": 3.3123,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 0,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 2,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 2,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "ed132bbc080a34f478e7e7b2": "both_killed"
+        },
+        "full_runs": 4,
+        "full_case_reports": 100,
+        "full_elapsed_s": 3.483,
+        "combined_runs": 8,
+        "full_losses": []
+      },
+      "base": "b907913f854d26cc714f721c6c2cb626d41ac468",
+      "head": "ef30feeed3a758e96286fdab0315a551f7f5e7d6",
+      "target": "idna/core.py",
+      "operator": "condition",
+      "selector": [
+        "tests/test_idna.py"
+      ],
+      "line_range": [
+        273,
+        273
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  },
+  {
+    "repository": "idna",
+    "kind": "repeat",
+    "index": 2,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 1,
+      "tested": 1,
+      "results": [
+        {
+          "operator": "condition",
+          "line": 273,
+          "column": 8,
+          "change": "negate condition",
+          "id": "ed132bbc080a34f478e7e7b2",
+          "initial_sources": [
+            "history",
+            "history"
+          ],
+          "old": "killed",
+          "new": "killed",
+          "old_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 22,
+            "skipped": 0,
+            "failed": 3,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "history"
+          ],
+          "outcome": "both_killed",
+          "old_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "old_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc",
+          "new_witnesses": [
+            "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+            "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+            "tests/test_idna.py::IDNATests::test_check_bidi"
+          ],
+          "new_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc"
+        }
+      ],
+      "counts": {
+        "both_killed": 1
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 25,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 2,
+      "controls_digest": "ca65205c8ccc5ba56a969bf6c135dd434f9112ffd78ea4e75e02de0c214ef0c1",
+      "case_reports": 50,
+      "elapsed_s": 1.7661,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 2,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 2,
+          "misses": 0,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 0,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "ed132bbc080a34f478e7e7b2": "both_killed"
+        },
+        "full_runs": 4,
+        "full_case_reports": 100,
+        "full_elapsed_s": 3.455,
+        "combined_runs": 6,
+        "full_losses": []
+      },
+      "base": "b907913f854d26cc714f721c6c2cb626d41ac468",
+      "head": "ef30feeed3a758e96286fdab0315a551f7f5e7d6",
+      "target": "idna/core.py",
+      "operator": "condition",
+      "selector": [
+        "tests/test_idna.py"
+      ],
+      "line_range": [
+        273,
+        273
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  },
+  {
+    "repository": "more-itertools",
+    "kind": "cold",
+    "index": 0,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 2,
+      "tested": 2,
+      "results": [
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 32,
+          "change": "emit each map item twice",
+          "id": "a7e06328eda31e128b260ae6",
+          "initial_sources": [
+            "full",
+            "full"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "full",
+            "full"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 47,
+          "change": "emit each zip item twice",
+          "id": "f85e22f83625fad755eded38",
+          "initial_sources": [
+            "full",
+            "full"
+          ],
+          "old": "killed",
+          "new": "killed",
+          "old_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 2,
+            "skipped": 0,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 2,
+            "skipped": 0,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "full",
+            "full"
+          ],
+          "outcome": "both_killed",
+          "old_witnesses": [
+            "tests/test_more.py::PowersetOfSetsTests::test_hash_count"
+          ],
+          "old_witness_digest": "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4",
+          "new_witnesses": [
+            "tests/test_more.py::PowersetOfSetsTests::test_hash_count"
+          ],
+          "new_witness_digest": "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4"
+        }
+      ],
+      "counts": {
+        "both_survived": 1,
+        "both_killed": 1
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 6,
+      "controls_digest": "9526001f1be89a8d6d0ce0b5b4e0530704f00f149f78ee68c7b44d2c8f0adf3e",
+      "case_reports": 18,
+      "elapsed_s": 4.4763,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 0,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 4,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 4,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "a7e06328eda31e128b260ae6": "both_survived",
+          "f85e22f83625fad755eded38": "both_killed"
+        },
+        "full_runs": 6,
+        "full_case_reports": 18,
+        "full_elapsed_s": 4.3778,
+        "combined_runs": 12,
+        "full_losses": []
+      },
+      "base": "dd6e15786a7a2e54a8b2086d0efc8487140e6de1",
+      "head": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+      "target": "more_itertools/more.py",
+      "operator": "duplicate-items",
+      "selector": [
+        "tests/test_more.py::PowersetOfSetsTests"
+      ],
+      "line_range": [
+        5107,
+        5107
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  },
+  {
+    "repository": "more-itertools",
+    "kind": "next",
+    "index": 1,
+    "result": {
+      "status": "LOSS",
+      "reason": "repeatable_counterexample",
+      "available": 2,
+      "tested": 2,
+      "results": [
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 32,
+          "change": "emit each map item twice",
+          "id": "a7e06328eda31e128b260ae6",
+          "initial_sources": [
+            "history",
+            "full"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "full"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 47,
+          "change": "emit each zip item twice",
+          "id": "f85e22f83625fad755eded38",
+          "initial_sources": [
+            "history",
+            "full"
+          ],
+          "old": "killed",
+          "new": "survived",
+          "old_run": {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 2,
+            "skipped": 0,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "full",
+            "full"
+          ],
+          "repeat_clean": [
+            {
+              "rc": 0,
+              "valid": true,
+              "problem": null,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "target_loaded": true,
+              "line_hit": false
+            },
+            {
+              "rc": 0,
+              "valid": true,
+              "problem": null,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "target_loaded": true,
+              "line_hit": false
+            }
+          ],
+          "repeat_mutated": [
+            {
+              "rc": 1,
+              "valid": true,
+              "problem": null,
+              "passed": 2,
+              "skipped": 0,
+              "failed": 1,
+              "target_loaded": true,
+              "line_hit": true
+            },
+            {
+              "rc": 0,
+              "valid": true,
+              "problem": null,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "target_loaded": true,
+              "line_hit": true
+            }
+          ],
+          "confirmed": true,
+          "outcome": "loss",
+          "old_witnesses": [
+            "tests/test_more.py::PowersetOfSetsTests::test_hash_count"
+          ],
+          "old_witness_digest": "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "counts": {
+        "both_survived": 1,
+        "loss": 1
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 9,
+      "controls_digest": "9526001f1be89a8d6d0ce0b5b4e0530704f00f149f78ee68c7b44d2c8f0adf3e",
+      "case_reports": 27,
+      "elapsed_s": 7.2501,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 1,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 1,
+        "cache": {
+          "hits": 2,
+          "misses": 2,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 3,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "LOSS",
+        "full_status": "LOSS",
+        "full_outcomes": {
+          "a7e06328eda31e128b260ae6": "both_survived",
+          "f85e22f83625fad755eded38": "loss"
+        },
+        "full_runs": 10,
+        "full_case_reports": 30,
+        "full_elapsed_s": 9.3266,
+        "combined_runs": 19,
+        "full_losses": [
+          {
+            "operator": "duplicate-items",
+            "line": 5107,
+            "column": 47,
+            "change": "emit each zip item twice",
+            "id": "f85e22f83625fad755eded38",
+            "initial_sources": [
+              "full",
+              "full"
+            ],
+            "old": "killed",
+            "new": "survived",
+            "old_run": {
+              "rc": 1,
+              "valid": true,
+              "problem": null,
+              "passed": 2,
+              "skipped": 0,
+              "failed": 1,
+              "target_loaded": true,
+              "line_hit": true
+            },
+            "new_run": {
+              "rc": 0,
+              "valid": true,
+              "problem": null,
+              "passed": 3,
+              "skipped": 0,
+              "failed": 0,
+              "target_loaded": true,
+              "line_hit": true
+            },
+            "sources": [
+              "full",
+              "full"
+            ],
+            "repeat_clean": [
+              {
+                "rc": 0,
+                "valid": true,
+                "problem": null,
+                "passed": 3,
+                "skipped": 0,
+                "failed": 0,
+                "target_loaded": true,
+                "line_hit": false
+              },
+              {
+                "rc": 0,
+                "valid": true,
+                "problem": null,
+                "passed": 3,
+                "skipped": 0,
+                "failed": 0,
+                "target_loaded": true,
+                "line_hit": false
+              }
+            ],
+            "repeat_mutated": [
+              {
+                "rc": 1,
+                "valid": true,
+                "problem": null,
+                "passed": 2,
+                "skipped": 0,
+                "failed": 1,
+                "target_loaded": true,
+                "line_hit": true
+              },
+              {
+                "rc": 0,
+                "valid": true,
+                "problem": null,
+                "passed": 3,
+                "skipped": 0,
+                "failed": 0,
+                "target_loaded": true,
+                "line_hit": true
+              }
+            ],
+            "confirmed": true,
+            "outcome": "loss",
+            "old_witnesses": [
+              "tests/test_more.py::PowersetOfSetsTests::test_hash_count"
+            ],
+            "old_witness_digest": "a1f28637623f69fb759b2a0dddb6f44ea1637592d8847f13ca94146258b613b4",
+            "new_witnesses": [],
+            "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        ]
+      },
+      "base": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+      "head": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+      "target": "more_itertools/more.py",
+      "operator": "duplicate-items",
+      "selector": [
+        "tests/test_more.py::PowersetOfSetsTests"
+      ],
+      "line_range": [
+        5107,
+        5107
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  },
+  {
+    "repository": "more-itertools",
+    "kind": "next",
+    "index": 2,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 2,
+      "tested": 2,
+      "results": [
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 32,
+          "change": "emit each map item twice",
+          "id": "a7e06328eda31e128b260ae6",
+          "initial_sources": [
+            "history",
+            "full"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "full"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 47,
+          "change": "emit each zip item twice",
+          "id": "f85e22f83625fad755eded38",
+          "initial_sources": [
+            "history",
+            "full"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "full"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "counts": {
+        "both_survived": 2
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 4,
+      "controls_digest": "9526001f1be89a8d6d0ce0b5b4e0530704f00f149f78ee68c7b44d2c8f0adf3e",
+      "case_reports": 12,
+      "elapsed_s": 3.5716,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 2,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 2,
+          "misses": 2,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 2,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "a7e06328eda31e128b260ae6": "both_survived",
+          "f85e22f83625fad755eded38": "both_survived"
+        },
+        "full_runs": 6,
+        "full_case_reports": 18,
+        "full_elapsed_s": 5.2912,
+        "combined_runs": 10,
+        "full_losses": []
+      },
+      "base": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+      "head": "75f207a98d8cdaa1f546fcd91588b18f8dc1ec5c",
+      "target": "more_itertools/more.py",
+      "operator": "duplicate-items",
+      "selector": [
+        "tests/test_more.py::PowersetOfSetsTests"
+      ],
+      "line_range": [
+        5107,
+        5107
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  },
+  {
+    "repository": "more-itertools",
+    "kind": "repeat",
+    "index": 3,
+    "result": {
+      "status": "NO_LOSS_OBSERVED",
+      "reason": "sample_only",
+      "available": 2,
+      "tested": 2,
+      "results": [
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 32,
+          "change": "emit each map item twice",
+          "id": "a7e06328eda31e128b260ae6",
+          "initial_sources": [
+            "history",
+            "history"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "history"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "operator": "duplicate-items",
+          "line": 5107,
+          "column": 47,
+          "change": "emit each zip item twice",
+          "id": "f85e22f83625fad755eded38",
+          "initial_sources": [
+            "history",
+            "history"
+          ],
+          "old": "survived",
+          "new": "survived",
+          "old_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "new_run": {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          "sources": [
+            "history",
+            "history"
+          ],
+          "outcome": "both_survived",
+          "old_witnesses": [],
+          "old_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "new_witnesses": [],
+          "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "counts": {
+        "both_survived": 2
+      },
+      "limited": false,
+      "clean": {
+        "old": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        "new": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      },
+      "runs": 2,
+      "controls_digest": "9526001f1be89a8d6d0ce0b5b4e0530704f00f149f78ee68c7b44d2c8f0adf3e",
+      "case_reports": 6,
+      "elapsed_s": 1.8516,
+      "strategy": {
+        "incremental": true,
+        "impact": false,
+        "impact_mode": "off",
+        "hits_reused": 4,
+        "subset_runs": 0,
+        "subset_controls": 0,
+        "fallback_runs": 0,
+        "cache": {
+          "hits": 4,
+          "misses": 0,
+          "invalid": 0,
+          "expired": 0,
+          "writes": 0,
+          "write_errors": 0,
+          "invalidated": 0
+        }
+      },
+      "audit": {
+        "state": "MATCH",
+        "differences": [],
+        "different_controls": false,
+        "different_witnesses": [],
+        "candidate_status": "NO_LOSS_OBSERVED",
+        "full_status": "NO_LOSS_OBSERVED",
+        "full_outcomes": {
+          "a7e06328eda31e128b260ae6": "both_survived",
+          "f85e22f83625fad755eded38": "both_survived"
+        },
+        "full_runs": 6,
+        "full_case_reports": 18,
+        "full_elapsed_s": 5.6316,
+        "combined_runs": 8,
+        "full_losses": []
+      },
+      "base": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+      "head": "75f207a98d8cdaa1f546fcd91588b18f8dc1ec5c",
+      "target": "more_itertools/more.py",
+      "operator": "duplicate-items",
+      "selector": [
+        "tests/test_more.py::PowersetOfSetsTests"
+      ],
+      "line_range": [
+        5107,
+        5107
+      ],
+      "timeout": 120,
+      "extra_test_paths": [],
+      "plugins": [],
+      "limit": 4,
+      "tests_changed": 1
+    }
+  }
+]

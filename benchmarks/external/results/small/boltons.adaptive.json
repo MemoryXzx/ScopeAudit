@@ -1,0 +1,264 @@
+{
+  "project": "boltons",
+  "inputs": {
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "tests": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      345,
+      677,
+      1271
+    ]
+  },
+  "signatures": [
+    "bcc567219764f82d071ffe650b4f88c5e27f95bc664a08f77fcf634a3e909f88",
+    "6e8e4c86863fad9aa2aa05892a75fd9b49628583fdc90e8eb49e31e5af98ce95"
+  ],
+  "mutants": {
+    "6b5bed9f322ba7e0abe645ab": {
+      "operator": "condition",
+      "line": 345,
+      "column": 8,
+      "change": "negate condition",
+      "sha256": "327f423b8647b1b2cb3011cf91bee75124d594743f1b0af8d1c987ab3839b1b1"
+    },
+    "9d19eba72bec35ad99240e12": {
+      "operator": "condition",
+      "line": 677,
+      "column": 14,
+      "change": "negate condition",
+      "sha256": "48c532ffb3f40a616f6498930d3eb4794a8e5b866a377d82c7bfa2177c1d2477"
+    },
+    "a79a56ae6e90359d4baf36ac": {
+      "operator": "condition",
+      "line": 1271,
+      "column": 20,
+      "change": "negate condition",
+      "sha256": "7e8bbcbb3786e177df5d08cb7dc7cf1e5b8f7b79077df3e4434f8a2ca21aaeb8"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "pytest-testmon": "2.4.2",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "implementation": {
+    "_graph_probe.py": "0a9ca3cbf25ca7b071ceda65eb97cb1dca3edbc74edb6e306e6b4d794bf5ff7c",
+    "_probe.py": "77343ae3b85362eb655d49a47e9fb2b479e752b29e8b83a4cee697eedccca2fd",
+    "adaptive.py": "a475a2cba23d1dd2fc352dc7f68fab54ef3fe6013b6195c92afb4649eaba74d1",
+    "ambient.py": "5665fc37849c2cb293d57e9c218c06a03ef435c68b58b6d96f12450c39b20e2a",
+    "dependency.py": "3c9f9e375d67d3a232244729b076dbcc13b0a57bf9adbb679eb38d3d2d2228d3",
+    "mutations.py": "3ec84f234c3dabd403420ac3c92e915d4cb27dcc8dee439331b614a6ef327864",
+    "prove.py": "42ae8d745301c0fb5d76714baaa8bc6f1d3a20d60715f11c0eaaf5121483f00d"
+  },
+  "method": "adaptive",
+  "seconds": 14.800293,
+  "runs": 8,
+  "states": {
+    "6b5bed9f322ba7e0abe645ab": [
+      "killed",
+      "killed"
+    ],
+    "9d19eba72bec35ad99240e12": [
+      "killed",
+      "killed"
+    ],
+    "a79a56ae6e90359d4baf36ac": [
+      "survived",
+      "survived"
+    ]
+  },
+  "details": {
+    "status": "NO_LOSS_OBSERVED",
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "monitoring",
+        "monitoring"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    },
+    "independent_full_reconfirmation": true,
+    "decisions": [
+      {
+        "id": "6b5bed9f322ba7e0abe645ab",
+        "outcome": "both_killed",
+        "sources": [
+          "full",
+          "full"
+        ]
+      },
+      {
+        "id": "9d19eba72bec35ad99240e12",
+        "outcome": "both_killed",
+        "sources": [
+          "full",
+          "full"
+        ]
+      },
+      {
+        "id": "a79a56ae6e90359d4baf36ac",
+        "outcome": "both_survived",
+        "sources": [
+          "full",
+          "full"
+        ]
+      }
+    ]
+  },
+  "cases": 1364,
+  "initial_s": 4.065422,
+  "records": [
+    {
+      "line": 0,
+      "seconds": 1.950015,
+      "passed": 168,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "d4f502ad5d1d21766f992565f382ac103577dc69dbb648e1f11b5b9b333ac235",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "cb96f97a0ff86ebe3ef69db3e0c9094e32ec73dcb6eed20c7bd2b2776cbe3e80"
+    },
+    {
+      "line": 0,
+      "seconds": 2.115407,
+      "passed": 173,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "dcbaf6ca8b9e921933ba43a3e32aa7d34f41f51a9973e7ffb7eceb0257c13743",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5c7e9400080dd51c64bb7f1e15b96d2f5518292a543532f86e9cbe2eef153282"
+    },
+    {
+      "line": 345,
+      "seconds": 1.679534,
+      "passed": 167,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "d4f502ad5d1d21766f992565f382ac103577dc69dbb648e1f11b5b9b333ac235",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "8f0d56f430e0ae12a22f79ea916412876f64e6d95432aa59a590f6bbc9cf94a7",
+      "order": "cb96f97a0ff86ebe3ef69db3e0c9094e32ec73dcb6eed20c7bd2b2776cbe3e80"
+    },
+    {
+      "line": 345,
+      "seconds": 1.607284,
+      "passed": 172,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "dcbaf6ca8b9e921933ba43a3e32aa7d34f41f51a9973e7ffb7eceb0257c13743",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "8f0d56f430e0ae12a22f79ea916412876f64e6d95432aa59a590f6bbc9cf94a7",
+      "order": "5c7e9400080dd51c64bb7f1e15b96d2f5518292a543532f86e9cbe2eef153282"
+    },
+    {
+      "line": 677,
+      "seconds": 1.559514,
+      "passed": 166,
+      "skipped": 0,
+      "failed": 2,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "d4f502ad5d1d21766f992565f382ac103577dc69dbb648e1f11b5b9b333ac235",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "0e66c4279553822c28db63a50646a430c9408ca513dd9694fd30cbfe0a429de2",
+      "order": "cb96f97a0ff86ebe3ef69db3e0c9094e32ec73dcb6eed20c7bd2b2776cbe3e80"
+    },
+    {
+      "line": 677,
+      "seconds": 1.941513,
+      "passed": 171,
+      "skipped": 0,
+      "failed": 2,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "dcbaf6ca8b9e921933ba43a3e32aa7d34f41f51a9973e7ffb7eceb0257c13743",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "0e66c4279553822c28db63a50646a430c9408ca513dd9694fd30cbfe0a429de2",
+      "order": "5c7e9400080dd51c64bb7f1e15b96d2f5518292a543532f86e9cbe2eef153282"
+    },
+    {
+      "line": 1271,
+      "seconds": 1.910349,
+      "passed": 168,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "d4f502ad5d1d21766f992565f382ac103577dc69dbb648e1f11b5b9b333ac235",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "cb96f97a0ff86ebe3ef69db3e0c9094e32ec73dcb6eed20c7bd2b2776cbe3e80"
+    },
+    {
+      "line": 1271,
+      "seconds": 1.997309,
+      "passed": 173,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "dcbaf6ca8b9e921933ba43a3e32aa7d34f41f51a9973e7ffb7eceb0257c13743",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5c7e9400080dd51c64bb7f1e15b96d2f5518292a543532f86e9cbe2eef153282"
+    }
+  ]
+}

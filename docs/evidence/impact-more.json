@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.3.0",
+  "command": "prove",
+  "created_at": "2026-12-26T03:15:19.152+00:00",
+  "run_id": "04b1021b2a7c4faab0814377249cd6bf",
+  "status": "NO_LOSS_OBSERVED",
+  "reason": "sample_only",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "equality",
+      "line": 238,
+      "column": 31,
+      "change": "!= \u2192 ==",
+      "id": "ac531bc02efda9e98b9e1212",
+      "initial_sources": [
+        "impact",
+        "impact"
+      ],
+      "old": "killed",
+      "new": "killed",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "impact",
+        "impact"
+      ],
+      "outcome": "both_killed",
+      "old_witnesses": [
+        "tests/test_more.py::ChunkedTests::test_strict_being_true"
+      ],
+      "old_witness_digest": "1c72fadf09e7fd1f2aa07a94e8301cb737f118b4faf9ce184e52a07fd6ec47dc",
+      "new_witnesses": [
+        "tests/test_more.py::ChunkedTests::test_strict_being_true"
+      ],
+      "new_witness_digest": "1c72fadf09e7fd1f2aa07a94e8301cb737f118b4faf9ce184e52a07fd6ec47dc"
+    }
+  ],
+  "counts": {
+    "both_killed": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 725,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 725,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "runs": 6,
+  "controls_digest": "29ad9afbd16e002515bfc67713fb42a570c72db5e21d97ede165c6d90afa1e96",
+  "case_reports": 1466,
+  "elapsed_s": 61.2552,
+  "strategy": {
+    "incremental": false,
+    "impact": true,
+    "impact_mode": "prefix",
+    "hits_reused": 0,
+    "subset_runs": 4,
+    "subset_controls": 2,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "audit": {
+    "state": "MATCH",
+    "differences": [],
+    "different_controls": false,
+    "different_witnesses": [],
+    "candidate_status": "NO_LOSS_OBSERVED",
+    "full_status": "NO_LOSS_OBSERVED",
+    "full_outcomes": {
+      "ac531bc02efda9e98b9e1212": "both_killed"
+    },
+    "full_runs": 4,
+    "full_case_reports": 2900,
+    "full_elapsed_s": 143.1088,
+    "combined_runs": 10,
+    "full_losses": []
+  },
+  "base": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+  "head": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+  "target": "more_itertools/more.py",
+  "operator": "equality",
+  "selector": [],
+  "line_range": [
+    238,
+    238
+  ],
+  "timeout": 170.0,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1
+}

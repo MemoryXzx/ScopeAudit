@@ -1,0 +1,173 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "condition",
+      "line": 811,
+      "column": 16,
+      "change": "negate condition",
+      "id": "edc8c81ea798eac840989004",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 3,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_context.py::test_parameter_source_commandline",
+        "tests/test_context.py::test_parameter_source_default",
+        "tests/test_context.py::test_parameter_source_default_map"
+      ],
+      "old_witness_digest": "dcb0232e7157f4b492154137a54b7ee321fdeff3b1a2983681fa729bc5ca6c9e",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "runs": 8,
+  "controls_digest": "6f404da9ed593331c901641df8b4c0047778a45b2f6d612565a5be0fe900100d",
+  "case_reports": 40,
+  "elapsed_s": 9.6024,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+  "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+  "target": "click/core.py",
+  "operator": "condition",
+  "selector": [
+    "tests/test_context.py::test_parameter_source_default",
+    "tests/test_context.py::test_parameter_source_default_map",
+    "tests/test_context.py::test_parameter_source_commandline",
+    "tests/test_context.py::test_parameter_source_environment",
+    "tests/test_context.py::test_parameter_source_environment_variable_specified"
+  ],
+  "line_range": null,
+  "sites": [
+    811
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 10.0783,
+  "project": "click",
+  "case": "parameter-exit",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

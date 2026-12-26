@@ -1,0 +1,76 @@
+{
+  "case": "template-lexer",
+  "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+  "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+  "verdict": "wider_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "84ecaf6377c678d6f97febd590b3e740fdd6d3b62d0e384ee6fb4bbf8b1f58ca",
+        "count": 19,
+        "passed": 18,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "e63a7079742d21df885765088f217e8bd69f4f3277c546605fcd6a76e6d09225",
+        "invalid": 0,
+        "source": "dd09b53da2412697fd84b10172d242187f3622e9dd0502233bd1b2821eaf2ef1"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "84ecaf6377c678d6f97febd590b3e740fdd6d3b62d0e384ee6fb4bbf8b1f58ca",
+        "count": 19,
+        "passed": 17,
+        "failed": [
+          "test_traceback.py::test_guess_lexer_yaml_j2"
+        ],
+        "skipped": 1,
+        "skip_digest": "e63a7079742d21df885765088f217e8bd69f4f3277c546605fcd6a76e6d09225",
+        "invalid": 0,
+        "source": "f8f13c442b15e0e71658b9025f77524da902c2188ef0b77492f78934f4836722"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "84ecaf6377c678d6f97febd590b3e740fdd6d3b62d0e384ee6fb4bbf8b1f58ca",
+        "count": 19,
+        "passed": 18,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "e63a7079742d21df885765088f217e8bd69f4f3277c546605fcd6a76e6d09225",
+        "invalid": 0,
+        "source": "dd09b53da2412697fd84b10172d242187f3622e9dd0502233bd1b2821eaf2ef1"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "84ecaf6377c678d6f97febd590b3e740fdd6d3b62d0e384ee6fb4bbf8b1f58ca",
+        "count": 19,
+        "passed": 18,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "e63a7079742d21df885765088f217e8bd69f4f3277c546605fcd6a76e6d09225",
+        "invalid": 0,
+        "source": "f8f13c442b15e0e71658b9025f77524da902c2188ef0b77492f78934f4836722"
+      }
+    ]
+  },
+  "expected_old_digest": "26ac9dca981115b092aab5faaaec290fd9b88358833c05cf8d482801120b23f4",
+  "tests": [
+    "tests/test_traceback.py"
+  ],
+  "status": "MATCH"
+}

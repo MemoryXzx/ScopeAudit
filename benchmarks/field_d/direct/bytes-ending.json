@@ -1,0 +1,76 @@
+{
+  "case": "bytes-ending",
+  "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+  "head": "02973371e87133a709e13507f863db7afdba3779",
+  "verdict": "no_candidate",
+  "python": "3.14.7",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3404cf767e55e1057621e730d406721b47220780a2119ba96d9f9231cf9ed20d",
+        "count": 306,
+        "passed": 289,
+        "failed": [],
+        "skipped": 17,
+        "skip_digest": "9374e6b5707a2821a1d00312eedd2436d6d4161c71a86aebc1fffbebb9439292",
+        "invalid": 0,
+        "source": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3404cf767e55e1057621e730d406721b47220780a2119ba96d9f9231cf9ed20d",
+        "count": 306,
+        "passed": 288,
+        "failed": [
+          "tests/test_10_gitignore_carriage_return.py::CarriageReturnTest::test_pattern_matching"
+        ],
+        "skipped": 17,
+        "skip_digest": "9374e6b5707a2821a1d00312eedd2436d6d4161c71a86aebc1fffbebb9439292",
+        "invalid": 0,
+        "source": "3b3ea3b3f3d5558be39c66c3bd0ea2170f5bc79a8ebcf7d1ba3e6658e680cb1d"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "4ef2fad0a5f771bfc2a792e11aab94b281c81a546b93b8f36e6f6df9b4ddf39d",
+        "count": 304,
+        "passed": 287,
+        "failed": [],
+        "skipped": 17,
+        "skip_digest": "9374e6b5707a2821a1d00312eedd2436d6d4161c71a86aebc1fffbebb9439292",
+        "invalid": 0,
+        "source": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "4ef2fad0a5f771bfc2a792e11aab94b281c81a546b93b8f36e6f6df9b4ddf39d",
+        "count": 304,
+        "passed": 287,
+        "failed": [],
+        "skipped": 17,
+        "skip_digest": "9374e6b5707a2821a1d00312eedd2436d6d4161c71a86aebc1fffbebb9439292",
+        "invalid": 0,
+        "source": "3b3ea3b3f3d5558be39c66c3bd0ea2170f5bc79a8ebcf7d1ba3e6658e680cb1d"
+      }
+    ]
+  },
+  "expected_old_digest": "1655ab4ff5e36870a9c7962b8189dfeedd4f6b0c2eaa114a7c1bf6e07ba532b2",
+  "tests": [
+    "tests"
+  ],
+  "status": "MATCH"
+}

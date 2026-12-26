@@ -1,0 +1,296 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 10
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_KeepOpenFile.py",
+        "test": "test_iter_keepopenfile",
+        "line": 4,
+        "previous_line": 126,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_iter_keepopenfile"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_LazyFile.py",
+        "test": "test_iter_lazyfile",
+        "line": 4,
+        "previous_line": 135,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_iter_lazyfile"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file",
+        "line": 11,
+        "previous_line": 12,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_pathlib_dash",
+        "line": 33,
+        "previous_line": 34,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_pathlib_dash"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_ignore_errors_stdin",
+        "line": 49,
+        "previous_line": 50,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_ignore_errors_stdin"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_respects_ignore",
+        "line": 60,
+        "previous_line": 61,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_respects_ignore"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_ignore_invalid_utf8",
+        "line": 69,
+        "previous_line": 70,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_ignore_invalid_utf8"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_ignore_no_encoding",
+        "line": 78,
+        "previous_line": 79,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_ignore_no_encoding"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_atomic_permissions_existing_file",
+        "line": 89,
+        "previous_line": 90,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_atomic_permissions_existing_file"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_open_file.py",
+        "test": "test_open_file_atomic_permissions_new_file",
+        "line": 106,
+        "previous_line": 107,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_open_file_atomic_permissions_new_file"
+      }
+    ],
+    "old_tests": 13,
+    "new_tests": 13,
+    "matched_moves": 10,
+    "scanned_files": 4,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "18400b2495347c684c8182f775b4aaec0838cc0e",
+    "head": "700798252a509ca57bc7a12f7aa7fd67f9f8fd25",
+    "files": [
+      {
+        "path": "tests/test_utils.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_utils_2/test_KeepOpenFile.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_LazyFile.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "change": "added"
+      }
+    ],
+    "command": "diff",
+    "run_id": "0725919deee14372a1a56faae51c1588",
+    "created_at": "2026-12-26T06:58:34.212+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_utils_2/test_KeepOpenFile.py",
+        "line": 4,
+        "old_line": 126,
+        "test": "test_iter_keepopenfile",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_LazyFile.py",
+        "line": 4,
+        "old_line": 135,
+        "test": "test_iter_lazyfile",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 11,
+        "old_line": 12,
+        "test": "test_open_file",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 33,
+        "old_line": 34,
+        "test": "test_open_file_pathlib_dash",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 49,
+        "old_line": 50,
+        "test": "test_open_file_ignore_errors_stdin",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 60,
+        "old_line": 61,
+        "test": "test_open_file_respects_ignore",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 69,
+        "old_line": 70,
+        "test": "test_open_file_ignore_invalid_utf8",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 78,
+        "old_line": 79,
+        "test": "test_open_file_ignore_no_encoding",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 89,
+        "old_line": 90,
+        "test": "test_open_file_atomic_permissions_existing_file",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_open_file.py",
+        "line": 106,
+        "old_line": 107,
+        "test": "test_open_file_atomic_permissions_new_file",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "10",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_KeepOpenFile.py,line=4::test_iter_keepopenfile 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_LazyFile.py,line=4::test_iter_lazyfile 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=11::test_open_file 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=33::test_open_file_pathlib_dash 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=49::test_open_file_ignore_errors_stdin 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=60::test_open_file_respects_ignore 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=69::test_open_file_ignore_invalid_utf8 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=78::test_open_file_ignore_no_encoding 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=89::test_open_file_atomic_permissions_existing_file 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_open_file.py,line=106::test_open_file_atomic_permissions_new_file 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 10 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `18400b249534` → `700798252a50`。共 4 个相关文件、10 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_utils_2/test_KeepOpenFile.py 4` | `test_iter_keepopenfile` |\n| info | `test_moved` | `tests/test_utils_2/test_LazyFile.py 4` | `test_iter_lazyfile` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 11` | `test_open_file` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 33` | `test_open_file_pathlib_dash` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 49` | `test_open_file_ignore_errors_stdin` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 60` | `test_open_file_respects_ignore` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 69` | `test_open_file_ignore_invalid_utf8` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 78` | `test_open_file_ignore_no_encoding` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 89` | `test_open_file_atomic_permissions_existing_file` |\n| info | `test_moved` | `tests/test_utils_2/test_open_file.py 106` | `test_open_file_atomic_permissions_new_file` |\n"
+}

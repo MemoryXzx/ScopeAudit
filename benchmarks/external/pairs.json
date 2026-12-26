@@ -1,0 +1,113 @@
+{
+  "h11": {
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "tests": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      172,
+      185,
+      251
+    ]
+  },
+  "cachetools": {
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "tests": [
+      "tests"
+    ],
+    "operator": "condition",
+    "sites": [
+      113,
+      308,
+      616
+    ]
+  },
+  "markupsafe": {
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "tests": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      58,
+      155,
+      326
+    ]
+  },
+  "boltons": {
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "tests": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      345,
+      677,
+      1271
+    ]
+  },
+  "python-pathspec": {
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "tests": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      90,
+      183,
+      308
+    ]
+  },
+  "more-itertools": {
+    "base": "4c42c04deca5fe4c5c023fad83713b2cec6b4a98",
+    "head": "e6c54e1da13799a3eb75298c2352f468a2ffcdd4",
+    "target": "more_itertools/more.py",
+    "tests": [
+      "tests/test_more.py::PowersetOfSetsTests"
+    ],
+    "operator": "duplicate-items",
+    "sites": [
+      5107
+    ]
+  },
+  "packaging": {
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "tests": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "operator": "condition",
+    "sites": [
+      306,
+      605,
+      922
+    ]
+  }
+}

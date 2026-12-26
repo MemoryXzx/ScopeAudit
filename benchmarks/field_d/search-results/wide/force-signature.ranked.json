@@ -1,0 +1,693 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "force-signature",
+      "line": 166,
+      "column": 9,
+      "change": "force-signature",
+      "id": "39fe5c5256a33aab469b113d",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 16,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 32,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 0,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 16,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autodoc_typehints_none"
+      ],
+      "old_witness_digest": "5b571a0df8858f5851e7bbf06d730269811f634ae98bc5072132d2d1d7a0d4c0",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 137,
+        "attempts": [
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py",
+            "score": 169,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 16,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "bfbb56ce851dcbe6a6d57fef2853c6e7ff1fca8df7ed9c24c983d23eaa5f849c",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 15,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "08d7d7fe797c9b716f4db364da7af4c0bb07bd062a690a3e9f89ce8ad16280be",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "4662f9a75e227e2ee3c957315a8ccdced0d695e76c2fe74c7d6d9d33cf4bce67",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "99b0fbf1a9ccc217c29f21dcb5e2e356e27ce853a9302e625beabd7c971c0f20",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 32,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "41f16617d90cbd981c0e6804cc7b394647e8a066be30237c61d8491b3cdf2cad",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 31,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "c48abdb4ae55dfe4845636739cf834bf26de4197d0509bce21a0a282b65202c8",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autodoc_typehints_none"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 32,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "74a2fa6ff5e7d3a3bff56e692fa413c850c63c55375babbf0bd4bcf0bca6fef6",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 31,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "121ee53356f6f7b396d4e429309900b6acfe812143de59574b9e2cf9d1c23a68",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 32,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "41f16617d90cbd981c0e6804cc7b394647e8a066be30237c61d8491b3cdf2cad",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 31,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "c48abdb4ae55dfe4845636739cf834bf26de4197d0509bce21a0a282b65202c8",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autodoc_typehints_none"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 32,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "74a2fa6ff5e7d3a3bff56e692fa413c850c63c55375babbf0bd4bcf0bca6fef6",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 31,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "121ee53356f6f7b396d4e429309900b6acfe812143de59574b9e2cf9d1c23a68",
+                "failures": [
+                  "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none"
+                ]
+              }
+            ],
+            "candidate": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+              ],
+              "new": [
+                "tests/test_ext_autodoc/test_ext_autodoc_configs.py",
+                "tests/test_ext_autodoc/test_ext_autodoc_typehints.py"
+              ]
+            },
+            "witness": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py",
+            "score": 169,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc.py",
+            "score": 48,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_events.py",
+            "score": 32,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_autoclass.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_autodata.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_autofunction.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_automodule.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_private_members.py",
+            "score": 28,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_directives/test_directive_code.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_directives/test_directive_object_description.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_directives/test_directive_productionlist.py",
+            "score": 24,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_util/test_util_docutils_sphinx_directive.py",
+            "score": 23,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/test_directives/test_directive_only.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_directives/test_directive_option.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_directives/test_directive_other.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_directives/test_directive_patch.py",
+            "score": 20,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_importer.py",
+            "score": 19,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/test_ext_autodoc/test_ext_autodoc_mock.py",
+            "score": 19,
+            "reasons": [
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 5
+          },
+          {
+            "path": "tests/test_ext_autosummary/test_ext_autosummary.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_ext_napoleon/test_ext_napoleon.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_util/test_util_lines.py",
+            "score": 16,
+            "reasons": [
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": null
+          },
+          {
+            "path": "tests/test_application.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 3
+          },
+          {
+            "path": "tests/test_builders/test_build_latex.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_builders/test_build_text.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_config/test_config.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_domains/test_domain_c.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          },
+          {
+            "path": "tests/test_domains/test_domain_cpp.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 4
+          }
+        ],
+        "witness_line": 166,
+        "witness": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py::test_autodoc_typehints_none",
+        "module": "tests/test_ext_autodoc/test_ext_autodoc_typehints.py",
+        "rank": 1,
+        "untried": 136
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 32,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 16,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "756912fc4f161010f33d073751dec469adcd3cff74454045cc3a2cc736fe6abc",
+    "site": 166,
+    "edit_digest": "bdeb3c61531e402b013a08616d1dafcc76c91718bca4e84d8d10eb520c3d5850"
+  },
+  "runs": 8,
+  "controls_digest": "4a36e531d5defcb6a88d99b99dc6b93fb37aa099cfe45c9a26636cc7c3736d38",
+  "case_reports": 192,
+  "elapsed_s": 93.9211,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 290,
+    "elapsed_s": 121.77143,
+    "files_unparsed": 1,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+  "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+  "target": "sphinx/ext/autodoc/_generate.py",
+  "operator": "force-signature",
+  "selector": [
+    "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+  ],
+  "line_range": null,
+  "sites": [
+    166
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 216.3636,
+  "project": "sphinx",
+  "case": "force-signature",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

@@ -1,0 +1,260 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 8,
+      "review": 1,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_server_name",
+        "line": null,
+        "previous_line": 264,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_server_name",
+        "line": null,
+        "previous_line": 265,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_server_name_and_port",
+        "line": null,
+        "previous_line": 277,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_server_name_and_port",
+        "line": null,
+        "previous_line": 278,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_session_settings",
+        "line": null,
+        "previous_line": 340,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_basic.py",
+        "test": "test_session_using_session_settings",
+        "line": null,
+        "previous_line": 349,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_json.py",
+        "test": "test_modified_url_encoding",
+        "line": null,
+        "previous_line": 273,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_testing.py",
+        "test": "test_session_transaction_needs_cookies",
+        "line": null,
+        "previous_line": 212,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "In"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_testing.py",
+        "test": "test_session_transaction_needs_cookies",
+        "line": 210,
+        "previous_line": 209,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      }
+    ],
+    "old_tests": 135,
+    "new_tests": 134,
+    "matched_moves": 0,
+    "scanned_files": 3,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "files": [
+      {
+        "path": "tests/test_basic.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_json.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_testing.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "c4c2a048b49b4f38bd5d0219e51b49a1",
+    "created_at": "2026-12-26T06:58:39.149+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 264,
+        "test": "test_session_using_server_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 265,
+        "test": "test_session_using_server_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 277,
+        "test": "test_session_using_server_name_and_port",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 278,
+        "test": "test_session_using_server_name_and_port",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 340,
+        "test": "test_session_using_session_settings",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_basic.py",
+        "line": null,
+        "old_line": 349,
+        "test": "test_session_using_session_settings",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_json.py",
+        "line": null,
+        "old_line": 273,
+        "test": "test_modified_url_encoding",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_testing.py",
+        "line": null,
+        "old_line": 212,
+        "test": "test_session_transaction_needs_cookies",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_testing.py",
+        "line": 210,
+        "old_line": 209,
+        "test": "test_session_transaction_needs_cookies",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "8",
+        "findings": "9",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 264 test_session_using_server_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 265 test_session_using_server_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 277 test_session_using_server_name_and_port 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 278 test_session_using_server_name_and_port 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 340 test_session_using_session_settings 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_basic.py::旧行 349 test_session_using_session_settings 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · test_removed,file=tests/test_json.py::旧行 273 test_modified_url_encoding 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_testing.py::旧行 212 test_session_transaction_needs_cookies 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_testing.py,line=210::test_session_transaction_needs_cookies 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "ScopeAudit REVIEW findings 9 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `a30b6e723c4b` → `04c21387dbc4`。共 3 个相关文件、9 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_basic.py 旧 264` | `test_session_using_server_name` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 265` | `test_session_using_server_name` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 277` | `test_session_using_server_name_and_port` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 278` | `test_session_using_server_name_and_port` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 340` | `test_session_using_session_settings` |\n| high | `assertion_removed` | `tests/test_basic.py 旧 349` | `test_session_using_session_settings` |\n| high | `test_removed` | `tests/test_json.py 旧 273` | `test_modified_url_encoding` |\n| high | `assertion_removed` | `tests/test_testing.py 旧 212` | `test_session_transaction_needs_cookies` |\n| review | `expectation_changed` | `tests/test_testing.py 210` | `test_session_transaction_needs_cookies` |\n"
+}

@@ -1,0 +1,77 @@
+{
+  "case": "tomli",
+  "base": "5701c0be3a76322372f58af0e19163037fec7663",
+  "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+  "verdict": "wider_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "43d2ca00ae287bcd39860271d4c82953e0290590505dc29887eeaf6463cd44e3",
+        "count": 15,
+        "passed": 15,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ba6c93f1552177d4f22e9f1bdb6afd4ddadeb9834bba356b59a044465b4df8f2"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "43d2ca00ae287bcd39860271d4c82953e0290590505dc29887eeaf6463cd44e3",
+        "count": 15,
+        "passed": 14,
+        "failed": [
+          "tests/test_misc.py::TestMiscellaneous::test_own_pyproject"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "d054dee4619e27c4835ba3f783a8df4e041d8be9fd1133e64d40d5a454fba190"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "dded64e3d43b79ddf7314dee94d81078c20432662b0fdcf70f2be9a1f3e21929",
+        "count": 14,
+        "passed": 14,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "ba6c93f1552177d4f22e9f1bdb6afd4ddadeb9834bba356b59a044465b4df8f2"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "dded64e3d43b79ddf7314dee94d81078c20432662b0fdcf70f2be9a1f3e21929",
+        "count": 14,
+        "passed": 14,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "d054dee4619e27c4835ba3f783a8df4e041d8be9fd1133e64d40d5a454fba190"
+      }
+    ]
+  },
+  "expected_old_digest": "012706f63329f8adf8d1d55a62c832fa96d753f792bb39c6469ef8cee51e68af",
+  "tests": [
+    "tests",
+    "profiler/test_for_profiler.py"
+  ],
+  "status": "MATCH"
+}

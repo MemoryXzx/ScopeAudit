@@ -1,0 +1,164 @@
+{
+  "head": "9741850397e6f96a242a6f37c32de548ce55bc16",
+  "url": "https://github.com/pytest-dev/iniconfig",
+  "file": "src/iniconfig/__init__.py",
+  "tests": [
+    "testing/test_iniconfig.py"
+  ],
+  "before": "            return default\n",
+  "after": "            return default() if callable(default) else default\n",
+  "project": "iniconfig",
+  "base": "f82c7d31c466dab9eca0b3523038c9252b6049cc",
+  "line": 233,
+  "changed": [
+    "testing/test_iniconfig.py",
+    "testing/typing/check_get.py"
+  ],
+  "platform": "win32",
+  "python": "3.11.18",
+  "identity": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+  "mutated": "07421ff541696486c4ee9b1cd01fbfd58d78b3b767ebf3555dca8200947b7290",
+  "records": [
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 56,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "20369786ea42c323209caafbdc5984b5ecfb3898397bd0a2ed33b49e5ee3584c",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]",
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]"
+        ],
+        "invalid": [],
+        "inventory": "20369786ea42c323209caafbdc5984b5ecfb3898397bd0a2ed33b49e5ee3584c",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]",
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "07421ff541696486c4ee9b1cd01fbfd58d78b3b767ebf3555dca8200947b7290",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "08eee571bc641bfface822ea6c207af706ff9354da39ea33181dfc1209123065",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "08eee571bc641bfface822ea6c207af706ff9354da39ea33181dfc1209123065",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "07421ff541696486c4ee9b1cd01fbfd58d78b3b767ebf3555dca8200947b7290",
+        "pytest": "8.4.2"
+      }
+    },
+    {
+      "old_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 56,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "20369786ea42c323209caafbdc5984b5ecfb3898397bd0a2ed33b49e5ee3584c",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]",
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+        "pytest": "8.4.2"
+      },
+      "old_mutant": {
+        "rc": 1,
+        "valid": true,
+        "passed": 55,
+        "skipped": [],
+        "failed": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]"
+        ],
+        "invalid": [],
+        "inventory": "20369786ea42c323209caafbdc5984b5ecfb3898397bd0a2ed33b49e5ee3584c",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_get_callable_default[missing]",
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "07421ff541696486c4ee9b1cd01fbfd58d78b3b767ebf3555dca8200947b7290",
+        "pytest": "8.4.2"
+      },
+      "new_normal": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "08eee571bc641bfface822ea6c207af706ff9354da39ea33181dfc1209123065",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "96b5cc5a1526b8e0d0c50cd9b70a122029d8623fdb3ca7a1eef111fceaafc312",
+        "pytest": "8.4.2"
+      },
+      "new_mutant": {
+        "rc": 0,
+        "valid": true,
+        "passed": 54,
+        "skipped": [],
+        "failed": [],
+        "invalid": [],
+        "inventory": "08eee571bc641bfface822ea6c207af706ff9354da39ea33181dfc1209123065",
+        "executed_at": [
+          "testing/test_iniconfig.py::test_iniconfig_get_missing",
+          "testing/test_iniconfig.py::test_section_get"
+        ],
+        "loaded": true,
+        "source_hash": "07421ff541696486c4ee9b1cd01fbfd58d78b3b767ebf3555dca8200947b7290",
+        "pytest": "8.4.2"
+      }
+    }
+  ],
+  "verdict": "LOSS"
+}

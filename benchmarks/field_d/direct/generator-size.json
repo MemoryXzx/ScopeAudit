@@ -1,0 +1,77 @@
+{
+  "case": "generator-size",
+  "base": "17fd95a0c34763c34853f3a89048d60733815dc4",
+  "head": "4bd0bd876273a8ff2171352c937b91a8c053d00b",
+  "verdict": "wider_loss",
+  "python": "3.14.7",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "0af1afc8078b0970ebf2d8e50896e0475ac4f765c882947c1df23e75a3cb02f8",
+        "count": 655,
+        "passed": 654,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "240e09cfc3970bcc704f04b592002318b527f36e4a5b568576f0807c65505a0e"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "0af1afc8078b0970ebf2d8e50896e0475ac4f765c882947c1df23e75a3cb02f8",
+        "count": 655,
+        "passed": 652,
+        "failed": [
+          "tests/test_more.py::DistinctPermutationsTests::test_other_iterables",
+          "tests/test_more.py::DistinctPermutationsTests::test_unsortable_hashables"
+        ],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "c6a70d1a4ab2c3e725d80a7018901bbb7011c61bdf053a00801a1906cdb41bf8"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "bc6bf0f99dd756ae5e61a33389718c27e483377c888b4826d5c556e55629f088",
+        "count": 653,
+        "passed": 652,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "240e09cfc3970bcc704f04b592002318b527f36e4a5b568576f0807c65505a0e"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "bc6bf0f99dd756ae5e61a33389718c27e483377c888b4826d5c556e55629f088",
+        "count": 653,
+        "passed": 652,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "c6a70d1a4ab2c3e725d80a7018901bbb7011c61bdf053a00801a1906cdb41bf8"
+      }
+    ]
+  },
+  "expected_old_digest": "8be9680952b63d124785fd46dc922ab6d9e87c77b479ec8f3da1cfb168f95a82",
+  "tests": [
+    "tests"
+  ],
+  "status": "MATCH"
+}

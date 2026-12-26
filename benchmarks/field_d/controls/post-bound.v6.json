@@ -1,0 +1,135 @@
+{
+  "status": "NO_LOSS_OBSERVED",
+  "reason": "sample_only",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "post-bound",
+      "line": 67,
+      "column": 13,
+      "change": "post-bound",
+      "id": "4745394b783688d274c8e045",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "killed",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 210,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 233,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "outcome": "both_killed",
+      "old_witnesses": [
+        "tests/constraints/version/test_version_range.py::test_allows_post_releases_explicit_with_min[post]",
+        "tests/constraints/version/test_version_range.py::test_specifiers[2.0.post1-==2.0.post1.*-True]",
+        "tests/constraints/version/test_version_range.py::test_specifiers[2.0.post1.dev1-==2.0.post1.*-True]"
+      ],
+      "old_witness_digest": "85ce2e7d8cb0d402c3d2f0bd1eb33855f863232cd2a71adec31a1927a6712a98",
+      "new_witnesses": [
+        "tests/constraints/version/test_version_range.py::test_specifiers[2.0.post1-==2.0.post1.*-True]",
+        "tests/constraints/version/test_version_range.py::test_specifiers[2.0.post1.dev1-==2.0.post1.*-True]",
+        "tests/constraints/version/test_version_range.py::test_version_ranges[>=3.0.0-1-3.0.0-2-True]"
+      ],
+      "new_witness_digest": "4d942698b4bffa374549720f2a0abf96e7a49a69c63c75bdffd6b05099361ee4"
+    }
+  ],
+  "counts": {
+    "both_killed": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 213,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 236,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "01a8defd743d17f4143a0917dbed6533a9587c96abac8f9b1b370ce842c9e243",
+    "site": 67,
+    "edit_digest": "2448560edcbe8b2cdda773e8086d167e10e3c3b02cfa9eac8c670e5a26957688"
+  },
+  "runs": 4,
+  "controls_digest": "bd5b02ec3f6552596b86f0fa0d7efc0315a8517b4191638bcd9a8a2bd4b766d4",
+  "case_reports": 898,
+  "elapsed_s": 45.3681,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "d97577e664d59173482a78f70e8f743cc5468851",
+  "head": "c6102809d369cffcdb2b1dbd1b850802ae3de0c9",
+  "target": "src/poetry/core/constraints/version/version_range.py",
+  "operator": "post-bound",
+  "selector": [
+    "tests/constraints/version/test_version_range.py"
+  ],
+  "line_range": null,
+  "sites": [
+    67
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [
+    "pytest_mock.plugin"
+  ],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 45.8148,
+  "project": "poetry-core",
+  "case": "post-bound",
+  "mode": "v6",
+  "version": "0.6.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

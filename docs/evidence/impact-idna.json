@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.3.0",
+  "command": "prove",
+  "created_at": "2026-12-26T03:13:16.858+00:00",
+  "run_id": "3b2452606e60483799754cb6e94faf8b",
+  "status": "NO_LOSS_OBSERVED",
+  "reason": "sample_only",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "condition",
+      "line": 273,
+      "column": 8,
+      "change": "negate condition",
+      "id": "ed132bbc080a34f478e7e7b2",
+      "initial_sources": [
+        "impact",
+        "impact"
+      ],
+      "old": "killed",
+      "new": "killed",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "impact",
+        "impact"
+      ],
+      "outcome": "both_killed",
+      "old_witnesses": [
+        "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+        "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+        "tests/test_idna.py::IDNATests::test_check_bidi"
+      ],
+      "old_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc",
+      "new_witnesses": [
+        "tests/test_idna.py::IDNATests::testIDNTLDALabels",
+        "tests/test_idna.py::IDNATests::testIDNTLDULabels",
+        "tests/test_idna.py::IDNATests::test_check_bidi"
+      ],
+      "new_witness_digest": "2cfeeb724f26441b5889a1b3c64b2956f10378f7bda4e25acbb7b29303a235bc"
+    }
+  ],
+  "counts": {
+    "both_killed": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 25,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 25,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "runs": 6,
+  "controls_digest": "ca65205c8ccc5ba56a969bf6c135dd434f9112ffd78ea4e75e02de0c214ef0c1",
+  "case_reports": 66,
+  "elapsed_s": 5.9689,
+  "strategy": {
+    "incremental": false,
+    "impact": true,
+    "impact_mode": "prefix",
+    "hits_reused": 0,
+    "subset_runs": 4,
+    "subset_controls": 2,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "audit": {
+    "state": "MATCH",
+    "differences": [],
+    "different_controls": false,
+    "different_witnesses": [],
+    "candidate_status": "NO_LOSS_OBSERVED",
+    "full_status": "NO_LOSS_OBSERVED",
+    "full_outcomes": {
+      "ed132bbc080a34f478e7e7b2": "both_killed"
+    },
+    "full_runs": 4,
+    "full_case_reports": 100,
+    "full_elapsed_s": 5.5216,
+    "combined_runs": 10,
+    "full_losses": []
+  },
+  "base": "b907913f854d26cc714f721c6c2cb626d41ac468",
+  "head": "ef30feeed3a758e96286fdab0315a551f7f5e7d6",
+  "target": "idna/core.py",
+  "operator": "condition",
+  "selector": [
+    "tests/test_idna.py"
+  ],
+  "line_range": [
+    273,
+    273
+  ],
+  "timeout": 30.0,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1
+}

@@ -1,0 +1,481 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "url-other",
+      "line": 243,
+      "column": 9,
+      "change": "url-other",
+      "id": "b03dfa1024941168d91d22f0",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 240,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 227,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 241,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 227,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 240,
+          "skipped": 1,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 227,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_url.py::test_ne_str"
+      ],
+      "old_witness_digest": "f3513af9a24dfccc5946362857869f21d7cd5717102cb3d91383d7d74f2137ef",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "COMPENSATED",
+        "candidate_count": 8,
+        "attempts": [
+          {
+            "path": "tests/test_url_cmp_and_hash.py",
+            "score": 207,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 14,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "0ccfe8629ca89ac5f515fcb217a06b84198ddc22116b9e47a55bbf1e0aef1053",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 13,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ae23bd83375f925307907b4721a0891eae33a8985ee0e901d2bf1247adf274d9",
+                "failures": [
+                  "tests/test_url_cmp_and_hash.py::test_ne_str"
+                ]
+              },
+              {
+                "phase": "isolated",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 1,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "9e3c4501640efe5454f28fd496523d9c0d60775f4f0ec791c7ddd9aa3f0578f9",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 0,
+                  "skipped": 0,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "908cde4191208a472f956673a8c45f7b20839ae877f043ecdf4303cdd163389c",
+                "failures": [
+                  "tests/test_url_cmp_and_hash.py::test_ne_str"
+                ]
+              },
+              {
+                "phase": "expanded_old_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 241,
+                  "skipped": 1,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "36cc0dd00d135394e423c4e1418f65650081524a016c90aeeab8e972ed700603",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 240,
+                  "skipped": 1,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "62b0c7ce81a5419d5bdd07cbdef7753c6b7fb31c7e7f36d0f74b87942358e703",
+                "failures": [
+                  "tests/test_url.py::test_ne_str"
+                ]
+              },
+              {
+                "phase": "expanded_new_1",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 241,
+                  "skipped": 1,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "7cb04f99a81a0118fd60768efee384f35e57e3b524288bfdb7100eabeb664f30",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 240,
+                  "skipped": 1,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ee0a6f534149eb68d8d810106b0a72ee1f508dc23cb433a41793ae304b0c41f2",
+                "failures": [
+                  "tests/test_url_cmp_and_hash.py::test_ne_str"
+                ]
+              },
+              {
+                "phase": "expanded_old_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 241,
+                  "skipped": 1,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "36cc0dd00d135394e423c4e1418f65650081524a016c90aeeab8e972ed700603",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 240,
+                  "skipped": 1,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "62b0c7ce81a5419d5bdd07cbdef7753c6b7fb31c7e7f36d0f74b87942358e703",
+                "failures": [
+                  "tests/test_url.py::test_ne_str"
+                ]
+              },
+              {
+                "phase": "expanded_new_2",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 241,
+                  "skipped": 1,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "inventory": "7cb04f99a81a0118fd60768efee384f35e57e3b524288bfdb7100eabeb664f30",
+                "result": "killed",
+                "mutated": {
+                  "rc": 1,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 240,
+                  "skipped": 1,
+                  "failed": 1,
+                  "target_loaded": true,
+                  "line_hit": true
+                },
+                "mutation_inventory": "ee0a6f534149eb68d8d810106b0a72ee1f508dc23cb433a41793ae304b0c41f2",
+                "failures": [
+                  "tests/test_url_cmp_and_hash.py::test_ne_str"
+                ]
+              }
+            ],
+            "candidate": "tests/test_url_cmp_and_hash.py::test_ne_str",
+            "hit_kind": "per_test",
+            "expansion": {
+              "old": [
+                "tests/test_url.py"
+              ],
+              "new": [
+                "tests/test_url.py",
+                "tests/test_url_cmp_and_hash.py"
+              ]
+            },
+            "witness": "tests/test_url_cmp_and_hash.py::test_ne_str",
+            "result": "confirmed"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_url_cmp_and_hash.py",
+            "score": 207,
+            "reasons": [
+              "same_test_name",
+              "same_test_body",
+              "changed_tests",
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_build.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_update_netloc.py",
+            "score": 62,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_url_query.py",
+            "score": 58,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap",
+              "module_name"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_pickle.py",
+            "score": 46,
+            "reasons": [
+              "target_symbol",
+              "reverse_import",
+              "token_overlap"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_cached_property.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_normalize_path.py",
+            "score": 16,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 1
+          },
+          {
+            "path": "tests/test_quoting.py",
+            "score": 4,
+            "reasons": [
+              "token_overlap"
+            ],
+            "distance": null
+          }
+        ],
+        "witness_line": 7,
+        "witness": "tests/test_url_cmp_and_hash.py::test_ne_str",
+        "module": "tests/test_url_cmp_and_hash.py",
+        "rank": 1,
+        "untried": 7
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 241,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 227,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "6e185e865937032bb6bec87ca24123d6f9349963cc5369ae0b07e58357105c53",
+    "site": 243,
+    "edit_digest": "89c7000dcb51e456d27dc86a669132ae72df37fc30ff595fc4e89a1cef6bf189"
+  },
+  "runs": 8,
+  "controls_digest": "d9176e04a0fb618dd492d5dd1e3bdb8068290c05a3f98a0f5838d547dd796fb7",
+  "case_reports": 1880,
+  "elapsed_s": 7.1524,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "ranked",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 12,
+    "case_reports": 1966,
+    "elapsed_s": 9.98096,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 1
+  },
+  "base": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+  "head": "ed50d60e10c29bfc4854d511963dcbd62e19390a",
+  "target": "yarl/__init__.py",
+  "operator": "url-other",
+  "selector": [
+    "tests/test_url.py"
+  ],
+  "line_range": null,
+  "sites": [
+    243
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 2,
+  "wall_s": 17.363,
+  "project": "yarl",
+  "case": "url-other",
+  "mode": "ranked",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

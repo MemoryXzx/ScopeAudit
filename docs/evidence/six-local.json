@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "plugin_version": "0.3.0",
+  "command": "diff",
+  "created_at": "2026-12-26T03:18:52.182+00:00",
+  "run_id": "8ffea7f6e2414b3e9ff39426baff3890",
+  "status": "REVIEW",
+  "counts": {
+    "high": 1,
+    "review": 1,
+    "unknown": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "rule": "constraint_relaxed",
+      "severity": "high",
+      "path": "test_six.py",
+      "test": "test_getoutput",
+      "line": 237,
+      "previous_line": 237,
+      "title": "\u7ea6\u675f\u653e\u5bbd",
+      "advice": "\u6838\u5bf9\u65b0\u589e\u5141\u8bb8\u7684\u53d6\u503c\uff0c\u5fc5\u8981\u65f6\u9a8c\u8bc1\u8fb9\u754c",
+      "before": "Eq",
+      "after": "NotEq"
+    },
+    {
+      "rule": "input_changed",
+      "severity": "review",
+      "path": "test_six.py",
+      "test": "test_getoutput",
+      "line": 236,
+      "previous_line": 236,
+      "title": "\u88ab\u6d4b\u8c03\u7528\u6216\u8f93\u5165\u53d1\u751f\u53d8\u5316",
+      "advice": "\u6838\u67e5\u539f\u8fb9\u754c\u503c\u662f\u5426\u4ecd\u88ab\u6d4b\u8bd5",
+      "via": "local_assignment"
+    }
+  ],
+  "old_tests": 75,
+  "new_tests": 75,
+  "matched_moves": 0,
+  "scanned_files": 1,
+  "local_checks": [
+    {
+      "path": "test_six.py",
+      "test": "test_getoutput",
+      "subject": "observed",
+      "line": 237,
+      "tried": 22,
+      "lost": 12,
+      "gained": 0,
+      "example": {
+        "string_length": 1
+      },
+      "previous_line": 237,
+      "assumption": "same_scalar_at_this_assertion_only",
+      "string_only": true
+    }
+  ],
+  "witnesses": [],
+  "bounded_priority": true,
+  "base": "ceddaf2d0a45cf3a19ce0ac63a24ca4ffc76ba7c",
+  "head": "06430b9fc66e3912bea2c0a2d13b22d7054a9ac7",
+  "files": [
+    {
+      "path": "test_six.py",
+      "change": "modified"
+    }
+  ]
+}

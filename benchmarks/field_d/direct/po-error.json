@@ -1,0 +1,81 @@
+{
+  "case": "po-error",
+  "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+  "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+  "verdict": "related_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "72f6fe1598d7568a22c4c9fc1120d988123772b565339503ba620a5a4f57a679",
+        "count": 23,
+        "passed": 23,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "72f6fe1598d7568a22c4c9fc1120d988123772b565339503ba620a5a4f57a679",
+        "count": 23,
+        "passed": 21,
+        "failed": [
+          "tests/messages/test_pofile.py::test_issue_1134[True-msgid \"foo\"\\nmsgid_plural \"foos\"]",
+          "tests/messages/test_pofile.py::test_issue_1134[True-msgid \"foo\"]"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "4211fa2383cf8876e9b04e5511951866a64ca992a78d710a1d7dab2ecf5c1b55"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "72f6fe1598d7568a22c4c9fc1120d988123772b565339503ba620a5a4f57a679",
+        "count": 23,
+        "passed": 23,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "72f6fe1598d7568a22c4c9fc1120d988123772b565339503ba620a5a4f57a679",
+        "count": 23,
+        "passed": 23,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "4211fa2383cf8876e9b04e5511951866a64ca992a78d710a1d7dab2ecf5c1b55"
+      }
+    ]
+  },
+  "expected_old_digest": "5a144786c2db244e64dcb309588b1414512313024c379b30e20ee338421a02e4",
+  "tests": [
+    "tests/messages/test_pofile.py::test_issue_1134",
+    "tests/messages/test_pofile.py::test_extract_locations_valid_location_comment",
+    "tests/messages/test_pofile.py::test_extract_locations_invalid_location_comment",
+    "tests/messages/test_pofile.py::test_enclose_filename_if_necessary_no_change",
+    "tests/messages/test_pofile.py::test_enclose_filename_if_necessary_enclosed"
+  ],
+  "status": "MATCH"
+}

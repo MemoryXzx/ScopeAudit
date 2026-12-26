@@ -1,0 +1,43 @@
+'use strict';
+const v=require('vscode');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+async function run(){
+ const ws=v.workspace.workspaceFolders[0].uri.fsPath;
+ assert.ok(v.workspace.isTrusted);
+ const ext=v.extensions.getExtension('scopeaudit-local.scopeaudit');
+ assert.ok(ext);
+ const api=await ext.activate();
+ const core=require(path.join(ext.extensionPath,'core.js'));
+ const result=await v.commands.executeCommand('scopeaudit.review');
+ assert.equal(result.status,'REVIEW');
+ assert.ok(result.signals.some(s=>s.rule==='vacuous'));
+ const messages=v.languages.getDiagnostics(v.Uri.file(path.join(ws,'test_extra.py')));
+ assert.ok(messages.some(d=>d.code==='vacuous'));
+ assert.ok(api.getItems().length);
+ const staged=await v.commands.executeCommand('scopeaudit.staged');
+ assert.equal(staged.status,'REVIEW');
+ assert.ok(staged.signals.some(s=>s.rule==='test_removed'));
+ const first=api.getItems()[0];
+ await v.commands.executeCommand(first.command.command,...first.command.arguments);
+ assert.ok(v.window.activeTextEditor.document.uri.scheme==='scopeaudit');
+ assert.match(v.window.activeTextEditor.document.getText(),/test_extra/);
+ await v.commands.executeCommand('scopeaudit.report');
+ assert.ok(v.window.activeTextEditor.document.getText().includes('ScopeAudit'));
+ const opts=v.workspace.getConfiguration('scopeaudit');
+ const snapshot=await core.run(opts.get('pythonPath'),ext.extensionPath,'snapshot',[ws,'HEAD','m.py']);
+ assert.match(snapshot.source,/return x/);
+ const branch=await core.run(opts.get('pythonPath'),ext.extensionPath,'static',core.staticArgs(ws,'branch','base'));
+ assert.equal(branch.status,'REVIEW');
+ assert.ok(!fs.existsSync(path.join(ws,'executed')));
+ // The runner is exercised directly on a self-contained, generated, trusted fixture.
+ const proof=await core.run(opts.get('pythonPath'),ext.extensionPath,'dynamic',core.proofArgs(ws,'m.py',2,'test_main.py',1,[],snapshot.revision));
+ assert.equal(proof.status,'LOSS');
+ assert.equal(proof.results[0].compensation.status,'COMPENSATED');
+ assert.equal(proof.results[0].compensation.witness,'test_extra.py::test_extra');
+ await v.commands.executeCommand('scopeaudit.clear');
+ assert.equal(api.getReport(),undefined);
+ fs.writeFileSync(process.env.SCOPEAUDIT_TEST_RESULT,JSON.stringify({vscode:v.version,extension:ext.packageJSON.version,workspaceReview:result.status,staged:staged.status,diagnostics:messages.map(x=>x.code),branch:branch.status,local:proof.status,compensation:proof.results[0].compensation.status,witness:proof.results[0].compensation.witness,cleared:true},null,2));
+}
+module.exports={run};

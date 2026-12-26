@@ -1,0 +1,21 @@
+{
+  "policyReload": true,
+  "engine": "1.0.0rc1",
+  "vscode": "1.151.1",
+  "extension": "0.99.1",
+  "workspaceReview": "REVIEW",
+  "warmHits": 1,
+  "focus": "test_extra.py",
+  "snapshot": "NO_SIGNAL",
+  "compare": true,
+  "filtered": true,
+  "staged": "REVIEW",
+  "diagnostics": [
+    "vacuous"
+  ],
+  "branch": "REVIEW",
+  "local": "LOSS",
+  "compensation": "COMPENSATED",
+  "witness": "test_extra.py::test_extra",
+  "cleared": true
+}

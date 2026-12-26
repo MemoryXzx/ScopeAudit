@@ -1,0 +1,101 @@
+{
+  "status": "REVIEW",
+  "counts": {
+    "high": 1,
+    "review": 1,
+    "unknown": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "rule": "assertion_removed",
+      "severity": "high",
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "test": "test_serialization",
+      "line": null,
+      "previous_line": 1383,
+      "title": "\u539f\u6709\u68c0\u67e5\u4e0d\u518d\u51fa\u73b0",
+      "advice": "\u68c0\u67e5\u662f\u5426\u6539\u7528\u7b49\u4ef7\u7684\u8f85\u52a9\u65ad\u8a00",
+      "before": "Eq"
+    },
+    {
+      "rule": "expectation_changed",
+      "severity": "review",
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "test": "test_serialization",
+      "line": 1373,
+      "previous_line": 1373,
+      "title": "\u6bd4\u8f83\u6761\u4ef6\u6216\u9884\u671f\u503c\u6539\u53d8",
+      "advice": "\u6838\u5bf9\u89c4\u683c\uff0c\u6709\u53ef\u80fd\u662f\u5408\u7406\u4fee\u6b63",
+      "before": "Lt",
+      "after": "Lt"
+    }
+  ],
+  "old_tests": 207,
+  "new_tests": 207,
+  "matched_moves": 0,
+  "scanned_files": 1,
+  "cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "predicate_changes": [
+    {
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "relation": "wider",
+      "family": "offset",
+      "assumption": "integer_lengths",
+      "old_bound": 200,
+      "new_bound": 350,
+      "inclusive": false,
+      "test": "test_serialization",
+      "previous_line": 1373,
+      "line": 1373,
+      "scope": "local_predicate"
+    }
+  ],
+  "directional_priority": true,
+  "local_checks": [],
+  "witnesses": [],
+  "bounded_priority": true,
+  "base": "1221d345e513d1d2381928c0ddf99fe61ec05e39",
+  "head": "5a3dfb42d4d6fd733e5e40d43c112ea687827449",
+  "files": [
+    {
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "change": "modified"
+    }
+  ],
+  "focus": "dask/dataframe/dask_expr/tests/test_collection.py",
+  "command": "diff",
+  "run_id": "67268b55f2e4421a8d4317537b867477",
+  "created_at": "2026-12-26T12:33:32.011+00:00",
+  "schema_version": 1,
+  "plugin_version": "0.9.0",
+  "signals": [
+    {
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "line": null,
+      "old_line": 1383,
+      "test": "test_serialization",
+      "rule": "assertion_removed",
+      "severity": "high",
+      "priority": true,
+      "direction": null,
+      "message": "\u539f\u6709\u68c0\u67e5\u4e0d\u518d\u51fa\u73b0\u3002\u68c0\u67e5\u662f\u5426\u6539\u7528\u7b49\u4ef7\u7684\u8f85\u52a9\u65ad\u8a00",
+      "deleted": false
+    },
+    {
+      "path": "dask/dataframe/dask_expr/tests/test_collection.py",
+      "line": 1373,
+      "old_line": 1373,
+      "test": "test_serialization",
+      "rule": "expectation_changed",
+      "severity": "review",
+      "priority": true,
+      "direction": "offset",
+      "message": "\u6bd4\u8f83\u6761\u4ef6\u6216\u9884\u671f\u503c\u6539\u53d8 \u00b7 \u53ef\u80fd\u653e\u5bbd\uff08\u52a8\u6001\u6570\u503c\u8fb9\u754c\uff09\u3002\u6838\u5bf9\u89c4\u683c\uff0c\u6709\u53ef\u80fd\u662f\u5408\u7406\u4fee\u6b63",
+      "deleted": false
+    }
+  ]
+}

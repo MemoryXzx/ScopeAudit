@@ -1,0 +1,6443 @@
+[
+  {
+    "version": "0.6.0",
+    "project": "boltons",
+    "method": "adaptive",
+    "time": 15.7371,
+    "wall": 16.19121,
+    "cases": 1364,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 168,
+        "edges": 173,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 168,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.963416,
+            "estimate_s": 2.840995
+          }
+        ],
+        "startup": 1.320562,
+        "full": 1.963416
+      },
+      "new": {
+        "n": 173,
+        "edges": 178,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 173,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.258901,
+            "estimate_s": 3.00967
+          }
+        ],
+        "startup": 1.389893,
+        "full": 2.258901
+      }
+    },
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "c3a8d17261bd65ce2289468579bdf7a0a74ddfe1ecf2c8b279f9994ecfd5acd4",
+    "timing": {
+      "old": {
+        "startup_s": 1.320562,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004290006,
+        "phase_s": 0.570782,
+        "scalable_gap_s": 0.072072,
+        "full_s": 1.963416,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.389893,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0006044705,
+        "phase_s": 0.764435,
+        "scalable_gap_s": 0.104573,
+        "full_s": 2.258901,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "boltons",
+    "method": "full",
+    "time": 12.4704,
+    "wall": 12.84948,
+    "cases": 1364,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "bd936125e2d5fc8e253a32f60e8a0321bb17fb1610ecf09ca76d248d5a0cff8d",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "boltons",
+    "method": "v5",
+    "time": 15.5866,
+    "wall": 15.92482,
+    "cases": 1364,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 168,
+        "edges": 173,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 168,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.220069,
+            "estimate_s": 3.468766
+          }
+        ],
+        "startup": 1.622035,
+        "full": 2.220069
+      },
+      "new": {
+        "n": 173,
+        "edges": 178,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 173,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.801081,
+            "estimate_s": 2.655983
+          }
+        ],
+        "startup": 1.236547,
+        "full": 1.801081
+      }
+    },
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "945b7b008c17e26838f6823a11fc8315aa911aa8f3d70d3f8e3ecf9822e8240a",
+    "timing": {
+      "old": {
+        "startup_s": 1.622035,
+        "full_s": 2.220069,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.236547,
+        "full_s": 1.801081,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "cachetools",
+    "method": "adaptive",
+    "time": 8.9157,
+    "wall": 9.31205,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 216,
+        "edges": 452,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 205,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 12,
+            "closure": 171,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 192,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.948579,
+        "full": 1.28893
+      },
+      "new": {
+        "n": 220,
+        "edges": 457,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 209,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 13,
+            "closure": 175,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 196,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.151739,
+        "full": 1.453243
+      }
+    },
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "2bbf644ebaee7b20a2743909bd70a9827d7d864ae33598a6ec7dec3a4867f940",
+    "timing": {
+      "old": {
+        "startup_s": 0.948579,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004607968,
+        "phase_s": 0.24082,
+        "scalable_gap_s": 0.099532,
+        "full_s": 1.28893,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.151739,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003870114,
+        "phase_s": 0.216361,
+        "scalable_gap_s": 0.085142,
+        "full_s": 1.453243,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "cachetools",
+    "method": "full",
+    "time": 8.2674,
+    "wall": 8.63705,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "2ea440933e80d9e9758b90318fcf7cf7f0997fa9b39ac4be8b0145cec267c657",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "cachetools",
+    "method": "v5",
+    "time": 9.276,
+    "wall": 9.69858,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 216,
+        "edges": 452,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 205,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 12,
+            "closure": 171,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 192,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.196193,
+        "full": 1.548297
+      },
+      "new": {
+        "n": 220,
+        "edges": 457,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 209,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 13,
+            "closure": 175,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 196,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.93614,
+        "full": 1.230114
+      }
+    },
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "3ec31e3e6e51ec21b8b6c2b059468fd81075eb19c222b3a5bdf4bd60e6d0c955",
+    "timing": {
+      "old": {
+        "startup_s": 1.196193,
+        "full_s": 1.548297,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.93614,
+        "full_s": 1.230114,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "h11",
+    "method": "adaptive",
+    "time": 8.768,
+    "wall": 9.17796,
+    "cases": 208,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.350422,
+            "estimate_s": 2.737151
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.350422,
+            "estimate_s": 2.737151
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.350422,
+            "estimate_s": 2.713246
+          }
+        ],
+        "startup": 1.27629,
+        "full": 1.350422
+      },
+      "new": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.349104,
+            "estimate_s": 2.648075
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.349104,
+            "estimate_s": 2.648075
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.349104,
+            "estimate_s": 2.617349
+          }
+        ],
+        "startup": 1.223729,
+        "full": 1.349104
+      }
+    },
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "a2df9a9c2000dba6f7cbf42bd4ceb0d43cc80a799fbd22a2d938402e6a4fccd9",
+    "timing": {
+      "old": {
+        "startup_s": 1.27629,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004505654,
+        "phase_s": 0.062417,
+        "scalable_gap_s": 0.011715,
+        "full_s": 1.350422,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.223729,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0007367,
+        "phase_s": 0.106221,
+        "scalable_gap_s": 0.019154,
+        "full_s": 1.349104,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "h11",
+    "method": "full",
+    "time": 7.9963,
+    "wall": 8.41121,
+    "cases": 208,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "319945d6993e734ce94a5ad70ae1a1cca2ed0e6018f73ffb6d41d887e05c8471",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "h11",
+    "method": "v5",
+    "time": 7.9321,
+    "wall": 8.37043,
+    "cases": 208,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.287431,
+            "estimate_s": 2.600961
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.287431,
+            "estimate_s": 2.600961
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.287431,
+            "estimate_s": 2.572922
+          }
+        ],
+        "startup": 1.202745,
+        "full": 1.287431
+      },
+      "new": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.889231,
+            "estimate_s": 1.794663
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.889231,
+            "estimate_s": 1.794663
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.889231,
+            "estimate_s": 1.777767
+          }
+        ],
+        "startup": 0.832493,
+        "full": 0.889231
+      }
+    },
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "b15e9cd81143c913da2aa9b6c462f8f8fa2a59757d763e652b7f2abec4f6cb32",
+    "timing": {
+      "old": {
+        "startup_s": 1.202745,
+        "full_s": 1.287431,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.832493,
+        "full_s": 0.889231,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "markupsafe",
+    "method": "adaptive",
+    "time": 6.8523,
+    "wall": 7.23156,
+    "cases": 576,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 70,
+        "edges": 71,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 31,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 22,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 29,
+            "planned": 70,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.917467,
+            "estimate_s": 1.870811
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.917467,
+            "estimate_s": 1.840507
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.917467,
+            "estimate_s": 1.863426
+          }
+        ],
+        "startup": 0.849974,
+        "full": 0.917467
+      },
+      "new": {
+        "n": 74,
+        "edges": 75,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 33,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 24,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 31,
+            "planned": 74,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.918941,
+            "estimate_s": 1.873635
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.918941,
+            "estimate_s": 1.845922
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.918941,
+            "estimate_s": 1.867377
+          }
+        ],
+        "startup": 0.849667,
+        "full": 0.918941
+      }
+    },
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "085dc8411236207d50f43cd0d59d5a63dbb665c9ce45844a49b20b263462b548",
+    "timing": {
+      "old": {
+        "startup_s": 0.849974,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003893086,
+        "phase_s": 0.040241,
+        "scalable_gap_s": 0.027252,
+        "full_s": 0.917467,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.849667,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003805189,
+        "phase_s": 0.041116,
+        "scalable_gap_s": 0.028158,
+        "full_s": 0.918941,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "markupsafe",
+    "method": "full",
+    "time": 5.8277,
+    "wall": 6.08174,
+    "cases": 576,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "6f48eeeb2c2ceffc74f0dc562b07dce1fb41a2a2cc8ef65922983200fe58d521",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "markupsafe",
+    "method": "v5",
+    "time": 6.8775,
+    "wall": 7.18894,
+    "cases": 576,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 70,
+        "edges": 71,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 31,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 22,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 29,
+            "planned": 70,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.014919,
+            "estimate_s": 2.087575
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.014919,
+            "estimate_s": 2.046747
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.014919,
+            "estimate_s": 2.078171
+          }
+        ],
+        "startup": 0.943416,
+        "full": 1.014919
+      },
+      "new": {
+        "n": 74,
+        "edges": 75,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 33,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 24,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 31,
+            "planned": 74,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.799399,
+            "estimate_s": 1.631715
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.799399,
+            "estimate_s": 1.591406
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.799399,
+            "estimate_s": 1.622321
+          }
+        ],
+        "startup": 0.721492,
+        "full": 0.799399
+      }
+    },
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "202a93c0678ca5bedf38d8078da61e17c935e6b84233ea3cda298f0a5ce5ab23",
+    "timing": {
+      "old": {
+        "startup_s": 0.943416,
+        "full_s": 1.014919,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.721492,
+        "full_s": 0.799399,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "packaging",
+    "method": "adaptive",
+    "time": 41.182,
+    "wall": 41.62494,
+    "cases": 18738,
+    "runs": 10,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 8,
+    "normal_subsets": 2,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 6144,
+        "edges": 8968,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 34.975654,
+            "estimate_s": 21.405491
+          }
+        ],
+        "startup": 3.534763,
+        "full": 11.658551
+      },
+      "new": {
+        "n": 6146,
+        "edges": 8970,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 36.965301,
+            "estimate_s": 22.957934
+          }
+        ],
+        "startup": 3.768958,
+        "full": 12.321767
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "870a95c537b2d98689bb51ad4b7c54e5398e3346cd9835698284d5eb6cde8347",
+    "timing": {
+      "old": {
+        "startup_s": 3.534763,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004312293,
+        "phase_s": 5.474315,
+        "scalable_gap_s": 2.649473,
+        "full_s": 11.658551,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 3.768958,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004526743,
+        "phase_s": 5.770673,
+        "scalable_gap_s": 2.782136,
+        "full_s": 12.321767,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "full",
+    "time": 58.1363,
+    "wall": 58.52611,
+    "cases": 49160,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "684641295ead74473a15260f76d034dd1110391a2bedf10d2d42241d7cc205b0",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "v5",
+    "time": 42.1368,
+    "wall": 42.52011,
+    "cases": 18738,
+    "runs": 10,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 8,
+    "normal_subsets": 2,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 6144,
+        "edges": 8968,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 38.305424,
+            "estimate_s": 30.088897
+          }
+        ],
+        "startup": 5.793263,
+        "full": 12.768475
+      },
+      "new": {
+        "n": 6146,
+        "edges": 8970,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 39.400305,
+            "estimate_s": 32.009608
+          }
+        ],
+        "startup": 6.395809,
+        "full": 13.133435
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "183c1f3ce8be364a8ec772c9efc02ac65f2953dcae49ac50a1de02d45761b8b8",
+    "timing": {
+      "old": {
+        "startup_s": 5.793263,
+        "full_s": 12.768475,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 6.395809,
+        "full_s": 13.133435,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "python-pathspec",
+    "method": "adaptive",
+    "time": 8.4392,
+    "wall": 8.91222,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 77,
+        "edges": 105,
+        "unknown": 29,
+        "plans": {
+          "90": {
+            "seeds": 69,
+            "closure": 77,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 17,
+            "closure": 74,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.907438,
+        "full": 1.04646
+      },
+      "new": {
+        "n": 83,
+        "edges": 111,
+        "unknown": 35,
+        "plans": {
+          "90": {
+            "seeds": 75,
+            "closure": 83,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 23,
+            "closure": 80,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.895639,
+        "full": 1.112279
+      }
+    },
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "a373bcb6af178de01d03d5f399955c842b54d5858f3ce1108123b7ece731cb8a",
+    "timing": {
+      "old": {
+        "startup_s": 0.907438,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003966844,
+        "phase_s": 0.108478,
+        "scalable_gap_s": 0.030545,
+        "full_s": 1.04646,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.895639,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004733446,
+        "phase_s": 0.177352,
+        "scalable_gap_s": 0.039288,
+        "full_s": 1.112279,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "python-pathspec",
+    "method": "full",
+    "time": 8.0892,
+    "wall": 8.48175,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "a4fe840d7f19d030f9ba124f338cb30a595e109e79f0c3294010ad457d07bbce",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "python-pathspec",
+    "method": "v5",
+    "time": 8.5847,
+    "wall": 8.86199,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 77,
+        "edges": 105,
+        "unknown": 29,
+        "plans": {
+          "90": {
+            "seeds": 69,
+            "closure": 77,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 17,
+            "closure": 74,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.669077,
+        "full": 0.756032
+      },
+      "new": {
+        "n": 83,
+        "edges": 111,
+        "unknown": 35,
+        "plans": {
+          "90": {
+            "seeds": 75,
+            "closure": 83,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 23,
+            "closure": 80,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.651022,
+        "full": 0.840748
+      }
+    },
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "main",
+    "sha256": "4104aac0da88a884d8e7185a430b833db97a17a2ab9ae128c9c31b4e73fca123",
+    "timing": {
+      "old": {
+        "startup_s": 0.669077,
+        "full_s": 0.756032,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.651022,
+        "full_s": 0.840748,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "boltons",
+    "method": "adaptive",
+    "time": 15.3904,
+    "wall": 15.82484,
+    "cases": 1364,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 168,
+        "edges": 173,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 168,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.139403,
+            "estimate_s": 3.03279
+          }
+        ],
+        "startup": 1.407554,
+        "full": 2.139403
+      },
+      "new": {
+        "n": 173,
+        "edges": 178,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 173,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.139904,
+            "estimate_s": 3.060356
+          }
+        ],
+        "startup": 1.421317,
+        "full": 2.139904
+      }
+    },
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "fde1cd3ec655ae7ab88c23dabbe509b65f7bf8660ac4b48924f8cb813ec82931",
+    "timing": {
+      "old": {
+        "startup_s": 1.407554,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004402506,
+        "phase_s": 0.657887,
+        "scalable_gap_s": 0.073962,
+        "full_s": 2.139403,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.421317,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.000468337,
+        "phase_s": 0.637565,
+        "scalable_gap_s": 0.081022,
+        "full_s": 2.139904,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "boltons",
+    "method": "graph",
+    "time": 14.8351,
+    "wall": 15.17401,
+    "cases": 1027,
+    "runs": 10,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 4,
+    "normal_subsets": 2,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 168,
+        "edges": 173,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 1,
+            "reason": "closure"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 173,
+        "edges": 178,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 1,
+            "reason": "closure"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "d306daa87b001d360f4a5641ab60a6f5fe28bf5a92bfae83e45407cc7eba2203",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "boltons",
+    "method": "v5",
+    "time": 17.099,
+    "wall": 17.53532,
+    "cases": 1364,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "2df6744fd2de8c5c8ca460a3e8323e0f41ebc0a38853278f247ddce51c9e166e",
+    "outcomes": {
+      "6b5bed9f322ba7e0abe645ab": "both_killed",
+      "9d19eba72bec35ad99240e12": "both_killed",
+      "a79a56ae6e90359d4baf36ac": "both_survived"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 168,
+        "edges": 173,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 168,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 168,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.556606,
+            "estimate_s": 3.726739
+          }
+        ],
+        "startup": 1.734081,
+        "full": 2.556606
+      },
+      "new": {
+        "n": 173,
+        "edges": 178,
+        "unknown": 12,
+        "plans": {
+          "345": {
+            "seeds": 1,
+            "closure": 1,
+            "planned": 173,
+            "reason": "cost_guard"
+          },
+          "677": {
+            "seeds": 5,
+            "closure": 5,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          },
+          "1271": {
+            "seeds": 20,
+            "closure": 22,
+            "planned": 173,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              345
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 2.256833,
+            "estimate_s": 3.442574
+          }
+        ],
+        "startup": 1.606918,
+        "full": 2.256833
+      }
+    },
+    "base": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+    "head": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+    "target": "boltons/iterutils.py",
+    "selector": [
+      "tests/test_iterutils.py",
+      "tests/test_dictutils.py",
+      "tests/test_listutils.py",
+      "tests/test_mathutils.py",
+      "tests/test_cacheutils.py",
+      "tests/test_setutils.py",
+      "tests/test_strutils.py",
+      "tests/test_queueutils.py"
+    ],
+    "sites": [
+      345,
+      677,
+      1271
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 168,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 173,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "0c1b0504e67541d111010cf01838ce841ab59b112a85a2f88369c06f542f4f57",
+    "timing": {
+      "old": {
+        "startup_s": 1.734081,
+        "full_s": 2.556606,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.606918,
+        "full_s": 2.256833,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "cachetools",
+    "method": "adaptive",
+    "time": 10.6691,
+    "wall": 11.09198,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 216,
+        "edges": 452,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 205,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 12,
+            "closure": 171,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 192,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.046102,
+        "full": 1.492276
+      },
+      "new": {
+        "n": 220,
+        "edges": 457,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 209,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 13,
+            "closure": 175,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 196,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.000951,
+        "full": 1.448792
+      }
+    },
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "65811bc2024dce552ce998240ffe60a3200bd90d943fccc614181d7ffc35a3b3",
+    "timing": {
+      "old": {
+        "startup_s": 1.046102,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0005906296,
+        "phase_s": 0.318597,
+        "scalable_gap_s": 0.127576,
+        "full_s": 1.492276,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.000951,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0005837127,
+        "phase_s": 0.319424,
+        "scalable_gap_s": 0.128417,
+        "full_s": 1.448792,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "cachetools",
+    "method": "graph",
+    "time": 10.2863,
+    "wall": 10.67156,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 216,
+        "edges": 452,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 205,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 12,
+            "closure": 171,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 192,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 220,
+        "edges": 457,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 209,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 13,
+            "closure": 175,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 196,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "8cee81db99b71b312d547a3a65e8271fb5044ddd0a12de1694b70fd2d6c4e6d7",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "cachetools",
+    "method": "v5",
+    "time": 9.2285,
+    "wall": 9.60376,
+    "cases": 1744,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "78797c50cb4c5b5ef9d6f1e89e50c2f6944b4669a6713dd06f676fd36c7fd214",
+    "outcomes": {
+      "cf519035398e468788f16817": "both_killed",
+      "2bac06c24e1ffeda138f986a": "both_killed",
+      "aacc0400a96ec439cee5bdb0": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 216,
+        "edges": 452,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 205,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 12,
+            "closure": 171,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 192,
+            "planned": 216,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.094104,
+        "full": 1.352378
+      },
+      "new": {
+        "n": 220,
+        "edges": 457,
+        "unknown": 10,
+        "plans": {
+          "113": {
+            "seeds": 16,
+            "closure": 209,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 13,
+            "closure": 175,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          },
+          "616": {
+            "seeds": 20,
+            "closure": 196,
+            "planned": 220,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.997846,
+        "full": 1.223163
+      }
+    },
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "selector": [
+      "tests"
+    ],
+    "sites": [
+      113,
+      308,
+      616
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 216,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 220,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "9624c487525e5a3b2cb2e43705d56f5f100216f124e99cb32fb4de7cb364942e",
+    "timing": {
+      "old": {
+        "startup_s": 1.094104,
+        "full_s": 1.352378,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.997846,
+        "full_s": 1.223163,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "h11",
+    "method": "adaptive",
+    "time": 9.9763,
+    "wall": 10.39781,
+    "cases": 208,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.351564,
+            "estimate_s": 2.745967
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.351564,
+            "estimate_s": 2.745967
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.351564,
+            "estimate_s": 2.726348
+          }
+        ],
+        "startup": 1.276344,
+        "full": 1.351564
+      },
+      "new": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.244994,
+            "estimate_s": 2.509851
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.244994,
+            "estimate_s": 2.509851
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.244994,
+            "estimate_s": 2.484427
+          }
+        ],
+        "startup": 1.152102,
+        "full": 1.244994
+      }
+    },
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "3428859c938b2e8dd159e628d14a2b9e40f97e438dba8a36d5dae176eb1d0639",
+    "timing": {
+      "old": {
+        "startup_s": 1.276344,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003851654,
+        "phase_s": 0.065206,
+        "scalable_gap_s": 0.010014,
+        "full_s": 1.351564,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.152102,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0005303077,
+        "phase_s": 0.079104,
+        "scalable_gap_s": 0.013788,
+        "full_s": 1.244994,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "h11",
+    "method": "graph",
+    "time": 13.4387,
+    "wall": 13.78136,
+    "cases": 100,
+    "runs": 12,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 10,
+    "normal_subsets": 4,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 6,
+            "reason": "closure"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 6,
+            "reason": "closure"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 3,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 6,
+            "reason": "closure"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 6,
+            "reason": "closure"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 3,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "d89015a38f800f018e466a6767a77d37c79dd2a59cb06ac5f6514388e2fba3d6",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "h11",
+    "method": "v5",
+    "time": 9.4163,
+    "wall": 9.81055,
+    "cases": 208,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "ad189481322c61a7730f6477dec0cede2d99456e4f17ce447641d53c02e78110",
+    "outcomes": {
+      "43f91949f05935f03d3f240a": "both_killed",
+      "f86588c7c9da7fea85642db0": "both_killed",
+      "a2c497bf89bb803f594ad2da": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.16267,
+            "estimate_s": 2.358702
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.16267,
+            "estimate_s": 2.358702
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.16267,
+            "estimate_s": 2.340563
+          }
+        ],
+        "startup": 1.096609,
+        "full": 1.16267
+      },
+      "new": {
+        "n": 26,
+        "edges": 40,
+        "unknown": 10,
+        "plans": {
+          "172": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "185": {
+            "seeds": 5,
+            "closure": 6,
+            "planned": 26,
+            "reason": "cost_guard"
+          },
+          "251": {
+            "seeds": 2,
+            "closure": 3,
+            "planned": 26,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              172
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.190762,
+            "estimate_s": 2.374219
+          },
+          {
+            "id": 2,
+            "lines": [
+              185
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.190762,
+            "estimate_s": 2.374219
+          },
+          {
+            "id": 3,
+            "lines": [
+              251
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.190762,
+            "estimate_s": 2.339675
+          }
+        ],
+        "startup": 1.085416,
+        "full": 1.190762
+      }
+    },
+    "base": "31e626c64e1e28db3cd73a6aa0ac057f1b915c18",
+    "head": "60782ad107e538b9312aac7e1c119c8358bf797c",
+    "target": "h11/_headers.py",
+    "selector": [
+      "h11/tests/test_headers.py",
+      "h11/tests/test_events.py",
+      "h11/tests/test_receivebuffer.py",
+      "h11/tests/test_state.py",
+      "h11/tests/test_util.py"
+    ],
+    "sites": [
+      172,
+      185,
+      251
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 26,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "42e96c47f08c7083212fcad7366b668c531b34f656c28fcdf5cfc624535d866a",
+    "timing": {
+      "old": {
+        "startup_s": 1.096609,
+        "full_s": 1.16267,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.085416,
+        "full_s": 1.190762,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "markupsafe",
+    "method": "adaptive",
+    "time": 8.3061,
+    "wall": 8.78037,
+    "cases": 576,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 70,
+        "edges": 71,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 31,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 22,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 29,
+            "planned": 70,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.102376,
+            "estimate_s": 2.255692
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.102376,
+            "estimate_s": 2.202514
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.102376,
+            "estimate_s": 2.248747
+          }
+        ],
+        "startup": 1.018844,
+        "full": 1.102376
+      },
+      "new": {
+        "n": 74,
+        "edges": 75,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 33,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 24,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 31,
+            "planned": 74,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.023616,
+            "estimate_s": 2.075199
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.023616,
+            "estimate_s": 2.044359
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 1.023616,
+            "estimate_s": 2.068171
+          }
+        ],
+        "startup": 0.92753,
+        "full": 1.023616
+      }
+    },
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "5b2dd691ffab3aca1a3e5c1f8956d70e4e4885c61298ab5bb437cd132da8c64f",
+    "timing": {
+      "old": {
+        "startup_s": 1.018844,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004365157,
+        "phase_s": 0.052976,
+        "scalable_gap_s": 0.030556,
+        "full_s": 1.102376,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.92753,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0005309446,
+        "phase_s": 0.056797,
+        "scalable_gap_s": 0.03929,
+        "full_s": 1.023616,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "markupsafe",
+    "method": "graph",
+    "time": 11.1869,
+    "wall": 11.56671,
+    "cases": 484,
+    "runs": 14,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 12,
+    "normal_subsets": 6,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 70,
+        "edges": 71,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 31,
+            "planned": 31,
+            "reason": "closure"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 22,
+            "planned": 22,
+            "reason": "closure"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 29,
+            "planned": 29,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 74,
+        "edges": 75,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 33,
+            "planned": 33,
+            "reason": "closure"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 24,
+            "planned": 24,
+            "reason": "closure"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 31,
+            "planned": 31,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "84b812e7f96305d1c769f9bc1674474fdbf3ab9a40d660fdeed86ce930c599fe",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "markupsafe",
+    "method": "v5",
+    "time": 7.3967,
+    "wall": 7.83741,
+    "cases": 576,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "80b8cdb3ec7feaa936f3e1b01724d96aefc410e66482f7d6b394eeee7a4bec39",
+    "outcomes": {
+      "702d1b063746d0ba541030b3": "both_killed",
+      "1618edbcd08850b4d2adf15d": "both_killed",
+      "12bd010a0e7491324508f2ee": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 70,
+        "edges": 71,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 31,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 22,
+            "planned": 70,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 29,
+            "planned": 70,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.926679,
+            "estimate_s": 1.921176
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.926679,
+            "estimate_s": 1.878372
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.926679,
+            "estimate_s": 1.915906
+          }
+        ],
+        "startup": 0.875448,
+        "full": 0.926679
+      },
+      "new": {
+        "n": 74,
+        "edges": 75,
+        "unknown": 0,
+        "plans": {
+          "58": {
+            "seeds": 1,
+            "closure": 33,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "155": {
+            "seeds": 10,
+            "closure": 24,
+            "planned": 74,
+            "reason": "cost_guard"
+          },
+          "326": {
+            "seeds": 2,
+            "closure": 31,
+            "planned": 74,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              58
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.93949,
+            "estimate_s": 1.945216
+          },
+          {
+            "id": 2,
+            "lines": [
+              155
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.93949,
+            "estimate_s": 1.923193
+          },
+          {
+            "id": 3,
+            "lines": [
+              326
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 0.93949,
+            "estimate_s": 1.940256
+          }
+        ],
+        "startup": 0.894293,
+        "full": 0.93949
+      }
+    },
+    "base": "4dafb7c36f1f654f1edd85228d346252b0065d45",
+    "head": "8cb1691ca038ca39942e088b956f5b94d8f636bf",
+    "target": "src/markupsafe/__init__.py",
+    "selector": [
+      "tests/test_escape.py",
+      "tests/test_markupsafe.py"
+    ],
+    "sites": [
+      58,
+      155,
+      326
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 35,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 37,
+        "skipped": 37,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "4cae794a6f0d52351beda63aa5a2003bae5847b7a7a04c7bae14cdde1e344c1c",
+    "timing": {
+      "old": {
+        "startup_s": 0.875448,
+        "full_s": 0.926679,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.894293,
+        "full_s": 0.93949,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "packaging",
+    "method": "adaptive",
+    "time": 45.9136,
+    "wall": 46.41378,
+    "cases": 18738,
+    "runs": 10,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 8,
+    "normal_subsets": 2,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 6144,
+        "edges": 8968,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 37.56986,
+            "estimate_s": 25.018309
+          }
+        ],
+        "startup": 4.369537,
+        "full": 12.523287
+      },
+      "new": {
+        "n": 6146,
+        "edges": 8970,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 34.349564,
+            "estimate_s": 20.161875
+          }
+        ],
+        "startup": 3.281556,
+        "full": 11.449855
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "674c0510dcb437d4ca716bf2fc46985e20f46c6ba2c560b6a5bd1ada47b22f50",
+    "timing": {
+      "old": {
+        "startup_s": 4.369537,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004325775,
+        "phase_s": 5.495993,
+        "scalable_gap_s": 2.657756,
+        "full_s": 12.523287,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 3.281556,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004299503,
+        "phase_s": 5.525824,
+        "scalable_gap_s": 2.642475,
+        "full_s": 11.449855,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "graph",
+    "time": 45.0508,
+    "wall": 45.55415,
+    "cases": 18490,
+    "runs": 14,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 12,
+    "normal_subsets": 6,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 6144,
+        "edges": 8968,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 138,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 6146,
+        "edges": 8970,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 138,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "6aa880a76d2ccdb2851351fae0e9d8c288e128fb13265b0415f93efb8962a753",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "v5",
+    "time": 44.4516,
+    "wall": 44.97803,
+    "cases": 18738,
+    "runs": 10,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 8,
+    "normal_subsets": 2,
+    "controls_digest": "08b41e21180d9a51ab8bb267513be0e694b97817cc8c2aef5c174b5b114468e1",
+    "outcomes": {
+      "04a6aeafa4e5f179e08de740": "both_killed",
+      "ff152bd67401f2acb92c0528": "both_killed",
+      "e33bf5d9a49b64f969bf0d15": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ],
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 6144,
+        "edges": 8968,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 37.779613,
+            "estimate_s": 33.451221
+          }
+        ],
+        "startup": 6.563491,
+        "full": 12.593204
+      },
+      "new": {
+        "n": 6146,
+        "edges": 8970,
+        "unknown": 5286,
+        "plans": {
+          "306": {
+            "seeds": 8,
+            "closure": 138,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 806,
+            "reason": "closure"
+          },
+          "922": {
+            "seeds": 64,
+            "closure": 806,
+            "planned": 806,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              306,
+              605,
+              922
+            ],
+            "mutants": 3,
+            "members": 806,
+            "strategy": "pooled",
+            "full_s": 35.954175,
+            "estimate_s": 32.232715
+          }
+        ],
+        "startup": 6.590985,
+        "full": 11.984725
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      306,
+      605,
+      922
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6144,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6146,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "52d4294f8758f83b19388c803cb23abd60b64e607b0a48dca8d02402ef9207af",
+    "timing": {
+      "old": {
+        "startup_s": 6.563491,
+        "full_s": 12.593204,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 6.590985,
+        "full_s": 11.984725,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "python-pathspec",
+    "method": "adaptive",
+    "time": 8.2509,
+    "wall": 8.63968,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 77,
+        "edges": 105,
+        "unknown": 29,
+        "plans": {
+          "90": {
+            "seeds": 69,
+            "closure": 77,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 17,
+            "closure": 74,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.884702,
+        "full": 1.112274
+      },
+      "new": {
+        "n": 83,
+        "edges": 111,
+        "unknown": 35,
+        "plans": {
+          "90": {
+            "seeds": 75,
+            "closure": 83,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 23,
+            "closure": 80,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 0.994573,
+        "full": 1.2091
+      }
+    },
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "b08269928c3f857ee355811e6bdf714b611518c929cc09c2118effd50d7ed6dd",
+    "timing": {
+      "old": {
+        "startup_s": 0.884702,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0006424091,
+        "phase_s": 0.178106,
+        "scalable_gap_s": 0.049466,
+        "full_s": 1.112274,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 0.994573,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004787867,
+        "phase_s": 0.174788,
+        "scalable_gap_s": 0.039739,
+        "full_s": 1.2091,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "python-pathspec",
+    "method": "graph",
+    "time": 7.3142,
+    "wall": 7.72825,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 77,
+        "edges": 105,
+        "unknown": 29,
+        "plans": {
+          "90": {
+            "seeds": 69,
+            "closure": 77,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 17,
+            "closure": 74,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 83,
+        "edges": 111,
+        "unknown": 35,
+        "plans": {
+          "90": {
+            "seeds": 75,
+            "closure": 83,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 23,
+            "closure": 80,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "49e4251e6fc2e2a2da759393b1aaed6ce801219c2cdf09d4541dce698481efc8",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "python-pathspec",
+    "method": "v5",
+    "time": 9.2785,
+    "wall": 9.6845,
+    "cases": 640,
+    "runs": 8,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "0d5a3f5e1637d1cfbb35891ac750868457d5bedaffc576b3f560201bdbf171e1",
+    "outcomes": {
+      "b1df0d9eb9c66a7deb5f6a62": "both_killed",
+      "98d4918a96b39b6a0572ce14": "both_killed",
+      "95955c91fdadb507551f1fca": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 77,
+        "edges": 105,
+        "unknown": 29,
+        "plans": {
+          "90": {
+            "seeds": 69,
+            "closure": 77,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 17,
+            "closure": 74,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 77,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.107762,
+        "full": 1.332416
+      },
+      "new": {
+        "n": 83,
+        "edges": 111,
+        "unknown": 35,
+        "plans": {
+          "90": {
+            "seeds": 75,
+            "closure": 83,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "183": {
+            "seeds": 23,
+            "closure": 80,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          },
+          "308": {
+            "seeds": 3,
+            "closure": 47,
+            "planned": 83,
+            "reason": "uncertain_dependency"
+          }
+        },
+        "groups": [],
+        "startup": 1.115343,
+        "full": 1.328377
+      }
+    },
+    "base": "37e289515fbae7e92077a2438996046e79cae5bf",
+    "head": "81368adefcf18b97457958cb50bb04785e63cc6e",
+    "target": "pathspec/patterns/gitwildmatch.py",
+    "selector": [
+      "tests/test_02_gitwildmatch.py",
+      "tests/test_03_pathspec.py"
+    ],
+    "sites": [
+      90,
+      183,
+      308
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 77,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 83,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "main",
+    "sha256": "14f8ee62b0b18fd6bbbf9f7f36d77f191c90c76035f74eaa8eb03923bf210571",
+    "timing": {
+      "old": {
+        "startup_s": 1.107762,
+        "full_s": 1.332416,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 1.115343,
+        "full_s": 1.328377,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "packaging",
+    "method": "adaptive",
+    "time": 79.0685,
+    "wall": 79.5382,
+    "cases": 50834,
+    "runs": 6,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 4,
+    "normal_subsets": 2,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 606,
+            "strategy": "graph",
+            "full_s": 33.075465,
+            "estimate_s": 18.45847
+          }
+        ],
+        "startup": 6.925541,
+        "full": 33.075465
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 606,
+            "strategy": "graph",
+            "full_s": 33.415179,
+            "estimate_s": 22.1536
+          }
+        ],
+        "startup": 8.829191,
+        "full": 33.415179
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "large",
+    "sha256": "edbe3c62a710708e8ffb3f1f8b58346add8deeb73810fd875a06cb40ad0ad927",
+    "timing": {
+      "old": {
+        "startup_s": 6.925541,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.000412737,
+        "phase_s": 16.160036,
+        "scalable_gap_s": 9.989888,
+        "full_s": 33.075465,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 8.829191,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0003867859,
+        "phase_s": 15.223449,
+        "scalable_gap_s": 9.362539,
+        "full_s": 33.415179,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "full",
+    "time": 99.0529,
+    "wall": 99.46272,
+    "cases": 96820,
+    "runs": 4,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {},
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "large",
+    "sha256": "1811f521eba4801bd82da5c79a5a6ff33d01d9ee34416ee058764297ee8f440d",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "graph",
+    "time": 97.2291,
+    "wall": 97.72638,
+    "cases": 50834,
+    "runs": 6,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 4,
+    "normal_subsets": 2,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "large",
+    "sha256": "4d21a609ea98f2b8906d3230cf7e4a0130efa29835525cb6c75a98135718d2b1",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "v5",
+    "time": 126.0536,
+    "wall": 126.56908,
+    "cases": 96820,
+    "runs": 4,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 24204,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 40.212324,
+            "estimate_s": 46.793593
+          }
+        ],
+        "startup": 21.026797,
+        "full": 40.212324
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 24206,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 37.918713,
+            "estimate_s": 44.634955
+          }
+        ],
+        "startup": 19.834867,
+        "full": 37.918713
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "A",
+    "panel": "large",
+    "sha256": "890bfd0d8d3aeac1107b93667f9e83d244d58088b943b6314da65760df971731",
+    "timing": {
+      "old": {
+        "startup_s": 21.026797,
+        "full_s": 40.212324,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 19.834867,
+        "full_s": 37.918713,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.6.0",
+    "project": "packaging",
+    "method": "adaptive",
+    "time": 94.8925,
+    "wall": 95.37308,
+    "cases": 50834,
+    "runs": 6,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 4,
+    "normal_subsets": 2,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 606,
+            "strategy": "graph",
+            "full_s": 42.615468,
+            "estimate_s": 30.705018
+          }
+        ],
+        "startup": 12.481811,
+        "full": 42.615468
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 606,
+            "strategy": "graph",
+            "full_s": 38.481616,
+            "estimate_s": 27.745885
+          }
+        ],
+        "startup": 11.265161,
+        "full": 38.481616
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "large",
+    "sha256": "7aa34b3a9a9dbb5bfbfb3652505b17f9fe426627e4ea66c728c33ff440f73c0d",
+    "timing": {
+      "old": {
+        "startup_s": 12.481811,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004720792,
+        "phase_s": 18.707454,
+        "scalable_gap_s": 11.426204,
+        "full_s": 42.615468,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 11.265161,
+        "model": "measured_loop",
+        "dispatch_per_test_s": 0.0004291037,
+        "phase_s": 16.829571,
+        "scalable_gap_s": 10.386884,
+        "full_s": 38.481616,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "graph",
+    "time": 93.4557,
+    "wall": 93.97337,
+    "cases": 50834,
+    "runs": 6,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 4,
+    "normal_subsets": 2,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "impact",
+        "impact"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 606,
+            "reason": "closure"
+          }
+        },
+        "groups": [],
+        "startup": null,
+        "full": null
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "large",
+    "sha256": "48699ba87317e3e2f242e44d94ba5285bef6fdeda0b777198662874a2e7e7b41",
+    "timing": {}
+  },
+  {
+    "version": "0.5.0",
+    "project": "packaging",
+    "method": "v5",
+    "time": 122.0874,
+    "wall": 122.53548,
+    "cases": 96820,
+    "runs": 4,
+    "status": "NO_LOSS_OBSERVED",
+    "fallback": 0,
+    "subset_runs": 0,
+    "normal_subsets": 0,
+    "controls_digest": "4a3a8d93e27789e0f682fa68d42345bbae65a5ce1b0198ce872fedf1ec6ce864",
+    "outcomes": {
+      "ff152bd67401f2acb92c0528": "both_killed"
+    },
+    "witnesses": {},
+    "sources": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "plan": {
+      "old": {
+        "n": 24204,
+        "edges": 27031,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 24204,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 36.345493,
+            "estimate_s": 46.211263
+          }
+        ],
+        "startup": 20.916514,
+        "full": 36.345493
+      },
+      "new": {
+        "n": 24206,
+        "edges": 27033,
+        "unknown": 5286,
+        "plans": {
+          "605": {
+            "seeds": 12,
+            "closure": 606,
+            "planned": 24206,
+            "reason": "cost_guard"
+          }
+        },
+        "groups": [
+          {
+            "id": 1,
+            "lines": [
+              605
+            ],
+            "mutants": 1,
+            "members": 0,
+            "strategy": "full",
+            "full_s": 34.117088,
+            "estimate_s": 41.663105
+          }
+        ],
+        "startup": 18.758991,
+        "full": 34.117088
+      }
+    },
+    "base": "2256ed4ac261309a09daa04cc801abd7cff2e6f0",
+    "head": "9375ec2eff48257967c97d331b9a76019e95bdb0",
+    "target": "src/packaging/specifiers.py",
+    "selector": [
+      "tests/test_specifiers.py",
+      "tests/test_version.py",
+      "tests/test_requirements.py",
+      "tests/test_utils.py"
+    ],
+    "sites": [
+      605
+    ],
+    "pytest": "9.2.0",
+    "python": "3.14.7",
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24204,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24206,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "order": "B",
+    "panel": "large",
+    "sha256": "0e20103c937fe8c31a178a843e115b556be14d36ee1a1e1bf92eff1a690b0732",
+    "timing": {
+      "old": {
+        "startup_s": 20.916514,
+        "full_s": 36.345493,
+        "reserve": 0.1,
+        "window": 8
+      },
+      "new": {
+        "startup_s": 18.758991,
+        "full_s": 34.117088,
+        "reserve": 0.1,
+        "window": 8
+      }
+    }
+  }
+]

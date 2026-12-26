@@ -1,0 +1,298 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 1,
+      "review": 9,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_misc.py",
+        "test": "TestMiscellaneous::test_own_pyproject",
+        "line": null,
+        "previous_line": 79,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_line_and_col",
+        "line": 8,
+        "previous_line": 8,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_line_and_col",
+        "line": 12,
+        "previous_line": 12,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_line_and_col",
+        "line": 18,
+        "previous_line": 18,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_line_and_col",
+        "line": 22,
+        "previous_line": 22,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_missing_value",
+        "line": 29,
+        "previous_line": 29,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_invalid_char_quotes",
+        "line": 34,
+        "previous_line": 34,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_error.py",
+        "test": "TestError::test_module_name",
+        "line": 39,
+        "previous_line": 39,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "Eq",
+        "after": "Eq"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_extras.py",
+        "test": "TestExtraCases::test_invalid",
+        "line": 27,
+        "previous_line": 28,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      },
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "tests/test_toml_compliance.py",
+        "test": "TestTOMLCompliance::test_invalid",
+        "line": 37,
+        "previous_line": 38,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "raises",
+        "after": "raises"
+      }
+    ],
+    "old_tests": 14,
+    "new_tests": 13,
+    "matched_moves": 0,
+    "scanned_files": 5,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "5701c0be3a76322372f58af0e19163037fec7663",
+    "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "files": [
+      {
+        "path": "tests/__init__.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_error.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_extras.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_misc.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_toml_compliance.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "ad826609b71b466988e2cce065fde3da",
+    "created_at": "2026-12-26T07:24:38.027+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_misc.py",
+        "line": null,
+        "old_line": 79,
+        "test": "TestMiscellaneous::test_own_pyproject",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 8,
+        "old_line": 8,
+        "test": "TestError::test_line_and_col",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 12,
+        "old_line": 12,
+        "test": "TestError::test_line_and_col",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 18,
+        "old_line": 18,
+        "test": "TestError::test_line_and_col",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 22,
+        "old_line": 22,
+        "test": "TestError::test_line_and_col",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 29,
+        "old_line": 29,
+        "test": "TestError::test_missing_value",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 34,
+        "old_line": 34,
+        "test": "TestError::test_invalid_char_quotes",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_error.py",
+        "line": 39,
+        "old_line": 39,
+        "test": "TestError::test_module_name",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_extras.py",
+        "line": 27,
+        "old_line": 28,
+        "test": "TestExtraCases::test_invalid",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_toml_compliance.py",
+        "line": 37,
+        "old_line": 38,
+        "test": "TestTOMLCompliance::test_invalid",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "1",
+        "findings": "10",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/test_misc.py::旧行 79 TestMiscellaneous::test_own_pyproject 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=8::TestError::test_line_and_col 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=12::TestError::test_line_and_col 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=18::TestError::test_line_and_col 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=22::TestError::test_line_and_col 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=29::TestError::test_missing_value 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_error.py,line=34::TestError::test_invalid_char_quotes 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_error.py,line=39::TestError::test_module_name 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_extras.py,line=27::TestExtraCases::test_invalid 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "::warning title=ScopeAudit · expectation_changed,file=tests/test_toml_compliance.py,line=37::TestTOMLCompliance::test_invalid 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "ScopeAudit REVIEW findings 10 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `5701c0be3a76` → `5c08d1caa4ca`。共 5 个相关文件、10 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_misc.py 旧 79` | `TestMiscellaneous::test_own_pyproject` |\n| review | `expectation_changed` | `tests/test_error.py 8` | `TestError::test_line_and_col` |\n| review | `expectation_changed` | `tests/test_error.py 12` | `TestError::test_line_and_col` |\n| review | `expectation_changed` | `tests/test_error.py 18` | `TestError::test_line_and_col` |\n| review | `expectation_changed` | `tests/test_error.py 22` | `TestError::test_line_and_col` |\n| review | `expectation_changed` | `tests/test_error.py 29` | `TestError::test_missing_value` |\n| review | `expectation_changed` | `tests/test_error.py 34` | `TestError::test_invalid_char_quotes` |\n| review | `assertion_changed` | `tests/test_error.py 39` | `TestError::test_module_name` |\n| review | `expectation_changed` | `tests/test_extras.py 27` | `TestExtraCases::test_invalid` |\n| review | `expectation_changed` | `tests/test_toml_compliance.py 37` | `TestTOMLCompliance::test_invalid` |\n"
+}

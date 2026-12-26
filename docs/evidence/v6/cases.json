@@ -1,0 +1,699 @@
+[
+  {
+    "id": "A-bytes-ending",
+    "project": "python-pathspec",
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/02973371e87133a709e13507f863db7afdba3779",
+    "path": "benchmarks/field_a/results/bytes-ending.json",
+    "scope": "directory",
+    "target": "pathspec/patterns/gitignore/spec.py",
+    "site": 220,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      289,
+      287
+    ],
+    "status": "LOSS",
+    "reason": "对字节模式解码后过早连续移除 CR、LF 与空格，破坏尾部空格前的字面 CR。原测试覆盖字节输入，新测试保留文本用例。",
+    "witnesses": [
+      "tests/test_10_gitignore_carriage_return.py::CarriageReturnTest::test_pattern_matching"
+    ],
+    "reference": null,
+    "other_changes": [
+      "CHANGES.rst",
+      "CHANGES_1.in.rst",
+      "pathspec/_meta.py",
+      "pathspec/patterns/gitignore/base.py"
+    ],
+    "candidate": "benchmarks/field_a/adaptive/bytes-ending.json"
+  },
+  {
+    "id": "A-empty-separators",
+    "project": "python-pathspec",
+    "base": "bd40e69b0d71b21913fb9a75da0f00a802a6e934",
+    "head": "b6885838645827fd0aaeba549dbca5c7ac581c0d",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/b6885838645827fd0aaeba549dbca5c7ac581c0d",
+    "path": "benchmarks/field_a/results/empty-separators.json",
+    "scope": "directory",
+    "target": "pathspec/pathspec.py",
+    "site": 414,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      299,
+      298
+    ],
+    "status": "LOSS",
+    "reason": "把空分隔符序列当作未指定。原测试明确要求空序列时将反斜杠作为字面量。平台相关，Windows 默认包含反斜杠。",
+    "witnesses": [
+      "tests/test_10_path_normalization.py::InteriorPathNormalizationTest::test_custom_separator_and_literal_backslash"
+    ],
+    "reference": null,
+    "other_changes": [
+      "CHANGES.rst",
+      "CHANGES_1.in.rst",
+      "pathspec/_meta.py",
+      "pathspec/util.py"
+    ],
+    "candidate": "benchmarks/field_a/adaptive/empty-separators.json"
+  },
+  {
+    "id": "A-generator-size",
+    "project": "more-itertools",
+    "base": "17fd95a0c34763c34853f3a89048d60733815dc4",
+    "head": "4bd0bd876273a8ff2171352c937b91a8c053d00b",
+    "link": "https://github.com/more-itertools/more-itertools/commit/4bd0bd876273a8ff2171352c937b91a8c053d00b",
+    "path": "benchmarks/field_a/results/generator-size.json",
+    "scope": "module",
+    "target": "more_itertools/more.py",
+    "site": 794,
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "passed": [
+      528,
+      526
+    ],
+    "status": "LOSS",
+    "reason": "未传长度 r 时，错误地对原始可迭代对象求长度，而非对已物化的列表求长度。新用例仍覆盖显式 r，却不再发现默认 r 遇到无长度迭代器的问题。",
+    "witnesses": [
+      "tests/test_more.py::DistinctPermutationsTests::test_other_iterables",
+      "tests/test_more.py::DistinctPermutationsTests::test_unsortable_hashables"
+    ],
+    "reference": null,
+    "other_changes": [
+      "more_itertools/more.py"
+    ],
+    "candidate": "benchmarks/field_a/adaptive/generator-size.json"
+  },
+  {
+    "id": "A-guid-limits",
+    "project": "boltons",
+    "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+    "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+    "link": "https://github.com/mahmoud/boltons/commit/dfd632467c06089a19427e14010e83f57502c9bc",
+    "path": "benchmarks/field_a/results/guid-limits.json",
+    "scope": "module",
+    "target": "boltons/iterutils.py",
+    "site": 1475,
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "passed": [
+      51,
+      50
+    ],
+    "status": "LOSS",
+    "reason": "将合法最小值 20 排除。删除固定异常措辞的测试时，原测试对合法下界的检查也一同消失。同一行另有一个两组均放过的边界变体。",
+    "witnesses": [
+      "tests/test_iterutils.py::test_guiderator_size_bounds"
+    ],
+    "reference": null,
+    "other_changes": [],
+    "candidate": "benchmarks/field_a/adaptive/guid-limits.json"
+  },
+  {
+    "id": "A-match-history",
+    "project": "python-pathspec",
+    "base": "bf3bba437d3ddc3ce38c15a997f3a4ea7e0c07a6",
+    "head": "97770362d6b60f2d3918da1a15ed60c8e4e81790",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/97770362d6b60f2d3918da1a15ed60c8e4e81790",
+    "path": "benchmarks/field_a/results/match-history.json",
+    "scope": "directory",
+    "target": "pathspec/util.py",
+    "site": 169,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      328,
+      327
+    ],
+    "status": "LOSS",
+    "reason": "错误地禁用保留所有匹配时的累积逻辑。删除了同时匹配多个正向模式且要求按顺序保留历史的用例。",
+    "witnesses": [
+      "tests/test_01_util.py::DetailedMatchFilesTest::test_match_history"
+    ],
+    "reference": null,
+    "other_changes": [],
+    "candidate": "benchmarks/field_a/adaptive/match-history.json"
+  },
+  {
+    "id": "A-parameter-exit",
+    "project": "click",
+    "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+    "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "link": "https://github.com/pallets/click/commit/1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "path": "benchmarks/field_a/results/parameter-exit.json",
+    "scope": "selected",
+    "target": "click/core.py",
+    "site": 811,
+    "tests": [
+      "tests/test_context.py::test_parameter_source_default",
+      "tests/test_context.py::test_parameter_source_default_map",
+      "tests/test_context.py::test_parameter_source_commandline",
+      "tests/test_context.py::test_parameter_source_environment",
+      "tests/test_context.py::test_parameter_source_environment_variable_specified"
+    ],
+    "passed": [
+      5,
+      5
+    ],
+    "status": "LOSS",
+    "reason": "反转命令入口处理显式退出时的 standalone_mode 分支。只比对五个同主题测试时，旧测试含非独立调用，新测试改用 CliRunner。扩大到整个模块后仍可检测，见 parameter-module。",
+    "witnesses": [
+      "tests/test_context.py::test_parameter_source_commandline",
+      "tests/test_context.py::test_parameter_source_default",
+      "tests/test_context.py::test_parameter_source_default_map"
+    ],
+    "reference": null,
+    "other_changes": [],
+    "candidate": "benchmarks/field_a/adaptive/parameter-exit.json"
+  },
+  {
+    "id": "A-scan-optimization",
+    "project": "python-pathspec",
+    "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+    "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/2652cc449c08370a395764594b46a78d5b4ad139",
+    "path": "benchmarks/field_a/results/scan-optimization.json",
+    "scope": "directory",
+    "target": "pathspec/_backends/simple/gitignore.py",
+    "site": 52,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      329,
+      328
+    ],
+    "status": "LOSS",
+    "reason": "停用反向扫描。旧测试对提前停止和父目录检查的调用次数有要求。该证据涉及内部执行开销，未证明用户可见的匹配行为改变。",
+    "witnesses": [
+      "tests/test_06_gitignore.py::AncestorNegationTest::test_reverse_scan_stops_at_file_match_but_checks_parent"
+    ],
+    "reference": null,
+    "other_changes": [
+      "pathspec/_meta.py"
+    ],
+    "candidate": "benchmarks/field_a/adaptive/scan-optimization.json"
+  },
+  {
+    "id": "A-throw-stop",
+    "project": "more-itertools",
+    "base": "cd0a3a87d231033db06a3c222fe893025e398a86",
+    "head": "d766332e4069b99489ffb84c94fa116d0240ef54",
+    "link": "https://github.com/more-itertools/more-itertools/commit/d766332e4069b99489ffb84c94fa116d0240ef54",
+    "path": "benchmarks/field_a/results/throw-stop.json",
+    "scope": "module",
+    "target": "more_itertools/more.py",
+    "site": 477,
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "passed": [
+      481,
+      480
+    ],
+    "status": "LOSS",
+    "reason": "将 yield 纳入原有 StopIteration 捕获块，扩大异常处理范围。旧测试要求生成器对外部抛入的 StopIteration 保留 RuntimeError 行为，新测试不再约束它。",
+    "witnesses": [
+      "tests/test_more.py::IterateTests::test_runtime_error_keeps_to_raise"
+    ],
+    "reference": null,
+    "other_changes": [],
+    "candidate": "benchmarks/field_a/adaptive/throw-stop.json"
+  },
+  {
+    "id": "A-uuid-type",
+    "project": "click",
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "link": "https://github.com/pallets/click/commit/ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "path": "benchmarks/field_a/results/uuid-type.json",
+    "scope": "module",
+    "target": "src/click/types.py",
+    "site": 620,
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "passed": [
+      37,
+      47
+    ],
+    "status": "LOSS",
+    "reason": "UUID 解析后错误地返回文本。旧测试同时验证类型与输出，改为参数化后只检查了文本与异常，输出相同掩盖了类型退化。旧项目将新版 pytest 的弃用告警当作错误，另用兼容环境验证。",
+    "witnesses": [
+      "tests/test_basic.py::test_uuid_option"
+    ],
+    "reference": null,
+    "other_changes": [],
+    "candidate": "benchmarks/field_a/adaptive/uuid-type.json"
+  },
+  {
+    "id": "A-bytes-cr",
+    "project": "python-pathspec",
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/02973371e87133a709e13507f863db7afdba3779",
+    "path": "benchmarks/field_a/negative/bytes-cr.json",
+    "scope": "directory",
+    "target": "pathspec/patterns/gitignore/spec.py",
+    "site": 220,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      289,
+      287
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "探索性故障移除所有 CR。两组的字节匹配完整性测试都能检出。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": [
+      "CHANGES.rst",
+      "CHANGES_1.in.rst",
+      "pathspec/_meta.py",
+      "pathspec/patterns/gitignore/base.py"
+    ]
+  },
+  {
+    "id": "A-bytes-spaces",
+    "project": "python-pathspec",
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/02973371e87133a709e13507f863db7afdba3779",
+    "path": "benchmarks/field_a/negative/bytes-spaces.json",
+    "scope": "directory",
+    "target": "pathspec/patterns/gitignore/spec.py",
+    "site": 220,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      289,
+      287
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "探索性故障移除所有尾部空白字符。两组的字节空白符测试都能检出。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": [
+      "CHANGES.rst",
+      "CHANGES_1.in.rst",
+      "pathspec/_meta.py",
+      "pathspec/patterns/gitignore/base.py"
+    ]
+  },
+  {
+    "id": "A-parameter-module",
+    "project": "click",
+    "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+    "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "link": "https://github.com/pallets/click/commit/1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "path": "benchmarks/field_a/negative/parameter-module.json",
+    "scope": "module",
+    "target": "click/core.py",
+    "site": 811,
+    "tests": [
+      "tests/test_context.py"
+    ],
+    "passed": [
+      18,
+      18
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "与 parameter-exit 同一个变体。完整模块中的 test_exit_not_standalone 在两组中均可检出。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": []
+  },
+  {
+    "id": "A-scan-order",
+    "project": "python-pathspec",
+    "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+    "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/2652cc449c08370a395764594b46a78d5b4ad139",
+    "path": "benchmarks/field_a/negative/scan-order.json",
+    "scope": "selected",
+    "target": "pathspec/_backends/_utils.py",
+    "site": 102,
+    "tests": [
+      "tests/test_06_gitignore.py::AncestorNegationTest"
+    ],
+    "passed": [
+      4,
+      3
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "反转公共枚举工具的顺序条件。两方均有祖先匹配的其他用例检出。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": [
+      "pathspec/_meta.py"
+    ]
+  },
+  {
+    "id": "A-uuid-pytest9",
+    "project": "click",
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "link": "https://github.com/pallets/click/commit/ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "path": "benchmarks/field_a/negative/uuid-pytest9.json",
+    "scope": "module",
+    "target": "src/click/types.py",
+    "site": 620,
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "passed": [
+      0,
+      0
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "旧项目在 pytest 9.2.0 环境中无法收集，带警告即错误设置。阳性结果另使用兼容解释器和 pytest 8.2.2。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": []
+  },
+  {
+    "id": "A-warning-exit",
+    "project": "click",
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "link": "https://github.com/pallets/click/commit/1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "path": "benchmarks/field_a/negative/warning-exit.json",
+    "scope": "selected",
+    "target": "src/click/testing.py",
+    "site": 709,
+    "tests": [
+      "tests/test_options.py::test_flag_group_competition_duplicate_option_name"
+    ],
+    "passed": [
+      1,
+      1
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "只改变异常捕获路径设置的退出状态。新测试未执行变异位置，不以正常通过认定保护损失。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": []
+  },
+  {
+    "id": "B-dateutil",
+    "project": "dateutil",
+    "base": "24a28128b450947c699197d4dfd903990018f603",
+    "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "link": "https://github.com/dateutil/dateutil/commit/9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "path": "benchmarks/field_b/decisions/dateutil.json",
+    "scope": "class",
+    "target": "src/dateutil/tz/tz.py",
+    "site": 622,
+    "tests": [
+      "tests/test_tz.py::TZTest"
+    ],
+    "passed": [
+      8,
+      7
+    ],
+    "status": "LOSS",
+    "reason": "忽略时区文件中的标准时间标志。旧测试检查了内部实现状态。",
+    "witnesses": [
+      "tests/test_tz.py::TZTest::testIsStd"
+    ],
+    "reference": "LOSS",
+    "other_changes": []
+  },
+  {
+    "id": "B-iniconfig",
+    "project": "iniconfig",
+    "base": "f82c7d31c466dab9eca0b3523038c9252b6049cc",
+    "head": "9741850397e6f96a242a6f37c32de548ce55bc16",
+    "link": "https://github.com/pytest-dev/iniconfig/commit/9741850397e6f96a242a6f37c32de548ce55bc16",
+    "path": "benchmarks/field_b/decisions/iniconfig.json",
+    "scope": "module",
+    "target": "src/iniconfig/__init__.py",
+    "site": 233,
+    "tests": [
+      "testing/test_iniconfig.py"
+    ],
+    "passed": [
+      56,
+      54
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "缺少配置时错误调用可调用的默认值。独立运行确认损失，工具因 pytest 已加载安装版本而拒绝判定。",
+    "witnesses": [],
+    "reference": "LOSS",
+    "other_changes": []
+  },
+  {
+    "id": "B-tomli",
+    "project": "tomli",
+    "base": "5701c0be3a76322372f58af0e19163037fec7663",
+    "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "link": "https://github.com/hukkin/tomli/commit/5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "path": "benchmarks/field_b/decisions/tomli.json",
+    "scope": "directory",
+    "target": "src/tomli/__init__.py",
+    "site": 4,
+    "tests": [
+      "tests"
+    ],
+    "passed": [
+      14,
+      13
+    ],
+    "status": "LOSS",
+    "reason": "导入阶段版本号错误，新测试不再与元数据核对。属于打包一致性。",
+    "witnesses": [
+      "tests/test_misc.py::TestMiscellaneous::test_own_pyproject"
+    ],
+    "reference": "LOSS",
+    "other_changes": []
+  },
+  {
+    "id": "B-environs",
+    "project": "environs",
+    "base": "31b085b2c095095aa0da1992ed1867040aaed57b",
+    "head": "6bf975ca45481e700bceadcf153ba046d92afecc",
+    "link": "https://github.com/sloria/environs/commit/6bf975ca45481e700bceadcf153ba046d92afecc",
+    "path": "benchmarks/field_b/decisions/environs.json",
+    "scope": "class",
+    "target": "environs/__init__.py",
+    "site": 279,
+    "tests": [
+      "tests/test_environs.py::TestEnvFileReading"
+    ],
+    "passed": [
+      4,
+      3
+    ],
+    "status": "LOSS",
+    "reason": "丢弃读取缺失文件时的警告选项，依赖固定版本的 python-dotenv。",
+    "witnesses": [
+      "tests/test_environs.py::TestEnvFileReading::test_read_env_not_found_with_verbose_warns"
+    ],
+    "reference": "LOSS",
+    "other_changes": []
+  },
+  {
+    "id": "B-flask",
+    "project": "flask",
+    "base": "5334e28f6e107e1b021bc9655e9a308c80826593",
+    "head": "411dbb37e2e37943b6282365049c2a8cee4ac9e6",
+    "link": "https://github.com/pallets/flask/commit/411dbb37e2e37943b6282365049c2a8cee4ac9e6",
+    "path": "benchmarks/field_b/decisions/flask.json",
+    "scope": "module",
+    "target": "src/flask/cli.py",
+    "site": 985,
+    "tests": [
+      "tests/test_cli.py"
+    ],
+    "passed": [
+      55,
+      54
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "入口改为另一个调用方法。旧测试未抓住，新测试未命中该行。",
+    "witnesses": [],
+    "reference": "UNCOVERED",
+    "other_changes": []
+  },
+  {
+    "id": "B-marshmallow",
+    "project": "marshmallow",
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "path": "benchmarks/field_b/decisions/marshmallow.json",
+    "scope": "class",
+    "target": "src/marshmallow/fields.py",
+    "site": 1648,
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization"
+    ],
+    "passed": [
+      152,
+      152
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "整个反序列化测试类有无关参数标识漂移，两轮清单不一致。",
+    "witnesses": [],
+    "reference": "UNSTABLE",
+    "other_changes": []
+  },
+  {
+    "id": "B-flask-instance",
+    "project": "flask",
+    "base": "3ba37d2afe6511c3f3153248f7342174bea5b131",
+    "head": "b06df0a792ceb5506da47e0c8fea09902c1058f9",
+    "link": "https://github.com/pallets/flask/commit/b06df0a792ceb5506da47e0c8fea09902c1058f9",
+    "path": "benchmarks/field_b/decisions/flask-instance.json",
+    "scope": "module",
+    "target": "src/flask/scaffold.py",
+    "site": 839,
+    "tests": [
+      "tests/test_instance_config.py"
+    ],
+    "passed": [
+      12,
+      11
+    ],
+    "status": "INCONCLUSIVE",
+    "reason": "实例目录选择变化。新测试不再命中变异行，按保守口径不计入阳性。",
+    "witnesses": [],
+    "reference": "UNCOVERED",
+    "other_changes": []
+  },
+  {
+    "id": "B-marshmallow-ip",
+    "project": "marshmallow",
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "path": "benchmarks/field_b/decisions/marshmallow-ip.json",
+    "scope": "selected",
+    "target": "src/marshmallow/fields.py",
+    "site": 1648,
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "passed": [
+      6,
+      6
+    ],
+    "status": "LOSS",
+    "reason": "IP 字段拒绝地址对象，仅保留字符串输入。两种测试均有 6 条记录，旧断言可识别。",
+    "witnesses": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization"
+    ],
+    "reference": "LOSS",
+    "other_changes": []
+  },
+  {
+    "id": "B-marshmallow-control",
+    "project": "marshmallow",
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "path": "benchmarks/field_b/decisions/marshmallow-control.json",
+    "scope": "selected",
+    "target": "src/marshmallow/fields.py",
+    "site": 1648,
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "passed": [
+      6,
+      6
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "同一 IP 检查只允许字节，两版测试均能发现错误。",
+    "witnesses": [],
+    "reference": "BOTH_KILLED",
+    "other_changes": []
+  },
+  {
+    "id": "C-stable-merge",
+    "project": "python-sortedcontainers",
+    "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+    "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "link": "https://github.com/grantjenks/python-sortedcontainers/commit/da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "path": "benchmarks/field_c/results/stable-merge.json",
+    "scope": "module",
+    "target": "sortedcontainers/sortedlist.py",
+    "site": 1882,
+    "tests": [
+      "tests/test_coverage_sortedkeylist_negate.py"
+    ],
+    "passed": [
+      56,
+      55
+    ],
+    "status": "LOSS",
+    "reason": "先合并新批次再稳定排序，同键元素的先后顺序改变。另一个模块仍保留同类检查。",
+    "witnesses": [
+      "tests/test_coverage_sortedkeylist_negate.py::test_update_order_consistency"
+    ],
+    "reference": null,
+    "other_changes": []
+  },
+  {
+    "id": "C-drop-reference",
+    "project": "humanize",
+    "base": "f702c1c5fba49418a2d76cee9db0249966f090e6",
+    "head": "c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "link": "https://github.com/python-humanize/humanize/commit/c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "path": "benchmarks/field_c/results/drop-reference.json",
+    "scope": "module",
+    "target": "src/humanize/time.py",
+    "site": 208,
+    "tests": [
+      "tests/test_time.py"
+    ],
+    "passed": [
+      263,
+      257
+    ],
+    "status": "LOSS",
+    "reason": "忽略 naturaldelta 的指定参照时间。旧测试覆盖了即将弃用的参数。",
+    "witnesses": [
+      "tests/test_time.py::test_naturaldelta_when_explicit[test_input0-when0-a moment]",
+      "tests/test_time.py::test_naturaldelta_when_explicit[test_input1-when1-a moment]"
+    ],
+    "reference": null,
+    "other_changes": []
+  },
+  {
+    "id": "C-wider-merge",
+    "project": "python-sortedcontainers",
+    "base": "e85d8659733cb3e28d539a28db0fdd71672ab2e4",
+    "head": "da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "link": "https://github.com/grantjenks/python-sortedcontainers/commit/da6d0d034822f66966e4a84a3a1e2f37cc83e3b0",
+    "path": "benchmarks/field_c/results/wider-merge.json",
+    "scope": "two_modules",
+    "target": "sortedcontainers/sortedlist.py",
+    "site": 1882,
+    "tests": [
+      "tests/test_coverage_sortedkeylist_negate.py",
+      "tests/test_coverage_sortedkeylist_modulo.py"
+    ],
+    "passed": [
+      125,
+      124
+    ],
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "增加按余数排序的模块后，另一条顺序一致性检查仍发现相同故障。",
+    "witnesses": [],
+    "reference": null,
+    "other_changes": []
+  }
+]

@@ -1,0 +1,859 @@
+[
+  {
+    "name": "generator-size",
+    "project": "more-itertools",
+    "base": "17fd95a0c34763c34853f3a89048d60733815dc4",
+    "head": "4bd0bd876273a8ff2171352c937b91a8c053d00b",
+    "link": "https://github.com/more-itertools/more-itertools/commit/4bd0bd876273a8ff2171352c937b91a8c053d00b",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "environment": "314",
+    "set": "legacy",
+    "edit": {
+      "target": "more_itertools/more.py",
+      "operator": "length-on-input",
+      "site": 794,
+      "before": "size = len(items)",
+      "after": "size = len(iterable) if r is None else len(items)",
+      "source_sha256": "240e09cfc3970bcc704f04b592002318b527f36e4a5b568576f0807c65505a0e"
+    },
+    "wider": [
+      "tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "guid-limits",
+    "project": "boltons",
+    "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+    "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+    "link": "https://github.com/mahmoud/boltons/commit/dfd632467c06089a19427e14010e83f57502c9bc",
+    "tests": [
+      "tests/test_iterutils.py"
+    ],
+    "environment": "314",
+    "set": "legacy",
+    "target": "boltons/iterutils.py",
+    "operator": "boundary",
+    "site": 1475,
+    "wider": [
+      "tests/test_iterutils.py",
+      "tests/test_listutils.py",
+      "tests/test_setutils.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "throw-stop",
+    "project": "more-itertools",
+    "base": "cd0a3a87d231033db06a3c222fe893025e398a86",
+    "head": "d766332e4069b99489ffb84c94fa116d0240ef54",
+    "link": "https://github.com/more-itertools/more-itertools/commit/d766332e4069b99489ffb84c94fa116d0240ef54",
+    "tests": [
+      "tests/test_more.py"
+    ],
+    "environment": "314",
+    "set": "legacy",
+    "edit": {
+      "target": "more_itertools/more.py",
+      "operator": "widen-handler",
+      "site": 477,
+      "before": "yield start\n        try:",
+      "after": "try:\n            yield start",
+      "source_sha256": "5e31d1b20fac4a6c9fc8f175c17c17a3d0b00f9c1f20979ec3a147b2e4ba9d9b"
+    },
+    "wider": [
+      "tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "uuid-type",
+    "project": "click",
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "link": "https://github.com/pallets/click/commit/ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "environment": "611",
+    "set": "legacy",
+    "edit": {
+      "target": "src/click/types.py",
+      "operator": "uuid-string",
+      "site": 620,
+      "before": "return uuid.UUID(value)",
+      "after": "return str(uuid.UUID(value))",
+      "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945"
+    },
+    "wider": [
+      "tests/test_basic.py",
+      "tests/test_types.py",
+      "tests/test_arguments.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "dateutil",
+    "project": "dateutil",
+    "base": "24a28128b450947c699197d4dfd903990018f603",
+    "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "link": "https://github.com/dateutil/dateutil/commit/9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+    "tests": [
+      "tests/test_tz.py::TZTest"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+      "target": "src/dateutil/tz/tz.py",
+      "site": 622,
+      "before": "tti.isstd = (ttisstdcnt > i and isstd[i] != 0)",
+      "after": "tti.isstd = False",
+      "operator": "historical-dateutil"
+    },
+    "plugins": [
+      "pytest_cov.plugin"
+    ],
+    "zoneinfo_data": "02471d071dd7904670312a52fd398e11fac41472ef8313cd0d5230195c5355a2",
+    "wider": [
+      "tests/test_tz.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "tomli",
+    "project": "tomli",
+    "base": "5701c0be3a76322372f58af0e19163037fec7663",
+    "head": "5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "link": "https://github.com/hukkin/tomli/commit/5c08d1caa4ca1c9ac76a47b2ae38c42b9f2422b0",
+    "tests": [
+      "tests"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "ba6c93f1552177d4f22e9f1bdb6afd4ddadeb9834bba356b59a044465b4df8f2",
+      "target": "src/tomli/__init__.py",
+      "site": 4,
+      "before": "__version__ = \"2.0.0\"",
+      "after": "__version__ = \"2.0.1\"",
+      "operator": "historical-tomli"
+    },
+    "plugins": [],
+    "wider": [
+      "tests",
+      "profiler/test_for_profiler.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "environs",
+    "project": "environs",
+    "base": "31b085b2c095095aa0da1992ed1867040aaed57b",
+    "head": "6bf975ca45481e700bceadcf153ba046d92afecc",
+    "link": "https://github.com/sloria/environs/commit/6bf975ca45481e700bceadcf153ba046d92afecc",
+    "tests": [
+      "tests/test_environs.py::TestEnvFileReading"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "29404ca328d7f3560823f57950a088c00bdac72e61768d6880a63620be4b0e42",
+      "target": "environs/__init__.py",
+      "site": 279,
+      "before": "load_dotenv(start, verbose=verbose, override=override)",
+      "after": "load_dotenv(start, verbose=False, override=override)",
+      "operator": "historical-environs"
+    },
+    "plugins": [],
+    "wider": [
+      "tests/test_environs.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "marshmallow-ip",
+    "project": "marshmallow",
+    "base": "4c4b9710bb476efba062c1ca479f350004faf8d8",
+    "head": "2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/2d1dbe0526d4c2ff451a10128df64c386fbf1fa4",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_ip_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_invalid_ip_deserialization"
+    ],
+    "environment": "field_b",
+    "set": "legacy",
+    "edit": {
+      "source_sha256": "9f8207df21c41c70c2fed0d428598a9df9a183ec91984f67869d29a38d98cbf3",
+      "target": "src/marshmallow/fields.py",
+      "site": 1648,
+      "before": "if isinstance(value, (int, bytes)):\n                # ip_address",
+      "after": "if not isinstance(value, str):\n                # ip_address",
+      "operator": "historical-marshmallow-ip"
+    },
+    "plugins": [],
+    "wider": [
+      "tests/test_deserialization.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "drop-reference",
+    "project": "humanize",
+    "base": "f702c1c5fba49418a2d76cee9db0249966f090e6",
+    "head": "c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "link": "https://github.com/python-humanize/humanize/commit/c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+    "tests": [
+      "tests/test_time.py"
+    ],
+    "environment": "6f",
+    "set": "legacy",
+    "edit": {
+      "target": "src/humanize/time.py",
+      "operator": "drop-reference",
+      "site": 208,
+      "before": "_date_and_delta(value, now=when)",
+      "after": "_date_and_delta(value)",
+      "source_sha256": "ee1c03e0d39edbd389e9a3fc03ce528f5b9de9b30cd9486fb412806a68100f79"
+    },
+    "wider": [
+      "tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "po-error",
+    "project": "babel",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "link": "https://github.com/python-babel/babel/commit/6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "tests": [
+      "tests/messages/test_pofile.py::test_issue_1134"
+    ],
+    "edit": {
+      "operator": "po-error",
+      "before": "super().__init__(f'{message} on {lineno}')",
+      "after": "super().__init__(f'{message} on {lineno}.')",
+      "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+      "site": 131,
+      "target": "babel/messages/pofile.py"
+    },
+    "note": "翻译文件的错误信息结尾多出标点。",
+    "changes": [
+      "tests/messages/test_pofile.py",
+      "tests/test_core.py",
+      "tests/test_numbers.py",
+      "tests/test_support.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/messages/test_pofile.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "negative-year",
+    "project": "dateutil",
+    "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+    "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "link": "https://github.com/dateutil/dateutil/commit/6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "tests": [
+      "dateutil/test/test_parser.py"
+    ],
+    "edit": {
+      "operator": "negative-year",
+      "before": "assert year >= 0",
+      "after": "year = abs(year)",
+      "source_sha256": "65b09da4307e8427752c611b663fc79425b701f4cbc9e94188a9e4f9f9f9a9f6",
+      "site": 373,
+      "target": "dateutil/parser/_parser.py"
+    },
+    "note": "负年份由显式拒绝变为取绝对值。",
+    "changes": [
+      "dateutil/test/property/test_parser_prop.py",
+      "dateutil/test/test_parser.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "dateutil/test/test_parser.py",
+      "dateutil/test/test_isoparser.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "domain-file",
+    "project": "flask",
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "link": "https://github.com/pallets/flask/commit/04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "edit": {
+      "operator": "domain-file",
+      "before": "rv = f\".{rv}\"",
+      "after": "rv = rv.lstrip(\".\")",
+      "source_sha256": "ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317",
+      "site": 236,
+      "target": "src/flask/sessions.py"
+    },
+    "note": "完整基础测试文件中核验兼容表示变化。",
+    "changes": [
+      "src/flask/testing.py",
+      "tests/test_basic.py",
+      "tests/test_json.py",
+      "tests/test_testing.py"
+    ],
+    "environment": "v7flask",
+    "plugins": [],
+    "duplicate": "leading-fallback",
+    "wider": [
+      "tests/test_basic.py",
+      "tests/test_session_interface.py",
+      "tests/test_config.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "route-class",
+    "project": "flask",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "link": "https://github.com/pallets/flask/commit/d98eb69a354158252854ed4a5c9778e03d089191",
+    "tests": [
+      "tests/test_cli.py::TestRoutes"
+    ],
+    "edit": {
+      "operator": "route-class",
+      "before": "else {\"HEAD\", \"OPTIONS\"}",
+      "after": "else {\"OPTIONS\"}",
+      "source_sha256": "1f2e6624f5a34c86eb0e1928c6acb6b85297b19be0e039791bf0c065d2b2b7af",
+      "site": 1069,
+      "target": "src/flask/cli.py"
+    },
+    "note": "路由列表的完整命令测试类复验。",
+    "changes": [
+      "tests/test_cli.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "route-methods",
+    "wider": [
+      "tests/test_cli.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "extensionless",
+    "project": "isort",
+    "base": "06e59859422d780f3a0943ac28e9bf63c71d3679",
+    "head": "d93953fa5c9f188db31b9006cb681de1126e5967",
+    "link": "https://github.com/PyCQA/isort/commit/d93953fa5c9f188db31b9006cb681de1126e5967",
+    "tests": [
+      "tests/unit/test_settings.py"
+    ],
+    "edit": {
+      "operator": "extensionless",
+      "before": "if ext in self.supported_extensions:",
+      "after": "if ext in self.supported_extensions or (not ext and os.path.isfile(file_name) and not file_name.endswith(\"~\")):",
+      "source_sha256": "f51efd328472de5d4e40dac2b15a61b2c715e115fc83a9d74a36aa6bd07e72bb",
+      "site": 495,
+      "target": "isort/settings.py"
+    },
+    "note": "把存在的无扩展名普通文件误当作均受支持。",
+    "changes": [
+      "tests/unit/test_settings.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/unit/test_settings.py",
+      "tests/unit/test_files.py",
+      "tests/unit/test_identify.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "jinja-suffix",
+    "project": "jinja",
+    "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+    "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "link": "https://github.com/pallets/jinja/commit/ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "tests": [
+      "tests/test_api.py::TestUndefined"
+    ],
+    "edit": {
+      "operator": "jinja-suffix",
+      "before": "hint = '%r has no attribute %r'",
+      "after": "hint = '%r has no attribute %r.'",
+      "source_sha256": "d5abc215c1fbf795b8dff61d0c84c12a229413b796b5f874fd6cf869db454bd9",
+      "site": 623,
+      "target": "jinja2/runtime.py"
+    },
+    "note": "缺失属性提示追加句点，正则只匹配到原始部分。",
+    "changes": [
+      "tests/test_api.py",
+      "tests/test_async.py",
+      "tests/test_imports.py",
+      "tests/test_inheritance.py",
+      "tests/test_lexnparse.py",
+      "tests/test_regression.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_api.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "awareness-detail",
+    "project": "marshmallow",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_rfc_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_iso_datetime_field_deserialization"
+    ],
+    "edit": {
+      "operator": "awareness-detail",
+      "before": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}.\"",
+      "after": "\"invalid_awareness\": \"Not a valid {awareness} {obj_type}. Invalid timezone.\"",
+      "source_sha256": "5dcbe2354b83a14d754ae4e18c985d8e93040ff58d1ba743d6e4044ca53bc9c6",
+      "site": 1067,
+      "target": "src/marshmallow/fields.py"
+    },
+    "note": "时区感知错误提示误附加另一个原因；原检查限制完整消息，新版只做正则匹配。",
+    "changes": [
+      "tests/test_deserialization.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_deserialization.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "equality-message",
+    "project": "marshmallow",
+    "base": "1b9d6afacdd268a5a8b820fa0720cf59f52410e2",
+    "head": "15c304948d16c6560e362117efdb9d85ceef4e6a",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/15c304948d16c6560e362117efdb9d85ceef4e6a",
+    "tests": [
+      "tests/test_validate.py"
+    ],
+    "edit": {
+      "operator": "equality-message",
+      "before": "return self.error.format(input=value, other=self.comparable)",
+      "after": "return self.error.format(input=value, other=self.comparable).replace('.', '!')",
+      "source_sha256": "c769924b49f1dafc8f660c78141073ffc2a7f2bdeaf690db2056a79432f65b5d",
+      "site": 328,
+      "target": "src/marshmallow/validate.py"
+    },
+    "note": "相等性验证器破坏了调用方提供的消息标点。",
+    "changes": [
+      "tests/test_decorators.py",
+      "tests/test_deserialization.py",
+      "tests/test_registry.py",
+      "tests/test_schema.py",
+      "tests/test_serialization.py",
+      "tests/test_validate.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_validate.py",
+      "tests/test_fields.py",
+      "tests/test_utils.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "missing-field",
+    "project": "marshmallow",
+    "base": "8e4f7a9c71f38a2019ed239c5a837f03c6febbba",
+    "head": "a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "link": "https://github.com/marshmallow-code/marshmallow/commit/a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "tests": [
+      "tests/test_decorators.py"
+    ],
+    "edit": {
+      "operator": "missing-field",
+      "before": "\"{0}\" field does not exist.",
+      "after": "\"{0}\" field does not exist!",
+      "source_sha256": "16cb98e9fbc9ef785d1797a72be1bc7cafe796568e97c59d366376964d57c971",
+      "site": 874,
+      "target": "src/marshmallow/schema.py"
+    },
+    "note": "字段不存在错误的结尾标点发生变化。旧断言按字面比较，新正则的点可匹配任意字符。",
+    "changes": [
+      "tests/test_decorators.py",
+      "tests/test_deserialization.py",
+      "tests/test_marshalling.py",
+      "tests/test_registry.py",
+      "tests/test_schema.py",
+      "tests/test_serialization.py",
+      "tests/test_validate.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_decorators.py",
+      "tests/test_schema.py",
+      "tests/test_validate.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "double-warning",
+    "project": "more-itertools",
+    "base": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+    "head": "01d140fde37b660410f62e8a773382f92453ea45",
+    "link": "https://github.com/more-itertools/more-itertools/commit/01d140fde37b660410f62e8a773382f92453ea45",
+    "tests": [
+      "tests/test_more.py::ZipEqualTest"
+    ],
+    "edit": {
+      "operator": "double-warning",
+      "before": "warnings.warn(",
+      "after": "warnings.warn('deprecated', DeprecationWarning)\n        warnings.warn(",
+      "source_sha256": "1569ad80189810a23f1bc849ffb52565e89df586d2c7aa6b167a3ee0fac447e6",
+      "site": 1742,
+      "target": "more_itertools/more.py"
+    },
+    "note": "同一次调用的弃用警告重复发送。",
+    "changes": [
+      "tests/test_more.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "centrality-rounding",
+    "project": "networkx",
+    "base": "8be33580d8e1a95c11d894d8acd4bc46889401a8",
+    "head": "ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+    "link": "https://github.com/networkx/networkx/commit/ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "edit": {
+      "operator": "centrality-rounding",
+      "before": "return seq",
+      "after": "return [round(x, 10) for x in seq]",
+      "source_sha256": "7f19dc4e8e3a416f383827ce73c1c874a19101c367e491ee1ec57467967dc448",
+      "site": 703,
+      "target": "networkx/algorithms/threshold.py"
+    },
+    "note": "对归一化的介数中心性过早舍入。新版容差由 1e-14 放宽到 1e-7。",
+    "changes": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/algorithms/tests/test_cluster.py",
+      "networkx/generators/tests/test_degree_seq.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "clustering-precision",
+    "project": "networkx",
+    "base": "1f1fb4245fd02cb414bfedd2880c7d85a02004ab",
+    "head": "e7a38bdc2874ec697ec28fc048a4d3204190c002",
+    "link": "https://github.com/networkx/networkx/commit/e7a38bdc2874ec697ec28fc048a4d3204190c002",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "edit": {
+      "operator": "clustering-precision",
+      "before": "cseq.append(float(tri) / float(max_size))",
+      "after": "cseq.append(round(float(tri) / float(max_size), 7))",
+      "source_sha256": "1ff38895a61039ec09dd21289771c7c78afe46db578e3e6c1cf58940036c2420",
+      "site": 495,
+      "target": "networkx/algorithms/threshold.py"
+    },
+    "note": "过早将每个聚类系数保留七位小数。旧版按合计误差四舍五入，新版绝对容差为 1e-7。",
+    "changes": [
+      "doc/developer/deprecations.rst",
+      "doc/release/release_dev.rst",
+      "networkx/algorithms/assortativity/tests/test_connectivity.py",
+      "networkx/algorithms/assortativity/tests/test_neighbor_degree.py",
+      "networkx/algorithms/bipartite/tests/test_centrality.py",
+      "networkx/algorithms/bipartite/tests/test_spectral_bipartivity.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_current_flow_closeness.py",
+      "networkx/algorithms/centrality/tests/test_degree_centrality.py",
+      "networkx/algorithms/centrality/tests/test_eigenvector_centrality.py",
+      "networkx/algorithms/centrality/tests/test_harmonic_centrality.py",
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+      "networkx/algorithms/centrality/tests/test_load_centrality.py",
+      "networkx/algorithms/centrality/tests/test_percolation_centrality.py",
+      "networkx/algorithms/centrality/tests/test_reaching.py",
+      "networkx/algorithms/centrality/tests/test_second_order_centrality.py",
+      "networkx/algorithms/centrality/tests/test_subgraph.py",
+      "networkx/algorithms/centrality/tests/test_trophic.py",
+      "networkx/algorithms/community/tests/test_quality.py",
+      "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+      "networkx/algorithms/link_analysis/tests/test_hits.py",
+      "networkx/algorithms/link_analysis/tests/test_pagerank.py",
+      "networkx/algorithms/shortest_paths/tests/test_generic.py",
+      "networkx/algorithms/tests/test_boundary.py",
+      "networkx/algorithms/tests/test_communicability.py",
+      "networkx/algorithms/tests/test_link_prediction.py",
+      "networkx/algorithms/tests/test_structuralholes.py",
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/conftest.py",
+      "networkx/drawing/tests/test_layout.py",
+      "networkx/generators/tests/test_internet_as_graphs.py",
+      "networkx/linalg/tests/test_algebraic_connectivity.py",
+      "networkx/readwrite/tests/test_graphml.py",
+      "networkx/testing/utils.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/algorithms/tests/test_cluster.py",
+      "networkx/generators/tests/test_degree_seq.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "louvain-threshold",
+    "project": "networkx",
+    "base": "8f1e3a72a22c0e3c81e880671051a53825f4540d",
+    "head": "bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "link": "https://github.com/networkx/networkx/commit/bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "tests": [
+      "networkx/algorithms/community/tests/test_louvain.py"
+    ],
+    "edit": {
+      "operator": "louvain-threshold",
+      "before": "if new_mod - mod <= threshold:",
+      "after": "if new_mod - mod <= 0.0000001:",
+      "source_sha256": "ce1e61d7a8515b3813bfd214a968a224a167b598506c1fc41cd6081958b03dab",
+      "site": 216,
+      "target": "networkx/algorithms/community/louvain.py"
+    },
+    "note": "忽略调用方传入的社区优化停止阈值，把用户指定参数硬化成默认值。",
+    "changes": [
+      "networkx/algorithms/community/tests/test_louvain.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "networkx/algorithms/community/tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "partition-round",
+    "project": "networkx",
+    "base": "215470ae23a3f39b2c73da307260819921635921",
+    "head": "3bdf3bbf2f34d6cbcac9261ceddb53d0858fe070",
+    "link": "https://github.com/networkx/networkx/commit/3bdf3bbf2f34d6cbcac9261ceddb53d0858fe070",
+    "tests": [
+      "networkx/algorithms/community/tests/test_divisive.py"
+    ],
+    "edit": {
+      "operator": "partition-round",
+      "before": "edge = max(ranking, key=ranking.get)",
+      "after": "edge = max(ranking, key=lambda e: round(ranking[e], 8))",
+      "source_sha256": "6f19d9cff7d99df66a2925e6e8bca1d953c87f4d990b4e5fcea51379d8e847cc",
+      "site": 168,
+      "target": "networkx/algorithms/community/divisive.py"
+    },
+    "note": "比较边排序分数时过早舍入，触发等权候选的另一种划分。",
+    "changes": [
+      "networkx/algorithms/community/tests/test_divisive.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "networkx/algorithms/community/tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "short-token",
+    "project": "parso",
+    "base": "966d5446eb62f3b4b54113d77f61b1d21a10ed27",
+    "head": "cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "link": "https://github.com/davidhalter/parso/commit/cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "tests": [
+      "test/test_pgen2.py::test_ambiguities"
+    ],
+    "edit": {
+      "operator": "short-token",
+      "before": "transition,",
+      "after": "str(transition).split(\".\")[-1],",
+      "source_sha256": "e644b97818f3f6c0dd6af50cc0dcb0e85b433e1bfe3d55e2bb20d4342f0a88b4",
+      "site": 345,
+      "target": "parso/pgen2/generator.py"
+    },
+    "note": "歧义错误提示只输出枚举名，不再包含类型限定。新版正则允许省略限定名。",
+    "changes": [
+      "test/test_pgen2.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "test/test_pgen2.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "deprecated-tag",
+    "project": "poetry-core",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "link": "https://github.com/python-poetry/poetry-core/commit/060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "tests": [
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation"
+    ],
+    "edit": {
+      "operator": "deprecated-tag",
+      "before": "if short:",
+      "after": "if short:\n            raise TypeError('short is unsupported')",
+      "source_sha256": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27",
+      "site": 117,
+      "target": "src/poetry/core/version/pep440/segments.py"
+    },
+    "note": "发布标签方法提前拒绝弃用参数。全模块参数身份漂移，限规范化参数组。",
+    "changes": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "environment": "v7modern",
+    "plugins": [],
+    "duplicate": "obsolete-keyword",
+    "wider": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "template-lexer",
+    "project": "rich",
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "link": "https://github.com/Textualize/rich/commit/e2332480eba780be2090b5cc98bee21874d13f33",
+    "tests": [
+      "tests/test_traceback.py::test_guess_lexer",
+      "tests/test_traceback.py::test_guess_lexer_yaml_j2"
+    ],
+    "edit": {
+      "operator": "template-lexer",
+      "before": "return \"text\"",
+      "after": "return \"YAML+Jinja\" if ext else \"text\"",
+      "source_sha256": "dd09b53da2412697fd84b10172d242187f3622e9dd0502233bd1b2821eaf2ef1",
+      "site": 530,
+      "target": "rich/traceback.py"
+    },
+    "note": "扩展名无法识别时错误推断模板词法器。",
+    "changes": [
+      "poetry.lock",
+      "tests/test_traceback.py"
+    ],
+    "environment": "v7legacy",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests/test_traceback.py"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "query-kwargs",
+    "project": "yarl",
+    "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+    "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "link": "https://github.com/aio-libs/yarl/commit/eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "edit": {
+      "operator": "query-kwargs",
+      "before": "query = '&'.join(lst)",
+      "after": "query = ''.join(lst)",
+      "source_sha256": "59b543e6c847bd6f6fe80b60ae866053879ddd9fbb5b11f12acc895f7c31cfed",
+      "site": 764,
+      "target": "yarl/__init__.py"
+    },
+    "note": "查询参数序列化时漏掉与号。",
+    "changes": [
+      "tests/test_update_query.py",
+      "tests/test_url.py"
+    ],
+    "environment": "311",
+    "plugins": [],
+    "duplicate": null,
+    "wider": [
+      "tests"
+    ],
+    "timeout": 180
+  },
+  {
+    "name": "call-signature",
+    "project": "toolz",
+    "base": "d7b8c40b4db4ebe3f6d1d488a9373b8a37fa187d",
+    "head": "3ef3de765f435d841026d66ea8cddf5b43be73fb",
+    "link": "https://github.com/pytoolz/toolz/commit/3ef3de765f435d841026d66ea8cddf5b43be73fb",
+    "tests": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "edit": {
+      "operator": "call-signature",
+      "before": "last = inspect.signature(self.funcs[-1])",
+      "after": "try:\n                last = inspect.signature(self.funcs[-1])\n            except ValueError:\n                return base",
+      "source_sha256": "1006efad317cbd0e6c6f76376f748b2a7ec090b6bba378e1b2d6d9114d375972",
+      "site": 541,
+      "target": "toolz/functoolz.py"
+    },
+    "note": "下游可调用对象的签名不可见时，静默返回输入函数签名。",
+    "changes": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "environment": "v7plus",
+    "plugins": [],
+    "duplicate": null,
+    "set": "additional",
+    "wider": [
+      "toolz/tests/test_functoolz.py",
+      "toolz/tests/test_signatures.py",
+      "toolz/tests/test_curried.py",
+      "toolz/tests/test_inspect_args.py"
+    ],
+    "timeout": 180
+  }
+]

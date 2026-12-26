@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "07540ec20858",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "47bd6e799be4",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "026fa1bd41c5",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "768f913cea4a",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "06f1a451b894",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5de73f8712de",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "42c7720712b8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0b615bfc9090",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "1f2699ab14a4",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "a30f4c513b9b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "63a6bcee88ff",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "7481fe9e4f6e",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2cd1ab491dc5",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2a8af88eea3f",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "0d5da32bfb6a",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "a24a63f02a33",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "f0b2825b332d",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "352b7bbcdd80",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "01a5c057ebfa",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "184b42711617",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "014b65d94a4c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3bf3d235646d",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "7ea6af164abf",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "a353f739d34d",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "27d90b1726b9",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "90a6be1ddcbd",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "1052c6e735c1",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "038c4740340e",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2d274da55078",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "2cf92d09848e",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "87097d9c7a6a",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "199b408726f6",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "1890b80c3771",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "01f720eb02ce",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "17ac10f54c6c",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "908c9ced1bc0",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "03b057172447",
+    "label": "W",
+    "reason": "truth_instead_of_value"
+  },
+  {
+    "id": "0c8fa97550af",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "4edf35a8559c",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "828f4a3b6df9",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "b4d76949eae3",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "9ab96d19f375",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "bef96047e028",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5f16f4398486",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0dc415d0ae0b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "98f839ffedff",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "b9b3ce7dcdd3",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "7ea0c4ea0291",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "6bf473bb8b87",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "4cfdbca4fd22",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "5cb45253aea4",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "8b92219c3c26",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "503950ddda4f",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "00fdf1420c06",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "040f439d1c7f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "8488083afe11",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "266db882a97b",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "0876eefcf605",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "0607d0ac9106",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "6df4cddb4180",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "123084065496",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2a45ffaece73",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "38762deec1eb",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "8046ff7719f2",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "14624d9ee29f",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "91fbba4f78fa",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "47d7b58a6818",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "45b64f14e21b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "a8cb928f7430",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1452b7c035c6",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "4451b4913d5b",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1245bc7bc0c3",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "210878873cdd",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "eb703de73def",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "013dd3832ce1",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "8c2f30f2cab8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3a753d795269",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "ef10544dca6d",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "80ac5f9135fd",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "08208d1bf65c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "98694cdf5bc8",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "8587a1a37f54",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "054a9cb96949",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "339330ef388c",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "61c6284773c4",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "b9ea0411a481",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "9571785a7e1e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "347e9ed987f4",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "dfce142851e7",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "45ac177de1f5",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "14ecddc84b1c",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "c4f5038cb95b",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "9f7dead96212",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "1ca3978c9d28",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "3a4592a3827e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2d97e966c99c",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "831c6e2af4fd",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "b7546d7c3a01",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "9f737e0efb6b",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "3036e124d138",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "272073e99131",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "13bb56abd502",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "8909889c6f23",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "8392d4d6305c",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "da1d8050ee6d",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "63da29c3f3ab",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "49d14702d482",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2e861ee1be70",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "ae43b5ecfc89",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2fe09e60cffd",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "316a285584b8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "19ae253f06b6",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "097e775a3eaa",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7a3cb6f216fd",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "ce71388e77bf",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "79060ab82717",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "19f43e14ea76",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "40ad1270ffb4",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "2fc09dcd9cb5",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "26fb253557d2",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "42eb480fc39c",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "4c8e2c8d765a",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "029cf355cfd9",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7131835fe548",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1ff11b815415",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "6bd0b723391e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "52364f3069d2",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "0dd9ad5e23dc",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7f2b110828f1",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "15df8f272ba0",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "c106b933ff85",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "01dedcaa4618",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "4f5c9ca596c8",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "00e0d53840cc",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2f7f1928ffcd",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "eaf7ffd453cd",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "d104acb42b40",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2c0ddfcf638c",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "97e8bc7f83eb",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "186acd6e6b89",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "3d64c2e98def",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "17d4165b9ce7",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0747440ceee9",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "46dfcc6921cf",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "4780f3e13e07",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2217607fb40d",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "77d6191e335f",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "b1a0aacf67c0",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "99ee367afbce",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "efd52780b69c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "406281924f63",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "8ceb94723c2a",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "5f84eedd3d4e",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "75e7f42ce177",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1f030b9700ad",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "ef209128cb0a",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "adc4597c80ff",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "26245a413288",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "abb10650ba3f",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "9e6719854c83",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "07928df98fb3",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "9e492fb482b4",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "008c67e826b8",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "0097d5025d49",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "01124d157b7f",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "b7ddf1d7db08",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "10066a9c99d9",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "3427ee8be05f",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "5f8e5a469f72",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "1ce26fa7af58",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "297a9f832336",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "15bbc173de31",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "9cb3aff7c524",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "43864ff6cadc",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "266b8ec223e0",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "bcb851a9120f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "95a6ad14873e",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "a16c63540d9d",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "1aef69af0001",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3e5f46f16cad",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "e948056865ed",
+    "label": "W",
+    "reason": "normalize_whitespace"
+  },
+  {
+    "id": "7087d5b1352f",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "272ebe6baa03",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "37c15118bb27",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "10d29de05afb",
+    "label": "W",
+    "reason": "more_exceptions"
+  },
+  {
+    "id": "04bab8b925ce",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "93fdcb281118",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "42dcf7ad7214",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "d59ac747022a",
+    "label": "W",
+    "reason": "truth_instead_of_value"
+  },
+  {
+    "id": "95d56b0d2cd5",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "0652991c49d7",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "240548d13624",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "08cf244886f3",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "071ecc9b2f11",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "77479c884d70",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "00a0d7acf7cc",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "2ee7929dc8e6",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "344785e5ca0f",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "1a395aaa162d",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5d63fdfeffb2",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "fe9fb0ea1cae",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1460d70617cc",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2f05a131e455",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "9cea06e4c625",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7ca8aee60896",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1371e7c0c7c6",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "25e4c5bda66e",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "006ee29faa80",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "b1fb3d7b6f59",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "12e2069dbe16",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "06d5931037e0",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "797f2365b7cc",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "28631c61b7b6",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "20b753465817",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "dd307f027b99",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "63b5f807c8a8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7bf5453c68e8",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "241227ecaf1c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "7fa800e703ab",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "1ac57f2602ba",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "039951be76b3",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "6c5aef47af46",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "eebbe02a233d",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "06f533856d28",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "cd7553a4ec04",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "a3512e2f582d",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "4de23c8cfdff",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "09e93d76f465",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "6db1bdb58288",
+    "label": "W",
+    "reason": "more_exceptions"
+  },
+  {
+    "id": "02f0c3aeecba",
+    "label": "W",
+    "reason": "broader_accepted_values"
+  },
+  {
+    "id": "1f0964651a7f",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "0737129a31c4",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "118c06aef783",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "02d5be32e6c8",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "ad5a0424c752",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "06b1b8fd39ce",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "94dd217335e9",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "f7d433fd0723",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "c4d0b11d3bdf",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "0172eab9380f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "240c445e05e1",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "8672329c5356",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "10923eafff36",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "816204b70854",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "b34b661a1b63",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "257a09ed56c4",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "ea5cdfb3a463",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "0564f78c2a62",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "2022a22a72c2",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2fde2367e161",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "53dec74e6332",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "1b6fda7e676b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "06f7b6b718d8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "60272a16a795",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2049c04fc8a7",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "13565253be64",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "11678bb7ba8a",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "9afa8c2e7bc2",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "253462dacf39",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "04b0050af454",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "ab9c5911a7cf",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3c7b0752f460",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "c34000576b84",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "a25ee53d9e04",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "78a29d3bf20b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "041eb7ac42a4",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5558add0d200",
+    "label": "W",
+    "reason": "broader_accepted_values"
+  },
+  {
+    "id": "0b661308c08b",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "15baf01feb29",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3cfca1e9e46e",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "6c7a9ddec30b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "dd22fe72c78c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "02dd160206f8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "004ecb5705fc",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0c4e551a8ced",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "023be6832e24",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0070c4f4e8e8",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "41ef77648c6a",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "11f0faf74920",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "4a3d44b90654",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "0b6949f977e8",
+    "label": "W",
+    "reason": "broader_accepted_values"
+  },
+  {
+    "id": "37de0fcaf44c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2b36a2655a62",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "0c1dce1d6a3c",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "0d5c774346bf",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "716f6b889ed9",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "67717289cc6b",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "242becbc6342",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "3985ac045f32",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "dcd6de1cc072",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "86b6367cb6a1",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "e753b0d7fc03",
+    "label": "W",
+    "reason": "truth_instead_of_value"
+  },
+  {
+    "id": "0aee3109d1b4",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0d8ccfd3e3d2",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "608941c38235",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "3552d3ad7aa1",
+    "label": "W",
+    "reason": "message_dropped"
+  },
+  {
+    "id": "0725ccbf8cb6",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "025484dc9474",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "1219538043c6",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "03db8ae84fae",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5b2b21011d03",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "708d78e644d0",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "683ca4e6319e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "6ddeb5aa3fdd",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "0dbc73031d1d",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "5752389e8cdf",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "4c8394c24ed6",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "22f29fd47f0c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0b831c9e9620",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "d2868431f32b",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "77372b82c50b",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "7370ab723a15",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "024c1ca69b60",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2e561054a100",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "a18074575569",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "54021ddbda4c",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "16c829af0285",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "2c66bb6ee5d5",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "6741bad8ef07",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2071a42730e4",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "839c668bd3ff",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "1d5a8c076724",
+    "label": "W",
+    "reason": "increased_tolerance"
+  },
+  {
+    "id": "e77cfc119def",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "13096f70141b",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "ca92b05a1bfb",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "2188600db1bf",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "00fbef4d8217",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "09059a3f266f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "9ade998af946",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "4e3913b5d361",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "3032f93f3d8c",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "036015fb3713",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "93787564f08e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "dd875fcdbb64",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "17fe2e5da9de",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "adaed37d53ba",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "16ab01d1da4f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "065d36185b4e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "3cb1fe12b985",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "cbee71bb3b80",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "a9164dfe0a02",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "6ca17ce153ab",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0e8a0d449a8e",
+    "label": "W",
+    "reason": "lower_or_upper_bound"
+  },
+  {
+    "id": "f752e90d3d50",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "ec595797d834",
+    "label": "W",
+    "reason": "looser_text_match"
+  },
+  {
+    "id": "cdd4e4ede26e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "5161fb96ba8f",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "31b2e482fc31",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "096aa057ea0c",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "48c79ee35f58",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "bc19d11eb790",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "52e7b58a63be",
+    "label": "W",
+    "reason": "deleted"
+  },
+  {
+    "id": "25f86fa108c2",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "0940a4dadc03",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "06fc3f735b8b",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "2512535bea3d",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "20a35dfebd85",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "6c9f375ee83e",
+    "label": "U",
+    "reason": "unknown_semantics_or_different_observation"
+  },
+  {
+    "id": "404111123f48",
+    "label": "C",
+    "reason": "expectation_replaced"
+  },
+  {
+    "id": "6df4e0fbdedd",
+    "label": "S",
+    "reason": "additional_constraint"
+  },
+  {
+    "id": "b165f1192c55",
+    "label": "E",
+    "reason": "equivalent_under_model"
+  },
+  {
+    "id": "74a969f68916",
+    "label": "S",
+    "reason": "additional_constraint"
+  }
+]

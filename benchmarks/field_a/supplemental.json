@@ -1,0 +1,164 @@
+[
+  {
+    "name": "bytes-cr",
+    "project": "python-pathspec",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/02973371e87133a709e13507f863db7afdba3779",
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "source_sha256": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15",
+    "target": "pathspec/patterns/gitignore/spec.py",
+    "tests": [
+      "tests"
+    ],
+    "site": 220,
+    "operator": "drop-cr-on-decode",
+    "standard": false,
+    "before": "pattern_str = pattern.decode(_BYTES_ENCODING)",
+    "after": "pattern_str = pattern.decode(_BYTES_ENCODING).replace(\"\\r\", \"\")",
+    "scope": "tests",
+    "note": "探索性故障移除所有 CR。两组的字节匹配完整性测试都能检出。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/bytes-cr.json",
+    "sha256": "7124a4d2f1dde10869a8a25be140f3264dff9fccecfb9b81b3c8f960f15241b7",
+    "status": "NO_LOSS_OBSERVED",
+    "witnesses": [],
+    "outcomes": {
+      "1cfa9b7df3db955565f50b8d": "both_killed"
+    }
+  },
+  {
+    "name": "bytes-spaces",
+    "project": "python-pathspec",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/02973371e87133a709e13507f863db7afdba3779",
+    "base": "851792e845e3d9c1b60f2fd99edf20329e741ec8",
+    "head": "02973371e87133a709e13507f863db7afdba3779",
+    "source_sha256": "cfee1b477339c67e11648681a72ceac7bbd1ba31316ae36573ca6588bf624e15",
+    "target": "pathspec/patterns/gitignore/spec.py",
+    "tests": [
+      "tests"
+    ],
+    "site": 220,
+    "operator": "strip-decoded-pattern",
+    "standard": false,
+    "before": "pattern_str = pattern.decode(_BYTES_ENCODING)",
+    "after": "pattern_str = pattern.decode(_BYTES_ENCODING).rstrip()",
+    "scope": "tests",
+    "note": "探索性故障移除所有尾部空白字符。两组的字节空白符测试都能检出。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/bytes-spaces.json",
+    "sha256": "adb6ff8ffa789f03aa1a5999e8e1051496baf736e755429e220b5dfa6f21823c",
+    "status": "NO_LOSS_OBSERVED",
+    "witnesses": [],
+    "outcomes": {
+      "ad170f4a921a7ebe4a3058e8": "both_killed"
+    }
+  },
+  {
+    "name": "parameter-module",
+    "project": "click",
+    "link": "https://github.com/pallets/click/commit/1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "base": "efa6b4f4389d30aac7f1ce62dc08f3bbe5b331d6",
+    "head": "1be658d5cbdfa03258331301ace0368cdbe73e2a",
+    "source_sha256": "84062c4754687a42974aa2075317481bd84e4e0fdde2fbb0447b4f4a69908a9e",
+    "target": "click/core.py",
+    "tests": [
+      "tests/test_context.py"
+    ],
+    "site": 811,
+    "operator": "condition",
+    "standard": true,
+    "scope": "module",
+    "note": "与 parameter-exit 同一个变体。完整模块中的 test_exit_not_standalone 在两组中均可检出。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/parameter-module.json",
+    "sha256": "7ffc62a81cb33ef516ad2d959f224fa1a41fb856b91762b71e552ce8050e852d",
+    "status": "NO_LOSS_OBSERVED",
+    "witnesses": [],
+    "outcomes": {
+      "edc8c81ea798eac840989004": "both_killed"
+    }
+  },
+  {
+    "name": "scan-order",
+    "project": "python-pathspec",
+    "link": "https://github.com/cpburnz/python-pathspec/commit/2652cc449c08370a395764594b46a78d5b4ad139",
+    "base": "38c7e1e6c4524f2f4a0473413b2c6dcbb2896d25",
+    "head": "2652cc449c08370a395764594b46a78d5b4ad139",
+    "source_sha256": "508e7dcc8dea16e1f45edb75275d3c445984c90dc21fb957330af9e98c2635e0",
+    "target": "pathspec/_backends/_utils.py",
+    "tests": [
+      "tests/test_06_gitignore.py::AncestorNegationTest"
+    ],
+    "site": 102,
+    "operator": "condition",
+    "standard": true,
+    "scope": "selected",
+    "note": "反转公共枚举工具的顺序条件。两方均有祖先匹配的其他用例检出。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/scan-order.json",
+    "sha256": "d8233262b8b36e8b3d1c42adfdaeb5e5061b8c9bbcd8fea52ebd268aa2097089",
+    "status": "NO_LOSS_OBSERVED",
+    "witnesses": [],
+    "outcomes": {
+      "ee9c758d7bb33c0cad1a17bc": "both_killed"
+    }
+  },
+  {
+    "name": "uuid-pytest9",
+    "project": "click",
+    "link": "https://github.com/pallets/click/commit/ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "base": "9072f1809e559898814d58da77b9b9d5a73233fb",
+    "head": "ad422c44a09d27c404f90f229def874c7ab0dd5b",
+    "source_sha256": "ae3da0ddb8805ca90d295f2f9706c82925258b1857c9b1fce0df387f0098a945",
+    "target": "src/click/types.py",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "site": 620,
+    "operator": "uuid-string",
+    "standard": false,
+    "before": "return uuid.UUID(value)",
+    "after": "return str(uuid.UUID(value))",
+    "scope": "module",
+    "note": "旧项目在 pytest 9.2.0 环境中无法收集，带警告即错误设置。阳性结果另使用兼容解释器和 pytest 8.2.2。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/uuid-pytest9.json",
+    "sha256": "40a1bfb6358aa60264f570f49198b004d464743732c70cf3d4709f6517480e13",
+    "status": "INCONCLUSIVE",
+    "witnesses": [],
+    "outcomes": {}
+  },
+  {
+    "name": "warning-exit",
+    "project": "click",
+    "link": "https://github.com/pallets/click/commit/1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "source_sha256": "4bd23ea6ca409491f746f6495834282576fe3349eb0042735dc533ad55ec4f7e",
+    "target": "src/click/testing.py",
+    "tests": [
+      "tests/test_options.py::test_flag_group_competition_duplicate_option_name"
+    ],
+    "site": 709,
+    "operator": "alter-exit",
+    "standard": false,
+    "before": "exit_code = 1",
+    "after": "exit_code = 2",
+    "scope": "selected",
+    "note": "只改变异常捕获路径设置的退出状态。新测试未执行变异位置，不以正常通过认定保护损失。",
+    "python": "3.14.7",
+    "pytest": "9.2.0",
+    "report": "negative/warning-exit.json",
+    "sha256": "406976a0e17dbf50c83f076ccb1afe79d4eb44e25b5b74640253fd5db1f512bc",
+    "status": "INCONCLUSIVE",
+    "witnesses": [],
+    "outcomes": {
+      "da540acb46d3d5e7bf156648": "inconclusive"
+    }
+  }
+]

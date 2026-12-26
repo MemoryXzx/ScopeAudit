@@ -1,0 +1,18 @@
+{
+  "time_utc": "2026-12-26T04:39:29.753869+00:00",
+  "files": {
+    "src/scopeaudit/local.py": "1276e29d68b252e947a5df5428b921fd423c0cffd8d3265de708c1f232421240",
+    "src/scopeaudit/witness.py": "7eacab158f13a41fe64370fe3b8b89d7a5ca61074d7aacecc8b54a115b8d6105",
+    "src/scopeaudit/static.py": "8ca977cb5950857773e2d7c4d7464aabde5c2835370da492462c3ae802604c27",
+    "src/scopeaudit/facts.py": "53d058df5ee12bccfd5d26388173b2e91b2a38fc2f33fa839a24a46920276d98",
+    "src/scopeaudit/oracle.py": "a0d9e8c13fa6a02490c631036710d768f8178336bd3591d17f941bc3e172c9a1",
+    "src/scopeaudit/gitdiff.py": "23fcca87eac86f7c55fc4e5e50efe6e6ec4d75a88c897304fd4d9cfb9c5a0c3a",
+    "benchmarks/mine_changes.py": "d9732f6002d601d026abad3affec09e3ad23a232dce74c6679da99085630af0b",
+    "benchmarks/sample_changes.py": "5e54bc8047178b7164de608585072d0e4a01f83c4176d07e912444f819a397e7",
+    "benchmarks/score_edits.py": "0b895be8f0b454896caf31df0a530c63c241764bbd6c9cc343d97ddca1ba4ed4",
+    "docs/evidence/v5/projects.json": "d1b425a63a0197980c139adb9e5b8c9735facca1cc99b814640916ab68ed3a7d",
+    "docs/evidence/v5/sampling.json": "e337c453880065cf4766c7dc48bf7c59db2bf1ded2024991ace07ac9d4eb36b1",
+    "docs/evidence/v5/protocol.md": "76dbacbe02ebc9d20f9d32a38ad7dce72c56152574dcb83e0e0102ab5121affd"
+  },
+  "previous_lint_hash": "9c8cb2a98ce732ceacaebd5c2e7d7f5d232758949979c7818d2a6d42535d6e3b"
+}

@@ -1,0 +1,17 @@
+{
+  "jupyter_client": {
+    "nbformat": 1
+  },
+  "jupyter_console": {
+    "nbformat": 2
+  },
+  "nbclassic": {
+    "nbconvert": 1
+  },
+  "qtconsole": {
+    "nbformat": 1
+  },
+  "traitlets": {
+    "nbformat": 1
+  }
+}

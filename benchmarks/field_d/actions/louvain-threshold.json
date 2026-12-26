@@ -1,0 +1,77 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 0,
+      "review": 1,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "expectation_changed",
+        "severity": "review",
+        "path": "networkx/algorithms/community/tests/test_louvain.py",
+        "test": "test_threshold",
+        "line": 239,
+        "previous_line": 239,
+        "title": "比较条件或预期值改变",
+        "advice": "核对规格，有可能是合理修正",
+        "before": "Lt",
+        "after": "LtE"
+      }
+    ],
+    "old_tests": 14,
+    "new_tests": 14,
+    "matched_moves": 0,
+    "scanned_files": 1,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "8f1e3a72a22c0e3c81e880671051a53825f4540d",
+    "head": "bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "files": [
+      {
+        "path": "networkx/algorithms/community/tests/test_louvain.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "e05a67e60ae84f2e98f5573df72d1bfe",
+    "created_at": "2026-12-26T06:58:50.284+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "networkx/algorithms/community/tests/test_louvain.py",
+        "line": 239,
+        "old_line": 239,
+        "test": "test_threshold",
+        "rule": "expectation_changed",
+        "severity": "review",
+        "message": "比较条件或预期值改变。核对规格，有可能是合理修正",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "0",
+        "findings": "1",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · expectation_changed,file=networkx/algorithms/community/tests/test_louvain.py,line=239::test_threshold 比较条件或预期值改变。核对规格，有可能是合理修正",
+        "ScopeAudit REVIEW findings 1 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `8f1e3a72a22c` → `bd2cefc6d004`。共 1 个相关文件、1 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| review | `expectation_changed` | `networkx/algorithms/community/tests/test_louvain.py 239` | `test_threshold` |\n"
+}

@@ -1,0 +1,78 @@
+{
+  "case": "guid-limits",
+  "base": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+  "head": "dfd632467c06089a19427e14010e83f57502c9bc",
+  "verdict": "wider_loss",
+  "python": "3.14.7",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3470598c29f8bc04181751c95cff5c4a74e4ad460ac6302648bc953c36717f87",
+        "count": 64,
+        "passed": 64,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7fb67f49dc1d895051549b523c2e21161e3c1f4e21590fa7fd09039386d08510"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3470598c29f8bc04181751c95cff5c4a74e4ad460ac6302648bc953c36717f87",
+        "count": 64,
+        "passed": 63,
+        "failed": [
+          "tests/test_iterutils.py::test_guiderator_size_bounds"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "04c2beecbf2aec247f91658d44e46ce343f492bd233961bd3028eae0444793d5"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "5e1f3fa65d0be98d7ca5fdc81bdd6ba301c06f3a220a7b2cb53d51b18730c52d",
+        "count": 63,
+        "passed": 63,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7fb67f49dc1d895051549b523c2e21161e3c1f4e21590fa7fd09039386d08510"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "5e1f3fa65d0be98d7ca5fdc81bdd6ba301c06f3a220a7b2cb53d51b18730c52d",
+        "count": 63,
+        "passed": 63,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "04c2beecbf2aec247f91658d44e46ce343f492bd233961bd3028eae0444793d5"
+      }
+    ]
+  },
+  "expected_old_digest": "e6dc77ac9178cfc60cf8bff8e05a73dbdbf7bf052f979c5b5d35f9d15f5f9dd4",
+  "tests": [
+    "tests/test_iterutils.py",
+    "tests/test_listutils.py",
+    "tests/test_setutils.py"
+  ],
+  "status": "MATCH"
+}

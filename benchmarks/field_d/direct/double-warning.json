@@ -1,0 +1,76 @@
+{
+  "case": "double-warning",
+  "base": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+  "head": "01d140fde37b660410f62e8a773382f92453ea45",
+  "verdict": "wider_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "27dddc050c47442e34d43975e7931ed5564631018e4394d51320a4af761af74b",
+        "count": 670,
+        "passed": 669,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "1569ad80189810a23f1bc849ffb52565e89df586d2c7aa6b167a3ee0fac447e6"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "27dddc050c47442e34d43975e7931ed5564631018e4394d51320a4af761af74b",
+        "count": 670,
+        "passed": 668,
+        "failed": [
+          "tests/test_more.py::ZipEqualTest::test_deprecation"
+        ],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "6ca97f2896bd71d739d26ac8374f80d74c03fcdc08e84502c65f8ec56258efbd"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "27dddc050c47442e34d43975e7931ed5564631018e4394d51320a4af761af74b",
+        "count": 670,
+        "passed": 669,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "1569ad80189810a23f1bc849ffb52565e89df586d2c7aa6b167a3ee0fac447e6"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "27dddc050c47442e34d43975e7931ed5564631018e4394d51320a4af761af74b",
+        "count": 670,
+        "passed": 669,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "cf3452c01945cd139f8c533c99e9fe1faccddf80ee8a1b08f0c40bfafbd637e2",
+        "invalid": 0,
+        "source": "6ca97f2896bd71d739d26ac8374f80d74c03fcdc08e84502c65f8ec56258efbd"
+      }
+    ]
+  },
+  "expected_old_digest": "8c193e257940750246eaaef7bf5bdef54762a39ee21cd2b190209d0c4302bfc2",
+  "tests": [
+    "tests"
+  ],
+  "status": "MATCH"
+}

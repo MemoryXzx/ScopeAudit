@@ -1,0 +1,876 @@
+{
+  "version": "0.6.0",
+  "base": "24a28128b450947c699197d4dfd903990018f603",
+  "head": "9947ea7f36346750ee7cd5004c4e8fccab31e6b4",
+  "changed": [
+    "tests/test_tz.py"
+  ],
+  "edit": {
+    "source_sha256": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+    "target": "src/dateutil/tz/tz.py",
+    "site": 622,
+    "before": "tti.isstd = (ttisstdcnt > i and isstd[i] != 0)",
+    "after": "tti.isstd = False",
+    "operator": "historical-dateutil"
+  },
+  "result": {
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "available": 1,
+    "tested": 1,
+    "results": [
+      {
+        "operator": "historical-dateutil",
+        "line": 622,
+        "column": 13,
+        "change": "historical-dateutil",
+        "id": "6fc0ee7b12f58b002e6e34a0",
+        "selection_notes": [],
+        "initial_sources": [
+          "full",
+          "full"
+        ],
+        "old": "killed",
+        "new": "survived",
+        "old_run": {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 7,
+          "skipped": 2,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "new_run": {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 7,
+          "skipped": 2,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        "sources": [
+          "full",
+          "full"
+        ],
+        "repeat_clean": [
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 8,
+            "skipped": 2,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 7,
+            "skipped": 2,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": false
+          }
+        ],
+        "repeat_mutated": [
+          {
+            "rc": 1,
+            "valid": true,
+            "problem": null,
+            "passed": 7,
+            "skipped": 2,
+            "failed": 1,
+            "target_loaded": true,
+            "line_hit": true
+          },
+          {
+            "rc": 0,
+            "valid": true,
+            "problem": null,
+            "passed": 7,
+            "skipped": 2,
+            "failed": 0,
+            "target_loaded": true,
+            "line_hit": true
+          }
+        ],
+        "confirmed": true,
+        "outcome": "loss",
+        "old_witnesses": [
+          "tests/test_tz.py::TZTest::testIsStd"
+        ],
+        "old_witness_digest": "00bc315316ddade8a7de7693c39335e419d82aff1fad822debbe9925a0914eca",
+        "new_witnesses": [],
+        "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "counts": {
+      "loss": 1
+    },
+    "limited": false,
+    "clean": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 8,
+        "skipped": 2,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 7,
+        "skipped": 2,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "explicit_edit": {
+      "source_sha256": "1149c474c7de4e15e263a978b21f7205a6d9eb7fcf3b3cb4d734ac87db619f5a",
+      "site": 622,
+      "edit_digest": "cd3e2542473b78ecab6811fb1751efc5b80b2c77d819ef698d057eb98b2f1623"
+    },
+    "graphs": {
+      "old": {
+        "nodes": [
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testGMTHasNoDaylight",
+          "tests/test_tz.py::TZTest::testGMTOffset",
+          "tests/test_tz.py::TZTest::testInvalidFile",
+          "tests/test_tz.py::TZTest::testIsStd",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:EPOCH",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:EPOCH",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "via": [
+              "attr:dstoffset",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_GettzFunc__instances",
+              "attr:_GettzFunc__strong_cache",
+              "attr:_TzStrFactory__instances",
+              "attr:_TzStrFactory__strong_cache",
+              "attr:_cached_instance",
+              "attr:_display",
+              "attr:_dst_abbr",
+              "attr:_dst_base_offset_",
+              "attr:_dst_offset",
+              "attr:_dstdayofweek",
+              "attr:_dsthour",
+              "attr:_dstminute",
+              "attr:_dstmonth",
+              "attr:_dstweeknumber",
+              "attr:_end_delta",
+              "attr:_name",
+              "attr:_s",
+              "attr:_start_delta",
+              "attr:_std_abbr",
+              "attr:_std_offset",
+              "attr:_stddayofweek",
+              "attr:_stdhour",
+              "attr:_stdminute",
+              "attr:_stdmonth",
+              "attr:_stdweeknumber",
+              "attr:any_unused_tokens",
+              "attr:day",
+              "attr:dstabbr",
+              "attr:dstoffset",
+              "attr:end",
+              "attr:hasdst",
+              "attr:jyday",
+              "attr:month",
+              "attr:start",
+              "attr:stdabbr",
+              "attr:stdoffset",
+              "attr:time",
+              "attr:week",
+              "attr:weekday",
+              "attr:yday",
+              "cell:src/dateutil/parser/_parser.py:_tzparser.parse:l",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/parser/_parser.py:DEFAULTTZPARSER",
+              "global:src/dateutil/tz/tz.py:UTC",
+              "global:src/dateutil/tz/tz.py:ZERO",
+              "global:src/dateutil/tz/tz.py:parser",
+              "global:src/dateutil/tz/tz.py:relativedelta",
+              "global:src/dateutil/tz/tz.py:tzstr"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 6,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:name",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "via": [
+              "attr:dstoffset",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 7,
+            "via": [
+              "attr:name"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 8,
+            "via": [
+              "attr:name"
+            ]
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "via": [
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          }
+        ],
+        "uncertain": [
+          {
+            "node": 0,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 1,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 2,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 3,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 4,
+            "why": [
+              "opaque:environ",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 5,
+            "why": [
+              "opaque:environ",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 6,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 7,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 8,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          }
+        ],
+        "plans": {
+          "622": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              8
+            ],
+            "closure": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "added": [
+              4,
+              5,
+              6
+            ],
+            "max_depth": 3,
+            "reason": "shared_line",
+            "unknown": [
+              "opaque:environ",
+              "opaque:open",
+              "opaque:setattr"
+            ],
+            "scheduled": 10
+          }
+        },
+        "scheduler": {
+          "startup_s": 1.847136,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.00074408,
+          "phase_s": 0.028422,
+          "scalable_gap_s": 0.007441,
+          "full_s": 1.882999,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      },
+      "new": {
+        "nodes": [
+          "tests/test_tz.py::TZTest::testFileEnd1",
+          "tests/test_tz.py::TZTest::testFileLastTransition",
+          "tests/test_tz.py::TZTest::testFileStart1",
+          "tests/test_tz.py::TZTest::testFilestreamWithNameRepr",
+          "tests/test_tz.py::TZTest::testGMTHasNoDaylight",
+          "tests/test_tz.py::TZTest::testGMTOffset",
+          "tests/test_tz.py::TZTest::testInvalidFile",
+          "tests/test_tz.py::TZTest::testLeapCountDecodesProperly",
+          "tests/test_tz.py::TZTest::testTZSetDoesntCorrupt"
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:EPOCH",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:EPOCH",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "via": [
+              "attr:dstoffset",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "via": [
+              "attr:_GettzFunc__instances",
+              "attr:_GettzFunc__strong_cache",
+              "attr:_TzStrFactory__instances",
+              "attr:_TzStrFactory__strong_cache",
+              "attr:_cached_instance",
+              "attr:_display",
+              "attr:_dst_abbr",
+              "attr:_dst_base_offset_",
+              "attr:_dst_offset",
+              "attr:_dstdayofweek",
+              "attr:_dsthour",
+              "attr:_dstminute",
+              "attr:_dstmonth",
+              "attr:_dstweeknumber",
+              "attr:_end_delta",
+              "attr:_name",
+              "attr:_s",
+              "attr:_start_delta",
+              "attr:_std_abbr",
+              "attr:_std_offset",
+              "attr:_stddayofweek",
+              "attr:_stdhour",
+              "attr:_stdminute",
+              "attr:_stdmonth",
+              "attr:_stdweeknumber",
+              "attr:any_unused_tokens",
+              "attr:day",
+              "attr:dstabbr",
+              "attr:dstoffset",
+              "attr:end",
+              "attr:hasdst",
+              "attr:jyday",
+              "attr:month",
+              "attr:start",
+              "attr:stdabbr",
+              "attr:stdoffset",
+              "attr:time",
+              "attr:week",
+              "attr:weekday",
+              "attr:yday",
+              "cell:src/dateutil/parser/_parser.py:_tzparser.parse:l",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/parser/_parser.py:DEFAULTTZPARSER",
+              "global:src/dateutil/tz/tz.py:UTC",
+              "global:src/dateutil/tz/tz.py:ZERO",
+              "global:src/dateutil/tz/tz.py:parser",
+              "global:src/dateutil/tz/tz.py:relativedelta",
+              "global:src/dateutil/tz/tz.py:tzstr"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 6,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:name",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "via": [
+              "attr:dstoffset",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          },
+          {
+            "from": 3,
+            "to": 7,
+            "via": [
+              "attr:name"
+            ]
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "via": [
+              "attr:_filename",
+              "attr:abbr",
+              "attr:delta",
+              "attr:dstoffset",
+              "attr:isdst",
+              "attr:isgmt",
+              "attr:isstd",
+              "attr:offset",
+              "attr:trans_idx",
+              "attr:trans_list",
+              "attr:trans_list_utc",
+              "attr:ttinfo_before",
+              "attr:ttinfo_dst",
+              "attr:ttinfo_first",
+              "attr:ttinfo_list",
+              "attr:ttinfo_std",
+              "cell:src/dateutil/tz/tz.py:tzfile._read_tzfile:out",
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest",
+              "global:src/dateutil/tz/tz.py:_nullcontext",
+              "global:src/dateutil/tz/tz.py:string_types"
+            ]
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "via": [
+              "fixture:tests/test_tz.py::TZTest:_unittest_setUpClass_fixture_TZTest"
+            ]
+          }
+        ],
+        "uncertain": [
+          {
+            "node": 0,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 1,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 2,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 3,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 4,
+            "why": [
+              "opaque:environ",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 5,
+            "why": [
+              "opaque:environ",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 6,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          },
+          {
+            "node": 7,
+            "why": [
+              "opaque:open",
+              "opaque:setattr"
+            ]
+          }
+        ],
+        "plans": {
+          "622": {
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "closure": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "added": [
+              4,
+              5,
+              6
+            ],
+            "max_depth": 3,
+            "reason": "shared_line",
+            "unknown": [
+              "opaque:environ",
+              "opaque:open",
+              "opaque:setattr"
+            ],
+            "scheduled": 9
+          }
+        },
+        "scheduler": {
+          "startup_s": 1.561175,
+          "model": "measured_loop",
+          "dispatch_per_test_s": 0.0009574556,
+          "phase_s": 0.033654,
+          "scalable_gap_s": 0.008617,
+          "full_s": 1.603447,
+          "reserve": 0.1,
+          "window": 8,
+          "groups": []
+        }
+      }
+    },
+    "runs": 8,
+    "controls_digest": "c363838f2c64de73fb574d75c027073bcf2d7384b8e078da670ad6eb7450047a",
+    "case_reports": 76,
+    "elapsed_s": 13.8516,
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "settrace",
+        "settrace"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    }
+  }
+}

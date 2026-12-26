@@ -1,0 +1,361 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 12,
+      "review": 1,
+      "unknown": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_api.py",
+        "test": "TestUndefined::test_none_gives_proper_error",
+        "line": null,
+        "previous_line": 342,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_api.py",
+        "test": "TestUndefined::test_none_gives_proper_error",
+        "line": null,
+        "previous_line": 344,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_api.py",
+        "test": "TestUndefined::test_object_repr",
+        "line": null,
+        "previous_line": 350,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_api.py",
+        "test": "TestUndefined::test_object_repr",
+        "line": null,
+        "previous_line": 352,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_async.py",
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 197,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_async.py",
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 198,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_async.py",
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 200,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_imports.py",
+        "test": "TestIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 125,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_imports.py",
+        "test": "TestIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 126,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_imports.py",
+        "test": "TestIncludes::test_choice_includes",
+        "line": null,
+        "previous_line": 128,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_regression.py",
+        "test": "TestBug::test_correct_prefix_loader_name",
+        "line": null,
+        "previous_line": 263,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "Eq"
+      },
+      {
+        "rule": "assertion_removed",
+        "severity": "high",
+        "path": "tests/test_regression.py",
+        "test": "TestBug::test_correct_prefix_loader_name",
+        "line": null,
+        "previous_line": 265,
+        "title": "原有检查不再出现",
+        "advice": "检查是否改用等价的辅助断言",
+        "before": "truth"
+      },
+      {
+        "rule": "assertion_changed",
+        "severity": "review",
+        "path": "tests/test_inheritance.py",
+        "test": "TestBugFix::test_double_extends",
+        "line": 245,
+        "previous_line": 248,
+        "title": "检查被改写",
+        "advice": "无法仅凭语法判断强弱，请查看改动",
+        "before": "type",
+        "after": "raises"
+      }
+    ],
+    "old_tests": 222,
+    "new_tests": 222,
+    "matched_moves": 0,
+    "scanned_files": 6,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+    "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "files": [
+      {
+        "path": "tests/test_api.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_async.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_imports.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_inheritance.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_lexnparse.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_regression.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "49e6693f35334472bc49706dbbad88db",
+    "created_at": "2026-12-26T06:58:44.242+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_api.py",
+        "line": null,
+        "old_line": 342,
+        "test": "TestUndefined::test_none_gives_proper_error",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_api.py",
+        "line": null,
+        "old_line": 344,
+        "test": "TestUndefined::test_none_gives_proper_error",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_api.py",
+        "line": null,
+        "old_line": 350,
+        "test": "TestUndefined::test_object_repr",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_api.py",
+        "line": null,
+        "old_line": 352,
+        "test": "TestUndefined::test_object_repr",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_async.py",
+        "line": null,
+        "old_line": 197,
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_async.py",
+        "line": null,
+        "old_line": 198,
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_async.py",
+        "line": null,
+        "old_line": 200,
+        "test": "TestAsyncIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_imports.py",
+        "line": null,
+        "old_line": 125,
+        "test": "TestIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_imports.py",
+        "line": null,
+        "old_line": 126,
+        "test": "TestIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_imports.py",
+        "line": null,
+        "old_line": 128,
+        "test": "TestIncludes::test_choice_includes",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_regression.py",
+        "line": null,
+        "old_line": 263,
+        "test": "TestBug::test_correct_prefix_loader_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_regression.py",
+        "line": null,
+        "old_line": 265,
+        "test": "TestBug::test_correct_prefix_loader_name",
+        "rule": "assertion_removed",
+        "severity": "high",
+        "message": "原有检查不再出现。检查是否改用等价的辅助断言",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_inheritance.py",
+        "line": 245,
+        "old_line": 248,
+        "test": "TestBugFix::test_double_extends",
+        "rule": "assertion_changed",
+        "severity": "review",
+        "message": "检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "12",
+        "findings": "13",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_api.py::旧行 342 TestUndefined::test_none_gives_proper_error 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_api.py::旧行 344 TestUndefined::test_none_gives_proper_error 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_api.py::旧行 350 TestUndefined::test_object_repr 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_api.py::旧行 352 TestUndefined::test_object_repr 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_async.py::旧行 197 TestAsyncIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_async.py::旧行 198 TestAsyncIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_async.py::旧行 200 TestAsyncIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_imports.py::旧行 125 TestIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_imports.py::旧行 126 TestIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_imports.py::旧行 128 TestIncludes::test_choice_includes 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_regression.py::旧行 263 TestBug::test_correct_prefix_loader_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_removed,file=tests/test_regression.py::旧行 265 TestBug::test_correct_prefix_loader_name 原有检查不再出现。检查是否改用等价的辅助断言",
+        "::warning title=ScopeAudit · assertion_changed,file=tests/test_inheritance.py,line=245::TestBugFix::test_double_extends 检查被改写。无法仅凭语法判断强弱，请查看改动",
+        "ScopeAudit REVIEW findings 13 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `0b9d252a071b` → `ca72c5f301d1`。共 6 个相关文件、13 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `assertion_removed` | `tests/test_api.py 旧 342` | `TestUndefined::test_none_gives_proper_error` |\n| high | `assertion_removed` | `tests/test_api.py 旧 344` | `TestUndefined::test_none_gives_proper_error` |\n| high | `assertion_removed` | `tests/test_api.py 旧 350` | `TestUndefined::test_object_repr` |\n| high | `assertion_removed` | `tests/test_api.py 旧 352` | `TestUndefined::test_object_repr` |\n| high | `assertion_removed` | `tests/test_async.py 旧 197` | `TestAsyncIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_async.py 旧 198` | `TestAsyncIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_async.py 旧 200` | `TestAsyncIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_imports.py 旧 125` | `TestIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_imports.py 旧 126` | `TestIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_imports.py 旧 128` | `TestIncludes::test_choice_includes` |\n| high | `assertion_removed` | `tests/test_regression.py 旧 263` | `TestBug::test_correct_prefix_loader_name` |\n| high | `assertion_removed` | `tests/test_regression.py 旧 265` | `TestBug::test_correct_prefix_loader_name` |\n| review | `assertion_changed` | `tests/test_inheritance.py 245` | `TestBugFix::test_double_extends` |\n"
+}

@@ -1,0 +1,107 @@
+{
+  "name": "faker",
+  "url": "https://github.com/joke2k/faker",
+  "commit": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+  "files": {
+    "tests/providers/test_lorem.py": "f13774888d88c2c4aa3d18a93eb945d97f1a53824c541d1d67d84068d55f4679"
+  },
+  "patch_sha256": "c98484220db97c1a2f465a9cb462dc27ab23ea1fe3f595c0c82cae63e76e422b",
+  "locations": [
+    [
+      "tests/providers/test_lorem.py",
+      864
+    ]
+  ],
+  "checks": {
+    "3.11.18": {
+      "original": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-control": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-full": {
+        "passed": 132,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed-control": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      },
+      "fixed-full": {
+        "passed": 132,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "3.14.7": {
+      "original": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-control": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-full": {
+        "passed": 132,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed-control": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      },
+      "fixed-full": {
+        "passed": 132,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "targeted": [
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "-p",
+    "faker.contrib.pytest.plugin",
+    "tests/providers/test_lorem.py::TestLoremProvider::test_get_words_list_part_of_speech"
+  ],
+  "files_command": [
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "-p",
+    "faker.contrib.pytest.plugin",
+    "tests/providers/test_lorem.py"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "case": "extension-priority",
+  "base": "7fef0af0f5521a8cec8451cb8dd01952acd78408",
+  "head": "583fda7a70eb49dcf3b7b83dba0dd646d224592f",
+  "verdict": "compensated",
+  "python": "3.11.18",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "8f9db56ab9a48da46cb2c966e1f68149d0290bd1b49af79f04767a8e1e275b98",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "e7348ac0d24e3e2705e9d7b75fa71c91d98df8a44400aa58c258a5070476c87e"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "8f9db56ab9a48da46cb2c966e1f68149d0290bd1b49af79f04767a8e1e275b98",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "dd071b442075a415bca72bb467b475f17a8531e559c22efbaec5e36de4930f72"
+      }
+    ]
+  },
+  "witness": "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]",
+  "tests": [
+    "tests/unit/test_decision_engine.py::test_decision_for_logic[select0-ignore0-extend_select0-enabled_extensions0-I100-Decision.Selected]"
+  ],
+  "status": "MATCH"
+}

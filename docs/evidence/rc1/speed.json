@@ -1,0 +1,207 @@
+{
+  "rounds": 8,
+  "paths": [
+    "dask/dataframe/dask_expr/tests/test_collection.py",
+    "tests/test_agent_setup_prompt.py",
+    "test_sqlalchemy.py",
+    "tests/test_requests_html.py",
+    "jupyter_core/tests/test_command.py",
+    "tests/test_responses.py"
+  ],
+  "ids": [
+    "1890b80c3771",
+    "e948056865ed",
+    "0c1dce1d6a3c",
+    "dd875fcdbb64",
+    "ec595797d834",
+    "48c79ee35f58"
+  ],
+  "baseline_bytes": 173463,
+  "new_bytes": 170144,
+  "vsix": [
+    "16ce601dc1a899264b3436094dea2eeed1fdf100af8706753171f28ec1b08e24",
+    "3ef417c31e7f0a10ac5d44dcfe45695fbdd234fd83d112d605d278e4e7b635b7"
+  ],
+  "python": [
+    "3.14.7",
+    "3.14.7"
+  ],
+  "records": [
+    {
+      "version": 9,
+      "round": 0,
+      "cold": 1384.623,
+      "coldHits": 0,
+      "repeat": 293.906,
+      "repeatHits": 6,
+      "edit": 633.106,
+      "editHits": 5,
+      "cli": 1056.499
+    },
+    {
+      "version": 10,
+      "round": 0,
+      "cold": 1493.717,
+      "coldHits": 0,
+      "repeat": 332.621,
+      "repeatHits": 6,
+      "edit": 719.456,
+      "editHits": 5,
+      "cli": 1108.245
+    },
+    {
+      "version": 10,
+      "round": 1,
+      "cold": 1248.415,
+      "coldHits": 0,
+      "repeat": 347.205,
+      "repeatHits": 6,
+      "edit": 740.217,
+      "editHits": 5,
+      "cli": 1164.717
+    },
+    {
+      "version": 9,
+      "round": 1,
+      "cold": 1132.494,
+      "coldHits": 0,
+      "repeat": 337.789,
+      "repeatHits": 6,
+      "edit": 651.074,
+      "editHits": 5,
+      "cli": 983.591
+    },
+    {
+      "version": 9,
+      "round": 2,
+      "cold": 1142.61,
+      "coldHits": 0,
+      "repeat": 338.987,
+      "repeatHits": 6,
+      "edit": 650.566,
+      "editHits": 5,
+      "cli": 685.309
+    },
+    {
+      "version": 10,
+      "round": 2,
+      "cold": 758.108,
+      "coldHits": 0,
+      "repeat": 170.4,
+      "repeatHits": 6,
+      "edit": 433.22,
+      "editHits": 5,
+      "cli": 743.09
+    },
+    {
+      "version": 10,
+      "round": 3,
+      "cold": 758.132,
+      "coldHits": 0,
+      "repeat": 208.8,
+      "repeatHits": 6,
+      "edit": 445.236,
+      "editHits": 5,
+      "cli": 1085.001
+    },
+    {
+      "version": 9,
+      "round": 3,
+      "cold": 1142.74,
+      "coldHits": 0,
+      "repeat": 239.791,
+      "repeatHits": 6,
+      "edit": 671.306,
+      "editHits": 5,
+      "cli": 1068.453
+    },
+    {
+      "version": 9,
+      "round": 4,
+      "cold": 1256.628,
+      "coldHits": 0,
+      "repeat": 228.062,
+      "repeatHits": 6,
+      "edit": 388.484,
+      "editHits": 5,
+      "cli": 1100.596
+    },
+    {
+      "version": 10,
+      "round": 4,
+      "cold": 1357.183,
+      "coldHits": 0,
+      "repeat": 301.844,
+      "repeatHits": 6,
+      "edit": 763.761,
+      "editHits": 5,
+      "cli": 1266.223
+    },
+    {
+      "version": 10,
+      "round": 5,
+      "cold": 1378.642,
+      "coldHits": 0,
+      "repeat": 333.694,
+      "repeatHits": 6,
+      "edit": 702.517,
+      "editHits": 5,
+      "cli": 1286.764
+    },
+    {
+      "version": 9,
+      "round": 5,
+      "cold": 1203.5,
+      "coldHits": 0,
+      "repeat": 357.002,
+      "repeatHits": 6,
+      "edit": 612.68,
+      "editHits": 5,
+      "cli": 1146.533
+    },
+    {
+      "version": 9,
+      "round": 6,
+      "cold": 1202.631,
+      "coldHits": 0,
+      "repeat": 330.989,
+      "repeatHits": 6,
+      "edit": 674.64,
+      "editHits": 5,
+      "cli": 1136.66
+    },
+    {
+      "version": 10,
+      "round": 6,
+      "cold": 1352.645,
+      "coldHits": 0,
+      "repeat": 316.4,
+      "repeatHits": 6,
+      "edit": 737.393,
+      "editHits": 5,
+      "cli": 1282.283
+    },
+    {
+      "version": 10,
+      "round": 7,
+      "cold": 1403.089,
+      "coldHits": 0,
+      "repeat": 295.705,
+      "repeatHits": 6,
+      "edit": 464.761,
+      "editHits": 5,
+      "cli": 611.415
+    },
+    {
+      "version": 9,
+      "round": 7,
+      "cold": 592.123,
+      "coldHits": 0,
+      "repeat": 151.962,
+      "repeatHits": 6,
+      "edit": 307.373,
+      "editHits": 5,
+      "cli": 921.346
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "drop-reference",
+      "line": 208,
+      "column": 19,
+      "change": "drop-reference",
+      "id": "ba720f152f4ae2157d2fff93",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 261,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 257,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 263,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 257,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 261,
+          "skipped": 0,
+          "failed": 2,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 257,
+          "skipped": 0,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/test_time.py::test_naturaldelta_when_explicit[test_input0-when0-a moment]",
+        "tests/test_time.py::test_naturaldelta_when_explicit[test_input1-when1-a moment]"
+      ],
+      "old_witness_digest": "3d3a8d4d90698e226788614a35f4e06bfecedea45c5160f297053fbeef0c99d3",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compensation": {
+        "status": "NO_WITNESS_IN_BUDGET",
+        "candidate_count": 4,
+        "attempts": [
+          {
+            "path": "tests/test_filesize.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2,
+            "trace": [
+              {
+                "phase": "probe",
+                "normal": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 20,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": false
+                },
+                "inventory": "b9940c4a16ef9bb2f93d3b344a17298134ad623bebc7636b114c4a969990f02b",
+                "result": "not_exercised",
+                "mutated": {
+                  "rc": 0,
+                  "valid": true,
+                  "problem": null,
+                  "passed": 20,
+                  "skipped": 0,
+                  "failed": 0,
+                  "target_loaded": true,
+                  "line_hit": false
+                },
+                "mutation_inventory": "b9940c4a16ef9bb2f93d3b344a17298134ad623bebc7636b114c4a969990f02b",
+                "failures": []
+              }
+            ],
+            "result": "not_exercised"
+          }
+        ],
+        "ranking": [
+          {
+            "path": "tests/test_filesize.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_humanize.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_i18n.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          },
+          {
+            "path": "tests/test_number.py",
+            "score": 12,
+            "reasons": [
+              "reverse_import"
+            ],
+            "distance": 2
+          }
+        ],
+        "untried": 3
+      }
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 263,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 257,
+      "skipped": 0,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "ee1c03e0d39edbd389e9a3fc03ce528f5b9de9b30cd9486fb412806a68100f79",
+    "site": 208,
+    "edit_digest": "b9f4082c0579e168ed1a38edb7e7506580abf1d44d981f10e263edf2c5777979"
+  },
+  "runs": 8,
+  "controls_digest": "7ab1877c90e6b6b65962856721ba716e205871c7580bfce720cf97d479d39ac4",
+  "case_reports": 2080,
+  "elapsed_s": 10.4657,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "monitoring",
+      "monitoring"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "search": {
+    "order": "path",
+    "budget": 1,
+    "roots": [],
+    "attempted": 1,
+    "runs": 2,
+    "case_reports": 40,
+    "elapsed_s": 1.63549,
+    "files_unparsed": 0,
+    "files_omitted": 0,
+    "confirmed": 0
+  },
+  "base": "f702c1c5fba49418a2d76cee9db0249966f090e6",
+  "head": "c7ce67e39f76edb69dea9e275437ea1c6796f3ea",
+  "target": "src/humanize/time.py",
+  "operator": "drop-reference",
+  "selector": [
+    "tests/test_time.py"
+  ],
+  "line_range": null,
+  "sites": [
+    208
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 12.5352,
+  "project": "humanize",
+  "case": "drop-reference",
+  "mode": "path",
+  "version": "0.7.0",
+  "pytest": "9.2.0",
+  "python": "3.14.7"
+}

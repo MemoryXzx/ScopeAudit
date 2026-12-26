@@ -1,0 +1,44 @@
+{
+  "engine": "1.0.0rc1",
+  "source": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+  "isolated": true,
+  "initial": {
+    "state": "disabled",
+    "scope": "snapshot",
+    "known": 0,
+    "new": 1,
+    "ignored": 0,
+    "unmatched": null
+  },
+  "before_fix": {
+    "state": "active",
+    "scope": "snapshot",
+    "known": 1,
+    "new": 0,
+    "ignored": 0,
+    "unmatched": 0
+  },
+  "after_fix": {
+    "state": "active",
+    "scope": "snapshot",
+    "known": 0,
+    "new": 0,
+    "ignored": 0,
+    "unmatched": 1
+  },
+  "combined": {
+    "state": "active",
+    "scope": "pr",
+    "known": 0,
+    "new": 0,
+    "ignored": 0,
+    "unmatched": 1
+  },
+  "pr_rules": [
+    "generator_consumed"
+  ],
+  "priority": false,
+  "gate": 0,
+  "status": "NO_SIGNAL",
+  "snapshot_files": 66
+}

@@ -1,0 +1,78 @@
+{
+  "case": "query-kwargs",
+  "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+  "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+  "verdict": "related_loss",
+  "python": "3.11.18",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "7257d11870619c1d607990cba1c0d2820a550c4ea275b64405b8b31598ec1f8b",
+        "count": 243,
+        "passed": 242,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "d895dc800b98577cc3884aead48958d84959e2aa4b7a9dfc51ed29238e9ed802",
+        "invalid": 0,
+        "source": "59b543e6c847bd6f6fe80b60ae866053879ddd9fbb5b11f12acc895f7c31cfed"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "7257d11870619c1d607990cba1c0d2820a550c4ea275b64405b8b31598ec1f8b",
+        "count": 243,
+        "passed": 240,
+        "failed": [
+          "tests/test_url.py::test_with_query_kwargs",
+          "tests/test_url.py::test_with_query_multidict"
+        ],
+        "skipped": 1,
+        "skip_digest": "d895dc800b98577cc3884aead48958d84959e2aa4b7a9dfc51ed29238e9ed802",
+        "invalid": 0,
+        "source": "9b383df3cec9c58fd72c7f8e3da61921f1562097dfa23b7d29a8cc803a2721a7"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "335d6225bddfd2e24fe670067a04b195b079a996ed83f0873288035be03ea6b3",
+        "count": 220,
+        "passed": 219,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "d895dc800b98577cc3884aead48958d84959e2aa4b7a9dfc51ed29238e9ed802",
+        "invalid": 0,
+        "source": "59b543e6c847bd6f6fe80b60ae866053879ddd9fbb5b11f12acc895f7c31cfed"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "335d6225bddfd2e24fe670067a04b195b079a996ed83f0873288035be03ea6b3",
+        "count": 220,
+        "passed": 219,
+        "failed": [],
+        "skipped": 1,
+        "skip_digest": "d895dc800b98577cc3884aead48958d84959e2aa4b7a9dfc51ed29238e9ed802",
+        "invalid": 0,
+        "source": "9b383df3cec9c58fd72c7f8e3da61921f1562097dfa23b7d29a8cc803a2721a7"
+      }
+    ]
+  },
+  "expected_old_digest": "23713c3e290a77aa93e19f4a169adf660a64a8f86af7d58a41766b6cc65f2169",
+  "tests": [
+    "tests/test_url.py",
+    "tests/test_url_build.py"
+  ],
+  "status": "MATCH"
+}

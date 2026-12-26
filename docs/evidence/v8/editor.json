@@ -1,0 +1,14 @@
+{
+  "vscode": "1.151.1",
+  "extension": "0.8.0",
+  "workspaceReview": "REVIEW",
+  "staged": "REVIEW",
+  "diagnostics": [
+    "vacuous"
+  ],
+  "branch": "REVIEW",
+  "local": "LOSS",
+  "compensation": "COMPENSATED",
+  "witness": "test_extra.py::test_extra",
+  "cleared": true
+}

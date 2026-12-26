@@ -1,0 +1,201 @@
+{
+  "project": "opaque_library",
+  "inputs": {
+    "source": "synthetic",
+    "name": "opaque_library"
+  },
+  "seconds": 5.004022,
+  "signatures": [
+    "20e3d0967dd6b5367fb4c3b5901fad728a6719ae386ea46c6086cdca44630b44",
+    "eaf520e48f217fff281547347270c61fe65208bd931683e3b098875cd7502e38"
+  ],
+  "mutants": {
+    "52769b495b4504e1d2a7074d": {
+      "operator": "boundary",
+      "line": 2,
+      "column": 14,
+      "change": ">= \u2192 >",
+      "sha256": "557ee4c5b70fca3b6b723d6a4c685cec526e997195a876f3c8d41c57ecc08c39"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-testmon": "2.4.2",
+    "coverage": "7.18.0",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "method": "adaptive",
+  "states": {
+    "52769b495b4504e1d2a7074d": [
+      "killed",
+      "survived"
+    ]
+  },
+  "records": [
+    {
+      "line": 0,
+      "seconds": 0.68357,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 0,
+      "seconds": 0.669454,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 2,
+      "seconds": 0.557597,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "b43f970955fec0c715a1a5b3f664f161310e6c69902f382e73e5902c26b1bcb0",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 2,
+      "seconds": 0.592774,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 0,
+      "seconds": 0.605726,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 0,
+      "seconds": 0.6432,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 2,
+      "seconds": 0.5702,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "b43f970955fec0c715a1a5b3f664f161310e6c69902f382e73e5902c26b1bcb0",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    },
+    {
+      "line": 2,
+      "seconds": 0.680176,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "cc0e5bdcb7cb1b57221e2bf71f675d3be9593db6a95d33d54607d01f98b3be76",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "5f0df611f93cfa90153c41a023f0e233cfce5019683f06c4f0c33b8ab718fa3e"
+    }
+  ],
+  "details": {
+    "status": "LOSS",
+    "strategy": {
+      "incremental": false,
+      "impact": true,
+      "impact_mode": "adaptive",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "monitoring",
+        "monitoring"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    },
+    "independent_full_reconfirmation": true,
+    "decisions": [
+      {
+        "id": "52769b495b4504e1d2a7074d",
+        "outcome": "loss",
+        "sources": [
+          "full",
+          "full"
+        ],
+        "confirmed": true
+      }
+    ]
+  },
+  "runs": 8,
+  "initial_s": 1.353024,
+  "cases": 48
+}

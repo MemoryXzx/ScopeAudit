@@ -1,0 +1,294 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 1,
+      "review": 0,
+      "unknown": 0,
+      "info": 9
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/test_utils.py",
+        "test": "test_prompt_cast_default",
+        "line": null,
+        "previous_line": 562,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo",
+        "line": 12,
+        "previous_line": 71,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo_custom_file",
+        "line": 36,
+        "previous_line": 95,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_custom_file"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo_no_streams",
+        "line": 46,
+        "previous_line": 105,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_no_streams"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo_with_capsys",
+        "line": 55,
+        "previous_line": 653,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_with_capsys"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo_color_flag",
+        "line": 61,
+        "previous_line": 528,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_color_flag"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo.py",
+        "test": "test_echo_writing_to_standard_error",
+        "line": 96,
+        "previous_line": 570,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_writing_to_standard_error"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "test": "test_echo_via_pager",
+        "line": 155,
+        "previous_line": 421,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_via_pager"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "test": "test_echo_via_pager_yields_before_exception",
+        "line": 194,
+        "previous_line": 460,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_echo_via_pager_yields_before_exception"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "test": "test_stress_echo_via_pager_exception_cleanup",
+        "line": 231,
+        "previous_line": 497,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_utils.py",
+        "previous_test": "test_stress_echo_via_pager_exception_cleanup"
+      }
+    ],
+    "old_tests": 32,
+    "new_tests": 31,
+    "matched_moves": 9,
+    "scanned_files": 4,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "df2e5ed8c4e89f51ff4eddb9600d913083613e62",
+    "head": "a391797d00d2ef32ebc4fb0034462a2ec5e6d3d4",
+    "files": [
+      {
+        "path": "tests/test_utils.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_utils_2/__init__.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "change": "added"
+      }
+    ],
+    "command": "diff",
+    "run_id": "6e1c422238b84c3db17c3d1800da1b82",
+    "created_at": "2026-12-26T06:58:34.178+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_utils.py",
+        "line": null,
+        "old_line": 562,
+        "test": "test_prompt_cast_default",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 12,
+        "old_line": 71,
+        "test": "test_echo",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 36,
+        "old_line": 95,
+        "test": "test_echo_custom_file",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 46,
+        "old_line": 105,
+        "test": "test_echo_no_streams",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 55,
+        "old_line": 653,
+        "test": "test_echo_with_capsys",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 61,
+        "old_line": 528,
+        "test": "test_echo_color_flag",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo.py",
+        "line": 96,
+        "old_line": 570,
+        "test": "test_echo_writing_to_standard_error",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "line": 155,
+        "old_line": 421,
+        "test": "test_echo_via_pager",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "line": 194,
+        "old_line": 460,
+        "test": "test_echo_via_pager_yields_before_exception",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_utils_2/test_echo_via_pager.py",
+        "line": 231,
+        "old_line": 497,
+        "test": "test_stress_echo_via_pager_exception_cleanup",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "1",
+        "findings": "10",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/test_utils.py::旧行 562 test_prompt_cast_default 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=12::test_echo 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=36::test_echo_custom_file 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=46::test_echo_no_streams 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=55::test_echo_with_capsys 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=61::test_echo_color_flag 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo.py,line=96::test_echo_writing_to_standard_error 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo_via_pager.py,line=155::test_echo_via_pager 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo_via_pager.py,line=194::test_echo_via_pager_yields_before_exception 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_utils_2/test_echo_via_pager.py,line=231::test_stress_echo_via_pager_exception_cleanup 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit REVIEW findings 10 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `df2e5ed8c4e8` → `a391797d00d2`。共 4 个相关文件、10 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/test_utils.py 旧 562` | `test_prompt_cast_default` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 12` | `test_echo` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 36` | `test_echo_custom_file` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 46` | `test_echo_no_streams` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 55` | `test_echo_with_capsys` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 61` | `test_echo_color_flag` |\n| info | `test_moved` | `tests/test_utils_2/test_echo.py 96` | `test_echo_writing_to_standard_error` |\n| info | `test_moved` | `tests/test_utils_2/test_echo_via_pager.py 155` | `test_echo_via_pager` |\n| info | `test_moved` | `tests/test_utils_2/test_echo_via_pager.py 194` | `test_echo_via_pager_yields_before_exception` |\n| info | `test_moved` | `tests/test_utils_2/test_echo_via_pager.py 231` | `test_stress_echo_via_pager_exception_cleanup` |\n"
+}

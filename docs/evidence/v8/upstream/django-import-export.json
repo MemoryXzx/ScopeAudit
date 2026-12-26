@@ -1,0 +1,97 @@
+{
+  "name": "django-import-export",
+  "url": "https://github.com/django-import-export/django-import-export",
+  "commit": "23e5727b19e11546480a4c4d4e65699f33bf6c7e",
+  "files": {
+    "tests/core/tests/test_resources/test_modelresource/test_resource_fields.py": "dfee7665d41d9aa682443405c53b2a8e8573ae46084f9ed8a44c57097b38a5cb"
+  },
+  "patch_sha256": "b877cfb7fa9a322e17a13ead589472a6e7add65891324d35859653bb25162b29",
+  "locations": [
+    [
+      "tests/core/tests/test_resources/test_modelresource/test_resource_fields.py",
+      295
+    ]
+  ],
+  "checks": {
+    "3.11.18": {
+      "original": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-control": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-full": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed-control": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "fixed-full": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "3.14.7": {
+      "original": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-control": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "original-full": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "fixed-control": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "fixed-full": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "targeted": [
+    "-m",
+    "django",
+    "test",
+    "core.tests.test_resources.test_modelresource.test_resource_fields.ModelResourceDeclarationFieldWithDictKey.test_declared_field_not_readonly_and_raises_error",
+    "--noinput",
+    "--verbosity=1"
+  ],
+  "files_command": [
+    "-m",
+    "django",
+    "test",
+    "core.tests.test_resources.test_modelresource.test_resource_fields",
+    "--noinput",
+    "--verbosity=1"
+  ]
+}

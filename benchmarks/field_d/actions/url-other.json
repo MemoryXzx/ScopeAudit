@@ -1,0 +1,380 @@
+{
+  "review": {
+    "status": "NO_SIGNAL",
+    "counts": {
+      "high": 0,
+      "review": 0,
+      "unknown": 0,
+      "info": 14
+    },
+    "findings": [
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_ne_str",
+        "line": 7,
+        "previous_line": 471,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_ne_str"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_eq",
+        "line": 12,
+        "previous_line": 476,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_eq"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_hash",
+        "line": 17,
+        "previous_line": 481,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_hash"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_hash_double_call",
+        "line": 21,
+        "previous_line": 485,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_hash_double_call"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_le_less",
+        "line": 26,
+        "previous_line": 490,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_le_less"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_le_eq",
+        "line": 33,
+        "previous_line": 497,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_le_eq"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_le_not_implemented",
+        "line": 40,
+        "previous_line": 504,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_le_not_implemented"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_lt",
+        "line": 46,
+        "previous_line": 510,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_lt"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_lt_not_implemented",
+        "line": 53,
+        "previous_line": 517,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_lt_not_implemented"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_ge_more",
+        "line": 59,
+        "previous_line": 523,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_ge_more"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_ge_eq",
+        "line": 66,
+        "previous_line": 530,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_ge_eq"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_ge_not_implemented",
+        "line": 73,
+        "previous_line": 537,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_ge_not_implemented"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_gt",
+        "line": 79,
+        "previous_line": 543,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_gt"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/test_url_cmp_and_hash.py",
+        "test": "test_gt_not_implemented",
+        "line": 86,
+        "previous_line": 550,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/test_url.py",
+        "previous_test": "test_gt_not_implemented"
+      }
+    ],
+    "old_tests": 203,
+    "new_tests": 203,
+    "matched_moves": 14,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": false,
+    "predicate_changes": [],
+    "directional_priority": false,
+    "base": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "head": "ed50d60e10c29bfc4854d511963dcbd62e19390a",
+    "files": [
+      {
+        "path": "tests/test_url.py",
+        "change": "modified"
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "change": "added"
+      }
+    ],
+    "command": "diff",
+    "run_id": "7c9ad4727c3f4be6bad0e735b45c17c4",
+    "created_at": "2026-12-26T06:58:59.405+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 7,
+        "old_line": 471,
+        "test": "test_ne_str",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 12,
+        "old_line": 476,
+        "test": "test_eq",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 17,
+        "old_line": 481,
+        "test": "test_hash",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 21,
+        "old_line": 485,
+        "test": "test_hash_double_call",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 26,
+        "old_line": 490,
+        "test": "test_le_less",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 33,
+        "old_line": 497,
+        "test": "test_le_eq",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 40,
+        "old_line": 504,
+        "test": "test_le_not_implemented",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 46,
+        "old_line": 510,
+        "test": "test_lt",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 53,
+        "old_line": 517,
+        "test": "test_lt_not_implemented",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 59,
+        "old_line": 523,
+        "test": "test_ge_more",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 66,
+        "old_line": 530,
+        "test": "test_ge_eq",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 73,
+        "old_line": 537,
+        "test": "test_ge_not_implemented",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 79,
+        "old_line": 543,
+        "test": "test_gt",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      },
+      {
+        "path": "tests/test_url_cmp_and_hash.py",
+        "line": 86,
+        "old_line": 550,
+        "test": "test_gt_not_implemented",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "NO_SIGNAL",
+        "high": "0",
+        "findings": "14",
+        "priority": "false",
+        "gate": "0"
+      },
+      "messages": [
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=7::test_ne_str 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=12::test_eq 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=17::test_hash 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=21::test_hash_double_call 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=26::test_le_less 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=33::test_le_eq 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=40::test_le_not_implemented 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=46::test_lt 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=53::test_lt_not_implemented 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=59::test_ge_more 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=66::test_ge_eq 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=73::test_ge_not_implemented 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=79::test_gt 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "::notice title=ScopeAudit · test_moved,file=tests/test_url_cmp_and_hash.py,line=86::test_gt_not_implemented 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit NO_SIGNAL findings 14 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · NO_SIGNAL\n\n比较 `d77471c4076f` → `ed50d60e10c2`。共 2 个相关文件、14 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 7` | `test_ne_str` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 12` | `test_eq` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 17` | `test_hash` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 21` | `test_hash_double_call` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 26` | `test_le_less` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 33` | `test_le_eq` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 40` | `test_le_not_implemented` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 46` | `test_lt` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 53` | `test_lt_not_implemented` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 59` | `test_ge_more` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 66` | `test_ge_eq` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 73` | `test_ge_not_implemented` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 79` | `test_gt` |\n| info | `test_moved` | `tests/test_url_cmp_and_hash.py 86` | `test_gt_not_implemented` |\n"
+}

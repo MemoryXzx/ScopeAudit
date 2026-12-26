@@ -1,0 +1,356 @@
+{
+  "aiohttp-client-cache": {
+    "tip": "f17bb62de1dfb1a474397f83bd8f6463c4a2f41b",
+    "commits": 183,
+    "repo": "https://github.com/requests-cache/aiohttp-client-cache.git",
+    "candidates": 14
+  },
+  "aiohttp-remotes": {
+    "tip": "5d50155319b16fb9bede4096cf4aa423af8fa7e8",
+    "commits": 42,
+    "repo": "https://github.com/aio-libs/aiohttp-remotes.git",
+    "candidates": 3
+  },
+  "aiorwlock": {
+    "tip": "fc933aff7daa162cd34578f92739b76467c8ef46",
+    "commits": 50,
+    "repo": "https://github.com/aio-libs/aiorwlock.git",
+    "candidates": 1
+  },
+  "asyncer": {
+    "tip": "3d5644fad68d49ca8ff0285eb71a6cd7b03c23c7",
+    "commits": 13,
+    "repo": "https://github.com/tiangolo/asyncer.git",
+    "candidates": 2
+  },
+  "asyncpg": {
+    "tip": "13b01910da3fe01b8241c31cc86eccb1301a2d39",
+    "commits": 400,
+    "repo": "https://github.com/magicstack/asyncpg.git",
+    "candidates": 33
+  },
+  "awkward": {
+    "tip": "640fe5c03351b54e29bd0eccd2ae4d55511200d3",
+    "commits": 606,
+    "repo": "https://github.com/scikit-hep/awkward.git",
+    "candidates": 76
+  },
+  "boost-histogram": {
+    "tip": "72158146196955797623ce851a7fbffe93752851",
+    "commits": 368,
+    "repo": "https://github.com/scikit-hep/boost-histogram.git",
+    "candidates": 166
+  },
+  "check-jsonschema": {
+    "tip": "3f03cf6f9dbdde672eb43b2e2af6bfcb3bd884de",
+    "commits": 149,
+    "repo": "https://github.com/python-jsonschema/check-jsonschema.git",
+    "candidates": 25
+  },
+  "cssselect2": {
+    "tip": "fc22accd5fdba764d95263fa8e6c97ce24f75f3e",
+    "commits": 35,
+    "repo": "https://github.com/Kozea/cssselect2.git",
+    "candidates": 0
+  },
+  "django-cache-machine": {
+    "tip": "01f12b9a4907064440dcd8b2d4b1375b26b11e4d",
+    "commits": 65,
+    "repo": "https://github.com/django-cache-machine/django-cache-machine.git",
+    "candidates": 26
+  },
+  "django-classy-tags": {
+    "tip": "2b2bfedfc8a48f9ecf4e7d06818d9fa795e6dfa1",
+    "commits": 9,
+    "repo": "https://github.com/django-cms/django-classy-tags.git",
+    "candidates": 0
+  },
+  "django-configurations": {
+    "tip": "22746414ad2e288eb9cc9c488314d77c2af1fa41",
+    "commits": 84,
+    "repo": "https://github.com/jazzband/django-configurations.git",
+    "candidates": 8
+  },
+  "django-cors-headers": {
+    "tip": "2b46a22e03982e35cb3c1ccf412499b9c56f30c3",
+    "commits": 88,
+    "repo": "https://github.com/adamchainz/django-cors-headers.git",
+    "candidates": 19
+  },
+  "django-haystack": {
+    "tip": "1fba354631220acf1bea553e1de3700e0bc29d95",
+    "commits": 580,
+    "repo": "https://github.com/django-haystack/django-haystack.git",
+    "candidates": 366
+  },
+  "django-helpdesk": {
+    "tip": "0e84d46997e3c006d871efde7eed821444546ac9",
+    "commits": 433,
+    "repo": "https://github.com/django-helpdesk/django-helpdesk.git",
+    "candidates": 42
+  },
+  "django-localflavor": {
+    "tip": "77fcd31627b0c7816b4bf3591a2722cbf489e733",
+    "commits": 224,
+    "repo": "https://github.com/django/django-localflavor.git",
+    "candidates": 9
+  },
+  "django-parler": {
+    "tip": "e36ef0b8dd1a0fea70680a879e727b116413590b",
+    "commits": 100,
+    "repo": "https://github.com/django-parler/django-parler.git",
+    "candidates": 18
+  },
+  "django-pipeline": {
+    "tip": "9431548c5190584d4a63f9f2d1070adf12d0e66e",
+    "commits": 178,
+    "repo": "https://github.com/jazzband/django-pipeline.git",
+    "candidates": 32
+  },
+  "django-redis": {
+    "tip": "a88fa291680c779db2c703edf7853346c737ca47",
+    "commits": 242,
+    "repo": "https://github.com/jazzband/django-redis.git",
+    "candidates": 41
+  },
+  "django-silk": {
+    "tip": "647d2f466a854ea56766ab3180af5a3a5095cc0c",
+    "commits": 207,
+    "repo": "https://github.com/jazzband/django-silk.git",
+    "candidates": 21
+  },
+  "django-waffle": {
+    "tip": "4f7505b5111a5c0fae4f91fa6f65f28fda6b4b3d",
+    "commits": 120,
+    "repo": "https://github.com/django-waffle/django-waffle.git",
+    "candidates": 6
+  },
+  "djangocms-text-ckeditor": {
+    "tip": "729d65deaf2930945c60a5ffef1cec314525dce4",
+    "commits": 67,
+    "repo": "https://github.com/django-cms/djangocms-text-ckeditor.git",
+    "candidates": 6
+  },
+  "dulwich": {
+    "tip": "0a66a797a36c6b0c42d961044da5b54ac67d893a",
+    "commits": 1396,
+    "repo": "https://github.com/dulwich/dulwich.git",
+    "candidates": 145
+  },
+  "elastic-transport-python": {
+    "tip": "f05817a6ba4e27acf2bf934a1fe995a8dfcdd732",
+    "commits": 77,
+    "repo": "https://github.com/elastic/elastic-transport-python.git",
+    "candidates": 51
+  },
+  "flower": {
+    "tip": "6697d743efd165a713d009dfa61394ae8fcec9e3",
+    "commits": 205,
+    "repo": "https://github.com/mher/flower.git",
+    "candidates": 6
+  },
+  "full-stack-fastapi-template": {
+    "tip": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+    "commits": 45,
+    "repo": "https://github.com/fastapi/full-stack-fastapi-template.git",
+    "candidates": 3
+  },
+  "GitPython": {
+    "tip": "69aaa75b65d1c1eecdd435398ba5c646b0a504bd",
+    "commits": 1399,
+    "repo": "https://github.com/gitpython-developers/GitPython.git",
+    "candidates": 302
+  },
+  "hist": {
+    "tip": "d37ded80da7b04de192557174bca7d308dc5fe79",
+    "commits": 150,
+    "repo": "https://github.com/scikit-hep/hist.git",
+    "candidates": 9
+  },
+  "hypothesis-jsonschema": {
+    "tip": "7f5f51aaa4f6048979d6d82bf79b7274167b6660",
+    "commits": 195,
+    "repo": "https://github.com/Zac-HD/hypothesis-jsonschema.git",
+    "candidates": 2
+  },
+  "iminuit": {
+    "tip": "a44b6586a206a1557416cd1f9e51037b5dad8797",
+    "commits": 447,
+    "repo": "https://github.com/scikit-hep/iminuit.git",
+    "candidates": 139
+  },
+  "lektor": {
+    "tip": "396c7e1fbc7d61b14900fd02d76f8d60f05a43bf",
+    "commits": 379,
+    "repo": "https://github.com/lektor/lektor.git",
+    "candidates": 68
+  },
+  "LibCST": {
+    "tip": "d4a31cd559b6720e846856739525a8a9cc2b929f",
+    "commits": 480,
+    "repo": "https://github.com/instagram/LibCST.git",
+    "candidates": 24
+  },
+  "nibabel": {
+    "tip": "069730f16edc2f77331bb759983d34ae5a253002",
+    "commits": 1400,
+    "repo": "https://github.com/nipy/nibabel.git",
+    "candidates": 145
+  },
+  "pdfminer.six": {
+    "tip": "0bd92531dde2a51931503ddfacf26d8c529c0b63",
+    "commits": 116,
+    "repo": "https://github.com/pdfminer/pdfminer.six.git",
+    "candidates": 7
+  },
+  "pdfplumber": {
+    "tip": "af4c1b149d736e876197c345a6b0378d17b3d189",
+    "commits": 181,
+    "repo": "https://github.com/jsvine/pdfplumber.git",
+    "candidates": 17
+  },
+  "photutils": {
+    "tip": "548004ff084bf0c35f9b8e1cb4a00c6b6a0629e2",
+    "commits": 1400,
+    "repo": "https://github.com/astropy/photutils.git",
+    "candidates": 216
+  },
+  "pikepdf": {
+    "tip": "de8e12bf0db85b23db0d80ece0d9cbe529ab455b",
+    "commits": 933,
+    "repo": "https://github.com/pikepdf/pikepdf.git",
+    "candidates": 102
+  },
+  "py-filelock": {
+    "tip": "0abb92cf9e7529e9fce6d876fbe94ee08f680cac",
+    "commits": 443,
+    "repo": "https://github.com/tox-dev/py-filelock.git",
+    "candidates": 66
+  },
+  "pycln": {
+    "tip": "b98a425329c272424ffd19d74b982eb6d2637264",
+    "commits": 135,
+    "repo": "https://github.com/hadialqattan/pycln.git",
+    "candidates": 7
+  },
+  "pydot": {
+    "tip": "94a28bf3219085ecd22e44dc4449552572e4d16b",
+    "commits": 55,
+    "repo": "https://github.com/pydot/pydot.git",
+    "candidates": 0
+  },
+  "pysolr": {
+    "tip": "b781531d9f087a1f4e83d6b080a1d8033eb29952",
+    "commits": 120,
+    "repo": "https://github.com/django-haystack/pysolr.git",
+    "candidates": 30
+  },
+  "pytest-forked": {
+    "tip": "0126c65af046c7a231e2415ac2f373706d5f8517",
+    "commits": 20,
+    "repo": "https://github.com/pytest-dev/pytest-forked.git",
+    "candidates": 0
+  },
+  "pytest-order": {
+    "tip": "bd2fae296f0618669864440f550aac6352353bcf",
+    "commits": 92,
+    "repo": "https://github.com/pytest-dev/pytest-order.git",
+    "candidates": 15
+  },
+  "python-graphblas": {
+    "tip": "0f87fd99ccac88527e73516bf1752b4f42658028",
+    "commits": 506,
+    "repo": "https://github.com/python-graphblas/python-graphblas.git",
+    "candidates": 213
+  },
+  "python-kasa": {
+    "tip": "44bf98c8c2b5fc6f2b4681348f131aa7c3c816cf",
+    "commits": 564,
+    "repo": "https://github.com/python-kasa/python-kasa.git",
+    "candidates": 92
+  },
+  "python-pytest-cases": {
+    "tip": "d495c03c1beffd03dfa893acad70c6af6d5bf906",
+    "commits": 263,
+    "repo": "https://github.com/smarie/python-pytest-cases.git",
+    "candidates": 14
+  },
+  "reorder-python-imports": {
+    "tip": "ed239f80031d9e9aed73383e5daec2c07af3e9b8",
+    "commits": 86,
+    "repo": "https://github.com/asottile/reorder-python-imports.git",
+    "candidates": 14
+  },
+  "sklearn-pandas": {
+    "tip": "c9db2d6dcbf515eade751073f43318e43cae5177",
+    "commits": 77,
+    "repo": "https://github.com/scikit-learn-contrib/sklearn-pandas.git",
+    "candidates": 3
+  },
+  "snowflake-connector-python": {
+    "tip": "53ffc9107cf2fea97a594e58e706c30f62724980",
+    "commits": 697,
+    "repo": "https://github.com/snowflakedb/snowflake-connector-python.git",
+    "candidates": 51
+  },
+  "tinycss2": {
+    "tip": "2cab2705158e2b9131e0e8537b8c62b4fb5619f5",
+    "commits": 43,
+    "repo": "https://github.com/Kozea/tinycss2.git",
+    "candidates": 0
+  },
+  "tox-conda": {
+    "tip": "1bebdc94f3f183437ed8e90c57e30f960495da53",
+    "commits": 41,
+    "repo": "https://github.com/tox-dev/tox-conda.git",
+    "candidates": 3
+  },
+  "tox-gh": {
+    "tip": "2e9d17868fd155b4ae137969ca54e4ae608e4d29",
+    "commits": 30,
+    "repo": "https://github.com/tox-dev/tox-gh.git",
+    "candidates": 0
+  },
+  "tox-pyenv": {
+    "tip": "464180efa7eed7666d4a240fd3fa7390e3450397",
+    "commits": 6,
+    "repo": "https://github.com/tox-dev/tox-pyenv.git",
+    "candidates": 0
+  },
+  "tox-uv": {
+    "tip": "a2d12e77323296f444b3137dd33d3e372290d479",
+    "commits": 122,
+    "repo": "https://github.com/tox-dev/tox-uv.git",
+    "candidates": 6
+  },
+  "uproot5": {
+    "tip": "74c7ea770c68ba8a88acfa58f1dc87355ef9fe3a",
+    "commits": 514,
+    "repo": "https://github.com/scikit-hep/uproot5.git",
+    "candidates": 109
+  },
+  "uvloop": {
+    "tip": "0147bd51dd6fc56bf5a389de6ad7d6e3aa080809",
+    "commits": 342,
+    "repo": "https://github.com/magicstack/uvloop.git",
+    "candidates": 13
+  },
+  "vector": {
+    "tip": "a45fcd73a40a57be993f47dfff1a8e79fa456f42",
+    "commits": 123,
+    "repo": "https://github.com/scikit-hep/vector.git",
+    "candidates": 19
+  },
+  "watchfiles": {
+    "tip": "ebd3184788d87c801370a4fcb84303d5e033c138",
+    "commits": 84,
+    "repo": "https://github.com/samuelcolvin/watchfiles.git",
+    "candidates": 25
+  },
+  "WeasyPrint": {
+    "tip": "3ff84c62d1dd19358a7d48726adb4b6ee3c56c83",
+    "commits": 1400,
+    "repo": "https://github.com/Kozea/WeasyPrint.git",
+    "candidates": 107
+  }
+}

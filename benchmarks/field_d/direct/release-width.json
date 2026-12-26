@@ -1,0 +1,46 @@
+{
+  "case": "release-width",
+  "base": "957d07d34f800f3d884a99216c308a1a365e726c",
+  "head": "70cd4186771b5c63c4be29fca7c74e29efe4152d",
+  "verdict": "compensated",
+  "python": "3.11.18",
+  "runs": {
+    "witness": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "c8ec8c49332c5435abeecb3d4e8d128d50a466dbae54582a527090b2527b2e2c",
+        "count": 1,
+        "passed": 1,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "90c65ff1a62f4dfd9073862bf52d9c19f1333fc30d2821a3b134269d3c8b3e27"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "8.4.2",
+        "inventory": "c8ec8c49332c5435abeecb3d4e8d128d50a466dbae54582a527090b2527b2e2c",
+        "count": 1,
+        "passed": 0,
+        "failed": [
+          "tests/version/pep440/test_version.py::test_next_major[1.2.3.4-2.0.0.0]"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "d0d8d085af53f735e8ed14e8e469a9e67f965110ebbd2c8cb85d23a3bb97c2fb"
+      }
+    ]
+  },
+  "witness": "tests/version/pep440/test_version.py::test_next_major[1.2.3.4-2.0.0.0]",
+  "tests": [
+    "tests/version/pep440/test_version.py::test_next_major[1.2.3.4-2.0.0.0]"
+  ],
+  "status": "MATCH"
+}

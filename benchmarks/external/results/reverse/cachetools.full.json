@@ -1,0 +1,257 @@
+{
+  "project": "cachetools",
+  "inputs": {
+    "base": "79aa8c7c0eacd5d75e154bc23687ecdaf9ad1d75",
+    "head": "9d511b769f8fb58981fb77fece846984aaaf49e6",
+    "target": "src/cachetools/__init__.py",
+    "tests": [
+      "tests"
+    ],
+    "operator": "condition",
+    "sites": [
+      113,
+      308,
+      616
+    ]
+  },
+  "signatures": [
+    "bb738f10e264b8643c521dbc34e890fdd0968ff5555ca0b3abc1b620b0b2197c",
+    "6077f1520407c3fba27f8e8d3a1dcf1f0a3e544c5245c57b9fbe9b945f5c4a30"
+  ],
+  "mutants": {
+    "cf519035398e468788f16817": {
+      "operator": "condition",
+      "line": 113,
+      "column": 14,
+      "change": "negate condition",
+      "sha256": "810dc3bd0a5b5bcd2bf4f943bd61b15029191a6624646772ada3dbe5cb7e2d52"
+    },
+    "2bac06c24e1ffeda138f986a": {
+      "operator": "condition",
+      "line": 308,
+      "column": 12,
+      "change": "negate condition",
+      "sha256": "72a3d78175a82f778aa3c53d042aea06c167daf6c4256cf7f719ee04525a0ce2"
+    },
+    "aacc0400a96ec439cee5bdb0": {
+      "operator": "condition",
+      "line": 616,
+      "column": 12,
+      "change": "negate condition",
+      "sha256": "ea1faffd53d185863cd183b6e86f02e99bd67e2a0c472249c4eb5f3155c57a75"
+    }
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "pytest-testmon": "2.4.2",
+    "pretend": "1.0.9"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "scopeaudit": "0.6.0",
+  "implementation": {
+    "_graph_probe.py": "0a9ca3cbf25ca7b071ceda65eb97cb1dca3edbc74edb6e306e6b4d794bf5ff7c",
+    "_probe.py": "77343ae3b85362eb655d49a47e9fb2b479e752b29e8b83a4cee697eedccca2fd",
+    "adaptive.py": "a475a2cba23d1dd2fc352dc7f68fab54ef3fe6013b6195c92afb4649eaba74d1",
+    "ambient.py": "5665fc37849c2cb293d57e9c218c06a03ef435c68b58b6d96f12450c39b20e2a",
+    "dependency.py": "3c9f9e375d67d3a232244729b076dbcc13b0a57bf9adbb679eb38d3d2d2228d3",
+    "mutations.py": "3ec84f234c3dabd403420ac3c92e915d4cb27dcc8dee439331b614a6ef327864",
+    "prove.py": "42ae8d745301c0fb5d76714baaa8bc6f1d3a20d60715f11c0eaaf5121483f00d"
+  },
+  "method": "full",
+  "seconds": 9.277947,
+  "runs": 8,
+  "states": {
+    "cf519035398e468788f16817": [
+      "killed",
+      "killed"
+    ],
+    "2bac06c24e1ffeda138f986a": [
+      "killed",
+      "killed"
+    ],
+    "aacc0400a96ec439cee5bdb0": [
+      "killed",
+      "killed"
+    ]
+  },
+  "details": {
+    "status": "NO_LOSS_OBSERVED",
+    "strategy": {
+      "incremental": false,
+      "impact": false,
+      "impact_mode": "off",
+      "graph_history_reused": 0,
+      "disabled_batches": 0,
+      "tracers": [
+        "monitoring",
+        "monitoring"
+      ],
+      "hits_reused": 0,
+      "subset_runs": 0,
+      "subset_controls": 0,
+      "fallback_runs": 0,
+      "cache": null
+    },
+    "independent_full_reconfirmation": true,
+    "decisions": [
+      {
+        "id": "cf519035398e468788f16817",
+        "outcome": "both_killed",
+        "sources": [
+          "full",
+          "full"
+        ]
+      },
+      {
+        "id": "2bac06c24e1ffeda138f986a",
+        "outcome": "both_killed",
+        "sources": [
+          "full",
+          "full"
+        ]
+      },
+      {
+        "id": "aacc0400a96ec439cee5bdb0",
+        "outcome": "both_killed",
+        "sources": [
+          "full",
+          "full"
+        ]
+      }
+    ]
+  },
+  "cases": 1744,
+  "initial_s": 2.315198,
+  "records": [
+    {
+      "line": 0,
+      "seconds": 1.18248,
+      "passed": 216,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "8e4879fc9771a80a779687fdcff876160e0ae6e9d1da58490dca5a1c9e01fbed",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "53b99aa36ac8d99140d78cd9fd1e0881c8f1cdcf0de540fe8dbaef5a193c491a"
+    },
+    {
+      "line": 0,
+      "seconds": 1.132718,
+      "passed": 220,
+      "skipped": 0,
+      "failed": 0,
+      "valid": true,
+      "rc": 0,
+      "target_loaded": true,
+      "hit": false,
+      "subset": false,
+      "inventory": "daae74bde148e14ded5b33dd9fbe3d5372c8d3ebdcdadc77e83f1fead5da38d7",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "order": "3fb1da7f52219e929727f45f1d707fe78730784dd1f3bf532e08f4023ab00509"
+    },
+    {
+      "line": 113,
+      "seconds": 1.131214,
+      "passed": 200,
+      "skipped": 0,
+      "failed": 16,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "8e4879fc9771a80a779687fdcff876160e0ae6e9d1da58490dca5a1c9e01fbed",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "45af8ac6199ee83a8ab056a5ce69ab61e49350b230f6bf9fb17480a0075cd730",
+      "order": "53b99aa36ac8d99140d78cd9fd1e0881c8f1cdcf0de540fe8dbaef5a193c491a"
+    },
+    {
+      "line": 113,
+      "seconds": 1.055224,
+      "passed": 204,
+      "skipped": 0,
+      "failed": 16,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "daae74bde148e14ded5b33dd9fbe3d5372c8d3ebdcdadc77e83f1fead5da38d7",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "98b9396d8e46ee4a5d3c9df8c321a7ca1fd85cc18a7f95f24a371f4a01751052",
+      "order": "3fb1da7f52219e929727f45f1d707fe78730784dd1f3bf532e08f4023ab00509"
+    },
+    {
+      "line": 308,
+      "seconds": 1.154349,
+      "passed": 209,
+      "skipped": 0,
+      "failed": 7,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "8e4879fc9771a80a779687fdcff876160e0ae6e9d1da58490dca5a1c9e01fbed",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "9499973233e24128e303f7a0a4ab85546c8b9ead75b3d0065554010f781c78bf",
+      "order": "53b99aa36ac8d99140d78cd9fd1e0881c8f1cdcf0de540fe8dbaef5a193c491a"
+    },
+    {
+      "line": 308,
+      "seconds": 1.248888,
+      "passed": 214,
+      "skipped": 0,
+      "failed": 6,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "daae74bde148e14ded5b33dd9fbe3d5372c8d3ebdcdadc77e83f1fead5da38d7",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "71e4d19d37438e5634a2dcee205dec1ef92bc0382be11fdbf34c7fe16ae713db",
+      "order": "3fb1da7f52219e929727f45f1d707fe78730784dd1f3bf532e08f4023ab00509"
+    },
+    {
+      "line": 616,
+      "seconds": 1.129781,
+      "passed": 215,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "8e4879fc9771a80a779687fdcff876160e0ae6e9d1da58490dca5a1c9e01fbed",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "6d14af53f2b5c31bff12927e1edfc1ae7713d0f68e265c74242fa380bf8cb164",
+      "order": "53b99aa36ac8d99140d78cd9fd1e0881c8f1cdcf0de540fe8dbaef5a193c491a"
+    },
+    {
+      "line": 616,
+      "seconds": 1.220674,
+      "passed": 219,
+      "skipped": 0,
+      "failed": 1,
+      "valid": true,
+      "rc": 1,
+      "target_loaded": true,
+      "hit": true,
+      "subset": false,
+      "inventory": "daae74bde148e14ded5b33dd9fbe3d5372c8d3ebdcdadc77e83f1fead5da38d7",
+      "skipped_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "failure_digest": "6d14af53f2b5c31bff12927e1edfc1ae7713d0f68e265c74242fa380bf8cb164",
+      "order": "3fb1da7f52219e929727f45f1d707fe78730784dd1f3bf532e08f4023ab00509"
+    }
+  ]
+}

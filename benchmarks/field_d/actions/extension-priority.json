@@ -1,0 +1,207 @@
+{
+  "review": {
+    "status": "REVIEW",
+    "counts": {
+      "high": 6,
+      "review": 0,
+      "unknown": 0,
+      "info": 1
+    },
+    "findings": [
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_is_user_ignored_ignores_errors",
+        "line": null,
+        "previous_line": 30,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_is_user_ignored_implicitly_selects_errors",
+        "line": null,
+        "previous_line": 46,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_is_user_selected_selects_errors",
+        "line": null,
+        "previous_line": 64,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_is_user_selected_implicitly_selects_errors",
+        "line": null,
+        "previous_line": 78,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_is_user_selected_excludes_errors",
+        "line": null,
+        "previous_line": 102,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_removed",
+        "severity": "high",
+        "path": "tests/unit/test_style_guide.py",
+        "test": "test_should_report_error",
+        "line": null,
+        "previous_line": 136,
+        "title": "原测试标识消失",
+        "advice": "查找替代用例或确认对应行为是否已经移除"
+      },
+      {
+        "rule": "test_moved",
+        "severity": "info",
+        "path": "tests/unit/test_decision_engine.py",
+        "test": "test_decision_for_logic",
+        "line": 167,
+        "previous_line": 184,
+        "title": "测试移动或改名",
+        "advice": "函数体、参数和修饰器相同，请核对上下文",
+        "previous_path": "tests/unit/test_style_guide.py",
+        "previous_test": "test_decision_for_logic"
+      }
+    ],
+    "old_tests": 12,
+    "new_tests": 12,
+    "matched_moves": 1,
+    "scanned_files": 2,
+    "local_checks": [],
+    "witnesses": [],
+    "bounded_priority": true,
+    "predicate_changes": [],
+    "directional_priority": true,
+    "base": "7fef0af0f5521a8cec8451cb8dd01952acd78408",
+    "head": "583fda7a70eb49dcf3b7b83dba0dd646d224592f",
+    "files": [
+      {
+        "path": "tests/unit/test_decision_engine.py",
+        "change": "added"
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "change": "modified"
+      }
+    ],
+    "command": "diff",
+    "run_id": "9af4c4cadb414d67a048f5b6f93e542a",
+    "created_at": "2026-12-26T06:58:37.666+00:00",
+    "schema_version": 1,
+    "plugin_version": "0.7.0",
+    "signals": [
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 30,
+        "test": "test_is_user_ignored_ignores_errors",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 46,
+        "test": "test_is_user_ignored_implicitly_selects_errors",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 64,
+        "test": "test_is_user_selected_selects_errors",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 78,
+        "test": "test_is_user_selected_implicitly_selects_errors",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 102,
+        "test": "test_is_user_selected_excludes_errors",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_style_guide.py",
+        "line": null,
+        "old_line": 136,
+        "test": "test_should_report_error",
+        "rule": "test_removed",
+        "severity": "high",
+        "message": "原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "deleted": false
+      },
+      {
+        "path": "tests/unit/test_decision_engine.py",
+        "line": 167,
+        "old_line": 184,
+        "test": "test_decision_for_logic",
+        "rule": "test_moved",
+        "severity": "info",
+        "message": "测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "deleted": false
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "policy": "never",
+      "returncode": 0,
+      "outputs": {
+        "status": "REVIEW",
+        "high": "6",
+        "findings": "7",
+        "priority": "true",
+        "gate": "0"
+      },
+      "messages": [
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 30 test_is_user_ignored_ignores_errors 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 46 test_is_user_ignored_implicitly_selects_errors 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 64 test_is_user_selected_selects_errors 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 78 test_is_user_selected_implicitly_selects_errors 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 102 test_is_user_selected_excludes_errors 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::warning title=ScopeAudit · test_removed,file=tests/unit/test_style_guide.py::旧行 136 test_should_report_error 原测试标识消失。查找替代用例或确认对应行为是否已经移除",
+        "::notice title=ScopeAudit · test_moved,file=tests/unit/test_decision_engine.py,line=167::test_decision_for_logic 测试移动或改名。函数体、参数和修饰器相同，请核对上下文",
+        "ScopeAudit REVIEW findings 7 gate 0"
+      ]
+    }
+  ],
+  "summary": "## ScopeAudit · REVIEW\n\n比较 `7fef0af0f552` → `583fda7a70eb`。共 2 个相关文件、7 条提示，策略 `never`。\n\n仅做静态检查。未运行拉取请求中的测试，未确认实际保护损失。\n\n| 优先级 | 规则 | 文件与行 | 测试 |\n|---|---|---|---|\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 30` | `test_is_user_ignored_ignores_errors` |\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 46` | `test_is_user_ignored_implicitly_selects_errors` |\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 64` | `test_is_user_selected_selects_errors` |\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 78` | `test_is_user_selected_implicitly_selects_errors` |\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 102` | `test_is_user_selected_excludes_errors` |\n| high | `test_removed` | `tests/unit/test_style_guide.py 旧 136` | `test_should_report_error` |\n| info | `test_moved` | `tests/unit/test_decision_engine.py 167` | `test_decision_for_logic` |\n"
+}

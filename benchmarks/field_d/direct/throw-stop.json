@@ -1,0 +1,76 @@
+{
+  "case": "throw-stop",
+  "base": "cd0a3a87d231033db06a3c222fe893025e398a86",
+  "head": "d766332e4069b99489ffb84c94fa116d0240ef54",
+  "verdict": "wider_loss",
+  "python": "3.14.7",
+  "runs": {
+    "old": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "d019049dd6a1b34ccd2e632471a2e36b069bf4ce8ecb1081356c9635f57ba9f0",
+        "count": 595,
+        "passed": 595,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "5e31d1b20fac4a6c9fc8f175c17c17a3d0b00f9c1f20979ec3a147b2e4ba9d9b"
+      },
+      {
+        "rc": 1,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "d019049dd6a1b34ccd2e632471a2e36b069bf4ce8ecb1081356c9635f57ba9f0",
+        "count": 595,
+        "passed": 594,
+        "failed": [
+          "tests/test_more.py::IterateTests::test_runtime_error_keeps_to_raise"
+        ],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7924d24973bd50e4d249c5e88e6486ad9a15d20993058b232b1e9c9cc6cb6f91"
+      }
+    ],
+    "new": [
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3fc4a9bd7e837277e69996d82aa9f1e0fd5ee560d039bc523bcff56f0602c949",
+        "count": 594,
+        "passed": 594,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "5e31d1b20fac4a6c9fc8f175c17c17a3d0b00f9c1f20979ec3a147b2e4ba9d9b"
+      },
+      {
+        "rc": 0,
+        "valid": true,
+        "target_loaded": true,
+        "pytest": "9.2.0",
+        "inventory": "3fc4a9bd7e837277e69996d82aa9f1e0fd5ee560d039bc523bcff56f0602c949",
+        "count": 594,
+        "passed": 594,
+        "failed": [],
+        "skipped": 0,
+        "skip_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "invalid": 0,
+        "source": "7924d24973bd50e4d249c5e88e6486ad9a15d20993058b232b1e9c9cc6cb6f91"
+      }
+    ]
+  },
+  "expected_old_digest": "2b328d0afee2ca50e802c89e1cad02f847922ec0940a55f8bebe8c67c3aa5b48",
+  "tests": [
+    "tests"
+  ],
+  "status": "MATCH"
+}

@@ -1,0 +1,147 @@
+{
+  "name": "scopeaudit",
+  "displayName": "ScopeAudit",
+  "publisher": "scopeaudit-local",
+  "version": "0.7.0",
+  "description": "Review staged and working-tree Python tests. Trace a lost check to an independently verified alternative test.",
+  "private": true,
+  "files": ["extension.js", "core.js", "engine.py", "engine/src/scopeaudit/*.py", "README.md"],
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Testing",
+    "Linters"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "test": "node --test test/core.test.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "scopeaudit.review",
+        "title": "审查工作区变化 · Review changes",
+        "category": "ScopeAudit",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "scopeaudit.staged",
+        "title": "审查暂存区 · Review staged",
+        "category": "ScopeAudit",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "scopeaudit.branch",
+        "title": "比较当前分支 · Review branch",
+        "category": "ScopeAudit",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "scopeaudit.find",
+        "title": "验证当前行并查找补偿测试 · Find compensating test",
+        "category": "ScopeAudit",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "scopeaudit.report",
+        "title": "查看最近报告 · Last report",
+        "category": "ScopeAudit",
+        "icon": "$(report)"
+      },
+      {
+        "command": "scopeaudit.clear",
+        "title": "清除提示 · Clear",
+        "category": "ScopeAudit",
+        "icon": "$(clear-all)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "scopeaudit.results",
+          "name": "ScopeAudit",
+          "contextualTitle": "ScopeAudit · 审查结果"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "scopeaudit.review",
+          "when": "view == scopeaudit.results",
+          "group": "navigation@1"
+        },
+        {
+          "command": "scopeaudit.staged",
+          "when": "view == scopeaudit.results",
+          "group": "navigation@2"
+        },
+        {
+          "command": "scopeaudit.report",
+          "when": "view == scopeaudit.results",
+          "group": "navigation@3"
+        },
+        {
+          "command": "scopeaudit.clear",
+          "when": "view == scopeaudit.results",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "scopeaudit.find",
+          "when": "editorLangId == python && resourceScheme == file",
+          "group": "scopeaudit@1"
+        },
+        {
+          "command": "scopeaudit.review",
+          "when": "editorLangId == python && resourceScheme == file",
+          "group": "scopeaudit@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ScopeAudit",
+      "properties": {
+        "scopeaudit.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Python 3.11+ 解释器的绝对路径。空值使用系统 PATH 上的 python 或 python3。静态检查无需第三方库，动态验证需要 pytest。"
+        },
+        "scopeaudit.scanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "保存 Python 文件后静态审查工作区。不会自动运行测试。"
+        },
+        "scopeaudit.searchBudget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 2,
+          "description": "仅在确认执行后使用。允许尝试的额外测试模块数。"
+        },
+        "scopeaudit.testRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "附加测试根目录，相对项目根目录。"
+        }
+      }
+    }
+  }
+}

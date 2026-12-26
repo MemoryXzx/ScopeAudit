@@ -1,0 +1,230 @@
+{
+  "attrs": {
+    "tip": "bc28ba9b990378ae74de9243aba5adcad562f9f7",
+    "url": "https://github.com/python-attrs/attrs",
+    "split": "dev",
+    "limit": 1400
+  },
+  "blinker": {
+    "tip": "c3364059663df1ddce32799d6b1922af89a345f6",
+    "url": "https://github.com/pallets-eco/blinker",
+    "split": "dev",
+    "limit": 1400
+  },
+  "click": {
+    "tip": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+    "url": "https://github.com/pallets/click",
+    "split": "dev",
+    "limit": 1400
+  },
+  "idna": {
+    "tip": "f92222c5881d50c9cfe7efcac0bd48c52b177fad",
+    "url": "https://github.com/kjd/idna",
+    "split": "dev",
+    "limit": 1400
+  },
+  "itsdangerous": {
+    "tip": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "url": "https://github.com/pallets/itsdangerous",
+    "split": "dev",
+    "limit": 1400
+  },
+  "more-itertools": {
+    "tip": "dee080e17b6f9130c3e381f49578caa258e08a36",
+    "url": "https://github.com/more-itertools/more-itertools",
+    "split": "dev",
+    "limit": 1400
+  },
+  "pluggy": {
+    "tip": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+    "url": "https://github.com/pytest-dev/pluggy",
+    "split": "dev",
+    "limit": 1400
+  },
+  "six": {
+    "tip": "c8e394065cd541a16c040515dc0afb85cf22a7c3",
+    "url": "https://github.com/benjaminp/six",
+    "split": "dev",
+    "limit": 1400
+  },
+  "aiohttp": {
+    "tip": "8d67a9e4d5ab98ebb55a20f231537bf35a8fd6e4",
+    "url": "https://github.com/aio-libs/aiohttp",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "black": {
+    "tip": "f958484d6643629abad0bed06a971d19e323ad3e",
+    "url": "https://github.com/psf/black",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "boltons": {
+    "tip": "d31d821d56c8f7756af9c30a864077f2e5855321",
+    "url": "https://github.com/mahmoud/boltons",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "cachetools": {
+    "tip": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+    "url": "https://github.com/tkem/cachetools",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "cattrs": {
+    "tip": "150d96fa9ed27bafd5e7be744e236e6e1efc214d",
+    "url": "https://github.com/python-attrs/cattrs",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "dateutil": {
+    "tip": "b06a4e661a5439e7214497413363c81686d8e1e0",
+    "url": "https://github.com/dateutil/dateutil",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "environs": {
+    "tip": "4d764074ec74fd2dddb1aac2c2b3f5a907185d3d",
+    "url": "https://github.com/sloria/environs",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "flask": {
+    "tip": "49943b5a94413a530761350f04e896f76e8d620e",
+    "url": "https://github.com/pallets/flask",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "h11": {
+    "tip": "db194cfc436a6f803cc5f0640029f5453d025f0e",
+    "url": "https://github.com/python-hyper/h11",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "httpx": {
+    "tip": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "url": "https://github.com/encode/httpx",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "iniconfig": {
+    "tip": "3ea727eafdc787a008a9ba5f481abd4623607941",
+    "url": "https://github.com/pytest-dev/iniconfig",
+    "split": "dev",
+    "limit": 1400
+  },
+  "jinja": {
+    "tip": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+    "url": "https://github.com/pallets/jinja",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "jsonschema": {
+    "tip": "cb35553e8e5b702b1043a90aa049e65a4573d737",
+    "url": "https://github.com/python-jsonschema/jsonschema",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "markupsafe": {
+    "tip": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "url": "https://github.com/pallets/markupsafe",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "marshmallow": {
+    "tip": "91094c2c2ce05ac4a1a3f8d4748843e6c928d3a4",
+    "url": "https://github.com/marshmallow-code/marshmallow",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "outcome": {
+    "tip": "03ed6218b08001877745bb1a9e180c8c5cf7c903",
+    "url": "https://github.com/python-trio/outcome",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "packaging": {
+    "tip": "51b50e70b51e377dd3f3de6eb32abffb73918c67",
+    "url": "https://github.com/pypa/packaging",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "poetry": {
+    "tip": "8752d5089daced545d4fab0531e54ae3dfa051d2",
+    "url": "https://github.com/python-poetry/poetry",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "pydantic": {
+    "tip": "03159f44f5e11500cc40ab38037268be2c193eac",
+    "url": "https://github.com/pydantic/pydantic",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "pyparsing": {
+    "tip": "0c614e2d8a1d0d15e7b88b577dc71d0280210b0e",
+    "url": "https://github.com/pyparsing/pyparsing",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "pytest": {
+    "tip": "b252dc21da10c669486b2ace7b052a6b049b7e4b",
+    "url": "https://github.com/pytest-dev/pytest",
+    "split": "dev",
+    "limit": 1400
+  },
+  "pytest-mock": {
+    "tip": "6d6bd9fc1ec65f06a30303d27da4ecfc551e3a78",
+    "url": "https://github.com/pytest-dev/pytest-mock",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "python-pathspec": {
+    "tip": "9c11077877ffe5908f8870724f0315d78a562e2e",
+    "url": "https://github.com/cpburnz/python-pathspec",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "requests": {
+    "tip": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+    "url": "https://github.com/psf/requests",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "sphinx": {
+    "tip": "456bf308c6fdf530a7f3e03098462470381bca93",
+    "url": "https://github.com/sphinx-doc/sphinx",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "tomli": {
+    "tip": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+    "url": "https://github.com/hukkin/tomli",
+    "split": "dev",
+    "limit": 1400
+  },
+  "tox": {
+    "tip": "9b921f9cf49d0760f2b0281d2c639dd11ae9b79d",
+    "url": "https://github.com/tox-dev/tox",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "urllib3": {
+    "tip": "31cfc875c52eafbbebc467673c4945fc5381d1db",
+    "url": "https://github.com/urllib3/urllib3",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "wcwidth": {
+    "tip": "441aad3cf5164ed0d3453f4fb9c9bfc4db15662f",
+    "url": "https://github.com/jquast/wcwidth",
+    "split": "holdout",
+    "limit": 1400
+  },
+  "werkzeug": {
+    "tip": "48d43973bb934b4dd918a071f88c59deea84fdf0",
+    "url": "https://github.com/pallets/werkzeug",
+    "split": "dev",
+    "limit": 1400
+  }
+}

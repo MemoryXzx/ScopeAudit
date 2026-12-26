@@ -1,0 +1,59 @@
+name: "ScopeAudit test review"
+description: "Review Python test changes with a read-only Git comparison. No test execution."
+inputs:
+  base:
+    description: "Base commit or Git ref, available in the local repository"
+    required: true
+  head:
+    description: "Proposed commit; defaults to the checked-out HEAD"
+    default: "HEAD"
+  path:
+    description: "Git root relative to the job workspace"
+    default: "."
+  merge-base:
+    description: "Compare against the common ancestor of the two revisions"
+    default: "true"
+  fail-on:
+    description: "never, high, directional, or review. Partial scans always fail."
+    default: "never"
+  test-roots:
+    description: "Optional additional relative test directories, one per line"
+    default: ""
+  max-annotations:
+    description: "Emit up to this many inline annotations, from 0 through 100"
+    default: "30"
+outputs:
+  status:
+    description: "NO_CHANGES, NO_SIGNAL, REVIEW or PARTIAL"
+    value: ${{ steps.inspect.outputs.status }}
+  high:
+    description: "High-priority static findings"
+    value: ${{ steps.inspect.outputs.high }}
+  findings:
+    description: "Count of findings including directional evidence"
+    value: ${{ steps.inspect.outputs.findings }}
+  priority:
+    description: "Directional review priority"
+    value: ${{ steps.inspect.outputs.priority }}
+  gate:
+    description: "0 accepted, 1 review gate, 2 incomplete"
+    value: ${{ steps.inspect.outputs.gate }}
+  report-path:
+    description: "Job-local temporary directory containing review.html and review.json"
+    value: ${{ steps.inspect.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - name: Inspect Python test changes
+      id: inspect
+      shell: sh
+      env:
+        SA_PATH: ${{ inputs.path }}
+        SA_BASE: ${{ inputs.base }}
+        SA_HEAD: ${{ inputs.head }}
+        SA_MERGE_BASE: ${{ inputs.merge-base }}
+        SA_FAIL_ON: ${{ inputs.fail-on }}
+        SA_TEST_ROOTS: ${{ inputs.test-roots }}
+        SA_LIMIT: ${{ inputs.max-annotations }}
+      run: |
+        python -I -S -B -X utf8 "$GITHUB_ACTION_PATH/tools/ci_review.py" --workflow

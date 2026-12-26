@@ -1,0 +1,172 @@
+{
+  "status": "LOSS",
+  "reason": "repeatable_counterexample",
+  "available": 1,
+  "tested": 1,
+  "results": [
+    {
+      "operator": "extensionless",
+      "line": 495,
+      "column": 9,
+      "change": "extensionless",
+      "id": "6af9cc30e67a7ff2ae9c8a49",
+      "selection_notes": [],
+      "initial_sources": [
+        "full",
+        "full"
+      ],
+      "old": "killed",
+      "new": "survived",
+      "old_run": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "new_run": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": true
+      },
+      "sources": [
+        "full",
+        "full"
+      ],
+      "repeat_clean": [
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 32,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": false
+        }
+      ],
+      "repeat_mutated": [
+        {
+          "rc": 1,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 1,
+          "failed": 1,
+          "target_loaded": true,
+          "line_hit": true
+        },
+        {
+          "rc": 0,
+          "valid": true,
+          "problem": null,
+          "passed": 31,
+          "skipped": 1,
+          "failed": 0,
+          "target_loaded": true,
+          "line_hit": true
+        }
+      ],
+      "confirmed": true,
+      "outcome": "loss",
+      "old_witnesses": [
+        "tests/unit/test_settings.py::TestConfig::test_is_supported_filetype_unsupported_shebang"
+      ],
+      "old_witness_digest": "4672e5e0fd24221dc0fc9221cf86475876a2cefb46b923e3ff88d1816848b42d",
+      "new_witnesses": [],
+      "new_witness_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "counts": {
+    "loss": 1
+  },
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 32,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 0,
+      "valid": true,
+      "problem": null,
+      "passed": 31,
+      "skipped": 1,
+      "failed": 0,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "f51efd328472de5d4e40dac2b15a61b2c715e115fc83a9d74a36aa6bd07e72bb",
+    "site": 495,
+    "edit_digest": "d85700629054dfef8b6c751b08d1f9eb5c0f72fc8f10fc65ecbec47612eefbf2"
+  },
+  "runs": 8,
+  "controls_digest": "3e928a4056c5bbdbfaea331c68e07cb67edea2655fb03bd25dc3746895b480d8",
+  "case_reports": 260,
+  "elapsed_s": 9.7797,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "06e59859422d780f3a0943ac28e9bf63c71d3679",
+  "head": "d93953fa5c9f188db31b9006cb681de1126e5967",
+  "target": "isort/settings.py",
+  "operator": "extensionless",
+  "selector": [
+    "tests/unit/test_settings.py"
+  ],
+  "line_range": null,
+  "sites": [
+    495
+  ],
+  "timeout": 135,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 1,
+  "wall_s": 10.0783,
+  "project": "isort",
+  "case": "extensionless",
+  "mode": "local",
+  "version": "0.7.0",
+  "pytest": "8.4.2",
+  "python": "3.11.18"
+}

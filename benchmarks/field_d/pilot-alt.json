@@ -1,0 +1,31 @@
+[
+  {
+    "name": "truncate-help",
+    "project": "click",
+    "base": "a4f5450a2541e2f2f8cacf57f50435eb78422f99",
+    "head": "589ca314ae8d200ff55263a2c49c8ae6341866f3",
+    "link": "https://github.com/pallets/click/commit/589ca314ae8d200ff55263a2c49c8ae6341866f3",
+    "tests": [
+      "tests/test_commands.py"
+    ],
+    "edit": {
+      "operator": "truncate-help",
+      "before": "inspect.cleandoc(self.help).partition(\"\\f\")[0]",
+      "after": "inspect.cleandoc(self.help).split(\"\\f\")[-1]",
+      "source_sha256": "43f7b78038c1b9212d2260f2703c2f22c4617cb67bc01f5691bc071c0675115b",
+      "site": 1365,
+      "target": "src/click/core.py"
+    },
+    "note": "帮助消息遇到换页符保留后半段，检查被移到格式化模块。",
+    "changes": [
+      "CHANGES.rst",
+      "src/click/core.py",
+      "tests/test_commands.py",
+      "tests/test_formatting.py"
+    ],
+    "environment": "314",
+    "plugins": [],
+    "duplicate": null,
+    "set": "pilot"
+  }
+]

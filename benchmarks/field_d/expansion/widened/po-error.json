@@ -1,0 +1,108 @@
+{
+  "status": "INCONCLUSIVE",
+  "reason": "clean_runs_not_comparable",
+  "available": 1,
+  "tested": 0,
+  "results": [],
+  "counts": {},
+  "limited": false,
+  "clean": {
+    "old": {
+      "rc": 1,
+      "valid": true,
+      "problem": null,
+      "passed": 38,
+      "skipped": 0,
+      "failed": 50,
+      "target_loaded": true,
+      "line_hit": false
+    },
+    "new": {
+      "rc": 1,
+      "valid": true,
+      "problem": null,
+      "passed": 38,
+      "skipped": 0,
+      "failed": 50,
+      "target_loaded": true,
+      "line_hit": false
+    }
+  },
+  "explicit_edit": {
+    "source_sha256": "d520ccc2e77b5c5f67426318e4d63980aee54330931537bcc42799250da7ab84",
+    "site": 131,
+    "edit_digest": "460517675ffb6dd84fdf55c44f56608712656ace271a897891efb427fb854d9b"
+  },
+  "runs": 2,
+  "controls_digest": "9086997495462696062f29a7f58fcfff22c62e70545d898620b0170ee221c645",
+  "case_reports": 176,
+  "elapsed_s": 4.973,
+  "strategy": {
+    "incremental": false,
+    "impact": false,
+    "impact_mode": "off",
+    "graph_history_reused": 0,
+    "disabled_batches": 0,
+    "tracers": [
+      "settrace",
+      "settrace"
+    ],
+    "hits_reused": 0,
+    "subset_runs": 0,
+    "subset_controls": 0,
+    "fallback_runs": 0,
+    "cache": null
+  },
+  "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+  "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+  "target": "babel/messages/pofile.py",
+  "operator": "po-error",
+  "selector": [
+    "tests/messages/test_pofile.py"
+  ],
+  "line_range": null,
+  "sites": [
+    131
+  ],
+  "timeout": 180,
+  "extra_test_paths": [],
+  "plugins": [],
+  "limit": 4,
+  "tests_changed": 4,
+  "case": "po-error",
+  "project": "babel",
+  "mode": "wider",
+  "version": "0.7.0",
+  "python": "3.11.18",
+  "pytest": "8.4.2",
+  "original": [
+    "tests/messages/test_pofile.py::test_issue_1134"
+  ],
+  "scope_check": {
+    "local_controls_digest": "945ab3ea0f78ed48022a16df56df123090de429c9b0570bcdd01c037c1d89c1d",
+    "additional_local_controls": 2,
+    "sides": [
+      {
+        "valid": false,
+        "local": 4,
+        "wider": 88,
+        "added": 84,
+        "lost": 0,
+        "passing_added": 34,
+        "relative_order": true,
+        "same_results": true
+      },
+      {
+        "valid": false,
+        "local": 4,
+        "wider": 88,
+        "added": 84,
+        "lost": 0,
+        "passing_added": 34,
+        "relative_order": true,
+        "same_results": true
+      }
+    ]
+  },
+  "wall_s": 5.3346
+}

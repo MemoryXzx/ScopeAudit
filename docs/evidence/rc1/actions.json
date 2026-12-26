@@ -1,0 +1,531 @@
+{
+  "attrs": {
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "policy": {
+      "source": "defaults",
+      "revision": "189ab7f806afbf7d916aca480c8ff454938d3018",
+      "test_roots": [],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {},
+      "fail_on": "never",
+      "max_annotations": 10,
+      "baseline": "auto"
+    },
+    "repository": "https://github.com/python-attrs/attrs",
+    "baseline": {
+      "state": "absent",
+      "scope": "diff",
+      "known": 0,
+      "new": 0,
+      "ignored": 0,
+      "unmatched": null
+    },
+    "files": 2,
+    "rules": [
+      "test_moved",
+      "test_moved"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "NO_SIGNAL",
+          "new": "0",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "2",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 0,
+        "outputs": {
+          "status": "NO_SIGNAL",
+          "new": "0",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "2",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 0,
+        "outputs": {
+          "status": "NO_SIGNAL",
+          "new": "0",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "2",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 0,
+        "outputs": {
+          "status": "NO_SIGNAL",
+          "new": "0",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "2",
+          "priority": "false",
+          "gate": "0"
+        }
+      }
+    ]
+  },
+  "click": {
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "policy": {
+      "source": "defaults",
+      "revision": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+      "test_roots": [],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {},
+      "fail_on": "never",
+      "max_annotations": 10,
+      "baseline": "auto"
+    },
+    "repository": "https://github.com/pallets/click",
+    "baseline": {
+      "state": "absent",
+      "scope": "diff",
+      "known": 0,
+      "new": 3,
+      "ignored": 0,
+      "unmatched": null
+    },
+    "files": 1,
+    "rules": [
+      "assertion_removed",
+      "assertion_removed",
+      "assertion_removed"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "3",
+          "known": "0",
+          "ignored": "0",
+          "high": "3",
+          "findings": "3",
+          "priority": "true",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "3",
+          "known": "0",
+          "ignored": "0",
+          "high": "3",
+          "findings": "3",
+          "priority": "true",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "3",
+          "known": "0",
+          "ignored": "0",
+          "high": "3",
+          "findings": "3",
+          "priority": "true",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "3",
+          "known": "0",
+          "ignored": "0",
+          "high": "3",
+          "findings": "3",
+          "priority": "true",
+          "gate": "1"
+        }
+      }
+    ]
+  },
+  "demo": {
+    "base": "764fcc87f27aec17c293ddb05621ee8f09fdf4ce",
+    "head": "d6e15a0746a45f0c1efcbadc061592beeadf86f7",
+    "policy": {
+      "source": "scopeaudit.toml",
+      "revision": "764fcc87f27aec17c293ddb05621ee8f09fdf4ce",
+      "test_roots": [
+        "qa"
+      ],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {
+        "tests/generated/**": [
+          "unused_comparison"
+        ]
+      },
+      "fail_on": "directional",
+      "max_annotations": 3,
+      "baseline": "auto"
+    },
+    "repository": null,
+    "baseline": {
+      "state": "active",
+      "scope": "pr",
+      "known": 1,
+      "new": 2,
+      "ignored": 1,
+      "unmatched": 0
+    },
+    "files": 1,
+    "rules": [
+      "wider_predicate",
+      "assertion_changed"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "2",
+          "known": "1",
+          "ignored": "1",
+          "high": "0",
+          "findings": "2",
+          "priority": "true",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "2",
+          "known": "1",
+          "ignored": "1",
+          "high": "0",
+          "findings": "2",
+          "priority": "true",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "2",
+          "known": "1",
+          "ignored": "1",
+          "high": "0",
+          "findings": "2",
+          "priority": "true",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "2",
+          "known": "1",
+          "ignored": "1",
+          "high": "0",
+          "findings": "2",
+          "priority": "true",
+          "gate": "1"
+        }
+      }
+    ]
+  },
+  "faker": {
+    "base": "97c046c70bdc208caed8c35646edab00bd7de476",
+    "head": "b01507adb7df51114adfa2fbe927b328476f8b57",
+    "policy": {
+      "source": "defaults",
+      "revision": "97c046c70bdc208caed8c35646edab00bd7de476",
+      "test_roots": [],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {},
+      "fail_on": "never",
+      "max_annotations": 10,
+      "baseline": "auto"
+    },
+    "repository": "https://github.com/joke2k/faker",
+    "baseline": {
+      "state": "absent",
+      "scope": "diff",
+      "known": 0,
+      "new": 4,
+      "ignored": 0,
+      "unmatched": null
+    },
+    "files": 3,
+    "rules": [
+      "test_removed",
+      "test_removed",
+      "test_removed",
+      "generator_assert"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "4",
+          "known": "0",
+          "ignored": "0",
+          "high": "4",
+          "findings": "4",
+          "priority": "true",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "4",
+          "known": "0",
+          "ignored": "0",
+          "high": "4",
+          "findings": "4",
+          "priority": "true",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "4",
+          "known": "0",
+          "ignored": "0",
+          "high": "4",
+          "findings": "4",
+          "priority": "true",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "4",
+          "known": "0",
+          "ignored": "0",
+          "high": "4",
+          "findings": "4",
+          "priority": "true",
+          "gate": "1"
+        }
+      }
+    ]
+  },
+  "faker-snapshot": {
+    "base": "SNAPSHOT",
+    "head": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+    "policy": {
+      "source": "defaults",
+      "revision": "a96131c9f9cec3be92b137505c0a7fc70bc06fb7",
+      "test_roots": [],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {},
+      "fail_on": "never",
+      "max_annotations": 10,
+      "baseline": "auto"
+    },
+    "repository": "https://github.com/joke2k/faker",
+    "baseline": {
+      "state": "absent",
+      "scope": "snapshot",
+      "known": 0,
+      "new": 1,
+      "ignored": 0,
+      "unmatched": null
+    },
+    "files": 66,
+    "rules": [
+      "generator_assert"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "1",
+          "findings": "1",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "1",
+          "findings": "1",
+          "priority": "false",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "1",
+          "findings": "1",
+          "priority": "false",
+          "gate": "1"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "1",
+          "findings": "1",
+          "priority": "false",
+          "gate": "1"
+        }
+      }
+    ]
+  },
+  "more": {
+    "base": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+    "head": "01d140fde37b660410f62e8a773382f92453ea45",
+    "policy": {
+      "source": "defaults",
+      "revision": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+      "test_roots": [],
+      "exclude": [],
+      "ignore": [],
+      "per_file_ignores": {},
+      "fail_on": "never",
+      "max_annotations": 10,
+      "baseline": "auto"
+    },
+    "repository": "https://github.com/more-itertools/more-itertools",
+    "baseline": {
+      "state": "absent",
+      "scope": "diff",
+      "known": 0,
+      "new": 1,
+      "ignored": 0,
+      "unmatched": null
+    },
+    "files": 1,
+    "rules": [
+      "assertion_changed"
+    ],
+    "matrix": [
+      {
+        "policy": "never",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "1",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "high",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "1",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "directional",
+        "returncode": 0,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "1",
+          "priority": "false",
+          "gate": "0"
+        }
+      },
+      {
+        "policy": "review",
+        "returncode": 1,
+        "outputs": {
+          "status": "REVIEW",
+          "new": "1",
+          "known": "0",
+          "ignored": "0",
+          "high": "0",
+          "findings": "1",
+          "priority": "false",
+          "gate": "1"
+        }
+      }
+    ]
+  }
+}

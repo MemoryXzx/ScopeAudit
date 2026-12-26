@@ -1,0 +1,4630 @@
+[
+  {
+    "name": "annotation-mode",
+    "project": "sphinx",
+    "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+    "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+    "tests": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+    ],
+    "target": "sphinx/ext/autodoc/_generate.py",
+    "site": 166,
+    "environment": "v7modern",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_killed": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 32,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 16,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "killed"
+      ]
+    ]
+  },
+  {
+    "name": "annotation-view",
+    "project": "sphinx",
+    "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+    "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+    "tests": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+    ],
+    "target": "sphinx/ext/autodoc/_generate.py",
+    "site": 166,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "awareness-detail",
+    "project": "marshmallow",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization::test_custom_date_format_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_rfc_datetime_field_deserialization",
+      "tests/test_deserialization.py::TestFieldDeserialization::test_iso_datetime_field_deserialization"
+    ],
+    "target": "src/marshmallow/fields.py",
+    "site": 1067,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "awareness-file",
+    "project": "marshmallow",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "tests": [
+      "tests/test_deserialization.py"
+    ],
+    "target": "src/marshmallow/fields.py",
+    "site": 1067,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 250,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 250,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "inventory_changed",
+        "inventory_changed"
+      ]
+    ]
+  },
+  {
+    "name": "awareness-wide",
+    "project": "marshmallow",
+    "head": "5ca13eb9c93e08fed98f6b381e8c46751bfcfc38",
+    "base": "ceba9e668d6fda61c98cf9d1eb280703b5771777",
+    "tests": [
+      "tests/test_deserialization.py::TestFieldDeserialization"
+    ],
+    "target": "src/marshmallow/fields.py",
+    "site": 1067,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 130,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 130,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "inventory_changed",
+        "inventory_changed"
+      ]
+    ]
+  },
+  {
+    "name": "cache-clear",
+    "project": "yarl",
+    "head": "b3b35ebc9026abf47ec084e19e748c8531cb9f96",
+    "base": "e783bc792548120df7a6fc3b909721a54163a5cc",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 314,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 280,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 278,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "cache-reset",
+    "project": "yarl",
+    "head": "b3b35ebc9026abf47ec084e19e748c8531cb9f96",
+    "base": "e783bc792548120df7a6fc3b909721a54163a5cc",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 314,
+    "environment": "v7frames",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "call-signature",
+    "project": "toolz",
+    "head": "3ef3de765f435d841026d66ea8cddf5b43be73fb",
+    "base": "d7b8c40b4db4ebe3f6d1d488a9373b8a37fa187d",
+    "tests": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "target": "toolz/functoolz.py",
+    "site": 541,
+    "environment": "v7plus",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 35,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "canonical-alias",
+    "project": "sphinx",
+    "head": "7800bf00dcab9543c83059cf355f6d5e4485baac",
+    "base": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "tests": [
+      "tests/test_domains/test_domain_py.py"
+    ],
+    "target": "sphinx/domains/python.py",
+    "site": 866,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 89,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 49,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "cell-range",
+    "project": "rich",
+    "head": "b93d3b6d98547b88320a5c82c362d5825bcdca4b",
+    "base": "be42f1b082477f1ec4bdf5d05da7145c78418cda",
+    "tests": [
+      "tests/test_segment.py"
+    ],
+    "target": "rich/cells.py",
+    "site": 10,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 60,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 59,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "centrality-rounding",
+    "project": "networkx",
+    "head": "ff9c27b40f1b6159020d1da007f4e44e16e082a4",
+    "base": "8be33580d8e1a95c11d894d8acd4bc46889401a8",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "target": "networkx/algorithms/threshold.py",
+    "site": 703,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "century-edge",
+    "project": "dateutil",
+    "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+    "tests": [
+      "dateutil/test/test_parser.py"
+    ],
+    "target": "dateutil/parser/_parser.py",
+    "site": 381,
+    "environment": "311",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_killed": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 182,
+        "skipped": 16,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 179,
+        "skipped": 16,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "killed"
+      ]
+    ]
+  },
+  {
+    "name": "cli-code",
+    "project": "click",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "tests": [
+      "tests/test_options.py"
+    ],
+    "target": "src/click/testing.py",
+    "site": 736,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 644,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 644,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "clustering-precision",
+    "project": "networkx",
+    "head": "e7a38bdc2874ec697ec28fc048a4d3204190c002",
+    "base": "1f1fb4245fd02cb414bfedd2880c7d85a02004ab",
+    "tests": [
+      "networkx/algorithms/tests/test_threshold.py"
+    ],
+    "target": "networkx/algorithms/threshold.py",
+    "site": 495,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "comb-count",
+    "project": "more-itertools",
+    "head": "d830cc2860f51e0e3104bfbac697dc2d8174dec1",
+    "base": "6ac11b10aa78b3334a05b9c7fd8ed070d7c2ec87",
+    "tests": [
+      "tests/test_recipes.py"
+    ],
+    "target": "more_itertools/more.py",
+    "site": 3894,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 116,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 112,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "count-hidden",
+    "project": "rich",
+    "head": "c30d4ed2808a49bbc2a870f1e18f8d37ed94ac95",
+    "base": "5a79dc9c03f89f46467172beb31f99a93bac43cf",
+    "tests": [
+      "tests/test_inspect.py"
+    ],
+    "target": "rich/_inspect.py",
+    "site": 192,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 4,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "defer-open",
+    "project": "loguru",
+    "head": "828298020d87bf295b028f01fe67b804c885326b",
+    "base": "ff2fe7b9876cbec88b4cdf278faa1824a56bf6c1",
+    "tests": [
+      "tests/test_add_option_kwargs.py"
+    ],
+    "target": "loguru/_file_sink.py",
+    "site": 54,
+    "environment": "v7mix",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "deprecated-tag",
+    "project": "poetry-core",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "tests": [
+      "tests/version/test_version_pep440.py::test_pep440_release_tag_normalisation"
+    ],
+    "target": "src/poetry/core/version/pep440/segments.py",
+    "site": 117,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "diagram-family",
+    "project": "pyparsing",
+    "head": "cb6858cced83bde0de8d497e3a0f2e39ce9edf59",
+    "base": "ba937e19dcd7a4b20ecf4b079f8154e5cf5cc303",
+    "tests": [
+      "tests/test_diagram.py"
+    ],
+    "target": "pyparsing/diagram/__init__.py",
+    "site": 19,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "diagram-font",
+    "project": "pyparsing",
+    "head": "cb6858cced83bde0de8d497e3a0f2e39ce9edf59",
+    "base": "ba937e19dcd7a4b20ecf4b079f8154e5cf5cc303",
+    "tests": [
+      "tests/test_diagram.py"
+    ],
+    "target": "pyparsing/diagram/__init__.py",
+    "site": 19,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "diagram-rail",
+    "project": "pyparsing",
+    "head": "cb6858cced83bde0de8d497e3a0f2e39ce9edf59",
+    "base": "ba937e19dcd7a4b20ecf4b079f8154e5cf5cc303",
+    "tests": [
+      "tests/test_diagram.py"
+    ],
+    "target": "pyparsing/diagram/__init__.py",
+    "site": 19,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "diagram-style",
+    "project": "pyparsing",
+    "head": "cb6858cced83bde0de8d497e3a0f2e39ce9edf59",
+    "base": "ba937e19dcd7a4b20ecf4b079f8154e5cf5cc303",
+    "tests": [
+      "tests/test_diagram.py"
+    ],
+    "target": "pyparsing/diagram/__init__.py",
+    "site": 19,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "display-line",
+    "project": "icecream",
+    "head": "b8aafc27a3b322c9033e6b9888d8f6cd2d911281",
+    "base": "1c5d01f9348f9ee773741f5a8076b5f2458ade47",
+    "tests": [
+      "tests/test_icecream.py"
+    ],
+    "target": "icecream/icecream.py",
+    "site": 179,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 36,
+        "skipped": 0,
+        "failed": 8,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 36,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "divider-flag",
+    "project": "prettytable",
+    "head": "56e8123d19b5f9b83a0da9d6580305a171e4953d",
+    "base": "d80599bdacc93053743c47b1ee5be42404732f03",
+    "tests": [
+      "tests/test_prettytable.py"
+    ],
+    "target": "src/prettytable/prettytable.py",
+    "site": 1603,
+    "environment": "v7formats",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "docstring-copy",
+    "project": "sphinx",
+    "head": "c8554e7673a97dd2eb4984877cbcfffdcc739e5c",
+    "base": "7de8c63407b11ad59ba1df9baf2fffd174bee02e",
+    "tests": [
+      "tests/test_autodoc.py"
+    ],
+    "target": "sphinx/ext/autodoc/__init__.py",
+    "site": 463,
+    "environment": "v7legacy",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 44,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 40,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "domain-file",
+    "project": "flask",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "tests": [
+      "tests/test_basic.py"
+    ],
+    "target": "src/flask/sessions.py",
+    "site": 236,
+    "environment": "v7flask",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 132,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 132,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "double-warning",
+    "project": "more-itertools",
+    "head": "01d140fde37b660410f62e8a773382f92453ea45",
+    "base": "429060998a1afb214b62e15ac50a177b69f5c9fc",
+    "tests": [
+      "tests/test_more.py::ZipEqualTest"
+    ],
+    "target": "more_itertools/more.py",
+    "site": 1742,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "download-folder",
+    "project": "sphinx",
+    "head": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "base": "462404cb25b3c4e858f95ab25ba0997b3a93173e",
+    "tests": [
+      "tests/test_builders/test_build_html.py"
+    ],
+    "target": "sphinx/builders/html/__init__.py",
+    "site": 655,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 537,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 56,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "download-prefix",
+    "project": "sphinx",
+    "head": "1cb9fc3e63fdc51ab05b649da4f6c92ed52c02d1",
+    "base": "462404cb25b3c4e858f95ab25ba0997b3a93173e",
+    "tests": [
+      "tests/test_builders/test_build_html.py"
+    ],
+    "target": "sphinx/builders/html/__init__.py",
+    "site": 655,
+    "environment": "v7sphinx",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 538,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 56,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "duration-years",
+    "project": "jsonschema",
+    "head": "362ba5f7990f6373769d6fc6ccd97a859c6b0b52",
+    "base": "38c477ffb6ebe2fe033897336db8c72bdf83361c",
+    "tests": [
+      "jsonschema/tests/test_format.py"
+    ],
+    "target": "jsonschema/_format.py",
+    "site": 510,
+    "environment": "v7plus",
+    "status": "REJECTED",
+    "reason": "special_git_entry",
+    "counts": {},
+    "control": {},
+    "results": []
+  },
+  {
+    "name": "echo-bytes",
+    "project": "click",
+    "head": "a391797d00d2ef32ebc4fb0034462a2ec5e6d3d4",
+    "base": "df2e5ed8c4e89f51ff4eddb9600d913083613e62",
+    "tests": [
+      "tests/test_utils.py"
+    ],
+    "target": "src/click/utils.py",
+    "site": 310,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 76,
+        "skipped": 72,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 70,
+        "skipped": 10,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "empty-frame",
+    "project": "prettytable",
+    "head": "46fc85b11c17e6a9a7496c260de8c8cdaf0ec32a",
+    "base": "248f95b761a42e3271d2459c93cb1e4d8269ced7",
+    "tests": [
+      "tests/test_prettytable.py"
+    ],
+    "target": "src/prettytable/prettytable.py",
+    "site": 1517,
+    "environment": "v7plus",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 86,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 85,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "empty-let",
+    "project": "glom",
+    "head": "5484cf2179054a9870e72ac8064bc320122bb3f7",
+    "base": "ca7bbf1a72892cfcf42e916aac2012d5a2230f01",
+    "tests": [
+      "glom/test/test_basic.py"
+    ],
+    "target": "glom/core.py",
+    "site": 1549,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 21,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "encode-uuid",
+    "project": "flask",
+    "head": "a0e2aca770c756d9f7de53339e2cf9067a52df11",
+    "base": "7c20611cdded4176cb4d17e3292137b96feec356",
+    "tests": [
+      "tests/test_helpers.py"
+    ],
+    "target": "src/flask/json/__init__.py",
+    "site": 48,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 96,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 66,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "equality-message",
+    "project": "marshmallow",
+    "head": "15c304948d16c6560e362117efdb9d85ceef4e6a",
+    "base": "1b9d6afacdd268a5a8b820fa0720cf59f52410e2",
+    "tests": [
+      "tests/test_validate.py"
+    ],
+    "target": "src/marshmallow/validate.py",
+    "site": 328,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 130,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 130,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "event-error",
+    "project": "h2",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "tests": [
+      "test/test_basic_logic.py::TestBasicClient"
+    ],
+    "target": "h2/connection.py",
+    "site": 298,
+    "environment": "v7proto",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 13,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "evolve-arg",
+    "project": "attrs",
+    "head": "03d3fc7a71fe770e1f86b9c3ad8588586e5ea63b",
+    "base": "44ac46114603f8fa7c1142dd338da16c5373d8df",
+    "tests": [
+      "tests/test_funcs.py::TestEvolve"
+    ],
+    "target": "src/attr/_funcs.py",
+    "site": 349,
+    "environment": "v7legacy",
+    "status": "REJECTED",
+    "reason": "root_config_changed",
+    "counts": {},
+    "control": {},
+    "results": []
+  },
+  {
+    "name": "extension-priority",
+    "project": "flake8",
+    "head": "583fda7a70eb49dcf3b7b83dba0dd646d224592f",
+    "base": "7fef0af0f5521a8cec8451cb8dd01952acd78408",
+    "tests": [
+      "tests/unit/test_style_guide.py"
+    ],
+    "target": "src/flake8/style_guide.py",
+    "site": 132,
+    "environment": "v7legacy",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 90,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 25,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "extensionless",
+    "project": "isort",
+    "head": "d93953fa5c9f188db31b9006cb681de1126e5967",
+    "base": "06e59859422d780f3a0943ac28e9bf63c71d3679",
+    "tests": [
+      "tests/unit/test_settings.py"
+    ],
+    "target": "isort/settings.py",
+    "site": 495,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 32,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "factory-context",
+    "project": "attrs",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "tests": [
+      "tests/test_make.py"
+    ],
+    "target": "src/attr/_make.py",
+    "site": 2347,
+    "environment": "311",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_killed": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 258,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 256,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "killed"
+      ]
+    ]
+  },
+  {
+    "name": "factory-hook",
+    "project": "attrs",
+    "head": "1967be0eb6a4ff59b2216c2bb4fe02e3d4e16b95",
+    "base": "189ab7f806afbf7d916aca480c8ff454938d3018",
+    "tests": [
+      "tests/test_make.py::TestConverter"
+    ],
+    "target": "src/attr/_make.py",
+    "site": 2347,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 7,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "file-errors",
+    "project": "click",
+    "head": "700798252a509ca57bc7a12f7aa7fd67f9f8fd25",
+    "base": "18400b2495347c684c8182f775b4aaec0838cc0e",
+    "tests": [
+      "tests/test_utils.py",
+      "tests/test_basic.py"
+    ],
+    "target": "src/click/_compat.py",
+    "site": 394,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 122,
+        "skipped": 5,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 114,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "filename-bytes",
+    "project": "click",
+    "head": "18400b2495347c684c8182f775b4aaec0838cc0e",
+    "base": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+    "tests": [
+      "tests/test_utils.py",
+      "tests/test_types.py"
+    ],
+    "target": "src/click/utils.py",
+    "site": 461,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 71,
+        "skipped": 7,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 69,
+        "skipped": 7,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "filename-short",
+    "project": "click",
+    "head": "18400b2495347c684c8182f775b4aaec0838cc0e",
+    "base": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+    "tests": [
+      "tests/test_utils.py"
+    ],
+    "target": "src/click/utils.py",
+    "site": 458,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 5,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 29,
+        "skipped": 5,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "flow-frame",
+    "project": "h2",
+    "head": "07d40707d03f4a57743e3d2f47c728f1fbfa8481",
+    "base": "4263192bb5ef69e2503e5e6b3def64ac728b99b7",
+    "tests": [
+      "test/test_basic_logic.py"
+    ],
+    "target": "h2/connection.py",
+    "site": 251,
+    "environment": "v7http",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "force-signature",
+    "project": "sphinx",
+    "head": "8ca7120987e3304242f1759e81c211062fa03e76",
+    "base": "83442bee4b16ee5a44efe28f04425db86a8390f0",
+    "tests": [
+      "tests/test_ext_autodoc/test_ext_autodoc_configs.py"
+    ],
+    "target": "sphinx/ext/autodoc/_generate.py",
+    "site": 166,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 32,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 16,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "freeze-eager",
+    "project": "werkzeug",
+    "head": "21b45dbd33501e9dc576292f7ff1afe3e1559a97",
+    "base": "665e760ca6325a348ce03e5cf780b17e4be01848",
+    "tests": [
+      "tests/test_wrappers.py"
+    ],
+    "target": "src/werkzeug/wrappers/response.py",
+    "site": 551,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 80,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 81,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "hidden-attrs",
+    "project": "rich",
+    "head": "c30d4ed2808a49bbc2a870f1e18f8d37ed94ac95",
+    "base": "5a79dc9c03f89f46467172beb31f99a93bac43cf",
+    "tests": [
+      "tests/test_inspect.py"
+    ],
+    "target": "rich/_inspect.py",
+    "site": 192,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 4,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 3,
+        "skipped": 0,
+        "failed": 3,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "hide-type-hints",
+    "project": "sphinx",
+    "head": "7de8c63407b11ad59ba1df9baf2fffd174bee02e",
+    "base": "8da90bbe24cea8c1a81bbdc5707093e1c123a057",
+    "tests": [
+      "tests/test_autodoc.py"
+    ],
+    "target": "sphinx/ext/autodoc/__init__.py",
+    "site": 1016,
+    "environment": "v7legacy",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 51,
+        "skipped": 0,
+        "failed": 2,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 44,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "hint-highlight",
+    "project": "textual",
+    "head": "3c5791b2327ccbfc5184223e68289f0af2774f65",
+    "base": "79f287a42eb7d85e1e50acfd85058a49f03e6388",
+    "tests": [
+      "tests/test_highlight.py"
+    ],
+    "target": "src/textual/highlight.py",
+    "site": 69,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "host-text",
+    "project": "flask",
+    "head": "91c6b3fecf36b1f04554e57cc4060ccb737a445d",
+    "base": "4cae5d8e411b1e69949d8fae669afeacbd3e5908",
+    "tests": [
+      "tests/test_reqctx.py"
+    ],
+    "target": "src/flask/app.py",
+    "site": 548,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 11,
+        "skipped": 2,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 2,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "ide-color",
+    "project": "loguru",
+    "head": "857f7a51edf8842aed9a4bf91c7a99a8405ebfca",
+    "base": "3876de0ca7b8a80f9359149be3dd7686fe192d9a",
+    "tests": [
+      "tests/test_add_option_colorize.py"
+    ],
+    "target": "loguru/_colorama.py",
+    "site": 29,
+    "environment": "v7mix",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 42,
+        "skipped": 14,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 17,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "integer-prefix",
+    "project": "hpack",
+    "head": "8eedc3a9cdf60adb9022ed0bedaaaf12647b334f",
+    "base": "9cf428382a04f7537cade09f62c1d60ce4de54c8",
+    "tests": [
+      "test/test_hpack.py"
+    ],
+    "target": "hpack/hpack.py",
+    "site": 57,
+    "environment": "v7legacy",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 42,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 34,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "iteration-context",
+    "project": "networkx",
+    "head": "3c9951d3c7f7b10cbda30c254b78de2716680ce9",
+    "base": "6acdc535f885978a0729355833472abda82266f5",
+    "tests": [
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py::TestKatzCentrality::test_maxiter"
+    ],
+    "target": "networkx/exception.py",
+    "site": 122,
+    "environment": "311",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_survived": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "survived",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "jinja-suffix",
+    "project": "jinja",
+    "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+    "tests": [
+      "tests/test_api.py::TestUndefined"
+    ],
+    "target": "jinja2/runtime.py",
+    "site": 623,
+    "environment": "v7legacy",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 10,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "json-uuid",
+    "project": "flask",
+    "head": "a0e2aca770c756d9f7de53339e2cf9067a52df11",
+    "base": "7c20611cdded4176cb4d17e3292137b96feec356",
+    "tests": [
+      "tests/test_helpers.py"
+    ],
+    "target": "src/flask/json/__init__.py",
+    "site": 49,
+    "environment": "v7flask",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "leading-fallback",
+    "project": "flask",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "tests": [
+      "tests/test_basic.py::test_session_using_server_name",
+      "tests/test_basic.py::test_session_using_server_name_and_port"
+    ],
+    "target": "src/flask/sessions.py",
+    "site": 236,
+    "environment": "v7flask",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "leading-period",
+    "project": "flask",
+    "head": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+    "base": "a30b6e723c4b58356176cc3f6cf63ce7320250e2",
+    "tests": [
+      "tests/test_basic.py::test_session_using_server_name",
+      "tests/test_basic.py::test_session_using_server_name_and_port"
+    ],
+    "target": "src/flask/sessions.py",
+    "site": 236,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "legacy-input",
+    "project": "rich",
+    "head": "8a4432892d026385850a2858de9f97aaba048c90",
+    "base": "b1f02ab80aad767996b24833cf5ce1309eef42c3",
+    "tests": [
+      "tests/test_console.py"
+    ],
+    "target": "rich/console.py",
+    "site": 2009,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 64,
+        "skipped": 5,
+        "failed": 9,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 65,
+        "skipped": 5,
+        "failed": 7,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "lexer-extension",
+    "project": "rich",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "tests": [
+      "tests/test_traceback.py::test_guess_lexer",
+      "tests/test_traceback.py::test_guess_lexer_yaml_j2"
+    ],
+    "target": "rich/traceback.py",
+    "site": 528,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "locale-refresh",
+    "project": "flask-babel",
+    "head": "a49f6b1ae67f3a13a3953daca365e4790f07b462",
+    "base": "0847cc628460df1777143818fa117ce87d5dce30",
+    "tests": [
+      "tests/test_date_formatting.py"
+    ],
+    "target": "flask_babel/__init__.py",
+    "site": 220,
+    "environment": "v7mix",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 4,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 4,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "locale-reuse",
+    "project": "flask-babel",
+    "head": "a49f6b1ae67f3a13a3953daca365e4790f07b462",
+    "base": "0847cc628460df1777143818fa117ce87d5dce30",
+    "tests": [
+      "tests/test_date_formatting.py"
+    ],
+    "target": "flask_babel/__init__.py",
+    "site": 220,
+    "environment": "v7formats",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 8,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "louvain-threshold",
+    "project": "networkx",
+    "head": "bd2cefc6d004f965775c832948bb0ce039e1659b",
+    "base": "8f1e3a72a22c0e3c81e880671051a53825f4540d",
+    "tests": [
+      "networkx/algorithms/community/tests/test_louvain.py"
+    ],
+    "target": "networkx/algorithms/community/louvain.py",
+    "site": 216,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 14,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 14,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "mapping-passthrough",
+    "project": "marshmallow",
+    "head": "8113031d02e91eecf3ec1ab23bbde8afd1e57050",
+    "base": "b27735410970641c329346c4eceab943ccecc1c8",
+    "tests": [
+      "tests/test_serialization.py::TestFieldSerialization"
+    ],
+    "target": "src/marshmallow/fields.py",
+    "site": 1507,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 109,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 109,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "missing-field",
+    "project": "marshmallow",
+    "head": "a7014176a7f211aaaa06b516eceb5468402fd9fc",
+    "base": "8e4f7a9c71f38a2019ed239c5a837f03c6febbba",
+    "tests": [
+      "tests/test_decorators.py"
+    ],
+    "target": "src/marshmallow/schema.py",
+    "site": 874,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 23,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 23,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "negative-year",
+    "project": "dateutil",
+    "head": "6b535072b49b348ad095f11bc2d98f6a889b14b1",
+    "base": "a46b768a20c8a8ebeae8b0e2a441769b5d874d61",
+    "tests": [
+      "dateutil/test/test_parser.py"
+    ],
+    "target": "dateutil/parser/_parser.py",
+    "site": 373,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 182,
+        "skipped": 16,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 179,
+        "skipped": 16,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "obsolete-keyword",
+    "project": "poetry-core",
+    "head": "060a2efe3a478e8f3e0dc9edb2b0e324b5ef5f3c",
+    "base": "54b1e5af7210de822585525c4a47955b01392413",
+    "tests": [
+      "tests/version/test_version_pep440.py"
+    ],
+    "target": "src/poetry/core/version/pep440/segments.py",
+    "site": 117,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "unstable": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 56,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 56,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "partition-round",
+    "project": "networkx",
+    "head": "3bdf3bbf2f34d6cbcac9261ceddb53d0858fe070",
+    "base": "215470ae23a3f39b2c73da307260819921635921",
+    "tests": [
+      "networkx/algorithms/community/tests/test_divisive.py"
+    ],
+    "target": "networkx/algorithms/community/divisive.py",
+    "site": 168,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "po-error",
+    "project": "babel",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "tests": [
+      "tests/messages/test_pofile.py::test_issue_1134"
+    ],
+    "target": "babel/messages/pofile.py",
+    "site": 131,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "po-file",
+    "project": "babel",
+    "head": "6fe076a99beefac46c2d4b215a06ccd41e9f96e9",
+    "base": "1174cd1bbc9769ace2685058d49c5e9580a5cb5b",
+    "tests": [
+      "tests/messages/test_pofile.py"
+    ],
+    "target": "babel/messages/pofile.py",
+    "site": 131,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 38,
+        "skipped": 0,
+        "failed": 50,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 38,
+        "skipped": 0,
+        "failed": 50,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "post-bound",
+    "project": "poetry-core",
+    "head": "c6102809d369cffcdb2b1dbd1b850802ae3de0c9",
+    "base": "d97577e664d59173482a78f70e8f743cc5468851",
+    "tests": [
+      "tests/constraints/version/test_version_range.py"
+    ],
+    "target": "src/poetry/core/constraints/version/version_range.py",
+    "site": 67,
+    "environment": "v7modern",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_killed": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 213,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 236,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "killed"
+      ]
+    ]
+  },
+  {
+    "name": "post-limit",
+    "project": "poetry-core",
+    "head": "c6102809d369cffcdb2b1dbd1b850802ae3de0c9",
+    "base": "d97577e664d59173482a78f70e8f743cc5468851",
+    "tests": [
+      "tests/constraints/version/test_version_range.py"
+    ],
+    "target": "src/poetry/core/constraints/version/version_range.py",
+    "site": 67,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "prompt-line",
+    "project": "click",
+    "head": "1103c5cac2a9336dad3b4b5ce1a25a0bcff49ec0",
+    "base": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+    "tests": [
+      "tests/test_utils.py"
+    ],
+    "target": "src/click/utils.py",
+    "site": 310,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 33,
+        "skipped": 10,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 31,
+        "skipped": 5,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "query-empty",
+    "project": "yarl",
+    "head": "9942d5b24d2f34c1783e6f8ef8da89b3f987bf03",
+    "base": "b3b35ebc9026abf47ec084e19e748c8531cb9f96",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 476,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 278,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 268,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "query-kwargs",
+    "project": "yarl",
+    "head": "eb6cc0f1f9b2e84c4278d51bd1f44d7d006de69c",
+    "base": "b6e5a91a7e9ec86a0635b91f92da859baffcb6bc",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 764,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 229,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 206,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "release-width",
+    "project": "poetry-core",
+    "head": "70cd4186771b5c63c4be29fca7c74e29efe4152d",
+    "base": "957d07d34f800f3d884a99216c308a1a365e726c",
+    "tests": [
+      "tests/semver/test_version.py"
+    ],
+    "target": "src/poetry/core/version/pep440/segments.py",
+    "site": 52,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 126,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 39,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "repeat-ceiling",
+    "project": "lark",
+    "head": "cf61f78509e52b44c4fbbaf40f42a688f754342b",
+    "base": "90460f31d98da5a08ec14c0ad7062756dcc82668",
+    "tests": [
+      "tests/test_parser.py"
+    ],
+    "target": "lark/load_grammar.py",
+    "site": 632,
+    "environment": "v7mix",
+    "status": "REJECTED",
+    "reason": "special_git_entry",
+    "counts": {},
+    "control": {},
+    "results": []
+  },
+  {
+    "name": "repeat-scalar",
+    "project": "pyparsing",
+    "head": "922bc73b5a7df4d0ee621ce86226074a2f88f66d",
+    "base": "a5c066ebce26b2af1697bf24c6de18ab6c22c558",
+    "tests": [
+      "tests/test_unit.py::Test02_WithoutPackrat"
+    ],
+    "target": "pyparsing/core.py",
+    "site": 1789,
+    "environment": "311",
+    "status": "REJECTED",
+    "reason": "special_git_entry",
+    "counts": {},
+    "control": {},
+    "results": []
+  },
+  {
+    "name": "route-class",
+    "project": "flask",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "tests": [
+      "tests/test_cli.py::TestRoutes"
+    ],
+    "target": "src/flask/cli.py",
+    "site": 1069,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "route-methods",
+    "project": "flask",
+    "head": "d98eb69a354158252854ed4a5c9778e03d089191",
+    "base": "12e95c93b488725f80753f34b2e0d24838ca4646",
+    "tests": [
+      "tests/test_cli.py::TestRoutes::test_all_methods"
+    ],
+    "target": "src/flask/cli.py",
+    "site": 1069,
+    "environment": "v7modern",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "row-divider",
+    "project": "prettytable",
+    "head": "56e8123d19b5f9b83a0da9d6580305a171e4953d",
+    "base": "d80599bdacc93053743c47b1ee5be42404732f03",
+    "tests": [
+      "tests/test_prettytable.py"
+    ],
+    "target": "src/prettytable/prettytable.py",
+    "site": 1603,
+    "environment": "v7mix",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "send-exception",
+    "project": "h2",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "tests": [
+      "test/test_basic_logic.py::TestBasicClient"
+    ],
+    "target": "h2/connection.py",
+    "site": 298,
+    "environment": "v7http",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 11,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "short-token",
+    "project": "parso",
+    "head": "cbb61fb81955a8cdbb5cdeedc9bcfffa39a5f270",
+    "base": "966d5446eb62f3b4b54113d77f61b1d21a10ed27",
+    "tests": [
+      "test/test_pgen2.py::test_ambiguities"
+    ],
+    "target": "parso/pgen2/generator.py",
+    "site": 345,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 5,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "signature-hints",
+    "project": "sphinx",
+    "head": "7de8c63407b11ad59ba1df9baf2fffd174bee02e",
+    "base": "8da90bbe24cea8c1a81bbdc5707093e1c123a057",
+    "tests": [
+      "tests/test_autodoc.py"
+    ],
+    "target": "sphinx/ext/autodoc/__init__.py",
+    "site": 1016,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": false,
+        "problem": "runner_error",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": false,
+        "problem": "runner_error",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "slots-order",
+    "project": "jsonpickle",
+    "head": "03d53c0c0224bf872cb7b2e4ddd98d1d6c989ceb",
+    "base": "543aa93eef7e3066d94560496cad9b40fdce3a89",
+    "tests": [
+      "tests/jsonpickle_test.py"
+    ],
+    "target": "jsonpickle/pickler.py",
+    "site": 333,
+    "environment": "v7slots",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 110,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 109,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "slots-sort",
+    "project": "jsonpickle",
+    "head": "03d53c0c0224bf872cb7b2e4ddd98d1d6c989ceb",
+    "base": "543aa93eef7e3066d94560496cad9b40fdce3a89",
+    "tests": [
+      "tests/jsonpickle_test.py"
+    ],
+    "target": "jsonpickle/pickler.py",
+    "site": 333,
+    "environment": "v7formats",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 110,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": false,
+        "problem": "local_target_not_loaded",
+        "passed": 109,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "sort-check",
+    "project": "jsonpickle",
+    "head": "03d53c0c0224bf872cb7b2e4ddd98d1d6c989ceb",
+    "base": "543aa93eef7e3066d94560496cad9b40fdce3a89",
+    "tests": [
+      "tests/jsonpickle_test.py"
+    ],
+    "target": "jsonpickle/pickler.py",
+    "site": 333,
+    "environment": "v7mix",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "stream-error",
+    "project": "h2",
+    "head": "8e0fa5b7d0794c11b24f0987629559934fdbc322",
+    "base": "71af13976e7df7f1ff7496142dedfc450949c635",
+    "tests": [
+      "test/test_basic_logic.py::TestBasicClient"
+    ],
+    "target": "h2/connection.py",
+    "site": 298,
+    "environment": "v7frames",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "strict-coercion",
+    "project": "marshmallow",
+    "head": "fa967679383515835ac560077a9dc5011bfdabca",
+    "base": "f54b49e8c5e4db8e9c2ca0e758c4e6e0289be0b8",
+    "tests": [
+      "tests/test_serialization.py"
+    ],
+    "target": "marshmallow/fields.py",
+    "site": 669,
+    "environment": "v7vintage",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 109,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 107,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "strict-decimal",
+    "project": "marshmallow",
+    "head": "fa967679383515835ac560077a9dc5011bfdabca",
+    "base": "f54b49e8c5e4db8e9c2ca0e758c4e6e0289be0b8",
+    "tests": [
+      "tests/test_serialization.py"
+    ],
+    "target": "marshmallow/fields.py",
+    "site": 670,
+    "environment": "v7legacy",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "strict-number",
+    "project": "marshmallow",
+    "head": "fa967679383515835ac560077a9dc5011bfdabca",
+    "base": "f54b49e8c5e4db8e9c2ca0e758c4e6e0289be0b8",
+    "tests": [
+      "tests/test_serialization.py"
+    ],
+    "target": "marshmallow/fields.py",
+    "site": 670,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 109,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 107,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "syntax-hint",
+    "project": "textual",
+    "head": "3c5791b2327ccbfc5184223e68289f0af2774f65",
+    "base": "79f287a42eb7d85e1e50acfd85058a49f03e6388",
+    "tests": [
+      "tests/test_highlight.py"
+    ],
+    "target": "src/textual/highlight.py",
+    "site": 69,
+    "environment": "v7modern",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "template-lexer",
+    "project": "rich",
+    "head": "e2332480eba780be2090b5cc98bee21874d13f33",
+    "base": "95049662d6bcc50fcee95ea3a25860161641adf2",
+    "tests": [
+      "tests/test_traceback.py::test_guess_lexer",
+      "tests/test_traceback.py::test_guess_lexer_yaml_j2"
+    ],
+    "target": "rich/traceback.py",
+    "site": 530,
+    "environment": "v7legacy",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "terminal-color",
+    "project": "rich",
+    "head": "bd4cffb54431b224b7920e2e601d446b22119bf9",
+    "base": "6f1d206a02c46bce41386cf835504477d3ebe9f5",
+    "tests": [
+      "tests/test_console.py::test_force_color"
+    ],
+    "target": "rich/console.py",
+    "site": 798,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 0,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "terminal-prompt",
+    "project": "rich",
+    "head": "8a4432892d026385850a2858de9f97aaba048c90",
+    "base": "b1f02ab80aad767996b24833cf5ce1309eef42c3",
+    "tests": [
+      "tests/test_console.py"
+    ],
+    "target": "rich/console.py",
+    "site": 2009,
+    "environment": "v7plus",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 64,
+        "skipped": 5,
+        "failed": 9,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 65,
+        "skipped": 5,
+        "failed": 7,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "timestamp-message",
+    "project": "marshmallow",
+    "head": "024d8d358a51a8d436c670a3305fd3758fe83cc1",
+    "base": "d73848e5a5e108ae64bcd313079206acba2aca80",
+    "tests": [
+      "tests/test_utils.py"
+    ],
+    "target": "src/marshmallow/utils.py",
+    "site": 50,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 18,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 19,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "truncate-help",
+    "project": "click",
+    "head": "589ca314ae8d200ff55263a2c49c8ae6341866f3",
+    "base": "a4f5450a2541e2f2f8cacf57f50435eb78422f99",
+    "tests": [
+      "tests/test_commands.py"
+    ],
+    "target": "src/click/core.py",
+    "site": 1365,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 24,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 23,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "typed-mro",
+    "project": "attrs",
+    "head": "e79b0a72efd24b8840d71dc079bf0bc7965d11f9",
+    "base": "9ef5ff77401116ad96864c480c7f4dbde345a5c3",
+    "tests": [
+      "tests/test_make.py::TestTransformAttrs"
+    ],
+    "target": "src/attr/_make.py",
+    "site": 578,
+    "environment": "v7legacy",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 15,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 14,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "typing-overload",
+    "project": "pyflakes",
+    "head": "f1444872d7e4abfe1359778bca56ad3fd59a6f9b",
+    "base": "ac0aeba0eddb0b8e2285f5ac568e4621426b3aa7",
+    "tests": [
+      "pyflakes/test/test_other.py"
+    ],
+    "target": "pyflakes/checker.py",
+    "site": 874,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 129,
+        "skipped": 4,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 119,
+        "skipped": 4,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "undefined-message",
+    "project": "jinja",
+    "head": "ca72c5f301d1aa2ce0e75b440dc6364b4a69bbeb",
+    "base": "0b9d252a071b0b5a171e1308157da74aa079b9d8",
+    "tests": [
+      "tests/test_api.py::TestUndefined"
+    ],
+    "target": "jinja2/runtime.py",
+    "site": 623,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "url-empty-build",
+    "project": "yarl",
+    "head": "e783bc792548120df7a6fc3b909721a54163a5cc",
+    "base": "73f35760a61768d29f2382f12dd233160d9788f3",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 592,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 293,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 280,
+        "skipped": 1,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "url-empty-user",
+    "project": "yarl",
+    "head": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "base": "9942d5b24d2f34c1783e6f8ef8da89b3f987bf03",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 596,
+    "environment": "311",
+    "status": "NO_LOSS_OBSERVED",
+    "reason": "sample_only",
+    "counts": {
+      "both_survived": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 268,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 241,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "survived",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "url-other",
+    "project": "yarl",
+    "head": "ed50d60e10c29bfc4854d511963dcbd62e19390a",
+    "base": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 243,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 241,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 227,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "userinfo-case",
+    "project": "yarl",
+    "head": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "base": "9942d5b24d2f34c1783e6f8ef8da89b3f987bf03",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 597,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 268,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 241,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "userinfo-encoding",
+    "project": "yarl",
+    "head": "d77471c4076fb42a3e98015cdaddfceae5b115a0",
+    "base": "9942d5b24d2f34c1783e6f8ef8da89b3f987bf03",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "target": "yarl/__init__.py",
+    "site": 597,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 268,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 241,
+        "skipped": 1,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "uuid-format",
+    "project": "flask",
+    "head": "a0e2aca770c756d9f7de53339e2cf9067a52df11",
+    "base": "7c20611cdded4176cb4d17e3292137b96feec356",
+    "tests": [
+      "tests/test_helpers.py"
+    ],
+    "target": "src/flask/json/__init__.py",
+    "site": 49,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 96,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 66,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "warning-status",
+    "project": "click",
+    "head": "1557e265222c431b1e4d6c4dd6754006ed10dc02",
+    "base": "d9ff13369ac78d9acff693faa79f26badd566ab3",
+    "tests": [
+      "tests/test_options.py::test_flag_group_competition_duplicate_option_name"
+    ],
+    "target": "src/click/testing.py",
+    "site": 709,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "incomplete_evidence",
+    "counts": {
+      "inconclusive": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "not_exercised"
+      ]
+    ]
+  },
+  {
+    "name": "window-frame",
+    "project": "h2",
+    "head": "07d40707d03f4a57743e3d2f47c728f1fbfa8481",
+    "base": "4263192bb5ef69e2503e5e6b3def64ac728b99b7",
+    "tests": [
+      "test/test_basic_logic.py"
+    ],
+    "target": "h2/connection.py",
+    "site": 251,
+    "environment": "v7frames",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 103,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 99,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "with-binding",
+    "project": "jinja",
+    "head": "53e2572b5c8bcb82ee4ba44c212c90900c33dd92",
+    "base": "b1a56de18a8865a3b76299109d01ff4087e30690",
+    "tests": [
+      "tests/test_ext.py"
+    ],
+    "target": "jinja2/parser.py",
+    "site": 237,
+    "environment": "v7legacy",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 4,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": false,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "with-block",
+    "project": "jinja",
+    "head": "53e2572b5c8bcb82ee4ba44c212c90900c33dd92",
+    "base": "b1a56de18a8865a3b76299109d01ff4087e30690",
+    "tests": [
+      "tests/test_ext.py"
+    ],
+    "target": "jinja2/parser.py",
+    "site": 237,
+    "environment": "v7vintage",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 2,
+        "valid": false,
+        "problem": "invalid_collection_or_run",
+        "passed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  },
+  {
+    "name": "yes-hint",
+    "project": "click",
+    "head": "182944f90a0103b87570dbc5a55eff873ca9a4c2",
+    "base": "a391797d00d2ef32ebc4fb0034462a2ec5e6d3d4",
+    "tests": [
+      "tests/test_utils.py"
+    ],
+    "target": "src/click/termui.py",
+    "site": 278,
+    "environment": "311",
+    "status": "LOSS",
+    "reason": "repeatable_counterexample",
+    "counts": {
+      "loss": 1
+    },
+    "control": {
+      "old": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 70,
+        "skipped": 10,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 33,
+        "skipped": 10,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": [
+      [
+        "killed",
+        "survived"
+      ]
+    ]
+  },
+  {
+    "name": "zero-swaps",
+    "project": "networkx",
+    "head": "b11fcb3a8950dbde0f8447cb7eded4283fd19aaa",
+    "base": "be6d639ac0748ed927cd11c9a5fc2981e17e1ca6",
+    "tests": [
+      "networkx/algorithms/tests/test_swap.py"
+    ],
+    "target": "networkx/algorithms/swap.py",
+    "site": 389,
+    "environment": "311",
+    "status": "INCONCLUSIVE",
+    "reason": "clean_runs_not_comparable",
+    "counts": {},
+    "control": {
+      "old": {
+        "rc": 1,
+        "valid": true,
+        "problem": null,
+        "passed": 19,
+        "skipped": 0,
+        "failed": 1,
+        "target_loaded": true,
+        "line_hit": false
+      },
+      "new": {
+        "rc": 0,
+        "valid": true,
+        "problem": null,
+        "passed": 19,
+        "skipped": 0,
+        "failed": 0,
+        "target_loaded": true,
+        "line_hit": false
+      }
+    },
+    "results": []
+  }
+]
