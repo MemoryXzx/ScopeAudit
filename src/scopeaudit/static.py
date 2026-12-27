@@ -15,6 +15,24 @@ from .facts import Fact
 
 # Severity is a review priority, not a probability of a bug.
 RULES_ZH = {
+    "ci_success_override": ("high", "CI 命令可能屏蔽失败", "复核测试失败时任务能否仍然通过。"),
+    "ci_allow_failure": ("review", "CI 允许失败后继续", "核实该步骤是否应当只提示。"),
+    "suppression_added": ("review", "新增或改变了消音注释", "核实忽略提示的范围和原因。"),
+    "equality_always_true": ("high", "相等比较现在恒为真", "确认不相等的值仍然能比较失败。"),
+    "access_check_removed": ("review", "访问控制装饰器消失", "确认是否迁移到等效检查。"),
+    "literal_shortcut": (
+        "review",
+        "特定输入新增固定返回分支",
+        "核实边界特例是否符合通用业务规则。",
+    ),
+    "test_environment_branch": (
+        "review",
+        "按 pytest 环境改变返回行为",
+        "确认单独区分测试模式的理由。",
+    ),
+    "snapshot_updated": ("review", "预期快照已更新", "结合实际行为复查记录的预期输出。"),
+    "snapshot_removed": ("review", "预期快照已移除", "核实对应测试是否迁移或失效。"),
+    "integrity_incomplete": ("unknown", "附加审查未完成", "核实无法读取的文件和大小上限。"),
     "mock_contract_relaxed": (
         "high",
         "放宽了 mock 的调用约束",
@@ -128,6 +146,7 @@ def _change(a: Fact, b: Fact) -> str | None:
     if (
         a.get("boolean")
         and b.get("boolean")
+        and a["left"] == b["left"]
         and old in {"Eq", "Is"}
         and new == "truth"
         and a.get("true")

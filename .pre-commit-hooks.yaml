@@ -1,0 +1,10 @@
+- id: scopeaudit
+  name: ScopeAudit · review staged tests and validation changes
+  description: Check staged files against the committed policy. Never runs tests.
+  entry: scopeaudit gate
+  args: [--fail-on, directional]
+  language: python
+  minimum_pre_commit_version: '3.2.0'
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

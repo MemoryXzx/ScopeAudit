@@ -8,6 +8,7 @@ import re
 import tempfile
 import tomllib
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -101,6 +102,7 @@ class Settings:
     max_annotations: int = 10
     baseline: str = "auto"
     lang: str = "en"
+    acceptance: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def excludes(self, path: str) -> bool:
         return any(_match(path, p) for p in self.exclude)
@@ -122,6 +124,7 @@ class Settings:
             "max_annotations": self.max_annotations,
             "baseline": self.baseline,
             "lang": self.lang,
+            "acceptance": self.acceptance,
         }
 
 
@@ -183,6 +186,7 @@ def settings(files: dict[str, bytes], revision: str | None = None) -> Settings:
         "exclude",
         "ignore",
         "per_file_ignores",
+        "acceptance",
         "fail_on",
         "max_annotations",
         "lang",
@@ -205,6 +209,38 @@ def settings(files: dict[str, bytes], revision: str | None = None) -> Settings:
     entries = obj.get("per_file_ignores", {})
     if not isinstance(entries, dict) or len(entries) > 128:
         raise InputError("Expected per_file_ignores table")
+    entries_accepted = obj.get("acceptance", [])
+    if not isinstance(entries_accepted, list) or len(entries_accepted) > 256:
+        raise InputError("Expected up to 256 [[acceptance]] entries")
+    approved: dict[str, dict[str, str]] = {}
+    for rec in entries_accepted:
+        if not isinstance(rec, dict) or set(rec) != {"id", "reason", "expires"}:
+            raise InputError("Each acceptance requires id, reason and expires")
+        ident, reason, until = rec["id"], rec["reason"], rec["expires"]
+        if (
+            not isinstance(ident, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", ident)
+            or ident in approved
+        ):
+            raise InputError("Invalid or duplicate acceptance fingerprint")
+        if (
+            not isinstance(reason, str)
+            or not reason.strip()
+            or not reason.isprintable()
+            or len(reason) > 320
+        ):
+            raise InputError(
+                "Enter a nonempty single-line acceptance reason (<=320 characters)"
+            )
+        if type(until) is date:
+            until = until.isoformat()
+        if not isinstance(until, str) or not re.fullmatch(r"\d{4}-\d\d-\d\d", until):
+            raise InputError("Acceptance expiry must be YYYY-MM-DD")
+        try:
+            date.fromisoformat(until)
+        except ValueError as exc:
+            raise InputError("Invalid acceptance date") from exc
+        approved[ident] = {"reason": reason, "expires": until}
     return Settings(
         source,
         revision or "WORKTREE",
@@ -218,6 +254,7 @@ def settings(files: dict[str, bytes], revision: str | None = None) -> Settings:
         limit,
         baseline,
         language(obj.get("lang", "en")),
+        approved,
     )
 
 

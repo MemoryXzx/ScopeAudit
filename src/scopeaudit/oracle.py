@@ -10,11 +10,15 @@ import ast
 import math
 import operator
 from collections.abc import Container
+from csv import Error as CSVError
 from dataclasses import dataclass
+from io import UnsupportedOperation
+from json import JSONDecodeError
+from pickle import PickleError, PicklingError, UnpicklingError
 from typing import Any
 
 from . import collection_rules, flow, tolerances
-from .alignment import collections_in, constants, fold, member_of_container, pairs
+from .alignment import collections_in, constants, fold, member_of_container, pairs, subject
 from .facts import Fact, sig
 from .localinfo import CONTAINERS, Environment
 from .meaning import (
@@ -28,6 +32,7 @@ from .meaning import (
     truth_wrapper,
 )
 from .relations import symbolic, triple
+from .type_evidence import Hints, mapping
 from .witness import METHODS, Changes, Unsupported, functions
 
 OPS: dict[str, Any] = {
@@ -64,7 +69,7 @@ REVERSE = {
     "NotIn": "excludes",
 }
 TEXT = {"contains", "excludes", "startswith", "endswith", "strip", "lower", "upper"}
-EXCEPTIONS = {
+EXCEPTIONS: dict[str, type[BaseException]] = {
     c.__name__: c
     for c in (
         Exception,
@@ -92,6 +97,19 @@ EXCEPTIONS = {
         ZeroDivisionError,
     )
 }
+
+
+# Built-in exception relationships for a bounded list of standard modules.
+EXCEPTIONS.update(
+    {
+        "pickle.PickleError": PickleError,
+        "pickle.PicklingError": PicklingError,
+        "pickle.UnpicklingError": UnpicklingError,
+        "json.JSONDecodeError": JSONDecodeError,
+        "io.UnsupportedOperation": UnsupportedOperation,
+        "csv.Error": CSVError,
+    }
+)
 
 
 @dataclass
@@ -494,9 +512,12 @@ def analyze(
                 changes.bound,
             )
         else:
-            tree_a, tree_b = ast.parse(left), ast.parse(right)
+            from .assertions import normalize
+
+            tree_a, tree_b = normalize(ast.parse(left)), normalize(ast.parse(right))
             old, new = functions(tree_a), functions(tree_b)
             bound = bindings(tree_a) | bindings(tree_b)
+        hints_a, hints_b = Hints(tree_a), Hints(tree_b)
         old_values, new_values = constants(tree_a), constants(tree_b)
         clocks = timedelta_names(tree_a) & timedelta_names(tree_b)
         approx = (tolerances.names(tree_a, bound), tolerances.names(tree_b, bound))
@@ -518,7 +539,7 @@ def analyze(
             changed = name in directly if changes else ast.dump(x) != ast.dump(y)
             if not changed and not helpers_changed:
                 continue
-            first, last = Environment(x, bound), Environment(y, bound)
+            first, last = Environment(x, bound, hints_a), Environment(y, bound, hints_b)
             if ha and hb:
                 for call in flow.calls(x, y, ha, hb):
                     detail = infer(call.left, call.right, bound=bound, clock_names=clocks)
@@ -561,8 +582,37 @@ def analyze(
                 typed = first.typed(frozenset({"bool"}), p.lineno) & last.typed(
                     frozenset({"bool"}), q.lineno
                 )
-                row = collection_rules.compare(p, q, first, last) or infer(
-                    p, q, bound=bound, clock_names=clocks, known_bool=typed, approx=approx
+                lvalue, rvalue = subject(p), subject(q)
+                if lvalue and rvalue and sig(lvalue) == sig(rvalue):
+                    kind = first.kind(lvalue, p.lineno)
+                    if kind and kind == last.kind(rvalue, q.lineno):
+                        if kind == "bool":
+                            typed = typed | frozenset({"@" + ast.dump(lvalue)})
+                        if (
+                            kind == "match_or_none"
+                            and isinstance(p, ast.Assert)
+                            and isinstance(q, ast.Assert)
+                        ):
+
+                            def match_truth(s: ast.Assert, expr: ast.expr = lvalue) -> bool:
+                                e = s.test
+                                return (
+                                    sig(e) == sig(expr)
+                                    or isinstance(e, ast.Compare)
+                                    and len(e.ops) == 1
+                                    and isinstance(e.ops[0], ast.IsNot)
+                                    and isinstance(e.comparators[0], ast.Constant)
+                                    and e.comparators[0].value is None
+                                )
+
+                            if match_truth(p) and match_truth(q):
+                                continue
+                row = (
+                    mapping(p, q)
+                    or collection_rules.compare(p, q, first, last)
+                    or infer(
+                        p, q, bound=bound, clock_names=clocks, known_bool=typed, approx=approx
+                    )
                 )
                 if (
                     row is None

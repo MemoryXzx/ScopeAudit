@@ -494,7 +494,15 @@ def parse(
             module = ast.parse(content, filename=path)
     except (SyntaxError, ValueError, LookupError, RecursionError, OverflowError) as exc:
         return {"error": "parse_error", "line": getattr(exc, "lineno", None), "tests": {}}
+    from .assertions import normalize
     from .hazards import find as find_hazards
+    from .type_evidence import Hints
+
+    try:
+        normalize(module)
+        hints = Hints(module)
+    except (ValueError, RecursionError, OverflowError):
+        return {"error": "parse_error", "line": None, "tests": {}}
 
     names = bound if bound is not None else bindings(module)
     approx = tolerances.names(module, names)
@@ -522,7 +530,7 @@ def parse(
             decs = (inherited or []) + item.decorator_list
             body = Body(names, frozenset(map(id, item.body)))
             body.approx = approx
-            body.local = Environment(item, names)
+            body.local = Environment(item, names, hints)
             statements = item.body[:]
             if ast.get_docstring(item, clean=False) is not None:
                 statements = statements[1:]

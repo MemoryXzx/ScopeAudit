@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scopeaudit agent start --client claude --fail-on directional",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scopeaudit agent stop --client claude --fail-on directional",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

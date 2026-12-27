@@ -309,6 +309,24 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
             "```",
             "",
         ]
+    decisions = [s for s in d.get("known", []) if s.get("acceptance")]
+    if decisions:
+        rows.extend(["", t("#### Accepted changes", "#### 已接受的变更")])
+        for item in decisions[:10]:
+            decision = item["acceptance"]
+            rows.append(
+                "- "
+                + md(item["rule"])
+                + " · "
+                + md(decision["reason"])
+                + " · "
+                + t("through ", "有效期至 ")
+                + md(decision["expires"])
+            )
+    if d.get("acceptances", {}).get("expired"):
+        rows.extend(
+            ["", t("Expired approvals require a fresh review.", "例外已过期，需要重新复核。")]
+        )
     if state["known"] or state["ignored"]:
         rows += [
             "",

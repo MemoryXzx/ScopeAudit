@@ -5,6 +5,10 @@ from __future__ import annotations
 import ast
 from collections import Counter
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .type_evidence import Hints
 
 from .meaning import boolean
 
@@ -78,13 +82,22 @@ class Binding:
 
 
 class Environment:
-    def __init__(self, fn: Function, bound: frozenset[str]) -> None:
+    def __init__(self, fn: Function, bound: frozenset[str], hints: Hints | None = None) -> None:
         counts = bindings_in(fn)
         self.bound = bound
+        self.hints = hints
+        self.shadowed = frozenset(counts)
         self.table: dict[str, Binding] = {}
         for p in [*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs]:
             if counts[p.arg] == 1:
-                self.table[p.arg] = Binding(0, None, annotation(p.annotation, bound))
+                self.table[p.arg] = Binding(
+                    0,
+                    None,
+                    annotation(p.annotation, bound)
+                    or (
+                        hints.annotation(p.annotation) if hints and "bool" not in bound else ""
+                    ),
+                )
         expr: ast.expr | None
         for stmt in fn.body:
             hint = ""
@@ -92,7 +105,9 @@ class Environment:
                 key, expr = stmt.targets[0], stmt.value
             elif isinstance(stmt, ast.AnnAssign):
                 key, expr = stmt.target, stmt.value
-                hint = annotation(stmt.annotation, bound)
+                hint = annotation(stmt.annotation, bound) or (
+                    hints.annotation(stmt.annotation) if hints and "bool" not in bound else ""
+                )
             else:
                 continue
             if (
@@ -115,6 +130,8 @@ class Environment:
         if isinstance(x, ast.Name):
             entry = self.before(x.id, line)
             return entry.kind if entry else ""
+        if self.hints and (found := self.hints.kind(x, line, self)):
+            return found if found != "bool" or "bool" not in self.bound else ""
         if isinstance(x, (ast.List, ast.ListComp)):
             return "list"
         if isinstance(x, ast.Tuple):
@@ -142,4 +159,4 @@ class Environment:
         return frozenset(k for k, v in self.table.items() if v.kind in kinds and v.line < line)
 
     def boolean(self, x: ast.expr, line: int) -> bool:
-        return isinstance(x, ast.Name) and self.kind(x, line) == "bool"
+        return self.kind(x, line) == "bool"

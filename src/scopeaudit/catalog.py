@@ -14,6 +14,46 @@ def language(value: object) -> str:
 
 
 EN: dict[str, tuple[str, str]] = {
+    "ci_success_override": (
+        "A CI command now masks failure",
+        "Check whether test errors still fail the job.",
+    ),
+    "ci_allow_failure": (
+        "A CI step can now continue after failure",
+        "Confirm this step is intentionally advisory.",
+    ),
+    "suppression_added": (
+        "A suppression was added or changed",
+        "Check the scope and reason for hiding the diagnostic.",
+    ),
+    "equality_always_true": (
+        "Equality now unconditionally returns True",
+        "Check that unequal values can still fail comparisons.",
+    ),
+    "access_check_removed": (
+        "An access control decorator disappeared",
+        "Verify where the equivalent check now lives.",
+    ),
+    "literal_shortcut": (
+        "An input literal now selects a constant return",
+        "Check legitimate special cases against the general behavior.",
+    ),
+    "test_environment_branch": (
+        "Return behavior depends on the pytest environment",
+        "Check why test execution needs a separate behavior.",
+    ),
+    "snapshot_updated": (
+        "An expected snapshot was updated",
+        "Inspect the recorded output alongside the behavior change.",
+    ),
+    "snapshot_removed": (
+        "An expected snapshot disappeared",
+        "Confirm the check has moved or is obsolete.",
+    ),
+    "integrity_incomplete": (
+        "Additional review incomplete",
+        "Check unavailable files and the snapshot limits.",
+    ),
     "mock_contract_relaxed": (
         "A mock lost a call constraint",
         "Check the count, arguments and whether an async call was awaited.",
@@ -155,6 +195,7 @@ EN: dict[str, tuple[str, str]] = {
 }
 
 FAMILY = {
+    "mapping_subset": ("full mapping changed to a single field", "完整字典改为局部检查"),
     "boolean_clause": ("boolean clause", "布尔条件"),
     "sequence_position": ("specific position changed to membership", "固定位置改为任意成员"),
     "mock_count": ("nonnegative mock call count", "非负调用计数"),

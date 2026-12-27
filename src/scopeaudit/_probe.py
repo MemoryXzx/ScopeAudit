@@ -42,6 +42,10 @@ class Recorder:
         self.monitor: Any = None
         self.tool = 0
         self.backend = "settrace"
+        self.discovery = False
+        self.root = os.path.normcase(str(Path.cwd().resolve())) + os.sep
+        self.calls: set[tuple[str, str, str, int, int]] = set()
+        self.capped = False
 
     def filename(self, code: CodeType) -> str:
         filename = code.co_filename
@@ -80,7 +84,7 @@ class Recorder:
         return None
 
     def begin(self) -> None:
-        mon = getattr(sys, "monitoring", None)
+        mon = None if self.discovery else getattr(sys, "monitoring", None)
         if mon is not None:
             for identifier in (3, 4):
                 if mon.get_tool(identifier) is not None:
@@ -110,6 +114,36 @@ class Recorder:
 
     def trace(self, frame: Any, event: str, arg: Any) -> Any:
         filename = self.filename(frame.f_code)
+        if (
+            self.discovery
+            and self.active
+            and filename.startswith(self.root)
+            and filename.endswith(".py")
+        ):
+            if event == "line":
+                if len(self.calls) < 20000:
+                    # Only direct test -> implementation edges. Avoid storing
+                    # arguments, parameter IDs, locals, values or source.
+                    parent = frame.f_back
+                    origin = self.filename(parent.f_code) if parent else ""
+                    path = frame.f_code.co_filename
+                    test = self.active.partition("[")[0]
+                    if parent and origin == os.path.normcase(
+                        os.path.join(self.root, test.partition("::")[0])
+                    ):
+                        rel = os.path.relpath(path, Path.cwd()).replace(os.sep, "/")
+                        self.calls.add(
+                            (
+                                test,
+                                rel,
+                                frame.f_code.co_qualname,
+                                parent.f_lineno,
+                                frame.f_lineno,
+                            )
+                        )
+                else:
+                    self.capped = True
+            return self.trace
         if event == "call" and self.graph is not None and filename.startswith(self.graph.root):
             self.graph.enter(frame.f_code, filename, frame.f_globals)
         if filename == self.target:
@@ -210,6 +244,8 @@ class Recorder:
         if bool(rc) != bool(failed):
             invalid = True
         return {
+            "observed_calls": sorted(self.calls),
+            "trace_capped": self.capped,
             "resources": self.graph.report() if self.graph is not None else {},
             "profile": {k: sorted(v) for k, v in self.profile.items()},
             "durations": self.durations,
@@ -252,6 +288,7 @@ def main() -> None:
         config.get("subset", []),
         graph,
     )
+    rec.discovery = bool(config.get("discovery"))
     args = ["-p", "no:cacheprovider", "-q", "--no-header", "--tb=no", "--capture=fd"]
     for plugin in config["plugins"]:
         args.extend(["-p", plugin])

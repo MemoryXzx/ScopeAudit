@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "scopeaudit agent start --client cursor --fail-on directional"
+      }
+    ],
+    "stop": [
+      {
+        "command": "scopeaudit agent stop --client cursor --fail-on directional",
+        "loop_limit": 1
+      }
+    ]
+  }
+}

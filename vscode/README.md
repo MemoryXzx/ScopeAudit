@@ -1,6 +1,6 @@
 # ScopeAudit for VS Code
 
-Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. This build is a local VSIX. Its engine and extension versions are both 1.1.0.
+Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. This build is a local VSIX. This local preview bundles ScopeAudit 1.2.0rc1 in VSIX version 1.1.901.
 
 ## Setup
 

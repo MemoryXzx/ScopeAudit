@@ -17,11 +17,16 @@ from .history import History
 from .model import timestamp
 from .planner import Choice, Planner
 from .prove import Plan, ReplayPair, compare_mutants, snapshots, validate
+from .source_index import Preview, fixture_file, fixture_roots, preview
 
 
 @dataclass(frozen=True)
 class Options:
     stop_on_loss: bool = False
+    trace: bool = False
+    parallel: bool = False
+    python_only: bool = False
+    fixtures: tuple[str, ...] = ()
     limit: int = 4
     timeout: float = 30
     operator: str = "default"
@@ -54,25 +59,39 @@ def _history(root: Path, options: Options) -> History | None:
 def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> list[Plan]:
     # Group only identical scopes. Unioning different scopes can conceal a
     # local loss when one of the tests is a compensating witness.
-    grouped: dict[tuple[str, tuple[str, ...], int | None], list[Choice]] = {}
+    groups: list[list[Choice]] = []
     for c in choices:
-        key = (c.target, tuple(sorted(c.selectors)), c.index if c.edit else None)
-        grouped.setdefault(key, []).append(c)
+        if (
+            not groups
+            or groups[-1][0].target != c.target
+            or groups[-1][0].selectors != c.selectors
+        ):
+            groups.append([])
+        groups[-1].append(c)
     result = []
-    for (target, tests, _), items in grouped.items():
-        explicit = items[0].edit
-        indices = () if explicit else tuple(c.index for c in items)
+    for items in groups:
+        target = items[0].target
+        tests = tuple(sorted(items[0].selectors))
+        explicit = items[0].edit if len(items) == 1 else None
+        batch = (
+            tuple(c.edit if c.edit else c.index for c in items)
+            if len(items) > 1 and any(c.edit for c in items)
+            else ()
+        )
+        indices = () if explicit or batch else tuple(c.index for c in items)
         plan = Plan(
             target,
             operator=options.operator,
             limit=len(items),
             edit=explicit,
+            batch=batch,
             timeout=options.timeout,
             tests=tests,
             plugins=options.plugins,
             extra=extra,
             indices=tuple(indices),
             stop_on_loss=options.stop_on_loss,
+            parallel=options.parallel,
             search_limit=options.search_limit,
             search_roots=options.search_roots,
             search_order=options.search_order,
@@ -102,19 +121,40 @@ def auto_prove(
             "Static scan incomplete. Resolve unavailable or invalid test files before replay."
         )
     extra = tuple(dict.fromkeys((*review["policy"]["test_roots"], *options.extra)))
-    pair = snapshots(root, review["base"], review["head"], extra)
-    return verify_pair(root, review, pair, extra, options, trust, start)
+    if options.fixtures and not options.python_only:
+        raise InputError("--fixture-root requires --python-only for Git replay")
+    roots = fixture_roots(options.fixtures, extra)
+    pair: ReplayPair | Preview
+    if not trust:
+        pair = preview(root, review["base"], review["head"], extra)
+    else:
+        pair = snapshots(
+            root,
+            review["base"],
+            review["head"],
+            extra,
+            python_only=options.python_only,
+            fixtures=roots,
+        )
+    result = verify_pair(root, review, pair, extra, options, trust, start)
+    result["auto"]["source_scope"] = (
+        "python_and_selected_data" if options.python_only else "repository"
+    )
+    result["auto"]["fixture_roots"] = list(roots)
+    return result
 
 
 def check_options(options: Options) -> None:
-    if options.order not in ("adaptive", "ranked", "path") or not 0 <= options.depth <= 2:
-        raise InputError("Use adaptive/ranked/path order and zero to two extra call hops")
+    if options.order not in ("adaptive", "ranked", "path") or not 0 <= options.depth <= 5:
+        raise InputError("Use adaptive/ranked/path order and zero to five extra call hops")
     if (
         not 1 <= options.limit <= 32
         or not 0.1 <= options.timeout <= 3600
         or not 0 <= options.search_limit <= 24
     ):
         raise InputError("Invalid mutation, search or timeout budget")
+    if options.trace and options.order != "adaptive":
+        raise InputError("Use adaptive ordering with --trace")
     if options.impact == "direct" and not options.audit:
         raise InputError("Direct selection requires --audit-full")
     if options.audit and not (options.impact or options.incremental):
@@ -157,11 +197,16 @@ def guard_prove(
             "Guard policy or test configuration changed. Resolve before local replay."
         )
 
+    roots = fixture_roots(record.get("fixtures", []), extra)
+
     def suite(files: dict[str, bytes]) -> dict[str, bytes]:
         return {
             path: data
             for path, data in files.items()
-            if path in CONFIGS or path.endswith(".py") and test_path(path, extra)
+            if path in CONFIGS
+            or path.endswith(".py")
+            and test_path(path, extra)
+            or fixture_file(path, roots)
         }
 
     left, right = suite(before), suite(after)
@@ -192,6 +237,8 @@ def guard_prove(
             options.order,
             options.search_limit,
             options.stop_on_loss,
+            options.trace,
+            options.parallel,
             options.timeout,
             options.plugins,
             options.search_roots,
@@ -205,7 +252,9 @@ def guard_prove(
     result = verify_pair(root, review, pair, extra, options, trust, start)
     result["guard"] = {
         **review["guard"],
-        "scope": "python_and_root_test_config",
+        "scope": "python_and_selected_data" if roots else "python_and_root_test_config",
+        "fixture_roots": list(roots),
+        "fixture_count": sum(fixture_file(p, roots) for p in right),
         "plan_id": ident,
     }
     return result
@@ -214,7 +263,7 @@ def guard_prove(
 def verify_pair(
     root: Path,
     review: Fact,
-    pair: ReplayPair,
+    pair: ReplayPair | Preview,
     extra: tuple[str, ...],
     options: Options,
     trust: bool,
@@ -225,9 +274,23 @@ def verify_pair(
     signals = [
         s
         for s in review["signals"]
-        if not s.get("origin_view") and s["severity"] in ("high", "review")
+        if not s.get("origin_view")
+        and s.get("category") != "integrity"
+        and s["severity"] in ("high", "review")
     ]
     planner = Planner(pair, extra, options.operator, options.depth)
+    trace: Fact = {"runs": 0, "case_reports": 0, "state": "requires_trust"}
+    if trust:
+        try:
+            import pytest  # noqa: F401
+        except ImportError as exc:
+            raise InputError(
+                "Install pytest and the project's dependencies before --trust"
+            ) from exc
+    if options.trace and trust and isinstance(pair, ReplayPair):
+        from .discovery import discover
+
+        trace = discover(planner, pair, signals, options)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         chosen = planner.select(signals, options.limit, options.order)
@@ -239,10 +302,13 @@ def verify_pair(
         if s["id"] not in covered
     ]
     schedule: Fact = {
+        **(pair.details() if isinstance(pair, Preview) else {}),
         "selected": [c.summary() for c in chosen],
         "order": options.order,
         "depth": options.depth,
         "budget": options.limit,
+        "parallel": options.parallel,
+        "trace": trace if options.trace else None,
         "search_budget": options.search_limit,
         "stop_on_loss": options.stop_on_loss,
         "candidate_count": len(planner.choices),
@@ -271,21 +337,19 @@ def verify_pair(
         "reason": "awaiting_trust"
         if plans
         else ("no_eligible_signals" if not signals else "no_supported_target"),
-        "runs": 0,
+        "runs": trace["runs"],
         "tested": 0,
-        "case_reports": 0,
+        "case_reports": trace["case_reports"],
         "groups": [],
         "counts": {},
         "compensated": 0,
     }
+    if trust and not plans and trace["runs"]:
+        report.update(mode="discovery", reason=trace["state"])
     if not plans or not trust:
         return report
-    try:
-        import pytest  # noqa: F401
-    except ImportError as exc:
-        raise InputError(
-            "Install pytest and the project's dependencies before --trust"
-        ) from exc
+    if not isinstance(pair, ReplayPair):
+        raise InputError("A static preview is not an executable snapshot")
     history = _history(root, options)
     remaining = options.search_limit
     counts: Counter[str] = Counter()
@@ -301,6 +365,13 @@ def verify_pair(
             audit=options.audit,
         )
         d.update(target=plan.target, selector=list(plan.tests), indices=list(plan.indices))
+        if plan.batch:
+            d["batch"] = [
+                {"site": b["site"], "operator": b["operator"]}
+                if isinstance(b, dict)
+                else {"index": b}
+                for b in plan.batch
+            ]
         report["groups"].append(d)
         counts.update(d["counts"])
         search = d.get("search", {})

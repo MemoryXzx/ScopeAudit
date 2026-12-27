@@ -161,7 +161,7 @@ def test_failed_controls_are_not_success(tmp_path):
 @pytest.mark.parametrize(
     "kw",
     [
-        {"depth": 3},
+        {"depth": 6},
         {"limit": 0},
         {"search_limit": 25},
         {"timeout": 0},

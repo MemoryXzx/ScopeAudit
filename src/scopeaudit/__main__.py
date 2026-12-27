@@ -42,6 +42,9 @@ def parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--version", action="version", version="ScopeAudit " + __version__)
     sub = p.add_subparsers(dest="command", required=True)
+    from . import agent
+
+    agent.add(sub)
     diff = sub.add_parser(
         "diff", help="read-only Git + AST comparison, never executes tests", allow_abbrev=False
     )
@@ -168,7 +171,7 @@ def parser() -> argparse.ArgumentParser:
     proof.add_argument(
         "--auto-depth",
         type=int,
-        choices=(0, 1, 2),
+        choices=(0, 1, 2, 3, 4, 5),
         help="additional call hops for --auto (default 2)",
     )
     auto.add_argument(
@@ -311,7 +314,28 @@ def parser() -> argparse.ArgumentParser:
     guard.add_argument(
         "--fail-on", choices=project.POLICIES, help="guard check policy (default review)"
     )
+    proof.add_argument(
+        "--python-only",
+        action="store_true",
+        help="--auto only. Opt into a restricted Python and selected fixture snapshot",
+    )
     for command in (guard, proof):
+        command.add_argument(
+            "--trace",
+            action="store_true",
+            help="discover direct production calls in reviewed clean runs (requires --trust to execute)",
+        )
+        command.add_argument(
+            "--parallel",
+            action="store_true",
+            help="run pairs of isolated tests concurrently (independent suites only)",
+        )
+        command.add_argument(
+            "--fixture-root",
+            action="append",
+            default=[],
+            help="include declared test data in guard start or prove --auto --python-only",
+        )
         command.add_argument(
             "--stop-on-loss",
             action="store_true",
@@ -351,6 +375,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
     if args.command == "guard":
         from .guard import session
 
+        if args.fixture_root and args.action != "start":
+            raise InputError("Declare fixture roots at guard start")
         if args.action == "prove":
             from .automatic import Options, guard_prove
 
@@ -360,6 +386,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 raise InputError("--search-limit needs --compensate and a positive budget")
             opts = Options(
                 stop_on_loss=args.stop_on_loss,
+                trace=args.trace,
+                parallel=args.parallel,
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
@@ -378,6 +406,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
         if (
             args.trust
             or args.stop_on_loss
+            or args.trace
+            or args.parallel
             or args.expect_plan is not None
             or args.compensate
             or args.search_limit is not None
@@ -392,6 +422,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             args.action,
             name=args.name,
             extras=extra,
+            fixtures=tuple(args.fixture_root),
             lang=args.lang,
             fail_on=args.fail_on or "review",
         )
@@ -507,6 +538,10 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 raise InputError("Use --target for manual selectors, sites or explicit edits")
             opts = Options(
                 stop_on_loss=args.stop_on_loss,
+                trace=args.trace,
+                parallel=args.parallel,
+                python_only=args.python_only,
+                fixtures=tuple(args.fixture_root),
                 limit=args.max_mutants,
                 timeout=args.timeout,
                 operator=args.operator,
@@ -537,10 +572,14 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             ]
         if (
             not args.target
+            or args.python_only
+            or args.fixture_root
             or args.merge_base
             or args.auto_order
             or args.auto_depth is not None
             or args.stop_on_loss
+            or args.trace
+            or args.parallel
         ):
             raise InputError(
                 "Specify --target or --auto. Only --auto accepts automatic planning options."
@@ -592,6 +631,10 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.command in ("agent", "gate", "mcp"):
+        from .agent import run
+
+        return run(args)
     try:
         result, rc = execute(args)
         raw = json.dumps(result, ensure_ascii=True, indent=2)

@@ -6,7 +6,7 @@ import configparser
 import tomllib
 from pathlib import Path, PurePosixPath
 
-from . import crossfile, issues, oracle
+from . import crossfile, integrity, issues, oracle
 from .catalog import language
 from .facts import Fact
 from .file_review import FileCache, analyze_file
@@ -82,7 +82,9 @@ def review(
         if focus:
             return p == focus
         return (
-            p in CONFIGS or (p.endswith(".py") and test_path(p, extra))
+            p in CONFIGS
+            or (p.endswith(".py") and test_path(p, extra))
+            or (not snapshot and integrity.relevant(p))
         ) and not cfg.excludes(p)
 
     if snapshot:
@@ -155,7 +157,7 @@ def diff_trees(
         common = left.entries.keys() & right.entries.keys() - paths
         return read_tree(root, right, (p for p in common if p.endswith(".py") and relevant(p)))
 
-    return compare_contents(
+    report = compare_contents(
         before,
         after,
         left.name,
@@ -166,6 +168,10 @@ def diff_trees(
         cache=cache,
         lang=lang,
     )
+
+    extra_rows = integrity.review(root, left, right, before, after, extra)
+    integrity.attach(report, extra_rows)
+    return report
 
 
 def compare_contents(

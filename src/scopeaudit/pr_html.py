@@ -119,6 +119,26 @@ def card(d: Fact, s: Fact) -> str:
     hint = f'<p class="idea">{e(advice)}</p>' if advice else ""
     if diff := triage.contrast(s, d.get("lang", "en")):
         hint = '<p class="idea"><strong>' + e(diff) + "</strong></p>" + hint
+    if accepted := s.get("acceptance"):
+        note = "已接受，有效期至 " if zh else "Accepted through "
+        hint += (
+            "<p class='idea'>"
+            + note
+            + e(accepted["expires"])
+            + " · "
+            + e(accepted["reason"])
+            + "</p>"
+        )
+    if s.get("expired_acceptance"):
+        hint += "<p>" + ("例外已过期" if zh else "Acceptance expired") + "</p>"
+    if s.get("id"):
+        hint += (
+            "<details><summary>"
+            + ("问题指纹" if zh else "Finding ID")
+            + "</summary><code>"
+            + e(s["id"])
+            + "</code></details>"
+        )
     if s.get("blocks") and level != "unknown":
         label += " · 触发门禁" if zh else " · Blocks"
     source = (" · 快照" if zh else " · Snapshot") if s.get("origin_view") else ""

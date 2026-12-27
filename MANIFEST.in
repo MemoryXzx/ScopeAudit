@@ -2,11 +2,11 @@ include LICENSE PACKAGE.md README.md README.zh-CN.md CHANGELOG.md SECURITY.md CO
 include .github/PULL_REQUEST_TEMPLATE.md
 recursive-include .github/ISSUE_TEMPLATE *.md
 include .github/workflows/*.yml
-include action.yml
+include action.yml .pre-commit-hooks.yaml
 recursive-include vscode *.py *.js *.json *.md
 include src/scopeaudit/report.html
 recursive-include tests *.py *.json
-recursive-include examples *.py *.ini *.example
+recursive-include examples *.py *.ini *.example *.json *.yml *.toml
 recursive-include docs *.md *.html *.toml *.yml *.png
 recursive-include tools *.py
 prune examples/.scopeaudit

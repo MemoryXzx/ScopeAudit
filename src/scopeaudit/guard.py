@@ -12,7 +12,7 @@ import warnings
 from pathlib import Path
 from uuid import uuid4
 
-from . import __version__, issues
+from . import __version__, integrity, issues
 from .catalog import language
 from .facts import Fact
 from .gitdiff import compare_contents
@@ -31,6 +31,7 @@ from .gitio import (
 from .gitio import test_path as is_test
 from .model import timestamp
 from .project import CONFIG, FILES, Settings, read_policy, settings
+from .source_index import fixture_file, fixture_roots
 from .store import NAME, StoreError, _publish, _reject_link
 
 SCHEMA = "scopeaudit.guard/1"
@@ -65,11 +66,18 @@ def _location(root: Path, name: str, create: bool) -> Path:
 
 
 def _capture(
-    root: Path, cfg: Settings, *, source: dict[str, bytes] | None = None
+    root: Path,
+    cfg: Settings,
+    *,
+    source: dict[str, bytes] | None = None,
+    fixtures: tuple[str, ...] = (),
+    index: dict[str, list[Fact]] | None = None,
+    prior: dict[str, str] | None = None,
 ) -> tuple[dict[str, bytes], dict[str, str], dict[str, str]]:
     def include(path: str) -> bool:
         return path in POLICY_FILES or (
-            not cfg.excludes(path) and (path.endswith(".py") or path in CONFIGS)
+            not cfg.excludes(path)
+            and (integrity.relevant(path) or path in CONFIGS or fixture_file(path, fixtures))
         )
 
     state = tree(root, include=include)
@@ -93,8 +101,16 @@ def _capture(
         if path in POLICY_FILES:
             policy[path] = _hex(data)
         if (
+            index is not None
+            and integrity.relevant(path)
+            and (not prior or prior.get(path) != _hex(data))
+        ):
+            markers = integrity.facts(path, data, testing=is_test(path, cfg.test_roots))
+            index[path] = markers if prior is not None else integrity.compact(markers)
+        if (
             path in CONFIGS
             or path == CONFIG
+            or fixture_file(path, fixtures)
             or (path.endswith(".py") and is_test(path, cfg.test_roots))
         ):
             saved += len(data)
@@ -134,6 +150,8 @@ def _load(file: Path, root: Path, name: str) -> tuple[Fact, dict[str, bytes]]:
             or not isinstance(record["created_at"], str)
             or not isinstance(record["head"], str)
             or not isinstance(record["extra"], list)
+            or not isinstance(record.get("fixtures", []), list)
+            or not all(isinstance(x, str) for x in record.get("fixtures", []))
             or len(record["extra"]) > 128
             or not all(isinstance(p, str) and relative(p) for p in record["extra"])
             or record.get("checksum")
@@ -169,6 +187,7 @@ def _options(files: dict[str, bytes], extra: tuple[str, ...], name: str) -> Sett
 def _info(record: Fact) -> Fact:
     return {
         "name": record["name"],
+        "fixture_roots": record.get("fixtures", []),
         "snapshot_id": record["checksum"],
         "started": record["created_at"],
         "head": record["head"],
@@ -187,13 +206,14 @@ def session(
     *,
     name: str = "default",
     extras: tuple[str, ...] = (),
+    fixtures: tuple[str, ...] = (),
     lang: str | None = None,
     fail_on: str = "review",
 ) -> tuple[Fact, int]:
     """A checksum detects accidental damage, not tampering by an actor with filesystem access."""
     root = root_path(repo)
     file = _location(root, name, action == "start")
-    if extras and action != "start":
+    if (extras or fixtures) and action != "start":
         raise InputError("Set extra test roots at guard start")
     if action == "start":
         if file.exists():
@@ -206,7 +226,14 @@ def session(
             relative(path)
         policy = read_policy(root)
         cfg = _options(policy, extras, name)
-        files, products, hashes = _capture(root, cfg)
+        roots = fixture_roots(fixtures, cfg.test_roots)
+        markers: dict[str, list[Fact]] = {}
+        files, products, hashes = _capture(root, cfg, fixtures=roots, index=markers)
+        if sum(map(len, markers.values())) > integrity.MAX_MARKS:
+            raise InputError("Too many guard integrity markers")
+        for folder in roots:
+            if not any(fixture_file(p, (folder,)) for p in files):
+                raise InputError("No supported fixture files under " + folder)
         if any(hashes.get(p) != (_hex(policy[p]) if p in policy else None) for p in FILES):
             raise InputError("Policy changed while capturing the workspace. Retry guard start.")
         if not any(p.endswith(".py") for p in files):
@@ -236,7 +263,9 @@ def session(
             "head": _ref(root),
             "root": _hex(os.fsencode(root)),
             "extra": list(extras),
+            "fixtures": list(roots),
             "products": products,
+            "integrity": markers,
             "policy": hashes,
             "files": {p: base64.b64encode(data).decode("ascii") for p, data in files.items()},
         }
@@ -254,6 +283,8 @@ def session(
     record, before = _load(file, root, name)
     if action == "clear":
         file.unlink()
+        if name.startswith("agent-"):
+            file.with_suffix(".notice").unlink(missing_ok=True)
         return {"status": "CLEARED", **_info(record), "lang": lang or "en"}, 0
     if action == "status":
         return {"status": "ACTIVE", **_info(record), "lang": lang or "en"}, 0
@@ -278,12 +309,18 @@ def review_session(
 
     name = record["name"]
     cfg = _options(before, tuple(record["extra"]), name)
-    after, products, hashes = _capture(root, cfg, source=source)
+    roots = fixture_roots(record.get("fixtures", []), cfg.test_roots)
+    index: dict[str, list[Fact]] = {}
+    after, products, hashes = _capture(
+        root, cfg, source=source, fixtures=roots, index=index, prior=record["products"]
+    )
     if after_view is not None:
         after_view.update(after)
     before = before.copy()
     for view in (before, after):
         view.pop(CONFIG, None)
+        for data_path in [p for p in view if fixture_file(p, roots)]:
+            view.pop(data_path)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         d = compare_contents(
@@ -294,6 +331,24 @@ def review_session(
             witness=True,
             lang=language(lang or cfg.lang),
         )
+    if "integrity" in record:
+        additional = []
+        for path in sorted(record["integrity"].keys() | index.keys()):
+            if path not in index and path in products:
+                continue
+            change = (
+                "added"
+                if path not in record["integrity"]
+                else "deleted"
+                if path not in index
+                else "modified"
+            )
+            additional.extend(
+                integrity.delta(
+                    path, record["integrity"].get(path, []), index.get(path, []), change
+                )
+            )
+        integrity.attach(d, additional)
     # A guard never accepts a new finding based on a post-edit baseline.
     issues.apply(d, cfg, None, True)
     delta = _delta(record["products"], products)

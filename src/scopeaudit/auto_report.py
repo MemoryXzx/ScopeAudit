@@ -10,6 +10,17 @@ from .locale_text import translator
 from .pr_html import STYLE
 
 WHY = {
+    "traced": ("observed direct call", "实测直接调用"),
+    "line_reached": ("line reached on both clean sides", "两侧无故障运行均命中此行"),
+    "predicate_contrast": ("fault derived from the edited check", "由变更约束推导候选故障"),
+    "fixture": ("pytest fixture", "pytest 依赖注入"),
+    "annotation": ("type annotation", "类型注解"),
+    "factory": ("factory result", "工厂函数返回值"),
+    "inherited": ("inherited method", "继承方法"),
+    "instance_attribute": ("instance attribute", "实例属性"),
+    "property": ("property getter", "属性读取"),
+    "callback": ("exception callback", "异常回调"),
+    "slice": ("backward data flow", "反向数据流"),
     "integer_contrast": ("integer accepted only by the edited check", "仅新断言接受的整数"),
     "direct_call": ("direct call", "直接调用"),
     "transitive_call": ("transitive call", "间接调用"),
@@ -32,13 +43,36 @@ def lines(d: Fact) -> list[str]:
     feature = t("Experimental automatic verification", "自动化动态验证（实验性功能）")
     result = [f"ScopeAudit {command} · {d['status']} · {start} → {d['head'][:12]}"]
     result.append(feature)
-    if g := d.get("guard"):
+    if trace := a.get("trace"):
+        result.append(
+            t("Paired discovery runs ", "成对调用追踪进程 ")
+            + str(trace["runs"])
+            + " · "
+            + trace["state"]
+        )
+    if a.get("parallel"):
+        result.append(t("Old and new tests may run concurrently.", "新旧测试可能并行执行。"))
+    if blockers := a.get("replay_blockers"):
+        result.append(t("Full replay blocked by ", "完整复验受限于 ") + ", ".join(blockers))
+    if a.get("source_scope") == "python_and_selected_data":
         result.append(
             t(
-                f"Guard {g['name']} · Python files and root test configuration only. Fixture data is omitted.",
-                f"任务 {g['name']} · 仅含 Python 文件和根目录测试配置，未复制数据文件。",
+                "Restricted Python snapshot with declared test data only.",
+                "受限快照仅含 Python、测试配置与声明的数据。",
             )
         )
+    if g := d.get("guard"):
+        if g.get("fixture_roots"):
+            result.append(
+                t("Selected data files ", "已选择数据文件 ") + str(g["fixture_count"])
+            )
+        else:
+            result.append(
+                t(
+                    f"Guard {g['name']} · Python files and root test configuration only. Fixture data is omitted.",
+                    f"任务 {g['name']} · 仅含 Python 文件和根目录测试配置，未复制数据文件。",
+                )
+            )
         result.append("--expect-plan " + g["plan_id"])
     if plan:
         result.append(
@@ -81,6 +115,8 @@ def lines(d: Fact) -> list[str]:
             )
     for i, row in enumerate(a["selected"], 1):
         reasons = ", ".join(t(*WHY[k]) for k in row["reasons"])
+        if chain := row.get("chain"):
+            reasons += " · " + " → ".join(chain)
         if vals := row.get("return_values"):
             reasons += f" · {vals[0]} → {vals[1]}"
         result.extend(
@@ -217,7 +253,7 @@ def render(d: Fact) -> str:
                     change += " · " + " → ".join(str(v) for v in candidate["return_values"])
                     break
             section.append(
-                f'<p class="idea"><strong>{where}　{change}</strong>　{t("Old", "旧测试")} {label(m["old"])} → {t("New", "新测试")} {label(m["new"])}</p>'
+                f'<p class="idea"><strong>{where}　{change}</strong>　{t("Old", "旧测试")} {label(m.get("old", "unavailable"))} → {t("New", "新测试")} {label(m.get("new", "unavailable"))}</p>'
             )
             if m.get("confirmed") and m["outcome"] == "loss":
                 section.append(
@@ -247,11 +283,21 @@ def render(d: Fact) -> str:
         if pair := row.get("return_values"):
             edit += " · " + " → ".join(map(str, pair))
         reasons = escape(" · ".join(t(*WHY[k]) for k in row["reasons"]))
+        if chain := row.get("chain"):
+            reasons += " · " + escape(" → ".join(chain))
         cards.append(
             f'<article><div class="top"><b>#{rank}　{edit}</b><span>{target}</span></div><h3>{escape(row["function"])}</h3><code>{escape(", ".join(row["selectors"]))}</code><p class="idea">{reasons}</p></article>'
         )
     warnings = []
-    if d.get("guard"):
+    if blockers := a.get("replay_blockers"):
+        warnings.append(t("Full replay blocked by ", "完整复验受限于 ") + ", ".join(blockers))
+    if a.get("source_scope") == "python_and_selected_data" or d.get("guard", {}).get(
+        "fixture_roots"
+    ):
+        warnings.append(
+            t("Restricted snapshot with selected data only.", "受限快照只含所选数据。")
+        )
+    elif d.get("guard"):
         warnings.append(
             t(
                 "Workspace replay uses Python files and root test settings only. Data fixtures are excluded.",

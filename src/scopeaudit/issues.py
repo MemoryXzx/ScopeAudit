@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 from . import oracle
@@ -150,6 +151,9 @@ def apply(d: Fact, cfg: Settings, raw: bytes | None, disabled: bool = False) -> 
         raise InputError("Baseline mode does not match this scan")
     counts: Counter[str] = Counter(base["counts"]) if base and state == "active" else Counter()
     active = []
+    approved = cfg.acceptance.copy() if not d.get("snapshot") else {}
+    today = datetime.now(UTC).date().isoformat()
+    expired = []
     known: list[Fact] = []
     ignored: list[Fact] = []
     masked = set()
@@ -157,7 +161,21 @@ def apply(d: Fact, cfg: Settings, raw: bytes | None, disabled: bool = False) -> 
     for s in d["signals"]:
         p, t, k = s["path"], s["test"], s["rule"]
         suppressed = None
-        if s["severity"] != "unknown" and cfg.ignores(p, k):
+        if (
+            s["id"] in approved
+            and s["severity"] in {"high", "review"}
+            and k != "duplicate_definition"
+        ):
+            entry = approved.pop(s["id"])
+            if entry["expires"] >= today:
+                suppressed = known
+                s = {**s, "acceptance": entry}
+            else:
+                expired.append(s["id"])
+                s = {**s, "expired_acceptance": entry}
+        if suppressed is not None:
+            pass
+        elif s["severity"] != "unknown" and cfg.ignores(p, k):
             suppressed = ignored
         elif eligible(s) and counts[s["id"]] > 0:
             suppressed = known
@@ -223,6 +241,11 @@ def apply(d: Fact, cfg: Settings, raw: bytes | None, disabled: bool = False) -> 
         "unmatched": sum(counts.values())
         if state == "active" and not d.get("focus") and d["status"] != "PARTIAL"
         else None,
+    }
+    d["acceptances"] = {
+        "applied": sum("acceptance" in s for s in known),
+        "expired": expired,
+        "unmatched": sorted(approved),
     }
     d["known"] = known
     d["ignored"] = ignored

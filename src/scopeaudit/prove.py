@@ -32,6 +32,9 @@ class Plan:
     extra: tuple[str, ...] = ()
     sites: tuple[int, ...] = ()
     observe_graph: bool = False
+    discovery: bool = False
+    parallel: bool = False
+    batch: tuple[int | Fact, ...] = ()
     edit: Fact | None = None
     search_limit: int = 0
     search_roots: tuple[str, ...] = ()
@@ -53,6 +56,10 @@ def validate(plan: Plan) -> None:
         raise InputError("Compensation search requires explicit local --select scope")
     for folder in plan.search_roots:
         relative(folder)
+    if plan.batch and (
+        plan.edit or plan.lines or plan.sites or plan.indices or len(plan.batch) > plan.limit
+    ):
+        raise InputError("A mixed plan must specify one complete ordered batch")
     if plan.indices and (
         plan.edit
         or plan.lines
@@ -143,6 +150,7 @@ def _execute(
             "watch": watch,
             "subset": subset,
             "graph": plan.observe_graph,
+            "discovery": plan.discovery,
         }
         try:
             p = subprocess.run(
@@ -220,6 +228,9 @@ class Trial:
         self.impact = impact
         self.clean: list[Fact] = []
         self.sides: list[str] = []
+        from threading import Lock
+
+        self._account = Lock()
         self.runs = 0
         self.cases = 0
         self.subset_runs = 0
@@ -245,8 +256,9 @@ class Trial:
         subset: tuple[str, ...] = (),
     ) -> Fact:
         files = self.files[i] if mutant is None else {**self.files[i], self.plan.target: mutant}
-        self.runs += 1
-        self.subset_runs += int(bool(subset))
+        with self._account:
+            self.runs += 1
+            self.subset_runs += int(bool(subset))
         observe = self.graph_mode and mutant is None and (bool(watch) or bool(subset))
         start = time.perf_counter()
         r = _execute(
@@ -257,13 +269,25 @@ class Trial:
             subset,
         )
         r = {**r, "wall_s": time.perf_counter() - start}
-        self.cases += sum(len(r.get(k, [])) for k in ("passed", "skipped", "failed"))
+        with self._account:
+            self.cases += sum(len(r.get(k, [])) for k in ("passed", "skipped", "failed"))
         return r
+
+    def paired(
+        self, line: int, modified: bytes | None = None, *, watch: tuple[int, ...] = ()
+    ) -> list[Fact]:
+        if not self.plan.parallel:
+            return [self.launch(i, line, modified, watch=watch) for i in (0, 1)]
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=2, thread_name_prefix="scopeaudit-pair") as pool:
+            runs = [pool.submit(self.launch, i, line, modified, watch=watch) for i in (0, 1)]
+            return [r.result() for r in runs]
 
     def controls(self, mutants: list[Mutation]) -> None:
         watch = tuple(sorted({m.line for m in mutants})) if self.impact else ()
         self.watch = watch
-        self.clean = [self.launch(i, 0, watch=watch) for i in (0, 1)]
+        self.clean = self.paired(0, watch=watch)
         if self.graph_mode and all(map(clean_ok, self.clean)):
             for i, c in enumerate(self.clean):
                 graph = DependencyGraph(c["selected_order"], c["resources"])
@@ -351,7 +375,11 @@ class Trial:
         except (SyntaxError, ValueError, OverflowError):
             entry["outcome"] = "invalid"
             return entry
-        scope = [entry["id"], m.start, m.end] if self.plan.edit is not None else entry["id"]
+        scope = (
+            [entry["id"], m.start, m.end]
+            if self.plan.edit is not None or self.plan.batch
+            else entry["id"]
+        )
         keys = [key_of([side, scope]) for side in self.sides]
         self.keys.update(keys)
         # Read both before publishing anything; each cold comparison is independent.
@@ -359,7 +387,16 @@ class Trial:
         origins: list[str] = []
         partial_keys: dict[int, tuple[str, Fact]] = {}
         entry["selection_notes"] = []
+        both = (
+            self.paired(m.line, modified)
+            if self.plan.parallel and not self.impact and not self.history
+            else None
+        )
         for i in (0, 1):
+            if both is not None:
+                pair.append(both[i])
+                origins.append("full")
+                continue
             cached = self.history.get(keys[i], self.clean[i]) if self.history else None
             if cached is not None:
                 pair.append(cached)
@@ -457,7 +494,7 @@ class Trial:
             ("survived", "killed"): "gain",
         }.get((states[0], states[1]), "inconclusive")
         if outcome in ("loss", "gain"):
-            again = [self.launch(i, 0) for i in (0, 1)]
+            again = self.paired(0)
             entry["repeat_clean"] = [summary(r) for r in again]
             stable = all(
                 clean_ok(x)
@@ -468,7 +505,7 @@ class Trial:
                 for i, x in enumerate(again)
             )
             if stable:
-                repeat = [self.launch(i, m.line, modified) for i in (0, 1)]
+                repeat = self.paired(m.line, modified)
                 entry["repeat_mutated"] = [summary(r) for r in repeat]
                 stable = all(
                     classify(again[i], repeat[i]) == states[i]
@@ -524,7 +561,23 @@ def compare_mutants(
         )
     start = time.perf_counter()
     content = new[plan.target]
-    if plan.edit is not None:
+    if plan.batch:
+        from .edits import mutation
+
+        catalog = (
+            generate(content, operator=plan.operator)
+            if any(type(q) is int for q in plan.batch)
+            else []
+        )
+        mutants = []
+        for choice in plan.batch:
+            if isinstance(choice, dict):
+                mutants.append(mutation(plan.target, content, choice))
+            elif type(choice) is int and 0 <= choice < len(catalog):
+                mutants.append(catalog[choice])
+            else:
+                raise InputError("Unknown mutation in batch")
+    elif plan.edit is not None:
         from .edits import mutation
 
         fault = mutation(plan.target, content, plan.edit)
@@ -594,6 +647,7 @@ def compare_mutants(
         case_reports=trial.cases,
         elapsed_s=round(time.perf_counter() - start, 4),
         strategy={
+            "parallel": plan.parallel,
             "incremental": history is not None,
             "impact": bool(impact),
             "impact_mode": impact if isinstance(impact, str) else "prefix" if impact else "off",
@@ -692,9 +746,23 @@ class ReplayPair:
     product_changes: set[str]
 
 
-def snapshots(root: Path, base: str, head: str, extra: tuple[str, ...]) -> ReplayPair:
+def snapshots(
+    root: Path,
+    base: str,
+    head: str,
+    extra: tuple[str, ...],
+    *,
+    python_only: bool = False,
+    fixtures: tuple[str, ...] = (),
+) -> ReplayPair:
     """Overlay old tests onto new product code once for every selected target."""
-    a, b = tree(root, base), tree(root, head)
+    from .source_index import fixture_file
+
+    def include(path: str) -> bool:
+        return path.endswith(".py") or path in CONFIGS or fixture_file(path, fixtures)
+
+    scope = include if python_only else None
+    a, b = tree(root, base, include=scope), tree(root, head, include=scope)
     if a.special or b.special:
         raise InputError(
             "Level 3 requires ordinary files only. Symlinks and submodules are unsupported."
@@ -710,7 +778,10 @@ def snapshots(root: Path, base: str, head: str, extra: tuple[str, ...]) -> Repla
             )
     new = read_tree(root, b, b.entries)
     old = {p: v for p, v in new.items() if p not in tests_b}
-    old.update(read_tree(root, a, tests_a))
+    prior = read_tree(root, a, tests_a)
+    if sum(map(len, old.values())) + sum(map(len, prior.values())) > 128 * 1024 * 1024:
+        raise InputError("Expanded old suite exceeds 128 MiB")
+    old.update(prior)
     return ReplayPair(
         a.name,
         b.name,

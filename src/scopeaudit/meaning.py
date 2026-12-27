@@ -74,7 +74,11 @@ def truth_form(
     stmt: ast.stmt, bound: frozenset[str], known: frozenset[str] = frozenset()
 ) -> tuple[str, bool] | None:
     def certain(x: ast.expr) -> bool:
-        return boolean(x, bound) or (isinstance(x, ast.Name) and x.id in known)
+        return (
+            boolean(x, bound)
+            or (isinstance(x, ast.Name) and x.id in known)
+            or (bool(known) and "@" + ast.dump(x) in known)
+        )
 
     if isinstance(stmt, ast.Assert):
         e = stmt.test

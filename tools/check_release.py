@@ -91,7 +91,9 @@ def source_metadata():
     )
     editor = json.loads((ROOT / "vscode/package.json").read_bytes())
     check(
-        editor["scopeauditEngine"] == editor["version"] == version,
+        editor["scopeauditEngine"] == version
+        and editor["version"]
+        == ("1.1.90" + version.rsplit("rc", 1)[1] if "rc" in version else version),
         "Inconsistent VS Code version",
     )
     check(editor["license"] == metadata["license"], "Check the editor license")

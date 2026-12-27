@@ -85,7 +85,12 @@ def guide(d: Fact, policy: str) -> Fact:
         and not d.get("snapshot")
         and not d.get("demo")
         and all(re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", d[k]) for k in ("base", "head"))
-        and any(s["severity"] in {"review", "high"} and not s.get("origin_view") for s in rows)
+        and any(
+            s["severity"] in {"review", "high"}
+            and not s.get("origin_view")
+            and s.get("category") != "integrity"
+            for s in rows
+        )
     ):
         # No paths, branch names, or other project-controlled shell arguments.
         base = d.get("policy", {}).get("revision")
