@@ -80,6 +80,12 @@ def terminal(d: Fact) -> str:
                 else f"{guard['protected_files']} protected files · {len(guard['changed_products'])} product files changed"
             )
         )
+    if data_delta := d.get("guard", {}).get("changed_fixtures"):
+        lines.append(
+            ("测试数据变化 " + str(len(data_delta)) + " 个文件")
+            if zh
+            else f"Test data changed in {len(data_delta)} files"
+        )
     if d.get("policy_files_changed") and d.get("guard"):
         lines.append(
             "策略有变化，仍使用任务开始时的设置。"

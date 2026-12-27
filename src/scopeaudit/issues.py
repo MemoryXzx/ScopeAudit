@@ -173,13 +173,12 @@ def apply(d: Fact, cfg: Settings, raw: bytes | None, disabled: bool = False) -> 
             else:
                 expired.append(s["id"])
                 s = {**s, "expired_acceptance": entry}
-        if suppressed is not None:
-            pass
-        elif s["severity"] != "unknown" and cfg.ignores(p, k):
-            suppressed = ignored
-        elif eligible(s) and counts[s["id"]] > 0:
-            suppressed = known
-            counts[s["id"]] -= 1
+        if suppressed is None and "expired_acceptance" not in s:
+            if s["severity"] != "unknown" and cfg.ignores(p, k):
+                suppressed = ignored
+            elif eligible(s) and counts[s["id"]] > 0:
+                suppressed = known
+                counts[s["id"]] -= 1
         if suppressed is not None:
             suppressed.append(s)
             if s.get("direction"):

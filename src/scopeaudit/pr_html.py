@@ -203,6 +203,13 @@ def render(d: Fact, notes: list[str]) -> str:
                 f"任务 {g['name']} · 保护文件 {n} 个 · 产品改动 {m} 个文件",
             )
         )
+    if files := d.get("guard", {}).get("changed_fixtures"):
+        warnings.append(
+            t(
+                f"Selected fixture data changed in {len(files)} files.",
+                f"选中的测试数据有 {len(files)} 个文件发生变化。",
+            )
+        )
     if d.get("policy_files_changed"):
         warnings.append(
             t(

@@ -769,6 +769,9 @@ def snapshots(
         )
     tests_a = {p for p in a.entries if test_path(p, extra)}
     tests_b = {p for p in b.entries if test_path(p, extra)}
+    for folder in fixtures:
+        if not any(fixture_file(p, (folder,)) for p in tests_a | tests_b):
+            raise InputError("No supported fixture data under " + folder)
     if not tests_a or not tests_b:
         raise InputError("No recognized tests in one or both commits")
     for cfg in CONFIGS:

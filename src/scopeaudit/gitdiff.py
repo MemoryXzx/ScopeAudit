@@ -57,6 +57,7 @@ def review(
     focus: str | None = None,
     cache: FileCache | None = None,
     policy_revision: str | None = None,
+    planning: bool = False,
     no_config: bool = False,
     no_baseline: bool = False,
     lang: str | None = None,
@@ -84,7 +85,7 @@ def review(
         return (
             p in CONFIGS
             or (p.endswith(".py") and test_path(p, extra))
-            or (not snapshot and integrity.relevant(p))
+            or (not snapshot and not planning and integrity.relevant(p))
         ) and not cfg.excludes(p)
 
     if snapshot:

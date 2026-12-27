@@ -184,3 +184,24 @@ def test_safe_comment_create_update_skip_stale_and_foreign(cart):
     current["head"]["sha"] = "0" * 40
     assert run(publish=True).startswith("Stale")
     assert [c[1] for c in calls if c[1] != "GET"] == ["POST", "PATCH"]
+
+
+@pytest.mark.parametrize(
+    "kind,path",
+    [
+        ("codex", ".codex/hooks.json"),
+        ("claude", ".claude/settings.local.json"),
+        ("cursor", ".cursor/hooks.json"),
+    ],
+)
+def test_install_local_never_replaces_settings(cart, kind, path):
+    from scopeaudit.agent import install
+
+    result = install(cart, kind, "directional")
+    assert result["path"] == path and json.loads((cart / path).read_bytes()) == configuration(
+        kind, "directional"
+    )
+    (cart / path).write_text("preserve")
+    with pytest.raises(InputError):
+        install(cart, kind, "directional")
+    assert (cart / path).read_text() == "preserve"

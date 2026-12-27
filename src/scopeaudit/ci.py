@@ -56,6 +56,7 @@ def scan(
     focus: str | None = None,
     cache: FileCache | None = None,
     policy_revision: str | None = None,
+    planning: bool = False,
     witness: bool = True,
     no_config: bool = False,
     no_baseline: bool = False,
@@ -70,6 +71,7 @@ def scan(
             staged=staged,
             witness=witness and not snapshot,
             policy_revision=policy_revision,
+            planning=planning,
             no_config=no_config,
             no_baseline=no_baseline,
             lang=lang,
@@ -451,6 +453,7 @@ def review_pr(
     head: str,
     *,
     merge_base: bool,
+    planning: bool = False,
     extra: tuple[str, ...] = (),
     lang: str | None = None,
 ) -> Fact:
@@ -469,6 +472,7 @@ def review_pr(
         extra=extra,
         policy_revision=base,
         no_baseline=inventory,
+        planning=planning,
         lang=lang,
     )
     if inventory:
@@ -494,6 +498,7 @@ def prepare_review(
     repository: str = "",
     server: str = "https://github.com",
     in_actions: bool = False,
+    planning: bool = False,
 ) -> Fact:
     """Run the same committed review locally and under the composite action."""
     repo = root_path(repo)
@@ -501,7 +506,9 @@ def prepare_review(
     if mode not in ("pr", "diff", "snapshot"):
         raise InputError("Unknown review mode")
     if mode == "pr":
-        result = review_pr(repo, base, head, merge_base=merge, extra=extra, lang=lang)
+        result = review_pr(
+            repo, base, head, merge_base=merge, extra=extra, lang=lang, planning=planning
+        )
     else:
         result = scan(
             repo,

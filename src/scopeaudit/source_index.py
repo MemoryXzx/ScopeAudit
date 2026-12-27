@@ -17,7 +17,6 @@ from .gitio import (
     MAX_BYTES,
     MAX_FILES,
     InputError,
-    blobs,
     decode_path,
     git,
     relative,
@@ -99,6 +98,7 @@ class Inventory:
     data_bytes: int = 0
     max_size: int = 0
     old_tests_size: int = 0
+    test_max: int = 0
 
 
 def inventory(root: Path, rev: str, extra: tuple[str, ...]) -> Inventory:
@@ -137,6 +137,7 @@ def inventory(root: Path, rev: str, extra: tuple[str, ...]) -> Inventory:
             continue
         if test_path(path, extra):
             out.old_tests_size += length
+            out.test_max = max(out.test_max, length)
         if path in CONFIGS:
             out.configs[path] = oid.decode("ascii")
         if not path.endswith(".py"):
@@ -164,7 +165,12 @@ class Pool:
                 or len(self.cached) >= 2 * MAX_READ
             ):
                 raise InputError("Planning source budget exceeded")
-            self.cached[oid] = blobs(self.root, (oid,))[oid]
+            # The immutable ls-tree inventory already supplied the type and size.
+            # Avoid a second Git batch-check for each single demanded module.
+            body = git(self.root, "cat-file", "blob", oid)
+            if len(body) != size:
+                raise InputError("Git blob size changed")
+            self.cached[oid] = body
             self.total += size
         return self.cached[oid]
 
@@ -221,7 +227,7 @@ def preview(root: Path, base: str, head: str, extra: tuple[str, ...]) -> Preview
     if max(a.count, b.count) > MAX_FILES:
         blockers.append("file_count")
     if (
-        b.max_size > MAX_BLOB
+        max(a.test_max, b.max_size) > MAX_BLOB
         or max(
             b.data_bytes, b.data_bytes - b.old_tests_size + a.old_tests_size, a.old_tests_size
         )

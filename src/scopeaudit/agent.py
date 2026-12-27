@@ -17,7 +17,7 @@ from .gitio import InputError, Tree, git, resolve, root_path, tree
 from .guard import _location, session
 from .model import timestamp
 from .project import POLICIES, Settings
-from .store import _publish
+from .store import StoreError, _publish
 
 CLIENTS = ("claude", "codex", "cursor")
 MAX_EVENT = 1024 * 1024
@@ -38,7 +38,7 @@ def add(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
             cmd.add_argument("--json", action="store_true")
             cmd.add_argument("--lang", choices=("en", "zh"))
         else:
-            cmd.add_argument("event", choices=("config", "start", "stop", "list"))
+            cmd.add_argument("event", choices=("config", "install", "start", "stop", "list"))
             cmd.add_argument("--client", choices=CLIENTS, default="codex")
 
 
@@ -96,6 +96,31 @@ def configuration(client: str, policy: str) -> Fact:
             for event, action in (("UserPromptSubmit", "start"), ("Stop", "stop"))
         }
     }
+
+
+def install(root: Path, client: str, policy: str) -> Fact:
+    from .store import _reject_link
+
+    mapping = {
+        "claude": (".claude", "settings.local.json"),
+        "codex": (".codex", "hooks.json"),
+        "cursor": (".cursor", "hooks.json"),
+    }
+    if root.resolve() in {Path.home().resolve(), Path(root.anchor)}:
+        raise InputError("Use a project directory")
+    folder, name = mapping[client]
+    dest = root / folder
+    _reject_link(dest)
+    dest.mkdir(exist_ok=True)
+    _reject_link(dest)
+    if dest.resolve().parent != root:
+        raise InputError("Expected a project-local directory")
+    file = dest / name
+    if file.exists() or file.is_symlink():
+        raise InputError("Settings already exist. Merge the output of agent config manually")
+    payload = configuration(client, policy)
+    _publish(file, json.dumps(payload, indent=2) + "\n")
+    return {"status": "CREATED", "client": client, "path": file.relative_to(root).as_posix()}
 
 
 def guard_name(client: str, event: Fact) -> str:
@@ -177,6 +202,8 @@ def run(args: argparse.Namespace) -> int:
             return rc
         if args.event == "config":
             result = configuration(args.client, args.fail_on)
+        elif args.event == "install":
+            result = install(root_path(args.repo), args.client, args.fail_on)
         elif args.event == "list":
             result = {"sessions": list_sessions(root_path(args.repo))}
         else:
@@ -189,8 +216,22 @@ def run(args: argparse.Namespace) -> int:
             result = hook(args.repo, args.client, args.event, event, args.fail_on)
         print(json.dumps(result, ensure_ascii=True))
         return 0
-    except (ValueError, InputError, OSError, RecursionError, OverflowError, UnicodeError):
+    except (
+        ValueError,
+        InputError,
+        OSError,
+        StoreError,
+        RecursionError,
+        OverflowError,
+        UnicodeError,
+    ):
         if args.command == "agent":
+            if args.event == "install":
+                print(
+                    "No configuration replaced. Check the project root or merge agent config output into the existing hooks.",
+                    file=sys.stderr,
+                )
+                return 2
             # Fail visibly, without retrying an uninitialized session forever.
             print(
                 "ScopeAudit could not verify this task. Check the session, saved files, Git root and scope.",

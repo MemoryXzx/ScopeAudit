@@ -316,6 +316,11 @@ def review_session(
     )
     if after_view is not None:
         after_view.update(after)
+    data_delta = [
+        p
+        for p in sorted(before.keys() | after.keys())
+        if fixture_file(p, roots) and before.get(p) != after.get(p)
+    ]
     before = before.copy()
     for view in (before, after):
         view.pop(CONFIG, None)
@@ -358,10 +363,11 @@ def review_session(
         **_info(record),
         "current_head": _ref(root),
         "changed_products": delta,
+        "changed_fixtures": data_delta,
         "policy_changed": changed,
         "start_policy": cfg.source,
     }
-    if changed and d["status"] in ("NO_SIGNAL", "NO_CHANGES"):
+    if (changed or data_delta) and d["status"] in ("NO_SIGNAL", "NO_CHANGES"):
         d["status"] = "REVIEW"
     d.update(
         command="diff",

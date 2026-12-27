@@ -115,7 +115,9 @@ def auto_prove(
     check_options(options)
     root = root_path(repo)
     start = time.perf_counter()
-    review = prepare_review(root, base, head, merge=merge, extra=options.extra, lang=lang)
+    review = prepare_review(
+        root, base, head, merge=merge, extra=options.extra, lang=lang, planning=True
+    )
     if review["status"] == "PARTIAL":
         raise InputError(
             "Static scan incomplete. Resolve unavailable or invalid test files before replay."

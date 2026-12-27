@@ -73,6 +73,13 @@ def lines(d: Fact) -> list[str]:
                     f"任务 {g['name']} · 仅含 Python 文件和根目录测试配置，未复制数据文件。",
                 )
             )
+        if g.get("changed_fixtures"):
+            result.append(
+                t(
+                    "The two suites also differ in their fixture data.",
+                    "两组测试使用的数据文件也有变化。",
+                )
+            )
         result.append("--expect-plan " + g["plan_id"])
     if plan:
         result.append(
