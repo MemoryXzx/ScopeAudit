@@ -22,6 +22,8 @@ def trace(row: Fact | None) -> Fact:
         key: row[key]
         for key in (
             "helper",
+            "caller",
+            "call_path",
             "call_line",
             "previous_call_line",
             "definition_changed",
@@ -30,6 +32,7 @@ def trace(row: Fact | None) -> Fact:
             "hops",
             "assumption",
             "example",
+            "bounds",
         )
         if key in row
     }
@@ -40,6 +43,13 @@ def describe(row: Fact, lang: str) -> str:
     if row.get("helper"):
         name = clean(row["helper"], 70)
         line = row["call_line"]
+        if row.get("call_path"):
+            site = clean(row["call_path"], 110) + ":" + str(line)
+            return (
+                f"辅助函数 {name}（调用于 {site}）"
+                if zh
+                else f"Helper {name} (called from {site})"
+            )
         return (
             f"辅助函数 {name}（测试调用行 {line}）"
             if zh

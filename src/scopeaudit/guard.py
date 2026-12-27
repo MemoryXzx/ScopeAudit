@@ -1,0 +1,300 @@
+"""Compare actual saved files across an editing session. Never run project code."""
+
+from __future__ import annotations
+
+import ast
+import base64
+import hashlib
+import json
+import os
+import stat
+import warnings
+from pathlib import Path
+from uuid import uuid4
+
+from . import __version__, issues
+from .catalog import language
+from .facts import Fact
+from .gitdiff import compare_contents
+from .gitio import (
+    CONFIGS,
+    MAX_BLOB,
+    MAX_BYTES,
+    MAX_FILES,
+    InputError,
+    git,
+    read_disk,
+    relative,
+    root_path,
+    tree,
+)
+from .gitio import test_path as is_test
+from .model import timestamp
+from .project import CONFIG, FILES, Settings, read_policy, settings
+from .store import NAME, StoreError, _publish, _reject_link
+
+SCHEMA = "scopeaudit.guard/1"
+# Only test/config contents are retained. Source files contribute digests.
+MAX_SAVED = 48 * 1024 * 1024
+MAX_RECORD = 80 * 1024 * 1024
+POLICY_FILES = {*FILES, ".gitignore"}
+
+
+def _hex(blob: bytes) -> str:
+    return hashlib.sha256(blob).hexdigest()
+
+
+def _location(root: Path, name: str, create: bool) -> Path:
+    if not NAME.fullmatch(name):
+        raise InputError(
+            "Use a guard name of 1..64 letters, digits, _ or -, starting with a letter or digit"
+        )
+    folder = (
+        Path(git(root, "rev-parse", "--absolute-git-dir").decode("utf8").rstrip("\r\n"))
+        / "scopeaudit-guard"
+    )
+    try:
+        _reject_link(folder)
+        if create:
+            folder.mkdir(mode=0o700, exist_ok=True)
+        p = folder / ("session-" + name + ".json")
+        _reject_link(p)
+    except StoreError as exc:
+        raise InputError("Refusing a linked guard path") from exc
+    return p
+
+
+def _capture(
+    root: Path, cfg: Settings
+) -> tuple[dict[str, bytes], dict[str, str], dict[str, str]]:
+    def include(path: str) -> bool:
+        return path in POLICY_FILES or (
+            not cfg.excludes(path) and (path.endswith(".py") or path in CONFIGS)
+        )
+
+    state = tree(root, include=include)
+    if state.special:
+        raise InputError(
+            "Guard needs ordinary files for its scope. Check symlinks and submodules."
+        )
+    files: dict[str, bytes] = {}
+    products = {}
+    policy = {}
+    total = saved = 0
+    for path in sorted(state.entries.keys() | POLICY_FILES):
+        if path not in state.entries and not os.path.lexists(root / path):
+            continue
+        data = read_disk(root, path)
+        total += len(data)
+        if total > MAX_BYTES:
+            raise InputError(
+                "Guard scope exceeds 128 MiB. Exclude unrelated directories before starting."
+            )
+        if path in POLICY_FILES:
+            policy[path] = _hex(data)
+        if (
+            path in CONFIGS
+            or path == CONFIG
+            or (path.endswith(".py") and is_test(path, cfg.test_roots))
+        ):
+            saved += len(data)
+            if saved > MAX_SAVED:
+                raise InputError("Guard test and configuration snapshot exceeds 48 MiB")
+            files[path] = data
+        elif path.endswith(".py"):
+            products[path] = _hex(data)
+    return files, products, policy
+
+
+def _ref(root: Path) -> str:
+    # A new repository with staged or untracked files can still be protected.
+    try:
+        return git(root, "rev-parse", "--verify", "HEAD").decode().strip()
+    except InputError:
+        return "UNBORN"
+
+
+def _load(file: Path, root: Path, name: str) -> tuple[Fact, dict[str, bytes]]:
+    if not file.exists():
+        raise InputError(
+            "Guard session not found. Start it before editing with scopeaudit guard start."
+        )
+    attrs = file.lstat()
+    if not stat.S_ISREG(attrs.st_mode) or attrs.st_size > MAX_RECORD:
+        raise InputError("Invalid guard record")
+    try:
+        record = json.loads(file.read_bytes())
+        if (
+            not isinstance(record, dict)
+            or record["schema"] != SCHEMA
+            or record["name"] != name
+            or record["root"] != _hex(os.fsencode(root))
+            or not isinstance(record["created_at"], str)
+            or not isinstance(record["head"], str)
+            or not isinstance(record["extra"], list)
+            or len(record["extra"]) > 128
+            or not all(isinstance(p, str) and relative(p) for p in record["extra"])
+            or record.get("checksum")
+            != issues.digest({k: v for k, v in record.items() if k != "checksum"})
+        ):
+            raise ValueError
+        for key in ("files", "products", "policy"):
+            items = record[key]
+            if (
+                not isinstance(items, dict)
+                or len(items) > MAX_FILES + len(POLICY_FILES)
+                or not all(relative(k) and isinstance(v, str) for k, v in items.items())
+            ):
+                raise ValueError
+        files = {k: base64.b64decode(v, validate=True) for k, v in record["files"].items()}
+        if (
+            any(len(v) > MAX_BLOB for v in files.values())
+            or sum(map(len, files.values())) > MAX_SAVED
+        ):
+            raise ValueError
+        return record, files
+    except (KeyError, TypeError, ValueError, RecursionError, OverflowError) as exc:
+        raise InputError("Invalid or damaged guard session. No comparison was made.") from exc
+
+
+def _options(files: dict[str, bytes], extra: tuple[str, ...], name: str) -> Settings:
+    from dataclasses import replace
+
+    cfg = settings({k: files[k] for k in FILES if k in files}, "GUARD/" + name)
+    return replace(cfg, test_roots=tuple(dict.fromkeys((*cfg.test_roots, *extra))))
+
+
+def _info(record: Fact) -> Fact:
+    return {
+        "name": record["name"],
+        "started": record["created_at"],
+        "head": record["head"],
+        "protected_files": len(record["files"]),
+        "product_files": len(record["products"]),
+    }
+
+
+def _delta(old: dict[str, str], new: dict[str, str]) -> list[str]:
+    return sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
+
+
+def session(
+    repo: Path,
+    action: str,
+    *,
+    name: str = "default",
+    extras: tuple[str, ...] = (),
+    lang: str | None = None,
+    fail_on: str = "review",
+) -> tuple[Fact, int]:
+    """A checksum detects accidental damage, not tampering by an actor with filesystem access."""
+    from .ci import gate
+    from .triage import guide
+
+    root = root_path(repo)
+    file = _location(root, name, action == "start")
+    if extras and action != "start":
+        raise InputError("Set extra test roots at guard start")
+    if action == "start":
+        if file.exists():
+            raise InputError(
+                "Guard already exists. Choose another --name or explicitly clear this session."
+            )
+        if len(extras) > 128:
+            raise InputError("Too many guard test roots")
+        for path in extras:
+            relative(path)
+        policy = read_policy(root)
+        cfg = _options(policy, extras, name)
+        files, products, hashes = _capture(root, cfg)
+        if any(hashes.get(p) != (_hex(policy[p]) if p in policy else None) for p in FILES):
+            raise InputError("Policy changed while capturing the workspace. Retry guard start.")
+        if not any(p.endswith(".py") for p in files):
+            raise InputError(
+                "No test files in the saved workspace. Try guard start --test-root PATH."
+            )
+        for path, data in files.items():
+            if path.endswith(".py"):
+                try:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        ast.parse(data, filename=path)
+                except (
+                    SyntaxError,
+                    ValueError,
+                    LookupError,
+                    RecursionError,
+                    OverflowError,
+                ) as exc:
+                    raise InputError(
+                        f"Cannot protect an unparseable starting test: {path}"
+                    ) from exc
+        record: Fact = {
+            "schema": SCHEMA,
+            "name": name,
+            "created_at": timestamp(),
+            "head": _ref(root),
+            "root": _hex(os.fsencode(root)),
+            "extra": list(extras),
+            "products": products,
+            "policy": hashes,
+            "files": {p: base64.b64encode(data).decode("ascii") for p, data in files.items()},
+        }
+        record["checksum"] = issues.digest(record)
+        raw = json.dumps(record, ensure_ascii=True, separators=(",", ":"))
+        if len(raw) > MAX_RECORD:
+            raise InputError("Guard record exceeds size limit")
+        try:
+            _publish(file, raw)
+        except (StoreError, FileExistsError) as exc:
+            raise InputError(
+                "Guard was not saved. Another session or a storage error prevented creation."
+            ) from exc
+        return {"status": "STARTED", **_info(record), "lang": lang or cfg.lang}, 0
+    record, before = _load(file, root, name)
+    if action == "clear":
+        file.unlink()
+        return {"status": "CLEARED", **_info(record), "lang": lang or "en"}, 0
+    if action == "status":
+        return {"status": "ACTIVE", **_info(record), "lang": lang or "en"}, 0
+    if action != "check":
+        raise InputError("Unknown guard action")
+    cfg = _options(before, tuple(record["extra"]), name)
+    after, products, hashes = _capture(root, cfg)
+    for view in (before, after):
+        view.pop(CONFIG, None)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        d = compare_contents(
+            before,
+            after,
+            "GUARD/" + name,
+            "WORKTREE",
+            witness=True,
+            lang=language(lang or cfg.lang),
+        )
+    # A guard never accepts a new finding based on a post-edit baseline.
+    issues.apply(d, cfg, None, True)
+    delta = _delta(record["products"], products)
+    changed = _delta(record["policy"], hashes)
+    d["policy_files_changed"] = changed
+    d["guard"] = {
+        **_info(record),
+        "current_head": _ref(root),
+        "changed_products": delta,
+        "policy_changed": changed,
+        "start_policy": cfg.source,
+    }
+    if changed and d["status"] in ("NO_SIGNAL", "NO_CHANGES"):
+        d["status"] = "REVIEW"
+    d.update(
+        command="diff",
+        created_at=timestamp(),
+        run_id=uuid4().hex,
+        schema_version=1,
+        plugin_version=__version__,
+    )
+    rc = gate(d, fail_on)
+    d["gate"] = {"policy": fail_on, "code": rc}
+    d["triage"] = guide(d, fail_on)
+    return d, rc

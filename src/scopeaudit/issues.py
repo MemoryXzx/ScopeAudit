@@ -35,7 +35,7 @@ def anchor(side: Fact | None, test: str, line: int | None) -> object:
         return None
     checks = [
         {k: v for k, v in z.items() if k != "line"}
-        for z in [*row["checks"], *row.get("unused", [])]
+        for z in [*row["checks"], *row.get("unused", []), *row.get("hazards", [])]
         if z["line"] == line
     ]
     return [row["signature"], row["decorators"], checks or row["body"]]

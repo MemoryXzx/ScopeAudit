@@ -6,7 +6,7 @@ import configparser
 import tomllib
 from pathlib import Path, PurePosixPath
 
-from . import issues, oracle
+from . import crossfile, issues, oracle
 from .catalog import language
 from .facts import Fact
 from .file_review import FileCache, analyze_file
@@ -16,6 +16,7 @@ from .gitio import (
     Tree,
     git,
     read_pair,
+    read_tree,
     relative,
     resolve,
     root_path,
@@ -149,12 +150,46 @@ def diff_trees(
         if relevant(p) and left.entries.get(p) != right.entries.get(p)
     }
     before, after = read_pair(root, left, right, paths)
+
+    def peers() -> dict[str, bytes]:
+        common = left.entries.keys() & right.entries.keys() - paths
+        return read_tree(root, right, (p for p in common if p.endswith(".py") and relevant(p)))
+
+    return compare_contents(
+        before,
+        after,
+        left.name,
+        right.name,
+        special=special,
+        peers=peers,
+        witness=witness,
+        cache=cache,
+        lang=lang,
+    )
+
+
+def compare_contents(
+    before: dict[str, bytes],
+    after: dict[str, bytes],
+    left_name: str,
+    right_name: str,
+    *,
+    special: set[str] | None = None,
+    peers: crossfile.Peers | None = None,
+    witness: bool = False,
+    cache: FileCache | None = None,
+    lang: str = "en",
+) -> Fact:
+    """Common evidence pipeline for Git trees and saved pre-edit workspaces."""
+    special = special or set()
+    paths = before.keys() | after.keys()
     checks: dict[str, list[Fact]] = {
         key: [] for key in ("local_checks", "witnesses", "predicate_changes")
     }
     initial_hits = cache.hits if cache else 0
     initial_misses = cache.misses if cache else 0
     files = []
+    updated = set()
     support = []
     old: dict[str, Fact] = {}
     new: dict[str, Fact] = {}
@@ -177,29 +212,33 @@ def diff_trees(
             }
         )
         if p in CONFIGS:
-            if left.name != "SNAPSHOT" and _test_config(p, a) != _test_config(p, b):
+            if left_name != "SNAPSHOT" and _test_config(p, a) != _test_config(p, b):
                 support.append(p)
             continue
-        if left.name != "SNAPSHOT" and PurePosixPath(p).name == "conftest.py":
+        if left_name != "SNAPSHOT" and PurePosixPath(p).name == "conftest.py":
             support.append(p)
         evidence = cache.review(p, a, b, witness) if cache else analyze_file(p, a, b, witness)
+        if evidence.get("updated_helpers"):
+            updated.add(p)
         if a is not None:
             old[p] = evidence["old"]
         if b is not None:
             new[p] = evidence["new"]
         for key, records in checks.items():
             records.extend({"path": p, **r} for r in evidence[key])
-    if left.name == "SNAPSHOT":
+    if left_name == "SNAPSHOT":
         for file in new.values():
             for summary in file.get("tests", {}).values():
                 summary["marks"] = {}
+    if updated:
+        checks["predicate_changes"].extend(crossfile.compare(before, after, updated, peers))
     result = compare_sources(old, new, support=tuple(support))
     if cache:
         result["cache"] = {
             "hits": cache.hits - initial_hits,
             "misses": cache.misses - initial_misses,
         }
-    if left.name != "SNAPSHOT":
+    if left_name != "SNAPSHOT":
         result["predicate_changes"] = checks["predicate_changes"]
         result["directional_priority"] = oracle.priority(result, result["predicate_changes"])
         if result["status"] == "NO_SIGNAL" and result["directional_priority"]:
@@ -209,7 +248,7 @@ def diff_trees(
         result["bounded_priority"] = priority(result, result["witnesses"])
         if result["status"] == "NO_SIGNAL" and any(w["lost"] for w in result["witnesses"]):
             result["status"] = "REVIEW"
-    result.update(base=left.name, head=right.name, files=files)
+    result.update(base=left_name, head=right_name, files=files)
     if not files:
         result["status"] = "NO_CHANGES"
     result["lang"] = lang

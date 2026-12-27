@@ -12,7 +12,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from .facts import sig
+from .facts import dotted, sig
 from .localinfo import Environment, Function, bindings_in
 
 MAX_NODES = 192
@@ -193,13 +193,9 @@ def _calls(
         if not isinstance(stmt, (ast.Assert, ast.Expr)):
             continue
         expr = stmt.test if isinstance(stmt, ast.Assert) else stmt.value
-        if not (
-            isinstance(expr, ast.Call)
-            and isinstance(expr.func, ast.Name)
-            and expr.func.id in known
-        ):
+        if not (isinstance(expr, ast.Call) and dotted(expr.func) in known):
             continue
-        h = known[expr.func.id]
+        h = known[dotted(expr.func)]
         if not (
             isinstance(stmt, ast.Assert) == h.returns
             and not expr.keywords
@@ -213,7 +209,7 @@ def _calls(
             for arg in expr.args
         ):
             continue
-        hits[expr.func.id].append((stmt, expr))
+        hits[dotted(expr.func)].append((stmt, expr))
     return hits
 
 

@@ -281,7 +281,14 @@ def direction(a: Predicate, b: Predicate) -> Fact | None:
         else "no_difference_found"
     )
     family = "text" if (a.op in TEXT or b.op in TEXT) else "scalar"
-    return {"relation": relation, "family": family, "example": witness}
+    detail: Fact = {"relation": relation, "family": family, "example": witness}
+    symbols = {"Lt": "<", "LtE": "<=", "Eq": "==", "NotEq": "!=", "Gt": ">", "GtE": ">="}
+    if relation == "wider" and all(
+        p.op in symbols and type(p.value) in (int, float) and abs(p.value) <= 10**9
+        for p in (a, b)
+    ):
+        detail["bounds"] = [f"{symbols[p.op]} {p.value}" for p in (a, b)]
+    return detail
 
 
 def exception(node: ast.stmt) -> tuple[str, str | None]:
@@ -321,6 +328,52 @@ def exception_types(node: ast.With) -> tuple[type[BaseException], ...]:
     return tuple(EXCEPTIONS[k] for k in keys)
 
 
+def boolean_clause(a: ast.stmt, b: ast.stmt) -> Fact | None:
+    """Detect a pure trailing alternative, or the loss of a conjunct.
+
+    Preserve evaluation order. Restrict to independent operands so a redundant
+    comparison on the same variable is never treated as a new outcome here.
+    """
+    if not (isinstance(a, ast.Assert) and isinstance(b, ast.Assert)):
+        return None
+    for early, late, trend in ((a.test, b.test, "wider"), (b.test, a.test, "narrower")):
+        for whole, part, kind in ((late, early, ast.Or), (early, late, ast.And)):
+            if not (isinstance(whole, ast.BoolOp) and isinstance(whole.op, kind)):
+                continue
+            prefix = (
+                part.values
+                if isinstance(part, ast.BoolOp) and isinstance(part.op, kind)
+                else [part]
+            )
+            if len(prefix) >= len(whole.values) or any(
+                sig(lhs) != sig(rhs) for lhs, rhs in zip(prefix, whole.values, strict=False)
+            ):
+                continue
+            seen: set[str] = set()
+            for expr in whole.values:
+                names = {n.id for n in ast.walk(expr) if isinstance(n, ast.Name)}
+                if (
+                    not names
+                    or names & seen
+                    or any(
+                        isinstance(
+                            n,
+                            (ast.Call, ast.NamedExpr, ast.Lambda, ast.Await, ast.comprehension),
+                        )
+                        for n in ast.walk(expr)
+                    )
+                ):
+                    break
+                seen.update(names)
+            else:
+                return {
+                    "family": "boolean_clause",
+                    "relation": trend,
+                    "assumption": "independent_boolean_operands",
+                }
+    return None
+
+
 def infer(
     a: ast.stmt,
     b: ast.stmt,
@@ -331,6 +384,8 @@ def infer(
     approx: tuple[Container[str], Container[str]] = (tolerances.DEFAULT, tolerances.DEFAULT),
 ) -> Fact | None:
     try:
+        if row := boolean_clause(a, b):
+            return row
         sequence = sequence_relation(a, b, bound)
         if sequence:
             return sequence
@@ -349,6 +404,23 @@ def infer(
                 "assumption": "local_boolean" if known_bool else "builtin_boolean",
             }
         raw_a, raw_b = triple(a), triple(b)
+        for count_check, truth in ((raw_a, b), (raw_b, a)):
+            if count_check and isinstance(truth, ast.Assert):
+                op, count, minimum = count_check
+                if (
+                    op == "Gt"
+                    and isinstance(minimum, ast.Constant)
+                    and type(minimum.value) is int
+                    and minimum.value == 0
+                    and isinstance(count, ast.Attribute)
+                    and count.attr in {"call_count", "await_count"}
+                    and sig(count) == sig(truth.test)
+                ):
+                    return {
+                        "relation": "no_difference_found",
+                        "family": "mock_count",
+                        "assumption": "nonnegative_count",
+                    }
         if raw_a and raw_b:
             row = (
                 tolerances.compare(raw_a, raw_b, *approx)
@@ -404,7 +476,13 @@ def infer(
         return None
 
 
-def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> list[Fact]:
+def analyze(
+    left: bytes,
+    right: bytes,
+    *,
+    changes: Changes | None = None,
+    updated_helpers: list[str] | None = None,
+) -> list[Fact]:
     """Align checks within their branch and test, keeping both source locations."""
     try:
         if changes:
@@ -424,7 +502,11 @@ def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> lis
         approx = (tolerances.names(tree_a, bound), tolerances.names(tree_b, bound))
         rows = []
         ha, hb = flow.helpers(tree_a, bound), flow.helpers(tree_b, bound)
-        helpers_changed = any(ha[n].digest != hb[n].digest for n in ha.keys() & hb.keys())
+        helpers_changed = sorted(
+            n for n in ha.keys() & hb.keys() if ha[n].digest != hb[n].digest
+        )
+        if updated_helpers is not None:
+            updated_helpers.extend(helpers_changed)
         candidates = (
             changes.names
             if changes and not helpers_changed
@@ -551,6 +633,15 @@ def analyze(left: bytes, right: bytes, *, changes: Changes | None = None) -> lis
         return []
 
 
+def raw_priority(rule: str, suppressed: bool) -> bool:
+    return not suppressed or rule not in {
+        "assertion_removed",
+        "constraint_relaxed",
+        "exact_to_truth",
+        "exception_broadened",
+    }
+
+
 def priority(diff: Fact, changes: list[Fact], skip: str = "") -> bool:
     """A directional review queue, preserving all original raw findings."""
     suppress = set()
@@ -563,15 +654,6 @@ def priority(diff: Fact, changes: list[Fact], skip: str = "") -> bool:
             suppress.add((r.get("path", "test_case.py"), r["test"], r["previous_line"]))
     return any(
         f["severity"] == "high"
-        and (
-            f["rule"]
-            not in {
-                "assertion_removed",
-                "constraint_relaxed",
-                "exact_to_truth",
-                "exception_broadened",
-            }
-            or (f["path"], f["test"], f["previous_line"]) not in suppress
-        )
+        and raw_priority(f["rule"], (f["path"], f["test"], f["previous_line"]) in suppress)
         for f in diff["findings"]
     )

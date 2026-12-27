@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from . import triage
 from .catalog import family
 from .facts import Fact
 
@@ -69,7 +70,22 @@ def terminal(d: Fact) -> str:
             if zh
             else f"Unmatched baseline entries: {b['unmatched']}. Verify the scan scope before pruning."
         )
-    if d.get("policy_files_changed"):
+    if guard := d.get("guard"):
+        lines.append(
+            f"Guard {guard['name']} · "
+            + (
+                f"保护 {guard['protected_files']} 个文件，产品代码变化 {len(guard['changed_products'])} 个"
+                if zh
+                else f"{guard['protected_files']} protected files · {len(guard['changed_products'])} product files changed"
+            )
+        )
+    if d.get("policy_files_changed") and d.get("guard"):
+        lines.append(
+            "策略有变化，仍使用任务开始时的设置。"
+            if zh
+            else "Policy changed. Using settings saved at guard start."
+        )
+    elif d.get("policy_files_changed"):
         lines.append(
             "本次策略有改动。仍使用目标分支的设置。"
             if zh
@@ -77,12 +93,26 @@ def terminal(d: Fact) -> str:
         )
     if d.get("focus"):
         lines.append(("仅检查 " if zh else "Single file only: ") + d["focus"])
-    for x in d["signals"][:12]:
+    policy = g.get("policy", "never")
+    for x in triage.queue(d, policy)[:12]:
         pos = x["line"] or ("old@" + str(x["old_line"] or "-"))
         lines.extend(
             [
                 f"[{x['severity']}] {x['rule']} {x['path']}:{pos} {x['test']}",
-                "  " + x["message"],
+                "  "
+                + (
+                    triage.contrast(x, d.get("lang", "en")) + " · "
+                    if triage.contrast(x, d.get("lang", "en"))
+                    else ""
+                )
+                + x["message"],
+            ]
+        )
+    if plan := d.get("triage", {}).get("plan"):
+        lines.extend(
+            [
+                "本地生成复验计划（静态）" if zh else "Local verification plan (static)",
+                "  " + plan,
             ]
         )
     if len(d["signals"]) > 12:

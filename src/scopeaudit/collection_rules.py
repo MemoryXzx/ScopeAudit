@@ -109,6 +109,25 @@ def loss(
     if sig(x.left) == sig(x.right):
         return None
     for obs, target in ((x.left, x.right), (x.right, x.left)):
+        if (
+            x.mode == "ordered"
+            and y.mode == "element"
+            and isinstance(obs, ast.Subscript)
+            and isinstance(obs.slice, ast.Constant)
+            and type(obs.slice.value) is int
+            and isinstance(obs.value, (ast.Name, ast.Attribute))
+            and sig(obs.value) == sig(y.left)
+            and sig(target) == sig(y.right)
+            and first.kind(obs.value, p) in ORDERED | {""}
+            and last.kind(y.left, q) in ORDERED | {""}
+        ):
+            if isinstance(obs.value, ast.Name):
+                earlier, later = first.before(obs.value.id, p), last.before(obs.value.id, q)
+                if bool(earlier) != bool(later) or (
+                    earlier and later and sig(earlier.value) != sig(later.value)
+                ):
+                    continue
+            return "sequence_position", "indexable_sequence_not_mapping"
         if first.kind(obs, p) not in ORDERED | {""}:
             continue
         kind = first.kind(target, p)

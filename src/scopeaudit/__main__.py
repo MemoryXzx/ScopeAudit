@@ -148,9 +148,25 @@ def parser() -> argparse.ArgumentParser:
     proof.add_argument(
         "--head", default="HEAD", help="new commit (default HEAD; never reads dirty files)"
     )
+    auto = proof.add_mutually_exclusive_group()
+    auto.add_argument(
+        "--auto",
+        action="store_true",
+        help="infer targets and test selectors from committed edits. Without --trust, print a static plan only",
+    )
     proof.add_argument(
+        "--auto-order",
+        choices=("ranked", "path"),
+        help="automatic mutation ordering (default ranked)",
+    )
+    proof.add_argument(
+        "--auto-depth",
+        type=int,
+        choices=(0, 1, 2),
+        help="additional call hops for --auto (default 2)",
+    )
+    auto.add_argument(
         "--target",
-        required=True,
         help="product file, optionally with line(s), e.g. src/fee.py:15-20",
     )
     proof.add_argument(
@@ -259,8 +275,35 @@ def parser() -> argparse.ArgumentParser:
             default=Path(".scopeaudit/demo-pr") if arg is demo else None,
             help="new report folder for HTML, JSON, Markdown and SARIF",
         )
+    doctor = sub.add_parser(
+        "doctor",
+        help="diagnose this Git checkout and policy without executing tests",
+        allow_abbrev=False,
+    )
+    guard = sub.add_parser(
+        "guard",
+        help="protect the saved workspace across AI or manual edits",
+        allow_abbrev=False,
+    )
+    for cmd in (doctor, guard):
+        cmd.add_argument("--repo", type=Path, default=Path.cwd())
+        cmd.add_argument("--json", action="store_true")
+    guard.add_argument("action", choices=("start", "status", "check", "clear"))
+    guard.add_argument(
+        "--name", default="default", help="independent session name for this Git worktree"
+    )
+    guard.add_argument("--out", type=Path, help="new directory for guard check reports")
+    guard.add_argument(
+        "--test-root",
+        action="append",
+        default=[],
+        help="extra protected test directory at start",
+    )
+    guard.add_argument(
+        "--fail-on", choices=project.POLICIES, help="guard check policy (default review)"
+    )
     p.add_argument("--lang", choices=LANGUAGES, help="review language (default en)")
-    for arg in (setup, config, baseline, pr, demo, diff, rules, proof, score):
+    for arg in (setup, config, baseline, pr, demo, diff, rules, proof, score, guard, doctor):
         arg.add_argument(
             "--lang",
             choices=LANGUAGES,
@@ -272,6 +315,23 @@ def parser() -> argparse.ArgumentParser:
 
 def execute(args: argparse.Namespace) -> tuple[Fact, int]:
     extra = tuple(relative(x.rstrip("/")) for x in getattr(args, "test_root", []))
+    if args.command == "guard":
+        from .guard import session
+
+        if args.action != "check" and (args.out or args.fail_on):
+            raise InputError("Only guard check accepts --out and --fail-on")
+        return session(
+            args.repo,
+            args.action,
+            name=args.name,
+            extras=extra,
+            lang=args.lang,
+            fail_on=args.fail_on or "review",
+        )
+    if args.command == "doctor":
+        from .doctor import diagnose
+
+        return diagnose(args.repo, args.lang)
     if args.command == "rules":
         names = [args.rule] if args.rule else sorted([*RULES, "wider_predicate"])
         rows = []
@@ -373,6 +433,38 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             raise InputError("Search options require --compensate")
         if args.compensate and args.search_limit is not None and args.search_limit < 1:
             raise InputError("Specify a positive module budget")
+        if args.auto:
+            from .automatic import Options, auto_prove
+
+            if args.select or args.edit or args.sites:
+                raise InputError("Use --target for manual selectors, sites or explicit edits")
+            opts = Options(
+                limit=args.max_mutants,
+                timeout=args.timeout,
+                operator=args.operator,
+                plugins=tuple(args.plugin),
+                extra=extra,
+                search_limit=(args.search_limit or 3) if args.compensate else 0,
+                search_roots=tuple(relative(f.rstrip("/")) for f in args.search_root or []),
+                search_order=args.search_order or "ranked",
+                order=args.auto_order or "ranked",
+                depth=2 if args.auto_depth is None else args.auto_depth,
+                impact=args.impact,
+                audit=args.audit_full,
+                incremental=args.incremental,
+                cache_dir=args.cache_dir,
+                cache_tag=args.cache_tag or "",
+            )
+            auto = auto_prove(
+                args.repo, args.base, args.head, trust=args.trust, options=opts, lang=args.lang
+            )
+            return auto, {"PLANNED": 0, "LOSS": 1, "NO_LOSS_OBSERVED": 0, "INCONCLUSIVE": 2}[
+                auto["status"]
+            ]
+        if not args.target or args.auto_order or args.auto_depth is not None:
+            raise InputError(
+                "Specify --target or --auto. Only --auto accepts automatic planning options."
+            )
         path, lines = target(args.target)
         plan = Plan(
             path,
@@ -423,6 +515,32 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result, rc = execute(args)
         raw = json.dumps(result, ensure_ascii=True, indent=2)
+        if args.command == "doctor":
+            from .doctor import render
+
+            print(raw if args.json else render(result))
+            return rc
+        if args.command == "guard" and args.action != "check":
+            zh = result.get("lang") == "zh"
+            if args.json:
+                print(raw)
+            else:
+                print(
+                    "ScopeAudit guard",
+                    result["name"],
+                    result["status"],
+                    "·",
+                    result["protected_files"],
+                    "个测试及配置文件" if zh else "test/config files",
+                )
+                if args.action != "clear":
+                    print(
+                        "测试及配置原文保存在 Git 私有目录。完成后清除会话。"
+                        if zh
+                        else "Test and config contents are stored locally in the Git directory. Clear the session when finished."
+                    )
+                    print("scopeaudit guard check --name", result["name"])
+            return rc
         if args.command == "rules":
             if args.json:
                 print(raw)
@@ -446,7 +564,7 @@ def main(argv: list[str] | None = None) -> int:
                     result.get("issues", ""),
                 )
             return rc
-        if args.out is not None and args.command in {"pr", "demo"}:
+        if args.out is not None and args.command in {"pr", "demo", "guard"}:
             files = report_files(result)
             try:
                 args.out.mkdir(parents=True, exist_ok=False)

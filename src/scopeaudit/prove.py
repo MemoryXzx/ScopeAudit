@@ -36,6 +36,9 @@ class Plan:
     search_limit: int = 0
     search_roots: tuple[str, ...] = ()
     search_order: str = "ranked"
+    indices: tuple[
+        int, ...
+    ] = ()  # zero-based positions in the deterministic mutation catalogue
 
 
 def validate(plan: Plan) -> None:
@@ -49,6 +52,15 @@ def validate(plan: Plan) -> None:
         raise InputError("Compensation search requires explicit local --select scope")
     for folder in plan.search_roots:
         relative(folder)
+    if plan.indices and (
+        plan.edit
+        or plan.lines
+        or plan.sites
+        or len(plan.indices) > plan.limit
+        or len(set(plan.indices)) != len(plan.indices)
+        or any(type(i) is not int or i < 0 for i in plan.indices)
+    ):
+        raise InputError("Invalid explicit mutation selection")
     if plan.sites and (plan.lines or any(i < 1 for i in plan.sites)):
         raise InputError("Use --sites with a plain target filename and positive line numbers")
     if not 1 <= plan.limit <= 32 or not 0.1 <= plan.timeout <= 3600:
@@ -524,6 +536,10 @@ def compare_mutants(
         mutants = [fault]
     else:
         mutants = generate(content, lines=plan.lines, operator=plan.operator)
+    if plan.indices:
+        if max(plan.indices) >= len(mutants):
+            raise InputError("Selected mutation index is no longer available")
+        mutants = [mutants[i] for i in plan.indices]
     if plan.sites:
         mutants = [m for m in mutants if m.line in plan.sites]
         missing = sorted(set(plan.sites) - {m.line for m in mutants[: plan.limit]})
@@ -661,6 +677,45 @@ def agreement(fast: Fact, ref: Fact) -> Fact:
     }
 
 
+@dataclass
+class ReplayPair:
+    base: str
+    head: str
+    old: dict[str, bytes]
+    new: dict[str, bytes]
+    changed: int
+    product_changes: set[str]
+
+
+def snapshots(root: Path, base: str, head: str, extra: tuple[str, ...]) -> ReplayPair:
+    """Overlay old tests onto new product code once for every selected target."""
+    a, b = tree(root, base), tree(root, head)
+    if a.special or b.special:
+        raise InputError(
+            "Level 3 requires ordinary files only. Symlinks and submodules are unsupported."
+        )
+    tests_a = {p for p in a.entries if test_path(p, extra)}
+    tests_b = {p for p in b.entries if test_path(p, extra)}
+    if not tests_a or not tests_b:
+        raise InputError("No recognized tests in one or both commits")
+    for cfg in CONFIGS:
+        if a.entries.get(cfg) != b.entries.get(cfg):
+            raise InputError(
+                "Root test/build configuration changed. Review the configuration separately first."
+            )
+    new = read_tree(root, b, b.entries)
+    old = {p: v for p, v in new.items() if p not in tests_b}
+    old.update(read_tree(root, a, tests_a))
+    return ReplayPair(
+        a.name,
+        b.name,
+        old,
+        new,
+        sum(a.entries.get(p) != b.entries.get(p) for p in tests_a | tests_b),
+        {p for p in b.entries.keys() - tests_b if a.entries.get(p) != b.entries[p]},
+    )
+
+
 def prove(
     root: Path,
     base: str,
@@ -680,23 +735,8 @@ def prove(
         )
     validate(plan)
     root = root_path(root)
-    a, b = tree(root, base), tree(root, head)
-    if a.special or b.special:
-        raise InputError(
-            "Level 3 requires ordinary files only. Symlinks and submodules are unsupported."
-        )
-    tests_a = {p for p in a.entries if test_path(p, plan.extra)}
-    tests_b = {p for p in b.entries if test_path(p, plan.extra)}
-    if not tests_a or not tests_b:
-        raise InputError("No recognized tests in one or both commits")
-    for cfg in CONFIGS:
-        if a.entries.get(cfg) != b.entries.get(cfg):
-            raise InputError(
-                "Root test/build configuration changed. Review the configuration separately first."
-            )
-    new = read_tree(root, b, b.entries)
-    old = {p: v for p, v in new.items() if p not in tests_b}
-    old.update(read_tree(root, a, tests_a))
+    pair = snapshots(root, base, head, plan.extra)
+    old, new = pair.old, pair.new
     if not incremental and (cache_dir is not None or cache_tag):
         raise InputError("--cache-dir and --cache-tag require --incremental")
     if audit and not (impact or incremental):
@@ -711,8 +751,8 @@ def prove(
     history = History(cache_dir, cache_tag) if incremental and cache_dir else None
     result = compare_mutants(old, new, plan, history=history, impact=impact, audit=audit)
     result.update(
-        base=a.name,
-        head=b.name,
+        base=pair.base,
+        head=pair.head,
         target=plan.target,
         operator=plan.operator,
         selector=list(plan.tests),
@@ -722,6 +762,6 @@ def prove(
         extra_test_paths=list(plan.extra),
         plugins=list(plan.plugins),
         limit=plan.limit,
-        tests_changed=sum(a.entries.get(p) != b.entries.get(p) for p in tests_a | tests_b),
+        tests_changed=pair.changed,
     )
     return result

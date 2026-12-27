@@ -50,6 +50,15 @@ outputs:
   findings:
     description: "Count of findings including directional evidence"
     value: ${{ steps.inspect.outputs.findings }}
+  blocking:
+    description: "Findings triggering the selected policy or an incomplete scan"
+    value: ${{ steps.inspect.outputs.blocking }}
+  directional:
+    description: "Findings prioritized by the directional policy"
+    value: ${{ steps.inspect.outputs.directional }}
+  omitted:
+    description: "Findings beyond the inline annotation budget"
+    value: ${{ steps.inspect.outputs.omitted }}
   priority:
     description: "Directional review priority"
     value: ${{ steps.inspect.outputs.priority }}

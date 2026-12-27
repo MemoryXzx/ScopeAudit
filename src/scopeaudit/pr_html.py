@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import json
-import re
 from html import escape
-from urllib.parse import quote
 
+from . import triage
 from .facts import Fact
 
 GRADE = {"high": "高优先级", "unknown": "未完成检查", "review": "待复核", "info": "信息"}
@@ -38,24 +37,14 @@ def links(d: Fact, s: Fact) -> str:
     for key, ref, caption in (
         ("old_line", "base", "旧" if zh else "Before"),
         ("line", "head", "新" if zh else "After"),
+        ("call_line", "head", "调用点" if zh else "Caller"),
     ):
         line = s.get(key)
         if not line or ref == "head" and s["deleted"]:
             continue
         item = caption + " L" + str(int(line))
-        commit = d.get(ref, "")
-        if re.fullmatch(
-            r"https://[A-Za-z0-9.-]+(?::[0-9]+)?/[\w.-]+/[\w.-]+", remote
-        ) and re.fullmatch("[0-9a-f]{40,64}", commit):
-            url = (
-                remote
-                + "/blob/"
-                + commit
-                + "/"
-                + quote(s["path"], safe="/")
-                + "#L"
-                + str(int(line))
-            )
+        path = s.get("call_path", s["path"]) if key == "call_line" else s["path"]
+        if url := triage.location(remote, d.get(ref, ""), str(path), line):
             item = f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{item}</a>'
         items.append(item)
     return " → ".join(items)
@@ -121,6 +110,10 @@ def card(d: Fact, s: Fact) -> str:
             else "Verify the expectation before adding assert. Run the test on clean data and then on an intentionally wrong result."
         )
     hint = f'<p class="idea">{e(advice)}</p>' if advice else ""
+    if diff := triage.contrast(s, d.get("lang", "en")):
+        hint = '<p class="idea"><strong>' + e(diff) + "</strong></p>" + hint
+    if s.get("blocks") and level != "unknown":
+        label += " · 触发门禁" if zh else " · Blocks"
     source = (" · 快照" if zh else " · Snapshot") if s.get("origin_view") else ""
     test = s["test"] or ("文件级检查" if zh else "File-level change")
     return (
@@ -155,7 +148,12 @@ def render(d: Fact, notes: list[str]) -> str:
         )
     name = t("Snapshot", "提交快照") if d.get("snapshot") else t("Test changes", "测试差异")
     title = (TITLES if zh else EN_TITLE)[d["status"]]
-    action = [r for r in d["signals"] if r["severity"] != "info"]
+    plan = triage.guide(d, policy)
+    action = [s for s in triage.queue(d, policy) if s["severity"] != "info"]
+    if d.get("guard"):
+        name = t("Workspace guard", "工作区保护")
+        if d["status"] == "NO_CHANGES":
+            title = t("No test changes", "测试未变更")
     metrics = [
         (t("New", "新增待审"), b["new"]),
         (t("Known", "已知问题"), b["known"]),
@@ -169,9 +167,22 @@ def render(d: Fact, notes: list[str]) -> str:
     ]
     boxes = "".join(f"<div>{k}<strong>{int(v)}</strong></div>" for k, v in metrics)
     warnings = []
+    if g := d.get("guard"):
+        n, m = g["protected_files"], len(g["changed_products"])
+        warnings.append(
+            t(
+                f"Guard {g['name']} · {n} protected files · {m} changed product files",
+                f"任务 {g['name']} · 保护文件 {n} 个 · 产品改动 {m} 个文件",
+            )
+        )
     if d.get("policy_files_changed"):
         warnings.append(
             t(
+                "Policy files changed. Using settings saved at guard start.",
+                "策略文件已变化。本次使用启动保护时的设置。",
+            )
+            if d.get("guard")
+            else t(
                 "Policy files changed in this PR. This review uses the target branch settings.",
                 "本次变更涉及配置或基线。当前审查继续使用目标分支的设置。",
             )
@@ -207,6 +218,30 @@ def render(d: Fact, notes: list[str]) -> str:
         + "</article>"
     )
     archive = ""
+    if command := plan["plan"]:
+        archive = (
+            "<details><summary>"
+            + t("Plan a local check without running tests", "查看本地复验命令，默认不执行测试")
+            + "</summary><p>"
+            + t(
+                "Fetch both revisions, then use ScopeAudit 1.1 or later.",
+                "在本地获取两个提交后，使用 ScopeAudit 1.1 或更新版本。",
+            )
+            + "</p><pre>"
+            + e(command)
+            + "</pre></details>"
+        )
+    if action and plan["blocking"]:
+        count = plan["blocking"]
+        items = (
+            "<p>"
+            + t(
+                f"Start with the first {count} blocking items.",
+                f"建议先查看前 {count} 条触发门禁的提示。",
+            )
+            + "</p>"
+            + items
+        )
     for label, group in (
         (t("Known issues", "已知问题"), d["known"]),
         (t("Ignored by policy", "按策略忽略"), d["ignored"]),

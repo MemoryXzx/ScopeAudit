@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
 
-from . import __version__, issues
+from . import __version__, issues, triage
 from .facts import Fact
 from .file_review import FileCache
 from .gitdiff import review
@@ -108,17 +108,8 @@ def gate(d: Fact, policy: str) -> int:
 
 def emit_annotations(d: Fact, policy: str, limit: int = 30) -> list[str]:
     lines = []
-    for x in d["signals"][:limit]:
-        kind = {
-            "info": "notice",
-            "review": "warning",
-            "unknown": "error",
-            "high": "error" if policy in ("review", "high") else "warning",
-        }[x["severity"]]
-        if policy == "directional" and (
-            x.get("direction") or (x["severity"] == "high" and gate(d, policy) == 1)
-        ):
-            kind = "error"
+    for x in triage.queue(d, policy)[:limit]:
+        kind = "error" if x["blocks"] else ("notice" if x["severity"] == "info" else "warning")
         props = ["title=" + escape_command("ScopeAudit · " + x["rule"], property_value=True)]
         if not x["deleted"] and len(x["path"]) <= 512:
             props.append("file=" + escape_command(x["path"], property_value=True))
@@ -135,6 +126,7 @@ def emit_annotations(d: Fact, policy: str, limit: int = 30) -> list[str]:
                 clean(x["path"]) if x["deleted"] else "",
                 pos,
                 clean(x["test"]),
+                triage.contrast(x, d.get("lang", "en")),
                 x["message"],
             )
             if s
@@ -167,6 +159,27 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
             "只做静态审查。未运行项目代码，实际保护损失仍需复验。",
         ),
     ]
+    guide = triage.guide(d, policy)
+    if d["signals"]:
+        rows += [
+            "",
+            t(
+                f"**{guide['blocking']} blocking** · {guide['directional']} priority · {guide['examples']} numeric examples",
+                f"**触发门禁 {guide['blocking']} 条** · 优先复核 {guide['directional']} 条 · 数值示例 {guide['examples']} 个",
+            ),
+        ]
+    if g := d.get("guard"):
+        rows += [
+            "",
+            t("Protected workspace", "本地工作区保护")
+            + " · "
+            + md(g["name"])
+            + " · "
+            + t(
+                f"{len(g['changed_products'])} product files changed",
+                f"产品代码变更 {len(g['changed_products'])} 个文件",
+            ),
+        ]
     if inventory := d.get("inventory"):
         n = inventory["files"]
         rows += [
@@ -188,9 +201,16 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
     if d.get("policy_files_changed"):
         rows += [
             "",
-            t(
-                "**Policy files changed.** This review keeps the target branch settings. ",
-                "**本次包含策略文件变化**　本轮仍使用目标分支版本。 ",
+            (
+                t(
+                    "**Policy files changed.** The saved guard policy remains active. ",
+                    "**策略文件发生更改**　仍使用任务开始时的策略。 ",
+                )
+                if d.get("guard")
+                else t(
+                    "**Policy files changed.** This review keeps the target branch settings. ",
+                    "**本次包含策略文件变化**　本轮仍使用目标分支版本。 ",
+                )
             )
             + ", ".join(md(f) for f in d["policy_files_changed"]),
         ]
@@ -211,39 +231,40 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                 f"未匹配的基线记录 {n} 条，确认扫描范围相同后再清理。",
             ),
         ]
-    valid_link = re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?", server) and re.fullmatch(
-        r"[\w.-]+/[\w.-]+", repo
-    )
+    remote = server + "/" + repo
+
+    def link(path: str, ref: str, line: int | None, label: str) -> str:
+        anchor = md(label + (f" L{line}" if line else ""))
+        url = triage.location(remote, d[ref], path, line)
+        return f"[{anchor}]({url})" if url else anchor
+
     if d["signals"]:
         rows += [
             "",
             t(
-                "| Severity | Location | Test and rule | What to check |",
-                "| 级别 | 位置 | 用例及规则 | 审查建议 |",
+                "| Decision | Location | Test and rule | What to check |",
+                "| 处理顺序 | 位置 | 用例及规则 | 审查建议 |",
             ),
             "|---|---|---|---|",
         ]
-        for s in d["signals"][:50]:
-            old = bool(s["deleted"] or (not s["line"] and s["old_line"]))
-            rev = d["base"] if old else d["head"]
-            line = s["old_line"] if old else s["line"]
-            caption = md((t("Old ", "旧 ") if old else "") + s["path"] + " " + str(line or "—"))
-            if valid_link and re.fullmatch("[0-9a-f]{40,64}", rev):
-                location = (
-                    server + "/" + repo + "/blob/" + rev + "/" + quote(s["path"], safe="/")
-                )
-                if line:
-                    location += "#L" + str(int(line))
-                caption = "[" + caption + "](" + location + ")"
+        for s in triage.queue(d, policy)[:50]:
+            loc = []
+            if s["old_line"]:
+                loc.append(link(s["path"], "base", s["old_line"], t("Before", "旧")))
+            if not s["deleted"] and (s["line"] or not s["old_line"]):
+                loc.append(link(s["path"], "head", s["line"], t("After", "新")))
+            if caller := s.get("call_path"):
+                loc.append(link(caller, "head", s["call_line"], t("Caller", "调用点")))
+            caption = md(s["path"]) + "<br>" + " → ".join(loc)
+            note = triage.contrast(s, d.get("lang", "en"))
+            message = (md(note) + "<br>" if note else "") + md(s["message"], 400)
+            decision = triage.badge(s, d.get("lang", "en")) + " · " + s["severity"]
+            if s.get("origin_view"):
+                decision += " · " + t("Snapshot", "快照")
             rows.append(
                 "| "
                 + " | ".join(
-                    [
-                        s["severity"],
-                        caption,
-                        md(s["test"] or "—") + " " + md(s["rule"]),
-                        md(s["message"], 400),
-                    ]
+                    [decision, caption, md(s["test"] or "—") + "<br>" + md(s["rule"]), message]
                 )
                 + " |"
             )
@@ -255,6 +276,19 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                     "只列前 50 条。其余提示请查看报告附件。",
                 ),
             ]
+    if plan := guide["plan"]:
+        rows += [
+            "",
+            t(
+                "**Inspect the verification plan locally.** Fetch both commits first. The plan does not run tests.",
+                "**本地查看复验计划**　请先获取两个提交。以下命令不会执行项目测试。",
+            ),
+            "",
+            "```sh",
+            plan,
+            "```",
+            "",
+        ]
     if state["known"] or state["ignored"]:
         rows += [
             "",
@@ -300,6 +334,16 @@ def sarif(d: Fact) -> Fact:
             item["locations"] = [{"physicalLocation": loc}]
         if s["old_line"]:
             item["properties"] = {"baseLine": s["old_line"]}
+        if path := s.get("call_path"):
+            item["relatedLocations"] = [
+                {
+                    "id": 1,
+                    "physicalLocation": {
+                        "artifactLocation": {"uri": quote(path, safe="/")},
+                        "region": {"startLine": s["call_line"]},
+                    },
+                }
+            ]
         hits.append(item)
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
@@ -457,6 +501,7 @@ def prepare_review(
         ).split(b"\0")
         if p
     ]
+    result["triage"] = triage.guide(result, policy)
     if in_actions:
         result["annotations"] = {"limit": limit, "emitted": min(limit, len(result["signals"]))}
     if re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?", server) and re.fullmatch(
@@ -536,6 +581,9 @@ def workflow() -> int:
         "high": result["counts"]["high"],
         "findings": len(result["signals"]),
         "report-path": folder.as_posix(),
+        "blocking": result["triage"]["blocking"],
+        "directional": result["triage"]["directional"],
+        "omitted": len(result["signals"]) - result["annotations"]["emitted"],
         "priority": str(result.get("directional_priority", False)).lower(),
         "gate": rc,
     }

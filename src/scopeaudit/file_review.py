@@ -55,7 +55,10 @@ def analyze_file(path: str, a: bytes | None, b: bytes | None, witness: bool) -> 
     except (RecursionError, ValueError, Unsupported):
         return result
     # A changed local helper may affect byte-for-byte identical test functions.
-    result["predicate_changes"] = oracle.analyze(a, b, changes=changes)
+    result["updated_helpers"] = []
+    result["predicate_changes"] = oracle.analyze(
+        a, b, changes=changes, updated_helpers=result["updated_helpers"]
+    )
     if witness:
         result["local_checks"] = local_search(a, b, changes=changes)
         result["witnesses"] = search(a, b, changes=changes)

@@ -15,6 +15,26 @@ from .facts import Fact
 
 # Severity is a review priority, not a probability of a bug.
 RULES_ZH = {
+    "mock_contract_relaxed": (
+        "high",
+        "放宽了 mock 的调用约束",
+        "核对调用次数、关键参数及是否实际等待了协程。",
+    ),
+    "unreachable_check": (
+        "high",
+        "检查无法执行",
+        "确认提前返回或恒假条件没有绕开本应执行的断言。",
+    ),
+    "assertion_swallowed": (
+        "high",
+        "断言失败可能被捕获并忽略",
+        "检查异常处理是否让测试在断言失败时仍通过。",
+    ),
+    "fake_result_asserted": (
+        "review",
+        "直接检查了固定替身的返回值",
+        "核对被测函数是否仍在运行，或改为检查真实调用者的行为。",
+    ),
     "loop_cases_reduced": (
         "review",
         "断言循环的样例减少",
@@ -117,6 +137,24 @@ def _change(a: Fact, b: Fact) -> str | None:
         return str(b["hazard"])
     if b.get("vacuous") and not a.get("vacuous"):
         return "vacuous"
+    if old.startswith("mock:") and new.startswith("mock:") and a["left"] == b["left"]:
+
+        def constraints(kind: str, row: Fact) -> set[str]:
+            name = kind.removeprefix("mock:")
+            facts = {
+                "await" if "awaited" in name else "call",
+                "never" if name.startswith("not_") else "some",
+            }
+            if "_once" in name:
+                facts.add("once")
+            if name.endswith("_with"):
+                facts.add("args:" + row["right"])
+            return facts
+
+        was_mock, now_mock = constraints(old, a), constraints(new, b)
+        if now_mock < was_mock:
+            return "mock_contract_relaxed"
+        return None if was_mock <= now_mock else "expectation_changed"
     if old == new == "raises":
         if not a["broad"] and b["broad"] and (not b["right"] or a["right"] == b["right"]):
             return "exception_broadened"
@@ -246,6 +284,11 @@ def _pair(
     slot_counts = Counter(x["slot"] for x in (*a, *b) if "slot" in x)
     rules: list[Callable[[Fact], str]] = [
         _stable,
+        lambda f: (
+            (f["kind"] + ":" + "|".join(sorted([f["left"], f["right"]])))
+            if f["kind"] in ("Eq", "NotEq") and f["right"]
+            else ""
+        ),
         lambda f: f.get("member_generator", ""),
         lambda f: f.get("raise_site", ""),
         lambda f: f.get("slot", "") if slot_counts[f.get("slot", "")] == 2 else "",
@@ -353,6 +396,15 @@ def compare_sources(
         for mark, loc in now["marks"].items():
             if not prev or mark not in prev["marks"]:
                 emit(mark + "_added", path, name, loc)
+        previous_hazards = Counter(
+            (z["rule"], z["key"]) for z in (prev or {}).get("hazards", [])
+        )
+        for warning in now.get("hazards", []):
+            kind = warning["rule"], warning["key"]
+            if previous_hazards[kind]:
+                previous_hazards[kind] -= 1
+            else:
+                emit(warning["rule"], path, name, warning["line"])
         unused = Counter(a["key"] for a in (prev or {}).get("unused", []))
         for statement in now.get("unused", []):
             if unused[statement["key"]]:

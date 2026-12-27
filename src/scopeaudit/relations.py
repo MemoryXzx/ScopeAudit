@@ -54,7 +54,7 @@ def permits_identity(a: ast.expr, b: ast.expr) -> bool:
     for x in (a, b):
         if isinstance(x, ast.Name) and x.id in BUILTINS:
             return False
-        if isinstance(x, ast.Constant) and not isinstance(x.value, (str, bytes, float)):
+        if isinstance(x, ast.Constant) and type(x.value) not in (str, bytes, float, int):
             return False
         if isinstance(x, ast.Call) and dotted(x.func) in {"type", "builtins.type"}:
             return False

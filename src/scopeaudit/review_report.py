@@ -301,6 +301,10 @@ def strategy_text(d: Fact) -> list[str]:
 
 
 def terminal(d: Fact) -> str:
+    if d.get("auto"):
+        from .auto_report import lines as auto_lines
+
+        return "\n".join(auto_lines(d))
     if d.get("command") == "diff" and "signals" in d:
         return brief.terminal(d)
     lines = [
@@ -513,6 +517,10 @@ def blocks(d: Fact) -> tuple[list[tuple[str, Any]], list[str]]:
 
 
 def html_report(d: Fact) -> str:
+    if d.get("auto"):
+        from .auto_report import render as auto_html
+
+        return auto_html(d)
     if d.get("command") == "diff" and "signals" in d and "baseline" in d:
         from .pr_html import render
 

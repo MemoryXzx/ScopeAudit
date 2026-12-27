@@ -14,6 +14,22 @@ def language(value: object) -> str:
 
 
 EN: dict[str, tuple[str, str]] = {
+    "mock_contract_relaxed": (
+        "A mock lost a call constraint",
+        "Check the count, arguments and whether an async call was awaited.",
+    ),
+    "unreachable_check": (
+        "A check cannot run",
+        "Check whether an early return or a constant false condition bypasses the assertion.",
+    ),
+    "assertion_swallowed": (
+        "An assertion failure may be swallowed",
+        "Check whether a failed assertion can still leave this test green.",
+    ),
+    "fake_result_asserted": (
+        "The assertion checks a constant test double directly",
+        "Confirm the real implementation still runs or check the behavior of its caller.",
+    ),
     "loop_cases_reduced": (
         "A loop exercises fewer cases",
         "Check whether another test still covers the removed boundary values.",
@@ -139,6 +155,9 @@ EN: dict[str, tuple[str, str]] = {
 }
 
 FAMILY = {
+    "boolean_clause": ("boolean clause", "布尔条件"),
+    "sequence_position": ("specific position changed to membership", "固定位置改为任意成员"),
+    "mock_count": ("nonnegative mock call count", "非负调用计数"),
     "offset_equality": ("exact difference replaced by a bound", "精确差值改为单侧限制"),
     "offset": ("relative numeric bound", "动态数值边界"),
     "duration": ("duration bound", "时长边界"),

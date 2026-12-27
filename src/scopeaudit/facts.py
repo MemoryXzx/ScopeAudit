@@ -393,6 +393,30 @@ class Body(ast.NodeVisitor):
                 self.local and self.local.boolean(args[0], node.lineno)
             ):
                 self.checks[-1]["boolean"] = True
+        elif (
+            isinstance(node.func, ast.Attribute)
+            and method
+            in {
+                "assert_called_once_with",
+                "assert_called_with",
+                "assert_called_once",
+                "assert_called",
+                "assert_not_called",
+                "assert_awaited_once_with",
+                "assert_awaited_with",
+                "assert_awaited_once",
+                "assert_awaited",
+                "assert_not_awaited",
+            }
+            and (method.endswith("_with") or not (args or node.keywords))
+        ):
+            # The receiver and argument hashes survive a method-only edit.
+            payload = ast.Call(
+                func=ast.Name(id="_", ctx=ast.Load()), args=args, keywords=node.keywords
+            )
+            self.checks.append(
+                check("mock:" + method[7:], node.func.value, payload, node.lineno)
+            )
         elif name in ("self.fail", "pytest.fail"):
             self.checks.append(check("fail", node.func, None, node.lineno))
         self.generic_visit(node)
@@ -464,6 +488,8 @@ def parse(
             module = ast.parse(content, filename=path)
     except (SyntaxError, ValueError, LookupError, RecursionError, OverflowError) as exc:
         return {"error": "parse_error", "line": getattr(exc, "lineno", None), "tests": {}}
+    from .hazards import find as find_hazards
+
     names = bound if bound is not None else bindings(module)
     approx = tolerances.names(module, names)
     tests: dict[str, Fact] = {}
@@ -507,6 +533,7 @@ def parse(
                 "marks": marks,
                 "params": params,
                 "checks": body.checks,
+                "hazards": find_hazards(statements),
                 "unused": body.unused,
                 "loops": body.loops,
                 "bindings": assignments(statements, body.checks),
