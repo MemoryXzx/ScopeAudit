@@ -94,6 +94,40 @@ def message(rule: str, row: Fact | None, lang: str) -> str:
     return clean(" · ".join(parts) + stop + advice + example(row, lang))
 
 
+def mock_history(finding: Fact, lang: str) -> Fact:
+    """An illustrative unittest.mock transcript, independent of project execution."""
+    prior = finding["before"].removeprefix("mock:")
+    after = finding["after"].removeprefix("mock:")
+    events = ["match"]
+    if "_once" in prior and "_once" not in after:
+        events.append("match")
+    elif prior.endswith("_with") and after.startswith("any_"):
+        events.append("different")
+    else:
+        events = ["different"]
+    verb = "await" if "await" in prior else "call"
+    words = (
+        {"match": "匹配", "different": "不同"}
+        if lang == "zh"
+        else {"match": "expected", "different": "other"}
+    )
+    text = " → ".join(f"{verb}({words[e]})" for e in events)
+    note = (
+        f"按 unittest.mock 语义，示例 {text} 会使旧检查失败、新检查通过。"
+        if lang == "zh"
+        else f"Under unittest.mock, {text} fails the old check but passes the new one."
+    )
+    return {
+        "mock_history": {
+            "before": "assert_" + prior,
+            "after": "assert_" + after,
+            "events": events,
+            "operation": verb,
+        },
+        "message": message(finding["rule"], None, lang) + " " + note,
+    }
+
+
 def signals(d: Fact) -> list[Fact]:
     lang = d.get("lang", "en")
     notes = []
@@ -121,6 +155,7 @@ def signals(d: Fact) -> list[Fact]:
                 "message": message(f["rule"], matched, lang),
                 "deleted": f["path"] in deleted,
                 **trace(matched),
+                **(mock_history(f, lang) if f["rule"] == "mock_contract_relaxed" else {}),
             }
         )
     for row in (x for group in wider.values() for x in group):

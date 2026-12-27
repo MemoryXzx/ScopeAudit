@@ -114,6 +114,7 @@ class Planner:
         self.operator = operator
         self.extra = extra
         self.depth = depth
+        self.legacy_weights = False
         self.modules = Modules(pair.new.keys() | pair.old.keys())
         self.units: dict[tuple[str, bool], Unit | None] = {}
         self.mutants: dict[str, list[Mutation]] = {}
@@ -241,7 +242,11 @@ class Planner:
                 reasons.append("changed_module")
                 weight += 12
             if mut.operator in {"equality", "boundary"}:
-                weight += 12
+                # Prefer a boundary only when there is a concrete link to
+                # this test or this predicate. Fall back to source order
+                # within a function instead of rewarding every comparison.
+                if self.legacy_weights:
+                    weight += 12
                 if values & comparisons.get(mut.line, set()):
                     reasons.append("input_at_boundary")
                     weight += 75
@@ -251,7 +256,7 @@ class Planner:
             ):
                 weight += 14
                 reasons.append("matching_operator")
-            if mut.operator == "condition":
+            if self.legacy_weights and mut.operator == "condition":
                 weight -= 5
             weight = max(1, weight - 16 * depth)
             key = path, i, sel
@@ -337,7 +342,10 @@ class Planner:
         ):
             skip("no_supported_target")
 
-    def select(self, signals: list[Fact], limit: int, order: str = "ranked") -> list[Choice]:
+    def select(self, signals: list[Fact], limit: int, order: str = "adaptive") -> list[Choice]:
+        self.legacy_weights = order == "ranked"
+        self.choices.clear()
+        self.unresolved.clear()
         pending = sorted(
             [s for s in signals if s["severity"] in {"high", "review"}],
             key=lambda x: (not x.get("priority"), x["path"], x["test"], x.get("line") or 0),
@@ -368,7 +376,7 @@ class Planner:
                         else 0
                     )
                 )
-                return (-value if order == "ranked" else 0.0, c.target, c.index)
+                return (-value if order != "path" else 0.0, c.target, c.index)
 
             best = min(queue, key=priority)
             selected.append(best)

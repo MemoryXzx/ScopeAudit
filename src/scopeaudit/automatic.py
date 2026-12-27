@@ -16,11 +16,12 @@ from .gitio import InputError, root_path
 from .history import History
 from .model import timestamp
 from .planner import Choice, Planner
-from .prove import Plan, compare_mutants, snapshots, validate
+from .prove import Plan, ReplayPair, compare_mutants, snapshots, validate
 
 
 @dataclass(frozen=True)
 class Options:
+    stop_on_loss: bool = False
     limit: int = 4
     timeout: float = 30
     operator: str = "default"
@@ -29,7 +30,7 @@ class Options:
     search_limit: int = 0
     search_roots: tuple[str, ...] = ()
     search_order: str = "ranked"
-    order: str = "ranked"
+    order: str = "adaptive"
     depth: int = 2
     impact: bool | str = False
     audit: bool = False
@@ -69,6 +70,7 @@ def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> l
             plugins=options.plugins,
             extra=extra,
             indices=tuple(indices),
+            stop_on_loss=options.stop_on_loss,
             search_limit=options.search_limit,
             search_roots=options.search_roots,
             search_order=options.search_order,
@@ -87,10 +89,22 @@ def auto_prove(
     options: Options = Options(),
     lang: str | None = None,
 ) -> Fact:
-    from dataclasses import replace
+    check_options(options)
+    root = root_path(repo)
+    start = time.perf_counter()
+    review = prepare_review(root, base, head, merge=False, extra=options.extra, lang=lang)
+    if review["status"] == "PARTIAL":
+        raise InputError(
+            "Static scan incomplete. Resolve unavailable or invalid test files before replay."
+        )
+    extra = tuple(dict.fromkeys((*review["policy"]["test_roots"], *options.extra)))
+    pair = snapshots(root, review["base"], review["head"], extra)
+    return verify_pair(root, review, pair, extra, options, trust, start)
 
-    if options.order not in ("ranked", "path") or not 0 <= options.depth <= 2:
-        raise InputError("Use ranked/path order and zero to two extra call hops")
+
+def check_options(options: Options) -> None:
+    if options.order not in ("adaptive", "ranked", "path") or not 0 <= options.depth <= 2:
+        raise InputError("Use adaptive/ranked/path order and zero to two extra call hops")
     if (
         not 1 <= options.limit <= 32
         or not 0.1 <= options.timeout <= 3600
@@ -103,15 +117,107 @@ def auto_prove(
         raise InputError("--audit-full requires --impact or --incremental")
     if not options.incremental and (options.cache_dir or options.cache_tag):
         raise InputError("Cache options require --incremental")
-    root = root_path(repo)
+
+
+def guard_prove(
+    repo: Path,
+    name: str,
+    *,
+    trust: bool = False,
+    options: Options = Options(),
+    lang: str | None = None,
+    expect_plan: str | None = None,
+) -> Fact:
+    """Overlay saved tests on the current in-memory Python snapshot, without commits."""
+    import hashlib
+
+    from . import guard, issues
+    from .gitio import CONFIGS, test_path
+
     start = time.perf_counter()
-    review = prepare_review(root, base, head, merge=False, extra=options.extra, lang=lang)
+    check_options(options)
+    root = root_path(repo)
+    record, before = guard._load(guard._location(root, name, False), root, name)
+    source: dict[str, bytes] = {}
+    after: dict[str, bytes] = {}
+    review, _ = guard.review_session(
+        root, record, before, lang, "review", source=source, after_view=after
+    )
+    extra = tuple(review["policy"]["test_roots"])
     if review["status"] == "PARTIAL":
+        raise InputError("Incomplete guard scan. Fix invalid or missing files first.")
+    if review["policy_files_changed"] or any(
+        before.get(path) != after.get(path) for path in CONFIGS
+    ):
         raise InputError(
-            "Static scan incomplete. Resolve unavailable or invalid test files before replay."
+            "Guard policy or test configuration changed. Resolve before local replay."
         )
-    extra = tuple(dict.fromkeys((*review["policy"]["test_roots"], *options.extra)))
-    pair = snapshots(root, review["base"], review["head"], extra)
+
+    def suite(files: dict[str, bytes]) -> dict[str, bytes]:
+        return {
+            path: data
+            for path, data in files.items()
+            if path in CONFIGS or path.endswith(".py") and test_path(path, extra)
+        }
+
+    left, right = suite(before), suite(after)
+    if not all(any(path.endswith(".py") for path in version) for version in (left, right)):
+        raise InputError("Guard replay requires tests in both versions.")
+    pair = ReplayPair(
+        review["base"],
+        review["head"],
+        {**source, **left},
+        {**source, **right},
+        len(review["files"]),
+        set(review["guard"]["changed_products"]),
+    )
+
+    # Hash every materialized file, including conftest and the saved tests.
+    def fingerprint(group: dict[str, bytes]) -> dict[str, str]:
+        return {p: hashlib.sha256(v).hexdigest() for p, v in group.items()}
+
+    ident = issues.digest(
+        [
+            __version__,
+            record["checksum"],
+            fingerprint(source),
+            fingerprint(right),
+            options.limit,
+            options.operator,
+            options.depth,
+            options.order,
+            options.search_limit,
+            options.stop_on_loss,
+            options.timeout,
+            options.plugins,
+            options.search_roots,
+            options.search_order,
+        ]
+    )
+    if expect_plan is not None and expect_plan != ident:
+        raise InputError(
+            "The guard plan changed. Review the current files and regenerate the plan."
+        )
+    result = verify_pair(root, review, pair, extra, options, trust, start)
+    result["guard"] = {
+        **review["guard"],
+        "scope": "python_and_root_test_config",
+        "plan_id": ident,
+    }
+    return result
+
+
+def verify_pair(
+    root: Path,
+    review: Fact,
+    pair: ReplayPair,
+    extra: tuple[str, ...],
+    options: Options,
+    trust: bool,
+    start: float,
+) -> Fact:
+    from dataclasses import replace
+
     signals = [
         s
         for s in review["signals"]
@@ -134,6 +240,7 @@ def auto_prove(
         "depth": options.depth,
         "budget": options.limit,
         "search_budget": options.search_limit,
+        "stop_on_loss": options.stop_on_loss,
         "candidate_count": len(planner.choices),
         "modules_read": len(planner.units),
         "truncated": planner.truncated,
@@ -177,7 +284,8 @@ def auto_prove(
     history = _history(root, options)
     remaining = options.search_limit
     counts: Counter[str] = Counter()
-    for plan in plans:
+    report["skipped_after_loss"] = 0
+    for group_index, plan in enumerate(plans):
         plan = replace(plan, search_limit=remaining)
         d = compare_mutants(
             pair.old,
@@ -201,6 +309,11 @@ def auto_prove(
             + search.get("case_reports", 0)
             + audit.get("full_case_reports", 0)
         )
+        if options.stop_on_loss and d["status"] == "LOSS":
+            report["skipped_after_loss"] = d.get("skipped_after_loss", 0) + sum(
+                len(group.indices) for group in plans[group_index + 1 :]
+            )
+            break
     states = {g["status"] for g in report["groups"]}
     if "LOSS" in states:
         status, reason = "LOSS", "repeatable_counterexample"

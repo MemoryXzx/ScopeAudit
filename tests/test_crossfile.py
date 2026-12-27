@@ -227,3 +227,42 @@ def test_mock_contract(a, b, wider):
 def test_boolean_clause(a, b, wider):
     d = in_file("assert " + a, "assert " + b)
     assert d["directional_priority"] == wider
+
+
+@pytest.mark.parametrize(
+    "before,after,events",
+    [
+        ("called_once_with(7)", "called_with(7)", ["match", "match"]),
+        ("called_once_with(7)", "any_call(7)", ["match", "match"]),
+        ("called_with(7)", "any_call(7)", ["match", "different"]),
+        ("called_once_with(7)", "called_once()", ["different"]),
+        ("any_call(7)", "called()", ["different"]),
+        ("awaited_with(7)", "any_await(7)", ["match", "different"]),
+        ("awaited_once_with(7)", "awaited_once()", ["different"]),
+    ],
+)
+def test_mock_history_is_a_real_conditional_witness(before, after, events):
+    import asyncio
+    from unittest.mock import AsyncMock, Mock
+
+    d = in_file("m.assert_" + before, "m.assert_" + after)
+    s = d["signals"][0]
+    h = s["mock_history"]
+    assert s["rule"] == "mock_contract_relaxed" and h["events"] == events
+    mock = Mock() if h["operation"] == "call" else AsyncMock()
+    for event in events:
+        r = mock(7 if event == "match" else 9)
+        if h["operation"] == "await":
+            asyncio.run(r)
+    with pytest.raises(AssertionError):
+        getattr(mock, h["before"])(7)
+    getattr(mock, h["after"])(*([7] if "(7)" in after else []))
+
+
+def test_mock_different_args_not_order_relaxation():
+    assert not in_file("m.assert_called_with(7)", "m.assert_any_call(9)")[
+        "directional_priority"
+    ]
+    assert not in_file("m.assert_any_call(7)", "m.assert_called_with(7)")[
+        "directional_priority"
+    ]

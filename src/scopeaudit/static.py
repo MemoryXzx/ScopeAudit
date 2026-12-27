@@ -142,13 +142,15 @@ def _change(a: Fact, b: Fact) -> str | None:
         def constraints(kind: str, row: Fact) -> set[str]:
             name = kind.removeprefix("mock:")
             facts = {
-                "await" if "awaited" in name else "call",
+                "await" if "await" in name else "call",
                 "never" if name.startswith("not_") else "some",
             }
             if "_once" in name:
                 facts.add("once")
-            if name.endswith("_with"):
+            if name.endswith("_with") or name.startswith("any_"):
                 facts.add("args:" + row["right"])
+            if name.endswith("_with"):
+                facts.add("last")
             return facts
 
         was_mock, now_mock = constraints(old, a), constraints(new, b)

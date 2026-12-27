@@ -175,3 +175,88 @@ def test_unknown_candidate_rejected_before_execution():
     files = {"grade.py": LIB.encode()}
     with pytest.raises(InputError):
         compare_mutants(files, files, Plan("grade.py", indices=(999,)))
+
+
+def test_uncommitted_guard_plan_pinned_and_verified(tmp_path, capsys):
+    from scopeaudit.guard import session
+
+    file = tmp_path / "test_grade.py"
+    product = tmp_path / "grade.py"
+    git(tmp_path, "init", "-q")
+    product.write_text(LIB)
+    file.write_text(TEST)
+    session(tmp_path, "start", name="edit")
+    file.write_text(TEST.replace("60", "61"))
+    args = [
+        "guard",
+        "prove",
+        "--repo",
+        str(tmp_path),
+        "--name",
+        "edit",
+        "--max-mutants",
+        "1",
+        "--json",
+    ]
+    assert main(args) == 0
+    d = json.loads(capsys.readouterr().out)
+    assert d["status"] == "PLANNED" and d["runs"] == 0 and d["guard"]["name"] == "edit"
+    plan = ["--expect-plan", d["guard"]["plan_id"]]
+    product.write_text(LIB + "\n# changed\n")
+    assert main(args + plan + ["--trust"]) == 2
+    assert "plan changed" in capsys.readouterr().out
+    product.write_text(LIB)
+    assert main(args + plan + ["--trust", "--out", str(tmp_path / "proof")]) == 1
+    data = json.loads(capsys.readouterr().out)
+    assert data["status"] == "LOSS" and data["runs"] == 8
+    assert data["guard"]["plan_id"] == plan[1]
+    assert len(list((tmp_path / "proof").glob("*.html"))) == 1
+    assert not git(tmp_path, "ls-files")
+    assert file.read_text() == TEST.replace("60", "61")
+    assert session(tmp_path, "status", name="edit")[0]["status"] == "ACTIVE"
+
+
+def test_guard_prove_refuses_policy_changes_and_wrong_action(tmp_path, capsys):
+    from scopeaudit.guard import session
+
+    git(tmp_path, "init", "-q")
+    (tmp_path / "test_grade.py").write_text(TEST)
+    session(tmp_path, "start")
+    (tmp_path / "pytest.ini").write_text("[pytest]\n")
+    for action in ("prove", "check", "start", "status", "clear"):
+        assert main(["guard", action, "--repo", str(tmp_path), "--trust"]) == 2
+    assert "configuration changed" in capsys.readouterr().err
+    assert session(tmp_path, "status")[1] == 0
+
+
+def test_stop_after_repeated_loss_across_groups(tmp_path):
+    # First higher-ranked site is a confirmed local loss. No later mutation
+    # or second selector may be silently counted as executed.
+    before = TEST + BACKUP
+    root = pair(tmp_path, before, before.replace("60", "61"))
+    d = auto_prove(root, "HEAD^", trust=True, options=Options(stop_on_loss=True, limit=4))
+    assert len(d["auto"]["selected"]) == 4
+    assert d["status"] == "LOSS" and d["runs"] == 8 and d["tested"] == 1
+    assert d["skipped_after_loss"] == 3
+    assert "Skipped 3 planned" in render(d)
+
+
+def test_stop_option_continues_after_survivor(tmp_path):
+    root = pair(tmp_path)
+    d = auto_prove(
+        root, "HEAD^", trust=True, options=Options(stop_on_loss=True, order="path", limit=4)
+    )
+    assert d["status"] == "LOSS" and d["tested"] > 1 and d["runs"] > 8
+    assert d["groups"][0]["results"][-1]["confirmed"]
+
+
+def test_no_unconditional_boundary_premium(tmp_path):
+    root = pair(
+        tmp_path,
+        "from grade import passed\ndef test_it(): assert passed(40)==False\n",
+        "from grade import passed\ndef test_it(): assert passed(40) is not None\n",
+    )
+    old = auto_prove(root, "HEAD^", options=Options(limit=1, order="ranked"))["auto"]
+    final = auto_prove(root, "HEAD^", options=Options(limit=1))["auto"]
+    assert old["selected"][0]["operator"] == "boundary"
+    assert final["order"] == "adaptive" and final["selected"][0]["operator"] == "condition"

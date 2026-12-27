@@ -27,6 +27,14 @@ def lines(d: Fact) -> list[str]:
     a = d["auto"]
     plan = d["mode"] == "plan"
     result = [f"ScopeAudit prove --auto · {d['status']} · {d['base'][:12]} → {d['head'][:12]}"]
+    if g := d.get("guard"):
+        result.append(
+            t(
+                f"Guard {g['name']} · Python files and root test configuration only. Fixture data is omitted.",
+                f"任务 {g['name']} · 仅含 Python 文件和根目录测试配置，未复制数据文件。",
+            )
+        )
+        result.append("--expect-plan " + g["plan_id"])
     if plan:
         result.append(
             t(
@@ -37,8 +45,8 @@ def lines(d: Fact) -> list[str]:
         if a["selected"]:
             result.append(
                 t(
-                    "Review both commits and dependencies in isolation before using --trust.",
-                    "在隔离环境检查两个提交及依赖后，才可使用 --trust。",
+                    "Review both test snapshots and dependencies in isolation before using --trust.",
+                    "在隔离环境检查两侧测试、实现及依赖后，才可使用 --trust。",
                 )
             )
     else:
@@ -50,10 +58,22 @@ def lines(d: Fact) -> list[str]:
         )
     result.append(
         t(
-            f"Selected {len(a['selected'])}/{a['candidate_count']} · {a['group_count']} paired groups",
-            f"选中 {len(a['selected'])}/{a['candidate_count']} · {a['group_count']} 组配对复验",
+            f"Selected {len(a['selected'])}/{a['candidate_count']} · {a['group_count']} paired groups · {a['order']}",
+            f"选中 {len(a['selected'])}/{a['candidate_count']} · {a['group_count']} 组配对复验 · {a['order']}",
         )
     )
+    if a.get("stop_on_loss"):
+        omitted = d.get("skipped_after_loss", 0)
+        result.append(
+            t("Stop at the first repeatable local loss.", "首个可重复的局部损失确认后停止。")
+        )
+        if omitted:
+            result.append(
+                t(
+                    f"Skipped {omitted} planned faults. The list below is the plan, not execution coverage.",
+                    f"尚有 {omitted} 个计划内故障未执行。下方列出的是规划清单。",
+                )
+            )
     for i, row in enumerate(a["selected"], 1):
         reasons = ", ".join(t(*WHY[k]) for k in row["reasons"])
         result.extend(

@@ -402,13 +402,19 @@ class Body(ast.NodeVisitor):
                 "assert_called_once",
                 "assert_called",
                 "assert_not_called",
+                "assert_any_call",
+                "assert_any_await",
                 "assert_awaited_once_with",
                 "assert_awaited_with",
                 "assert_awaited_once",
                 "assert_awaited",
                 "assert_not_awaited",
             }
-            and (method.endswith("_with") or not (args or node.keywords))
+            and (
+                method.endswith("_with")
+                or method.startswith("assert_any_")
+                or not (args or node.keywords)
+            )
         ):
             # The receiver and argument hashes survive a method-only edit.
             payload = ast.Call(

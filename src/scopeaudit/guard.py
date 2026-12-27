@@ -65,7 +65,7 @@ def _location(root: Path, name: str, create: bool) -> Path:
 
 
 def _capture(
-    root: Path, cfg: Settings
+    root: Path, cfg: Settings, *, source: dict[str, bytes] | None = None
 ) -> tuple[dict[str, bytes], dict[str, str], dict[str, str]]:
     def include(path: str) -> bool:
         return path in POLICY_FILES or (
@@ -103,6 +103,8 @@ def _capture(
             files[path] = data
         elif path.endswith(".py"):
             products[path] = _hex(data)
+            if source is not None:
+                source[path] = data
     return files, products, policy
 
 
@@ -167,6 +169,7 @@ def _options(files: dict[str, bytes], extra: tuple[str, ...], name: str) -> Sett
 def _info(record: Fact) -> Fact:
     return {
         "name": record["name"],
+        "snapshot_id": record["checksum"],
         "started": record["created_at"],
         "head": record["head"],
         "protected_files": len(record["files"]),
@@ -188,9 +191,6 @@ def session(
     fail_on: str = "review",
 ) -> tuple[Fact, int]:
     """A checksum detects accidental damage, not tampering by an actor with filesystem access."""
-    from .ci import gate
-    from .triage import guide
-
     root = root_path(repo)
     file = _location(root, name, action == "start")
     if extras and action != "start":
@@ -259,8 +259,29 @@ def session(
         return {"status": "ACTIVE", **_info(record), "lang": lang or "en"}, 0
     if action != "check":
         raise InputError("Unknown guard action")
+    return review_session(root, record, before, lang, fail_on)
+
+
+def review_session(
+    root: Path,
+    record: Fact,
+    before: dict[str, bytes],
+    lang: str | None,
+    fail_on: str,
+    *,
+    source: dict[str, bytes] | None = None,
+    after_view: dict[str, bytes] | None = None,
+) -> tuple[Fact, int]:
+    """Read one consistent set of bytes for both review and optional local replay."""
+    from .ci import gate
+    from .triage import guide
+
+    name = record["name"]
     cfg = _options(before, tuple(record["extra"]), name)
-    after, products, hashes = _capture(root, cfg)
+    after, products, hashes = _capture(root, cfg, source=source)
+    if after_view is not None:
+        after_view.update(after)
+    before = before.copy()
     for view in (before, after):
         view.pop(CONFIG, None)
     with warnings.catch_warnings():

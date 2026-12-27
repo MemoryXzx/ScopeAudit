@@ -156,8 +156,8 @@ def parser() -> argparse.ArgumentParser:
     )
     proof.add_argument(
         "--auto-order",
-        choices=("ranked", "path"),
-        help="automatic mutation ordering (default ranked)",
+        choices=("adaptive", "ranked", "path"),
+        help="automatic order: adaptive (default), initial ranked heuristic or path",
     )
     proof.add_argument(
         "--auto-depth",
@@ -288,11 +288,13 @@ def parser() -> argparse.ArgumentParser:
     for cmd in (doctor, guard):
         cmd.add_argument("--repo", type=Path, default=Path.cwd())
         cmd.add_argument("--json", action="store_true")
-    guard.add_argument("action", choices=("start", "status", "check", "clear"))
+    guard.add_argument("action", choices=("start", "status", "check", "prove", "clear"))
     guard.add_argument(
         "--name", default="default", help="independent session name for this Git worktree"
     )
-    guard.add_argument("--out", type=Path, help="new directory for guard check reports")
+    guard.add_argument(
+        "--out", type=Path, help="report directory for guard check or guard prove"
+    )
     guard.add_argument(
         "--test-root",
         action="append",
@@ -301,6 +303,30 @@ def parser() -> argparse.ArgumentParser:
     )
     guard.add_argument(
         "--fail-on", choices=project.POLICIES, help="guard check policy (default review)"
+    )
+    for command in (guard, proof):
+        command.add_argument(
+            "--stop-on-loss",
+            action="store_true",
+            help="automatic replay only. Stop at the first repeatable local loss",
+        )
+    guard.add_argument(
+        "--trust",
+        action="store_true",
+        help="guard prove only. Run trusted Python snapshots outside a sandbox",
+    )
+    guard.add_argument("--max-mutants", type=int, help="guard prove global budget (1..32)")
+    guard.add_argument("--timeout", type=float, help="guard prove per-process timeout")
+    guard.add_argument(
+        "--compensate",
+        action="store_true",
+        help="search for other tests during trusted guard replay",
+    )
+    guard.add_argument(
+        "--search-limit", type=int, help="guard prove compensation budget (1..24)"
+    )
+    guard.add_argument(
+        "--expect-plan", help="refuse replay if the workspace or plan budget has changed"
     )
     p.add_argument("--lang", choices=LANGUAGES, help="review language (default en)")
     for arg in (setup, config, baseline, pr, demo, diff, rules, proof, score, guard, doctor):
@@ -318,6 +344,40 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
     if args.command == "guard":
         from .guard import session
 
+        if args.action == "prove":
+            from .automatic import Options, guard_prove
+
+            if args.fail_on or extra:
+                raise InputError("Use --test-root at start and --fail-on at check")
+            if args.search_limit is not None and (not args.compensate or args.search_limit < 1):
+                raise InputError("--search-limit needs --compensate and a positive budget")
+            opts = Options(
+                stop_on_loss=args.stop_on_loss,
+                limit=args.max_mutants if args.max_mutants is not None else 4,
+                timeout=30 if args.timeout is None else args.timeout,
+                search_limit=(args.search_limit or 3) if args.compensate else 0,
+            )
+            result = guard_prove(
+                args.repo,
+                args.name,
+                trust=args.trust,
+                options=opts,
+                lang=args.lang,
+                expect_plan=args.expect_plan,
+            )
+            return result, {"PLANNED": 0, "LOSS": 1, "NO_LOSS_OBSERVED": 0, "INCONCLUSIVE": 2}[
+                result["status"]
+            ]
+        if (
+            args.trust
+            or args.stop_on_loss
+            or args.expect_plan is not None
+            or args.compensate
+            or args.search_limit is not None
+            or args.max_mutants is not None
+            or args.timeout is not None
+        ):
+            raise InputError("Trusted execution and replay options apply only to guard prove")
         if args.action != "check" and (args.out or args.fail_on):
             raise InputError("Only guard check accepts --out and --fail-on")
         return session(
@@ -439,6 +499,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             if args.select or args.edit or args.sites:
                 raise InputError("Use --target for manual selectors, sites or explicit edits")
             opts = Options(
+                stop_on_loss=args.stop_on_loss,
                 limit=args.max_mutants,
                 timeout=args.timeout,
                 operator=args.operator,
@@ -447,7 +508,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
                 search_roots=tuple(relative(f.rstrip("/")) for f in args.search_root or []),
                 search_order=args.search_order or "ranked",
-                order=args.auto_order or "ranked",
+                order=args.auto_order or "adaptive",
                 depth=2 if args.auto_depth is None else args.auto_depth,
                 impact=args.impact,
                 audit=args.audit_full,
@@ -461,7 +522,12 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             return auto, {"PLANNED": 0, "LOSS": 1, "NO_LOSS_OBSERVED": 0, "INCONCLUSIVE": 2}[
                 auto["status"]
             ]
-        if not args.target or args.auto_order or args.auto_depth is not None:
+        if (
+            not args.target
+            or args.auto_order
+            or args.auto_depth is not None
+            or args.stop_on_loss
+        ):
             raise InputError(
                 "Specify --target or --auto. Only --auto accepts automatic planning options."
             )
@@ -520,7 +586,7 @@ def main(argv: list[str] | None = None) -> int:
 
             print(raw if args.json else render(result))
             return rc
-        if args.command == "guard" and args.action != "check":
+        if args.command == "guard" and args.action not in ("check", "prove"):
             zh = result.get("lang") == "zh"
             if args.json:
                 print(raw)
@@ -564,7 +630,11 @@ def main(argv: list[str] | None = None) -> int:
                     result.get("issues", ""),
                 )
             return rc
-        if args.out is not None and args.command in {"pr", "demo", "guard"}:
+        if (
+            args.out is not None
+            and args.command in {"pr", "demo", "guard"}
+            and result.get("command") != "prove"
+        ):
             files = report_files(result)
             try:
                 args.out.mkdir(parents=True, exist_ok=False)

@@ -36,6 +36,7 @@ class Plan:
     search_limit: int = 0
     search_roots: tuple[str, ...] = ()
     search_order: str = "ranked"
+    stop_on_loss: bool = False
     indices: tuple[
         int, ...
     ] = ()  # zero-based positions in the deterministic mutation catalogue
@@ -561,9 +562,13 @@ def compare_mutants(
         if not all(map(clean_ok, trial.clean)):
             d["reason"] = "clean_runs_not_comparable"
         else:
-            d["results"] = [
-                trial.experiment(m, m.apply(content)) for m in mutants[: plan.limit]
-            ]
+            for m in mutants[: plan.limit]:
+                found = trial.experiment(m, m.apply(content))
+                d["results"].append(found)
+                if plan.stop_on_loss and found["outcome"] == "loss":
+                    d["skipped_after_loss"] = min(plan.limit, len(mutants)) - len(d["results"])
+                    d["limited"] = len(d["results"]) < len(mutants)
+                    break
             counts = Counter(row["outcome"] for row in d["results"])
             d["counts"] = dict(counts)
             d["tested"] = len(d["results"])

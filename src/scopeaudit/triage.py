@@ -128,6 +128,6 @@ def contrast(s: Fact, lang: str) -> str:
         return t("Assumes independent conditions.", "假定各条件可独立取值。")
     if s.get("direction") == "sequence_position":
         return t("Assumes an ordered sequence.", "假定被测对象为有序序列。")
-    if s.get("rule") == "mock_contract_relaxed":
-        return t("Assumes unittest.mock semantics.", "假定使用 unittest.mock 语义。")
+    if history := s.get("mock_history"):
+        return f"{history['before']} → {history['after']}"
     return ""
