@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -22,6 +23,10 @@ def main():
         help="path to the VSCE CLI JavaScript file, e.g. node_modules/@vscode/vsce/vsce",
     )
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--publisher",
+        help="Stage a verified Marketplace publisher ID without editing local settings or uploading",
+    )
     args = p.parse_args()
     dest = args.out.resolve()
     dest.parent.mkdir(exist_ok=True, parents=True)
@@ -44,12 +49,25 @@ def main():
             "core.js",
             "engine.py",
             "README.md",
+            "icon.png",
             "package.json",
             "locale.js",
             "package.nls.json",
             "package.nls.zh-cn.json",
         ):
             shutil.copyfile(editor / f, folder / f)
+        shutil.copyfile(editor / "CHANGELOG.md", folder / "CHANGELOG.md")
+        if args.publisher:
+            if (
+                not re.fullmatch("[A-Za-z0-9][A-Za-z0-9-]{0,49}", args.publisher)
+                or args.publisher == "scopeaudit-local"
+            ):
+                raise ValueError("Supply your registered publisher ID")
+            manifest["publisher"] = args.publisher
+            manifest.pop("private", None)
+            (folder / "package.json").write_text(
+                json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf8"
+            )
         lib = folder / "engine/src/scopeaudit"
         lib.mkdir(parents=True)
         for path in (ROOT / "src/scopeaudit").glob("*.py"):
@@ -77,9 +95,11 @@ def main():
                     and z.read(
                         "extension/"
                         + (
-                            {"README.md": "readme.md", "LICENSE": "LICENSE.txt"}.get(
-                                f.name, f.relative_to(folder).as_posix()
-                            )
+                            {
+                                "README.md": "readme.md",
+                                "CHANGELOG.md": "changelog.md",
+                                "LICENSE": "LICENSE.txt",
+                            }.get(f.name, f.relative_to(folder).as_posix())
                         )
                     )
                     != f.read_bytes()

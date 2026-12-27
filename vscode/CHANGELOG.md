@@ -1,0 +1,16 @@
+# ScopeAudit for VS Code
+
+## 1.1.901 · Local preview of engine 1.2.0rc1
+
+- Inspect changed snapshots, CI failure overrides, suppression comments and selected implementation changes.
+- Review the bounded call chain from tests through fixtures, aliases, factories and properties.
+- Select test data roots in user settings before starting a guard.
+- Use optional runtime tracing or independent concurrent processes after explicit confirmation. Dynamic verification is experimental and disabled on save.
+
+## 1.1.0
+
+- Added saved test guards, static plan previews and trusted replay with compensation search.
+
+## 1.0.0
+
+- Added bilingual reviews, navigation, comparison and project policy support.

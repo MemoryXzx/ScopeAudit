@@ -20,5 +20,8 @@
   "scopeaudit.guardCheck.title": "审查启动保护后的改动",
   "scopeaudit.guardPlan.title": "预览复验计划（实验性，不运行测试）",
   "scopeaudit.guardVerify.title": "在可信工作区复验受保护的测试（实验性）…",
-  "scopeaudit.guardClear.title": "清除已保存的保护快照…"
+  "scopeaudit.guardClear.title": "清除已保存的保护快照…",
+  "scopeaudit.fixtureRoots.description": "明确指定测试目录下的数据子目录，启动保护时会保存未加密原文。",
+  "scopeaudit.traceCalls.description": "可信验证前追踪两组无故障测试的实际调用。",
+  "scopeaudit.parallelReplay.description": "仅在两组测试不共享外部状态时启用新旧测试并行执行。"
 }

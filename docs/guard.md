@@ -4,6 +4,8 @@
 
 Use a guard when you already have unfinished edits and want to know whether the next task changed what your tests require. The snapshot belongs to this Git worktree. No commit, stash, service or AI API is required.
 
+For native hooks, staged review and a read-only MCP client see [the 1.2 guide](1.2.md).
+
 ## A normal session
 
 Save open files. In a repository with Python tests, start with the following commands.
@@ -40,7 +42,7 @@ scopeaudit guard prove --name cart --max-mutants 4 --stop-on-loss --expect-plan 
 
 Replace `PLAN_ID` with the 64-character value. Include the same options on both runs. Add `--compensate --search-limit 2` to both if two extra candidate modules are acceptable. An individual candidate may need several control and repeat processes. The check covers the observed files and settings. Environment changes are outside the plan identifier. Read [what a reproduced loss establishes](automatic.md).
 
-Workspace replay copies in-scope Python files and root test settings. Data fixtures and installation artifacts are omitted. A missing dependency, failed control, a changed root test configuration or an unexercised line can leave the result unresolved. Prefer committed replay for projects with data fixtures. A guard snapshot alone cannot recover the old product implementation.
+Workspace replay includes in-scope Python files and root test settings. To include selected data, start with `scopeaudit guard start --name cart --fixture-root tests/data` before editing. Use an existing non-hidden path under a test directory. Installation artifacts and other data are omitted. Review `guard.changed_fixtures` because changes to inputs can affect the outcome. A failed control, configuration drift, missing dependency or unexercised site can leave the result unresolved. The guard does not store the old implementation.
 
 When the review is complete, remove the snapshot explicitly.
 
@@ -56,8 +58,8 @@ For a first counterexample, `--stop-on-loss` prevents further fault trials once 
 
 - The saved working files, including staged and untracked non-ignored Python test files, are the reference. Pre-existing changes are preserved. The guard follows subsequent changes across commits without modifying the checkout or index. In-memory editor buffers need to be saved first.
 - The initial test roots, excludes and ignored rules are frozen. Use `--test-root qa` at start for a custom directory. Newly edited policy or baseline files cannot suppress new findings. A guard does not waive findings with the existing issue baseline. Root policy edits are flagged conservatively even if only unrelated metadata changed.
-- Source changes are counted using hashes of in-scope Python files. An unchanged test diff says nothing about whether new production code is sufficiently exercised.
-- Original test and root configuration contents are kept **unencrypted** inside the worktree Git directory under `scopeaudit-guard/`. Only product hashes are stored. Choose a different name for concurrent tasks. Starting twice never replaces an existing snapshot. A checksum catches accidental damage. An actor with write access to the repository or verifier can bypass the guard. Use trusted base-policy checks in CI as a second review.
+- The guard checks product hashes, normalized review markers, supported snapshots and common workflow changes. Unchanged tests do not establish that new code is covered.
+- Test files, selected fixtures and root configuration are stored **unencrypted** under `scopeaudit-guard/` in the worktree Git directory. Product markers may include symbols, rule identities, lines and fingerprints. Product bodies are not copied. Use distinct names for concurrent tasks. A second start never replaces a saved snapshot. Checksums catch accidental damage. Use trusted CI policy for independent review.
 - Start rejects unparseable tests and unsupported special entries. Limits include 48 MiB of saved content and 128 MiB of scanned content. Use [project exclusions](config.md) before starting to reduce a large workspace.
 
 ## A short task instruction for a coding assistant

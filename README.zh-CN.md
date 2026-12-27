@@ -19,9 +19,22 @@ ScopeAudit 审查 Python 测试的变化，标出被删除、放宽或没有真�
 
 测试里的 `assert in_budget(total)` 一字未改。ScopeAudit 会指出改动的辅助函数、调用位置，并给出一个反例。**当金额为 81 时，旧检查失败，新检查通过。** 评审者可以据此确认预算上限是否真的变了。
 
+**1.2.0rc1 为本地候选版。** [使用指南](docs/1.2-使用指南.md) · [评测证据与限制](docs/validation-1.2.md) · [分发验收](docs/marketplace-1.2.md)
+
+在交付目录中使用新的 Python 3.11+ 环境并准备好 Git。
+
+```sh
+python -m pip install ./pytest_scopeaudit-1.2.0rc1-py3-none-any.whl
+scopeaudit demo --out demo-pr --lang zh
+```
+
+打开 `demo-pr/review.html` 查看结果。在自己的 Git 项目里运行 `scopeaudit gate` 检查本次提交，或用 `scopeaudit agent config --client codex` 预览钩子。也可以接入 [Claude Code、Cursor、pre-commit 和只读 MCP](docs/1.2-使用指南.md)。
+
+在 [dataset 的一次历史改动](https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b)中，列表相等变成了只检查某个表名是否存在。ScopeAudit 沿着 fixture 找到了返回表名的属性。临时重复一项后，旧测试能发现问题，**新测试 59 条全绿**。这说明该版本的测试会漏过这个人为注入的故障，不能据此断定产品存在缺陷。
+
 [1.1.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [VS Code 本地扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.1.0/ScopeAudit-1.1.0.vsix) · [评测结果](docs/validation-1.1.md)
 
-## 从 PyPI 安装或升级
+## 从 PyPI 安装已发布的 1.1
 
 需要 Python 3.11+ 和 Git。建议在独立虚拟环境中执行，任意有写入权限的目录都可以运行演示。
 
@@ -33,11 +46,11 @@ scopeaudit demo --out demo-pr --lang zh
 
 打开 **`demo-pr/review.html`**，查看上面的预算变化，以及列表改成集合比较后漏掉重复项的例子。演示使用临时仓库，刻意让样例触发审查策略，演示命令本身会正常退出。每次导出时请使用新的目录。
 
-[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/)是 `pytest-scopeaudit`，命令名是 `scopeaudit`。如需固定安装本次版本，请执行 `python -m pip install pytest-scopeaudit==1.1.0`。
+[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/)是 `pytest-scopeaudit`，命令名是 `scopeaudit`。如需复现 1.1，请使用 `python -m pip install pytest-scopeaudit==1.1.0`。本地 1.2 候选包请装在单独环境中。
 
 ## 在 AI 改代码前保护现有测试
 
-**1.1 新增。** 即使手头已有未提交的测试修改，也可以用当前已保存的文件作为起点。先保存文件，然后在 Git 根目录执行以下命令。
+即使手头已有未提交的测试修改，也可以用当前已保存的文件作为起点。先保存文件，然后在 Git 根目录执行以下命令。
 
 ```bash
 scopeaudit guard start --lang zh
@@ -80,6 +93,8 @@ scopeaudit guard check --out review-task --lang zh
 
 可以看看 [Faker 中的生成器断言](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864)和[修复提案 #2651](https://github.com/joke2k/faker/pull/2651)。另一个例子来自 [msgspec 的编解码测试](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269)。这个用例除了漏写 `assert`，还把预期的字典写成了集合。直接补上 `assert` 就会暴露预期值本身的问题。
 
+**候选版新增**快照、CI 失败处理、消音注释、相等方法和部分访问控制变化的检查。代码中的特殊分支可能有合理用途，需要人工复核。
+
 静态反例只能说明检查条件发生了变化。程序能否产生这个值、需求是否已经调整、其他测试能否抓住同一个错误，还需要进一步确认。
 
 ## 接入 GitHub PR 审查
@@ -110,7 +125,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 自动化动态验证（实验性功能）
 
-> **1.1 实验性功能。** 日常 PR 建议使用静态审查。自动选测可能遗漏目标，有限抽样也不能证明改动安全。GitHub Action 不会执行项目测试。
+> **1.2 实验性功能。** 日常 PR 建议使用静态审查。自动选测可能遗漏目标，有限抽样也不能证明改动安全。GitHub Action 不会执行项目测试。
 
 根据场景任选一条命令预览计划。第一条使用任务开始时保存的快照，第二条比较两个提交。
 
@@ -118,6 +133,8 @@ scopeaudit guard check --out review-task --lang zh
 scopeaudit guard prove --lang zh
 scopeaudit prove --auto --base HEAD~1 --head HEAD --lang zh
 ```
+
+[1.2 指南](docs/1.2-使用指南.md)说明了测试数据、可选的 `--trace` 和 `--parallel` 模式，以及怎样识别复验障碍。动态执行始终需要显式信任。
 
 看到 `PLANNED` 表示已选出候选故障和测试，实际执行次数仍为零。请先查看目标、测试范围和未覆盖的提示。
 
@@ -167,7 +184,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 评测与开发
 
-在未参与前期评测的 104 个项目、484 条真实改动上，1.0 和 1.1 均发现 75 条放宽中的 73 条，对 284 条明确非放宽的改动误报 6 条。单个 AI 标注者另有 125 条无法确定。来自另外 41 个项目的 mock 专项新增 4 条命中，但只有 4 条正例。两组分开报告，详见 [1.1 评测](docs/validation-1.1.md)、[1.0 评测](docs/validation.md)和[复现说明](docs/evidence.md)。
+在 121 个新仓库的 514 条改动中，1.1 和 1.2 均发现 79 条已标注放宽中的 73 条，对 282 条明确非放宽的改动误报 3 条。单个 AI 标注者另有 153 条无法确定。与指定测试及改动行关联的计划从 127 条增加到 178 条。真正运行确认的结果单独统计，详见[候选版评测](docs/validation-1.2.md)与 [1.1 评测](docs/validation-1.1.md)。
 
 在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控动态复验。
 

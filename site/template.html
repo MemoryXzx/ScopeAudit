@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ScopeAudit · {{Python test review|Python 测试审查指南}}</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="head">
+<a class="brand" href="#start"><img alt="" src="mark.svg">ScopeAudit <span class="v">1.2 RC1</span></a>
+<div class="actions"><a href="@OTHER@" lang="{{zh-CN|en}}">{{简体中文|English}}</a><a class="external" href="https://github.com/MemoryXzx/ScopeAudit">GitHub ↗</a>
+<button id="menu" aria-controls="navigation" aria-expanded="false">{{Menu|目录}}</button></div>
+</div></header>
+<div class="shell"><aside id="navigation"><div class="kicker">{{Documentation|使用指南}}</div>
+<nav>
+<a href="#start"><i>01</i>{{Quick start|快速开始}}</a>
+<a href="#guard"><i>02</i>{{Workspace guard|工作区保护}}</a>
+<a href="#agents"><i>03</i>{{Hooks &amp; MCP|助手与提交钩子}}</a>
+<a href="#verify"><i>04</i>{{Verification|动态复验}}</a>
+<a href="#pr"><i>05</i>{{Pull requests|PR 审查}}</a>
+<a href="#rules"><i>06</i>{{Rule explorer|规则查询}}</a>
+<a href="#study"><i>07</i>{{Evidence|评测与局限}}</a>
+</nav>
+<div class="kicker second">{{Resources|项目资源}}</div>
+<a class="mini" href="https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0">{{Stable 1.1.0|正式版 1.1.0}}</a>
+<a class="mini" href="https://pypi.org/project/pytest-scopeaudit/">PyPI</a>
+<a class="mini" href="https://github.com/MemoryXzx/ScopeAudit/issues">{{Report an issue|反馈问题}}</a>
+<footer>{{Local candidate|本地候选版}}<br>Python 3.11+ · Git · MIT</footer></aside>
+<main>
+<section id="start">
+<div class="hero"><div>
+<div class="kicker">{{Python test review|Python 测试审查}}</div>
+<h1>{{Your tests still pass.<br>What changed?|测试全绿，<br>它还在检查什么？}}</h1>
+<p class="lead">{{Find the check that changed, inspect a newly accepted value and decide whether it belongs in the specification.|找到放宽的检查，看看新测试会放过什么值，再决定它是否符合需求。静态审查在本地完成。}}</p>
+<div class="row"><a class="cta" href="#install">{{Try the demo|试运行}} ↓</a><a class="secondary" href="#agents">{{Connect a coding agent|接入编程助手}}</a></div></div>
+<div class="sample">
+<div class="samplehead"><span>tests/test_cart.py</span><b>REVIEW</b></div>
+<pre><span class="remove">− assert cost &lt;= 80</span><span class="add">+ assert cost &lt;= 120</span></pre>
+<label for="value">{{Try a different cost|拖动滑块，改变金额}}<output id="num" for="value">81</output></label>
+<input type="range" id="value" min="40" max="160" value="81">
+<div class="pair" aria-live="polite"><span>{{Before|原检查}}　<b id="before"></b></span><span>{{After|新检查}}　<b id="after"></b></span></div>
+<small id="outcome"></small>
+</div></div>
+<h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
+<p>{{Install the supplied candidate wheel in a fresh environment. Use a new directory for the demo. The separate PyPI example covers the 1.1 release.|在独立环境中安装随附的候选版 wheel。演示目录必须是新目录。PyPI 安装示例对应已发布的 1.1 版。}}</p>
+<pre data-copy>python -m pip install ./pytest_scopeaudit-1.2.0rc1-py3-none-any.whl
+scopeaudit --version
+scopeaudit demo --out demo-pr@ZH@</pre>
+<p class="minor">{{Open <code>demo-pr/review.html</code>. The temporary example intentionally triggers two review items. The demo command exits successfully.|打开 <code>demo-pr/review.html</code>。演示使用临时仓库，刻意触发两条需要复核的提示。演示命令本身正常退出。}}</p>
+<div class="pair"><div class="panel"><h3>{{Review in place|本地审查}}</h3><p>{{Run <code>scopeaudit diff</code> in a Git root or <code>scopeaudit gate</code> to inspect staged changes under HEAD policy.|在 Git 根目录运行 <code>scopeaudit diff</code>。只看暂存的改动时，运行 <code>scopeaudit gate</code>，按 HEAD 中的策略检查。}}</p></div>
+<div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Install the included preview VSIX from Extensions, open a trusted workspace and search for ScopeAudit in the command palette.|从扩展菜单安装随附的预览版 VSIX，打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
+</section>
+<section id="guard"><div class="kicker">02 / Guard</div>
+<h2>{{Review only the current task|只检查本次任务的变化}}</h2>
+<p>{{Save all files before the assistant edits them. Start from the on-disk workspace, including pre-existing changes.|先保存所有文件。以磁盘上的工作区为起点，保留任务之前已经做过的修改。}}</p>
+<pre data-copy>scopeaudit doctor@ZH@
+scopeaudit guard start --name cart@ZH@</pre>
+<p>{{When data files matter, append <code>--fixture-root tests/data</code> at start. Only include non-sensitive data. After the edit, save again and inspect the report.|如果测试依赖数据文件，启动时加 <code>--fixture-root tests/data</code>。请只选择不敏感的数据。修改后再次保存文件并查看报告。}}</p>
+<pre data-copy>scopeaudit guard check --name cart --out review-task@ZH@</pre>
+<p>{{The guard defaults to review. Exit 1 means a finding needs review. Exit 2 means incomplete or invalid input. Use <code>scopeaudit guard clear --name cart</code> after review.|默认门槛是 review。返回 1 表示需要复核，返回 2 表示证据不完整或输入有误。结束时执行 <code>scopeaudit guard clear --name cart</code>。}}</p>
+<div class="caution">{{Guard snapshots store original tests, configuration and selected fixture files unencrypted in the Git directory. A process with the same write access can tamper with them. Use a trusted CI reviewer on important branches.|测试、配置和所选数据原文保存在本地 Git 私有目录，未加密。同权限进程可能修改快照。重要分支还应使用可信的 CI 审查。}}</div>
+</section>
+<section id="agents"><div class="kicker">03 / Integrations</div>
+<h2>{{Connect your workflow|接入常用工作流}}</h2>
+<p>{{Choose an integration. Configuration previews are read-only. The project installer refuses to replace existing settings.|选择一种接入方式。预览配置不会改动文件。项目安装命令遇到已有配置会停下，方便你手动合并。}}</p>
+<div class="tabs" role="group" aria-label="{{Integration|选择接入方式}}">
+<button data-panel="codex" aria-pressed="true">Codex</button><button data-panel="claude" aria-pressed="false">Claude Code</button><button data-panel="cursor" aria-pressed="false">Cursor</button><button data-panel="mcp" aria-pressed="false">MCP</button><button data-panel="pre" aria-pressed="false">pre-commit</button>
+</div>
+@CLIENTS@
+<div data-content="mcp" hidden><p>{{Set the server working directory to the Git root. The host fixes the repository. Five read-only tools expose static review, staged review, guard listing, guard comparison and plan preview.|把服务器工作目录设为 Git 根目录。仓库由宿主指定。五个只读工具提供工作区和暂存区审查、保护会话列表、保护检查与静态复验计划。}}</p>
+<pre data-copy>@MCP@</pre></div>
+<div data-content="pre" hidden><p>{{After installing the local wheel and pre-commit, merge this snippet into <code>.pre-commit-config.yaml</code>. Keep the virtual environment on PATH. When the reviewed 1.2 ref becomes public you can use the repository manifest instead.|安装本地 wheel 和 pre-commit 后，把以下内容合并到 <code>.pre-commit-config.yaml</code>，确保当前环境在 PATH 中。1.2 公开后可使用仓库自带的原生清单。}}</p>
+<pre data-copy>repos:
+  - repo: local
+    hooks:
+      - id: scopeaudit
+        name: ScopeAudit
+        entry: scopeaudit gate
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]</pre>
+<pre data-copy>pre-commit run scopeaudit</pre></div>
+<div class="note">{{Stop hooks are a review prompt. They do not replace a CI gate. MCP cannot approve exceptions, delete snapshots or run trusted replay.|停止钩子用于提醒助手复核，不能替代 CI 门禁。MCP 接口不能批准例外、删除快照或执行可信复验。}}</div>
+</section>
+<section id="verify"><div class="kicker">04 / Experimental</div>
+<h2>{{Find an executable counterexample|寻找可以复验的反例}}</h2>
+<p>{{Ask for a static plan from two commits. Follow import, fixture, attribute and assignment evidence. A plan can be useful even when a large object or a submodule prevents full replay.|比较两个提交，沿导入、fixture、对象属性和赋值关系寻找候选。即使大文件或子模块影响完整复验，也可能得到有用的静态计划。}}</p>
+<pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4@ZH@</pre>
+<p>{{For a saved session use <code>scopeaudit guard prove --name cart</code>. <b>PLANNED</b> means zero tests ran. Look for unresolved calls and full-replay blockers before deciding what to execute.|工作区任务可以用 <code>scopeaudit guard prove --name cart</code>。<b>PLANNED</b> 表示尚未执行测试。先核对未解析的调用和完整复验的限制。}}</p>
+<div class="caution">{{Automatic dynamic verification is experimental. Adding <code>--trust</code> executes repository code with your account's permissions. Review both versions and use an isolated environment without credentials. Never enable this in incoming PR jobs.|自动化动态验证属于实验性功能。加入 <code>--trust</code> 将使用当前账户权限执行项目代码。必须先审查两侧版本，在隔离、无凭据的环境中执行，切勿在陌生 PR 上自动启用。}}</div>
+<details><summary>{{Trusted execution and budgets|可信执行与预算}}</summary>
+<pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --trace --stop-on-loss --compensate --search-limit 2 --trust@ZH@</pre>
+<p>{{Tracing can run two additional clean suites and change the final selection. The experimental <code>--parallel</code> option can overlap two isolated processes. Leave it off for tests sharing a port, database or other mutable state.|追踪会额外执行两侧无故障测试，可能调整最终选择。<code>--parallel</code> 允许两侧子进程并发。若共用端口、数据库或其他可变状态，请保持关闭。}}</p>
+<p>{{For large projects opt in to <code>--python-only</code> and optionally <code>--fixture-root tests/data</code>. Excluded assets can affect results. Changed test settings can still block execution.|大型仓库可显式选择 <code>--python-only</code>，按需加 <code>--fixture-root tests/data</code>。缺少资源可能影响结果，测试配置变化仍可阻止执行。}}</p>
+</details>
+<div class="pair"><div class="panel"><h3>LOSS</h3><p>{{A repeated local fault changed from detected to missed. A compensating test may still exist. Confirm intent with the maintainer.|同一局部故障两次从可拦截变为漏过。其他测试仍可能补偿，需要结合需求判断改动是否合理。}}</p></div>
+<div class="panel"><h3>INCONCLUSIVE</h3><p>{{A missing target, failed control or unexercised line can leave the check unresolved. Inspect the evidence before deciding.|找不到目标、无故障对照失败或没有执行到目标行，都可能让复验无法判定。请先核对证据。}}</p></div></div>
+</section>
+<section id="pr"><div class="kicker">05 / GitHub</div>
+<h2>{{Review a pull request|审查一次 PR}}</h2>
+<p>{{Fetch both branches and replace the project name to get clickable before, after and caller links. ScopeAudit reads the target branch policy.|先获取两个分支的历史，替换示例仓库名即可生成改动前后和调用位置链接。审查使用目标分支的规则。}}</p>
+<pre data-copy>scopeaudit pr --base origin/main --head HEAD --repository OWNER/REPO --out review-pr@ZH@</pre>
+<p>{{The read-only Action never writes a comment. An optional separate workflow can update a single bot comment after checking current revisions. Start with a local preview.|只读 Action 不会自动写入评论。独立的可选工作流可以在核对当前提交后更新一条机器人评论。建议先在本地预览。}}</p>
+<pre data-copy>python -I -S tools/pr_comment.py --review review-pr/review.json --repo OWNER/REPO --pr 42 --head HEAD_SHA</pre>
+<h3>{{Accept one intended change|为合理的变更设置例外}}</h3>
+<p>{{Copy a specific finding ID into <code>scopeaudit.toml</code> on the trusted branch. Record why and when it expires. This example is a template.|从报告中复制具体问题的指纹，写入可信分支的 <code>scopeaudit.toml</code>。记录原因和有效期。以下为模板。}}</p>
+<pre data-copy>[[acceptance]]
+id = "REPLACE_WITH_64_HEX_DIGITS"
+reason = "Nonzero exit codes differ by platform"
+expires = "2027-02-15"</pre></section>
+<section id="rules"><div class="kicker">06 / Rules</div>
+<h2>{{Find a review rule|查询审查规则}}</h2>
+<p>{{Search by ID or description. Select a rule for the review guidance. A finding is a lead, not evidence of intent.|按编号或描述检索，点开规则查看建议。提示用于辅助审查，不据此判断作者动机。}}</p>
+<div class="filters">
+<input type="search" id="query" aria-label="{{Search rules|搜索规则}}" placeholder="{{Search rules or press /|搜索规则，或按 /}}">
+<select id="kind" aria-label="{{Severity|级别}}"><option value="">{{All severities|全部级别}}</option><option>high</option><option>review</option><option>info</option><option>unknown</option></select>
+</div>
+<p class="minor" id="found" aria-live="polite"></p><div id="catalog">@RULES@</div></section>
+<section id="study"><div class="kicker">07 / Evaluation</div>
+<h2>{{What could a passing test miss?|一个全绿测试漏掉了什么？}}</h2>
+<p>{{In a <a href="https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b">dataset change</a>, a check for an exact list became a check for one table. Choose the list returned by the database to compare three possible requirements.|在 <a href="https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b">dataset 的这次改动</a>中，测试从核对完整列表改成了只查指定表是否存在。切换模拟结果，比较三种断言实际保护的内容。}}</p>
+<div class="panel case-demo">
+<div class="tabs" role="group" aria-label="{{Simulated tables|选择模拟返回值}}">
+<button data-value="exact" aria-pressed="false">{{One table|仅一张表}}</button>
+<button data-value="extra" aria-pressed="false">{{Another table|另有其他表}}</button>
+<button data-value="twice" aria-pressed="true">{{Duplicate name|重复表名}}</button>
+<button data-value="absent" aria-pressed="false">{{Missing|缺少该表}}</button>
+</div>
+<pre id="tables"></pre>
+<div class="variants" aria-live="polite">
+<div><small>{{Before|原断言}}</small><code>tables == ["weather"]</code><b id="exact"></b></div>
+<div><small>{{After|变更后}}</small><code>"weather" in tables</code><b id="contains"></b></div>
+<div><small>{{Proposed|候选修复}}</small><code>tables.count("weather") == 1</code><b id="once"></b></div>
+<p id="insight"></p></div></div>
+<p class="minor">{{The controls simulate list predicates. In a separate SQLite replay, ScopeAudit followed a fixture and a factory to the tables property, duplicated an item and ran the historical test directory twice. The old tests caught the injected fault and all 59 new tests passed. This experiment does not show a live bug.|按钮只模拟列表条件。另一次真实 SQLite 复验沿着 fixture 和工厂函数定位到表名属性，临时重复一个元素，对历史版本完整测试目录做了两次对照。旧测试能发现这个注入的变化，新测试 59 条全部通过。这无法证明数据库实际会返回重复值。}}</p>
+<h2>{{How far does the planner reach?|规划器能覆盖多少真实改动？}}</h2>
+<p>{{514 historical test edits from 121 previously unused repositories. One AI annotator labeled anonymized pairs before reading predictions. 153 edits remained uncertain.|121 个此前未参与评测的项目，514 条历史测试改动。由一位 AI 标注者在看到检测结果之前标注匿名断言对。153 条不确定。}}</p>
+<div class="stats">
+<div class="panel"><b>73 / 79</b><span>{{Widenings detected by both versions|两个版本检出的放宽}}</span></div>
+<div class="panel"><b>19 → 28</b><span>{{Positive changes with a tied proposal|正例中有关联计划的数量}}</span></div>
+<div class="panel"><b>24 / 79</b><span>{{1.2 tied proposals without known snapshot blockers|1.2 有计划且未发现快照障碍}}</span></div>
+</div>
+<p>{{Both engines signaled three of 282 labeled negatives. These are target-level measurements. They do not establish project-wide loss, AI authorship or successful execution.|两版对 282 条明确非放宽改动均误报 3 条。这是特定检查位置的测量结果，无法证明全项目保护损失、AI 作者身份或动态验证成功。}}</p>
+<div class="note">{{In a separate controlled panel, optional parallel replay saved wall time but used more test processes than 1.1. Some mutations were never reached. See the bundled evaluation for methodology, counterexamples and limitations.|在独立的受控实验中，可选并行模式缩短了运行时间，但测试进程数比 1.1 多。部分候选未能命中目标行，具体方法、反例和局限见随附实验包。}}</div></section>
+<footer>ScopeAudit · @VERSION@ · {{Local documentation, no tracking|离线文档，无访问追踪}} · MIT</footer>
+</main></div></body></html>

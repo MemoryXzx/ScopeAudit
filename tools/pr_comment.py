@@ -61,6 +61,8 @@ def render(review: dict[str, Any], repo: str, head: str) -> str:
         2: t("Incomplete", "检查未完成"),
     }[gate]
     signals = review["signals"]
+    if gate == 0 and review.get("status") == "REVIEW":
+        label = t("Review suggested · non-blocking", "建议复核 · 不阻断合并")
     first = review["triage"]["review_first"]
     rows = [
         MARKER,
@@ -84,6 +86,7 @@ def render(review: dict[str, Any], repo: str, head: str) -> str:
             first.index(s["id"]) if s["id"] in first else len(first),
         ),
     )
+    ids = []
     for s in order[:8]:
         path = s["path"]
         if (
@@ -95,6 +98,24 @@ def render(review: dict[str, Any], repo: str, head: str) -> str:
         hint = s["message"]
         if s.get("bounds"):
             hint = " → ".join(s["bounds"]) + " · " + hint
+        advice = {
+            "sequence_member": t(
+                "Would an extra or duplicate item be valid?",
+                "如果多返回一项或出现重复值，结果仍然合法吗？",
+            ),
+            "sequence_order": t(
+                "Is the return order part of the contract?", "接口是否还保证返回顺序？"
+            ),
+            "multiplicity": t(
+                "Should duplicates fail this test?", "有重复项时测试应当失败吗？"
+            ),
+            "mapping_subset": t(
+                "Which fields must still be present?", "哪些字段仍然必不可少？"
+            ),
+            "tolerance": t("What justifies the new tolerance?", "容差放宽的依据是什么？"),
+        }.get(s.get("direction"))
+        if re.fullmatch(r"[0-9a-f]{64}", s.get("id", "")):
+            ids.append((s["rule"], s["id"]))
         links = []
         for ref, line, caption, source in (
             (review["base"], s["old_line"], t("Before", "旧"), path),
@@ -117,6 +138,7 @@ def render(review: dict[str, Any], repo: str, head: str) -> str:
                 "",
                 "- " + text(s["rule"]) + " · " + text(path) + " " + " · ".join(links),
                 "  " + text(hint),
+                *(["", "  " + advice] if advice else []),
             ]
         )
     if len(signals) > 8:
@@ -127,6 +149,42 @@ def render(review: dict[str, Any], repo: str, head: str) -> str:
                     "See the Action artifacts for the complete report.",
                     "其余提示见 Action 的完整报告。",
                 ),
+            ]
+        )
+    if review.get("triage", {}).get("plan"):
+        # Construct commands from validated object IDs only. Never echo an
+        # arbitrary command string from a report into an actionable block.
+        rows.extend(
+            [
+                "",
+                t(
+                    "Preview candidate faults locally with both commits available.",
+                    "在有这两个提交的本地仓库中预览候选故障。",
+                ),
+                "",
+                "```sh",
+                f"scopeaudit prove --auto --base {review['base']} --head {head}",
+                "```",
+            ]
+        )
+    if ids:
+        rows.extend(
+            [
+                "",
+                "<details><summary>" + t("Finding IDs for review", "复核编号") + "</summary>",
+                "",
+            ]
+        )
+        rows.extend("- " + text(rule) + " · " + text(ident) for rule, ident in ids)
+        rows.extend(
+            [
+                "",
+                t(
+                    "Use a reason and an expiry in the base policy for an intentional change.",
+                    "若决定接受某项改动，请在目标分支策略中注明理由和截止日期。",
+                ),
+                "",
+                "</details>",
             ]
         )
     return "\n".join(rows)

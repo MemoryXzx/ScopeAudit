@@ -1,45 +1,32 @@
 # ScopeAudit
 
-**Your tests still pass. What did they stop checking?** ScopeAudit reviews Python tests before you accept an AI edit or merge a pull request. If a helper changes from `cost <= 80` to `cost <= 120`, the report shows where the check changed and why 81 now passes. Static review runs locally without executing project tests or sending code to a model.
+**What stopped being tested?** ScopeAudit compares Python test changes across Git revisions and saved editing sessions. It identifies weaker checks, suggests distinguishing values and highlights selected changes to CI, snapshots and application code. Static review is local. It neither imports the reviewed application nor asks a language model to evaluate your files.
 
-[Getting started](https://github.com/MemoryXzx/ScopeAudit) · [Source](https://github.com/MemoryXzx/ScopeAudit) · [Report a problem](https://github.com/MemoryXzx/ScopeAudit/issues)
+## 1.2 release candidate
 
-## Install or upgrade
-
-Use Python 3.11+ and Git in a fresh virtual environment. The demo creates a temporary Git repository and saves the report in a new folder.
+This local candidate needs Python 3.11+ and Git. Install the supplied wheel in a fresh environment. The publicly released version is still 1.1.0.
 
 ```bash
-python -m pip install --upgrade pytest-scopeaudit
+python -m pip install ./pytest_scopeaudit-1.2.0rc1-py3-none-any.whl
 scopeaudit --version
 scopeaudit demo --out demo-pr
 ```
 
-Open `demo-pr/review.html`. The demo includes a helper that now accepts 81 instead of stopping at 80, an assertion that lost checks for duplicate items, one accepted problem and one ignored finding.
+Open `demo-pr/review.html`. The demo shows how an unchanged test now accepts 81 when the upper bound in a helper changes from 80 to 120. Use a new output folder for every demo.
 
-## Protect a coding task before the first edit
+## Review an AI coding task
 
-Save your files, then run `scopeaudit guard start` at the Git root. After you or a coding agent edits the files, run `scopeaudit guard check --out review-task`. This compares the saved workspace with the starting snapshot, including pre-existing local test changes. Inspect the report, then use `scopeaudit guard clear` when done. The snapshot contains unencrypted tests and settings inside the local Git directory.
+Use `scopeaudit guard start` at the Git root before editing and `scopeaudit guard check --out review-task` after saving the changes. Optionally include specific test data directories with `--fixture-root tests/data` at start. Tests, settings and selected data are stored unencrypted in the local Git directory. Remove the snapshot with `scopeaudit guard clear` when done. Never include sensitive fixture files.
 
-See the [guard guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/docs/guard.md) or the [Chinese quick start](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/README.zh-CN.md).
-
-## Use it in a Git repository
-
-```bash
-scopeaudit doctor
-scopeaudit diff --staged
-scopeaudit diff --snapshot --head HEAD
-scopeaudit pr --base origin/main --out review-pr
-scopeaudit rules generator_assert
-```
-
-The PR command needs both revisions and enough history to find their merge base. It reviews committed changes against the target branch policy. The default is advisory. Use `--fail-on directional` after reviewing your own results. New reviews can produce HTML, Markdown, JSON and SARIF. English is the default, with Chinese available via `--lang zh`.
+- `scopeaudit gate` reviews the staged content using HEAD policy. A pre-commit manifest ships in the source distribution.
+- `scopeaudit agent config --client codex` prints a client configuration. The Claude Code and Cursor adapters use `claude` and `cursor`. No hooks are installed by default.
+- `scopeaudit mcp --repo .` serves five local read-only review tools over standard input and output.
+- `scopeaudit pr --base origin/main --out review-pr` reviews committed changes and exports Markdown, HTML, SARIF and JSON.
 
 ## Automatic dynamic verification (experimental)
 
-Try `scopeaudit guard prove` for a saved task or `scopeaudit prove --auto --base HEAD~1` for two commits. Both commands preview a plan without executing tests. `PLANNED` means no tests have run.
+`scopeaudit guard prove` and `scopeaudit prove --auto --base HEAD~1` preview candidates without executing tests. A plan is neither execution nor proof of lost protection. The planner follows bounded fixture and call relationships. When explicitly requested, `--trace` can collect calls under trusted execution and `--parallel` can run the two sides concurrently.
 
-**Experimental.** Adding `--trust` runs project code with your account's permissions. Use only reviewed code, tests and dependencies in an isolated environment. Never enable trusted replay on unreviewed PRs. A reproduced local loss covers one injected fault. Other tests may still catch it.
+**Only enable `--trust` in a credential-free isolated environment after reviewing both versions and dependencies.** Execution has normal account privileges and may access the network. Leave concurrency off for tests with shared external state. A local fault witness does not establish intent or an upstream bug. The GitHub Action stays static.
 
-[1.1.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [Verification limits](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/docs/automatic.md)
-
-Python 3.11 or later is required. Licensed under MIT.
+[Source](https://github.com/MemoryXzx/ScopeAudit) · [Stable release](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [Report a problem](https://github.com/MemoryXzx/ScopeAudit/issues)

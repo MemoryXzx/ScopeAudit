@@ -175,7 +175,11 @@ def test_safe_comment_create_update_skip_stale_and_foreign(cart):
     def run(**kw):
         return helper["sync"](d, "a/b", 8, d["head"], request=request, **kw)
 
+    d["triage"]["plan"] = "malicious arbitrary command"
     assert "@everyone" not in run() and "<img>" not in run() and not calls
+    assert "malicious" not in run() and "scopeaudit prove --auto" in run()
+    assert d["signals"][0]["id"] in run()
+    assert "non-blocking" in run()
     assert run(publish=True) == "Created"
     assert run(publish=True) == "Already current"
     d["signals"][0]["message"] = "different"

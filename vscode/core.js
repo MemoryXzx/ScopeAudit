@@ -94,7 +94,7 @@ function proofArgs(repo,file,line,selector,budget,roots=[],commit='HEAD') {
   return args;
 }
 
-function guardArgs(repo,action,roots=[]) {
+function guardArgs(repo,action,roots=[],data=[],trace=false,parallel=false) {
   if(!['start','check','prove','clear','status'].includes(action))throw Error(msg("Invalid guard action."));
   const args=['guard',action,'--repo',repo,'--json'];
   if(action==='start'){
@@ -103,6 +103,14 @@ function guardArgs(repo,action,roots=[]) {
       args.push('--test-root',root);
     }
   }
+  if(action==='start'){
+    for(const root of data){
+      if(!rel(root)||root.startsWith('-')||root.split('/').some(part=>part.startsWith('.')))throw Error(msg("Invalid test directory."));
+      args.push('--fixture-root',root);
+    }
+  }
+  if(action==='prove'&&trace)args.push('--trace');
+  if(action==='prove'&&parallel)args.push('--parallel');
   if(action==='prove')args.push('--max-mutants','4','--stop-on-loss','--compensate','--search-limit','2');
   return args;
 }
@@ -114,6 +122,19 @@ function savedRef(d) {
   return 'GUARD/'+d.guard.name+'@'+d.guard.snapshot_id;
 }
 
+function canVerify(plan,trace){
+  if(!plan?.guard || plan.mode!=='plan' || plan.runs!==0)return false;
+  if(plan.status==='PLANNED')return true;
+  // Discovery can find a dynamic call even if there is no static target.
+  return !!trace && plan.status==='INCONCLUSIVE' && plan.reason==='no_supported_target'
+    && plan.auto?.trace?.state==='requires_trust' && plan.signals?.length>0;
+}
+
+function fixtureNotice(d){
+  const paths=d.guard?.fixture_roots||[];
+  return paths.length?msg("Included fixture paths · ")+paths.join(', '):msg("Only Python files and root test settings are copied. Data files are omitted.");
+}
+
 function reportText(d) {
   const lines=['# ScopeAudit '+d.plugin_version+' · '+d.status,'',d.base+' → '+d.head,''];
   if(d.guard)lines.push(msg("Saved test snapshot · ")+d.guard.name+' · '+d.guard.protected_files+msg(" protected files"),'');
@@ -122,7 +143,7 @@ function reportText(d) {
     lines.push(d.mode==='plan'?msg("Static plan. No tests ran."):msg("Only the selected tests and faults were exercised."),d.reason,'');
     for(const s of d.auto.selected){
       lines.push(s.target+':'+s.line+' · '+s.function+' · '+s.change+(s.return_values?' '+s.return_values.join(' → '):''),
-        '  '+s.selectors.join(', '),'  '+s.reasons.join(', '));
+        '  '+s.selectors.join(', '),'  '+s.reasons.join(', '),'  '+(s.chain||[]).join(' → '));
     }
     for(const g of d.groups){
       for(const m of g.results){
@@ -130,7 +151,7 @@ function reportText(d) {
         if(m.compensation)lines.push(m.compensation.status+' · '+(m.compensation.witness||msg("No independent witness confirmed.")));
       }
     }
-    lines.push('', d.auto.unplanned.length+msg(" findings outside this plan"),msg("Only Python files and root test settings are copied. Data files are omitted."));
+    lines.push('', d.auto.unplanned.length+msg(" findings outside this plan"),fixtureNotice(d));
     return lines.join('\n');
   }
   if (d.command==='diff') {
@@ -142,6 +163,7 @@ function reportText(d) {
     if(d.focus)lines.push(msg("Only reviewing ")+d.focus+msg(", without cross-file moves."));
     if(d.snapshot)lines.push(msg("Committed snapshot only. No historical comparison."));
     if(d.cache)lines.push(msg("Reused ")+d.cache.hits+msg(" files. Analyzed ")+d.cache.misses+msg(" files."),'');
+    if(d.guard?.changed_fixtures?.length)lines.push(msg('Fixture data changed.'));
     if(d.guard?.policy_changed?.length)lines.push(msg("Settings changed. The saved policy is still in use."));
     for (const r of d.signals||[]) {
       if(r.bounds)lines.push('x '+r.bounds.join(' → x '));
@@ -165,7 +187,7 @@ function reportText(d) {
   }
   return lines.join('\n');
 }
-module.exports={rel,run,interpreter,staticArgs,proofArgs,reportText,guardArgs,savedRef};
+module.exports={rel,run,interpreter,staticArgs,proofArgs,reportText,guardArgs,savedRef,fixtureNotice,canVerify};
 
 
 // The helper owns one static request at a time. No listening socket, shell,

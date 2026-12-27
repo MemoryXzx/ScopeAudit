@@ -1,6 +1,6 @@
 # Automatic dynamic verification (experimental)
 
-**Experimental in 1.1.** Automatic target selection can miss relevant code. Static review is the recommended starting point. Only run trusted replay in an isolated environment.
+**Experimental in 1.2.** Target selection can miss relevant code. Use static review for everyday checks. See [the 1.2 guide](1.2.md) for runnable examples.
 
 [Guard workflow](guard.md) · [中文指南](保护模式.md) · [What was measured](validation-1.1.md)
 
@@ -10,7 +10,7 @@
 scopeaudit prove --auto --base HEAD~1 --head HEAD --out plan
 ```
 
-Use two commits available locally. The default compares the exact revisions. For a branch under review use `--base origin/main --head HEAD --merge-base` to keep the target branch’s policy and compare against the common ancestor. Use `--test-root qa` to add a directory. The static phase does not import application modules, invoke pytest or install dependencies. It may read both trees into memory.
+Use two commits available locally. By default the exact revisions are compared. For a branch under review, use `--base origin/main --head HEAD --merge-base` to retain target-branch policy and compare against the common ancestor. Use `--test-root qa` for an extra test directory. The static phase indexes Git objects and reads source on demand. It never imports application modules or starts pytest.
 
 A plan lists the proposed target, function, site, operation, test selector, reasons and associated finding IDs. Its score describes ordering, not the probability that a defect exists. A plan is a hypothesis. `PLANNED` exits 0 with zero test executions. No suitable pair yields `INCONCLUSIVE` (2). Unsupported repositories or options produce an input error (2).
 
@@ -34,17 +34,18 @@ A local loss can coexist with unresolved or untested pairs. Examine `auto.unplan
 ## Selection and replay
 
 1. Scan the diff using the saved guard policy or the trusted base. Discard advisory inventory-only findings from auto planning.
-2. Start from the affected test or known helper caller. Inspect both versions. Resolve explicit imports, package re-exports, simple constructors and selected classmethod factories without importing the project. A changed helper can be in another file under a recognized test root. An ambiguous import, arbitrary fixture, decorator or dynamic dispatch may have no resolved edge.
+2. Start from the test or known helper caller. Follow local assignments, explicit imports, re-exports, selected fixtures, factory returns, instance setup, properties, annotations and inherited methods on both sides. Ambiguous bindings, decorated dispatch or runtime fixture plugins can still defeat resolution.
 3. Prefer nearby calls, matching input boundaries, changed implementation files, direct edges and alerts with no allocated trial. In the absence of relevant boundary evidence, keep source order within the function. Reusing a target and selector can save clean controls. Different test scopes remain separate, even when they refer to the same mutation.
-4. For some directly observed integer results, derive a pair of values from the two predicates. Given `== 1` followed by `!= 0`, 1 passes both checks while 2 passes only the new one. A content-pinned temporary edit at a matching return site evaluates the expression once and replaces a plain integer 1 with 2. This is an injected fault, not a prediction that 2 is reachable in the original implementation. Other choices include comparisons, arithmetic operations, boolean literals and conditions.
+4. Derive bounded faults from the predicate. A plain integer 1 passes both `== 1` and `!= 0`, while 2 passes only the new check. The temporary edit evaluates the return expression once. Other templates cover tolerances, text padding, truthiness, length, order, duplicates, mapping fields and selected exception families. An injected result may be unreachable in normal operation.
 5. Overlay the old tests on the current product. Establish passing controls on both sides and confirm that the local implementation was loaded. A mutation needs an executed site. Recheck both clean and mutated runs for a loss or gain and compare the failed tests. The sources, current checkout and index are left untouched by the analyzer. Trusted test code can still cause side effects.
 6. If requested, try additional candidate modules and independently repeat a compensating witness. `--stop-on-loss` stops the remaining search for *other local losses* only after a repeated loss. It still performs requested compensation checks for that loss. Omit it to enumerate evidence across the budget.
 
 ## Budgets and fallback
 
 - `--max-mutants` limits the entire automatic run to 1–32 fault and scope pairs, with 4 by default. `--search-limit` allows 1–24 candidate modules across groups. Neither is a subprocess cap. A timeout applies per process. Controls, retries, independent witnesses and optional full audits add processes.
-- The planner considers at most 128 eligible findings, 120 parsed module views, 96 queued locations per test side, and 6,000 candidates. The default allows two extra call hops. Try `--auto-depth 0` to restrict selection to direct calls. `--auto-order path` is the path-order ablation, and `ranked` retains the initial weighting for comparison. `adaptive` is the default. Integer return faults require the default operator and adaptive order.
-- Git replay refuses special tree entries, incompatible root test/build settings and oversize snapshots. For saved but uncommitted edits use [guard prove](guard.md). The workspace mode copies only recognized Python files and root test settings.
+- The adaptive planner allows up to 128 signals, 120 parsed module views, 96 visits per test side and 6,000 candidate pairs. `--auto-depth` accepts 0 through 5 additional hops, default 2. The `path` and `ranked` options of `--auto-order` are comparison modes. Assertion-specific faults need the default operator and adaptive ordering.
+- Preview indexes up to 250,000 paths and 50,000 Python modules per tree. Normal scan, read and replay caps still apply. `auto.replay_blockers` describes the requested scope, including special entries, configuration changes, file counts or byte limits. Check `--python-only` with explicit `--fixture-root tests/data` first as a zero-execution preview. Omitting required assets changes what can be tested. See [guard data](guard.md) for saved workspaces.
+- `--trace` needs adaptive ordering and explicit trust to execute. It runs up to two clean observations over eight selectors. Only directly related calls reached in both versions contribute. It favors observed outputs over setup and can deprioritize or exclude sites inside those observed functions. Truncation, line ambiguity, threads and dynamic imports may hide evidence. Clean discovery is separate from the repeated confirmation. `--parallel` overlaps old/new processes only for independent workloads. Adjacent faults can share clean controls when target and scope are identical.
 - For an unresolvable edge use explicit mode on a reviewed project. For example, replace paths and selectors below with the module and test of interest. A known fault can be pinned with the existing manual `--edit` mechanism.
 
 ```bash

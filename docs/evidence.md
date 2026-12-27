@@ -1,5 +1,9 @@
 # Reproducing the release evidence
 
+## 1.2 candidate
+
+Use the separate `ScopeAudit-1.2.0rc1-validation.zip`. Extract it and run `python -I -B verify.py` from its root. The [1.2 evaluation](validation-1.2.md) separates statement decisions, planning and dynamic evidence.
+
 ## 1.1
 
 Use the separate `ScopeAudit-1.1.0-validation.zip` and run `python -I -B verify.py` after extraction. Keep the archive line endings unchanged. It contains raw decisions, input hashes, labeled manifests and a local verifier. No upstream checkout, network or project execution is needed for verification. Review the [1.1 methodology](validation-1.1.md) before comparing denominators.

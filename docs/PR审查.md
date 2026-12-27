@@ -39,3 +39,15 @@
 这次验证涵盖本地真实 Git 对象、复合 Action 的原始 shell 步骤、命令文件和工作流静态检查。托管运行器、实际 Fork 的权限、网页上的注释显示、并发取消和制品上传需在发布前实测。参阅 [GitHub 工作流命令](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) 与[安全使用指南](https://docs.github.com/en/actions/reference/security/secure-use)。
 
 [项目设置](项目设置.md) · [返回首页](../README.md)
+
+## 候选版评论预览
+
+先按[独立 Action 包说明](../distribution/action.md)从可信基点部署审查器。公开示例仍固定 1.1。用本地 PR 审查生成的 `review.json` 测试以下预览命令，填入对应仓库、PR 编号和完整的 head 提交。
+
+```sh
+python -I -S -B tools/pr_comment.py --review pr-review/review.json --repo owner/project --pr 42 --head FULL_HEAD_SHA
+```
+
+省略 `--publish` 时只输出 Markdown，不联网。预览展示新旧行、必要时的调用点、只读复验计划和可供核对的编号。若选择接受某一项，请在目标分支单独审查[带截止日期的理由](项目设置.md)。
+
+[可选工作流](../examples/scopeaudit-comment.yml)位于 examples，默认不运行。它要求与本仓库相同的可信目录结构和名为 `ScopeAudit PR review` 的上游工作流。它在默认分支重新分析 Git 对象，跳过 fork 或缺失 PR 关联信息的运行，不读取外部报告，不执行 PR 代码。只有明确启用写评论步骤并提供 `SCOPEAUDIT_GITHUB_TOKEN` 时才访问 GitHub.com。写入前核对远端 PR 是否仍开启、base 和 head 是否一致。只维护唯一的一条机器人评论，结果相同则跳过，重复标记则停止。网络失败后需核实实际状态。不要把写入权限交给待审分支。

@@ -20,5 +20,8 @@
   "scopeaudit.guardCheck.title": "Review Changes Since Guard Start",
   "scopeaudit.guardPlan.title": "Preview Verification Plan Without Running Tests (Experimental)",
   "scopeaudit.guardVerify.title": "Verify Protected Tests in a Trusted Workspace (Experimental)…",
-  "scopeaudit.guardClear.title": "Remove Saved Protection Snapshot…"
+  "scopeaudit.guardClear.title": "Remove Saved Protection Snapshot…",
+  "scopeaudit.fixtureRoots.description": "Explicit fixture subdirectories inside test roots. Their contents are stored unencrypted at guard start.",
+  "scopeaudit.traceCalls.description": "Trace reviewed test calls on both clean versions before trusted verification.",
+  "scopeaudit.parallelReplay.description": "Run old/new processes concurrently only if tests do not share external state."
 }

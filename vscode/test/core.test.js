@@ -181,3 +181,21 @@ test('guard actions are opt-in, non-executing and use a pinned local snapshot',(
   assert.match(core.reportText(plan),/No tests ran/);
   assert.match(core.reportText(plan),/Experimental automatic verification/);
 });
+
+test('workspace guard data is explicit and tracing remains non-executing',()=>{
+ const preview=core.guardArgs('root','prove',[],['tests/data'],true,true);
+ assert.ok(preview.includes('--parallel')&&preview.includes('--trace')&&!preview.includes('--trust'));
+ assert.ok(core.guardArgs('root','start',[],['tests/data']).includes('--fixture-root'));
+ assert.throws(()=>core.guardArgs('root','start',[],['tests/.secret']));
+ assert.match(core.fixtureNotice({guard:{fixture_roots:['tests/data']}}),/tests\/data/);
+});
+
+test('discovery-only verification requires explicit opt-in and an eligible check',()=>{
+ const p={guard:{},mode:'plan',runs:0,status:'INCONCLUSIVE',reason:'no_supported_target',
+   signals:[{}],auto:{trace:{state:'requires_trust'}}};
+ assert.equal(core.canVerify(p,false),false);
+ assert.equal(core.canVerify(p,true),true);
+ assert.equal(core.canVerify({...p,status:'PLANNED'},false),true);
+ for(const x of [{signals:[]},{mode:'discovery'},{runs:1},{reason:'no_eligible_signals'}])
+   assert.equal(core.canVerify({...p,...x},true),false);
+});

@@ -50,3 +50,18 @@ In normal development prefer `auto`. With `required`, a single-view scan of the 
 0 means the selected policy passed, 1 means the gate blocked a change, and 2 means invalid input or an incomplete review. Default `never` is advisory. `directional` is the starting point for teams that have measured their own false positives. The raw `high` and full `review` gates use different criteria. Reports can contain information even when the status is `NO_SIGNAL`.
 
 The pytest plugin's execution inventory is a separate record. Use `--scope-save` and `--scope-check` only on trusted code, and `--scope-lang zh` for a Chinese inventory report.
+
+## Accept one intentional change for a limited time
+
+In `scopeaudit.toml` append a root-level entry for one exact review ID. Replace the example ID, justification and UTC date with an actual reviewed decision. In `pyproject.toml` use `[[tool.scopeaudit.acceptance]]` instead.
+
+```toml
+[[acceptance]]
+id = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+reason = "Design review explicitly permits one additional retry until the migration ends."
+expires = 2027-02-01
+```
+
+Use the 64-character lowercase fingerprint in the PR report. Each unique entry can accept one eligible occurrence per scan through the given UTC date. Invalid entries, duplicates, more than 256 decisions or missing reasons are rejected. Reasons are visible in reports. Keep them short, single-line and free of secrets. A change of evidence can produce a new ID. Expired matches return to review even if covered by broader filters. Unknown findings, duplicate-definition warnings and snapshot inventory checks cannot be accepted through this mechanism. Inspect `acceptances.applied`, `expired` and `unmatched` in the JSON.
+
+The PR and staged gate use the trusted base settings. A PR cannot exempt itself by adding an acceptance. The guard uses the policy saved at start. A local diff without a pinned base can use working-tree settings. Review policy changes in their own trusted process.

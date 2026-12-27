@@ -19,9 +19,22 @@ ScopeAudit reviews Python test changes before you accept an AI edit or merge a p
 
 The test still says `assert in_budget(total)`. ScopeAudit points to the helper and its caller, then gives you a value to investigate. **81 fails the old check and passes the new one.** Is that intentional?
 
+**1.2.0rc1 is a local candidate.** [Try the candidate](docs/1.2.md) · [Evidence and limitations](docs/validation-1.2.md) · [Offline distribution checks](docs/marketplace-1.2.md)
+
+From the delivery folder, use a fresh Python 3.11+ environment with Git.
+
+```sh
+python -m pip install ./pytest_scopeaudit-1.2.0rc1-py3-none-any.whl
+scopeaudit demo --out demo-pr
+```
+
+Open `demo-pr/review.html`. In a Git project, `scopeaudit gate` checks the proposed commit. `scopeaudit agent config --client codex` previews native hooks. [Claude Code, Cursor, pre-commit and read-only MCP](docs/1.2.md) are also supported.
+
+In a historical [dataset change](https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b), equality became a membership check. ScopeAudit followed a fixture to the property returning table names. After injecting a duplicate, one old test caught it while **all 59 new tests passed**. This result concerns the injected fault in that checkout. No production bug is implied.
+
 [What's new in 1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.1.0/ScopeAudit-1.1.0.vsix) · [Evaluation](docs/validation-1.1.md)
 
-## Install or upgrade from PyPI
+## Install the published 1.1 release from PyPI
 
 Use Python 3.11+ and Git. Run the demo in a fresh virtual environment from any writable folder.
 
@@ -33,11 +46,11 @@ scopeaudit demo --out demo-pr
 
 Open **`demo-pr/review.html`** to see the budget change and a list comparison that now misses duplicates. The demo uses a temporary repository. Its policy deliberately flags the change, and the demo command itself exits successfully. Choose a new output folder for each report.
 
-The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit`. The command is `scopeaudit`. For this exact release, use `python -m pip install pytest-scopeaudit==1.1.0`.
+The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit` and the command is `scopeaudit`. To reproduce 1.1, use `python -m pip install pytest-scopeaudit==1.1.0`. Use a separate environment for the local 1.2 wheel.
 
 ## Protect a coding task
 
-**New in 1.1.** A guard uses your saved files as its starting point, including unfinished test edits. Save your files and run these commands at the Git root.
+A guard uses your saved files as its starting point, including unfinished test edits. Save your files and run these commands at the Git root.
 
 ```bash
 scopeaudit guard start
@@ -80,6 +93,8 @@ The report folder contains HTML for review, Markdown for sharing, JSON for autom
 
 See [Faker’s generator assertion](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864) and [the proposed fix](https://github.com/joke2k/faker/pull/2651). In [a msgspec round trip](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269), the expected value also used a set where the input was a dictionary. Adding `assert` alone would have exposed that mismatch.
 
+**Candidate additions** include changes to snapshots, CI steps, suppression comments, equality methods and selected access checks. These are review prompts. A special case in the code can be legitimate.
+
 A static example shows how a condition changed. It cannot tell you whether the application can produce that value, whether the specification changed, or whether another test still catches the same fault.
 
 ## Add PR checks to CI
@@ -110,7 +125,7 @@ See [configuration and baselines](docs/config.md) for custom paths, rule filters
 
 ## Automatic dynamic verification (experimental)
 
-> **Experimental in 1.1.** Use static review for routine PR checks. Automatic selection can miss targets, and a clean sample cannot establish that a change is safe. The GitHub Action never executes project tests.
+> **Experimental in 1.2.** Use static review for routine PR checks. A sample can miss a relevant fault. The GitHub Action never executes project tests.
 
 Preview a plan with **one** of the following commands. The first uses a saved guard. The second compares two commits.
 
@@ -118,6 +133,8 @@ Preview a plan with **one** of the following commands. The first uses a saved gu
 scopeaudit guard prove
 scopeaudit prove --auto --base HEAD~1 --head HEAD
 ```
+
+The [1.2 guide](docs/1.2.md) explains data fixtures, the optional `--trace` and `--parallel` modes and how to read replay blockers. All dynamic features require explicit trust.
 
 `PLANNED` means targets and tests were selected. Zero tests have run. Check the candidate faults, selectors and unresolved findings before deciding whether to replay them.
 
@@ -167,7 +184,7 @@ Compensation search can run tests outside the initial scope. A confirmed local `
 
 ## Evidence and development
 
-On 484 previously unseen edits across 104 repositories, the 1.0 and 1.1 directional queues both detected 73 of 75 labeled weakenings, with 6 false alerts among 284 labeled non-weakenings. One AI reviewer left 125 unresolved. A separate mock-focused panel added 4 detections in 41 other repositories, with just 4 positive labels. The two samples answer different questions. See [1.1 results and limitations](docs/validation-1.1.md), [1.0 validation](docs/validation.md) and [reproduction notes](docs/evidence.md).
+On 514 held-out changes in 121 new repositories, 1.1 and 1.2 both flagged 73 of 79 labeled widenings and 3 of 282 labeled negatives. One AI annotator left 153 uncertain. The number of changes with a proposal tied to the edited check increased from 127 to 178. Proposals are not executed confirmations. See the [candidate evaluation](docs/validation-1.2.md) and [1.1 study](docs/validation-1.1.md).
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
 

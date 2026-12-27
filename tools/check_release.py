@@ -69,6 +69,11 @@ def verify_docs():
         "action.yml",
         "tools/ci_review.py",
         "tools/try_pr.py",
+        ".pre-commit-hooks.yaml",
+        "tools/pr_comment.py",
+        "tools/package_action.py",
+        "site/template.html",
+        "distribution/action.md",
     ):
         check((ROOT / f).is_file(), f"Missing {f}")
 
@@ -151,6 +156,18 @@ def verify_distribution(folder, metadata):
             "src/scopeaudit/report.html",
             "tests/test_language.py",
             "vscode/package.nls.json",
+            "vscode/icon.png",
+            ".pre-commit-hooks.yaml",
+            "tools/build_site.py",
+            "tools/package_action.py",
+            "tools/pr_comment.py",
+            "distribution/action.md",
+            "site/style.css",
+            "site/app.js",
+            "site/mark.svg",
+            "site/template.html",
+            "examples/agents/codex-hooks.json",
+            "examples/scopeaudit-comment.yml",
             "docs/review-en.png",
             "docs/review-zh.png",
         ):

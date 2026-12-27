@@ -68,3 +68,17 @@ Automatic dynamic verification is **experimental**. For an eligible committed di
 This repository's [self-review workflow](../.github/workflows/scopeaudit.yml) checks out the analyzer from the target revision into `control` and the project history separately into `source`. That permits dogfooding changes before publishing an Action tag.
 
 See [GitHub workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) and [secure use of actions](https://docs.github.com/en/actions/reference/security/secure-use).
+
+## Local 1.2 candidate and optional review comment
+
+Use the [standalone review tree](../distribution/action.md) on a trusted base to test 1.2. Keep the PR working tree separate. The public workflow above still pins the published version.
+
+Run from trusted ScopeAudit source with a locally generated PR report. Supply the full PR head commit and the matching repository and number.
+
+```sh
+python -I -S -B tools/pr_comment.py --review pr-review/review.json --repo owner/project --pr 42 --head FULL_HEAD_SHA
+```
+
+Without `--publish` this only renders Markdown and does not access the network. A changed non-blocking PR can still warrant review. The preview links to the previous, proposed and selected caller lines, suggests a static plan when available and lists finding IDs. [Time-limited acceptance](config.md) must be reviewed on the base branch.
+
+The [optional same-repository example](../examples/scopeaudit-comment.yml) is inactive under `examples`. It expects the ScopeAudit layout and a workflow named `ScopeAudit PR review`. It runs the trusted default-branch analyzer on Git objects, ignores incoming artifacts, skips forks and PRs without matching metadata and never runs tests. Adjust paths only for your own trusted deployment. Keep a separate write step with the job token available as `SCOPEAUDIT_GITHUB_TOKEN` only there. `--publish` enables GitHub.com writes. The helper rechecks base and head, updates a unique bot-owned marker, refuses ambiguous duplicates and skips identical or stale results. Network failures need manual inspection. Never grant a write token to code checked out from a proposed branch.

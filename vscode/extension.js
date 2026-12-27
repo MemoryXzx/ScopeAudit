@@ -157,6 +157,7 @@ function activate(context) {
         }
       }
       const count=priorityOnly?d.signals.filter(core.matchesPriority).length:d.signals.length;
+      if(d.guard?.changed_fixtures?.length)entry(msg('Fixture data changed.'),d.guard.changed_fixtures.join(', '),msg('Open report'),'warning');
       if(d.guard?.policy_changed?.length)entry(msg("Settings changed. The saved policy is still in use."),d.guard.policy_changed.join(', '),msg("Open report"),'warning');
       if(!items.length)entry(priorityOnly?msg("No priority findings. Show all"):msg("No static findings"),msg("Check review scope"),msg("No findings match the active filter."),'check');
       if(!count&&priorityOnly)items[0].command={command:'scopeaudit.priority',title:msg("Show all")};
@@ -286,16 +287,18 @@ function activate(context) {
     const repo=await folder();
     const dirty=vscode.workspace.textDocuments.some(x=>x.isDirty && x.uri.scheme==='file' && vscode.workspace.getWorkspaceFolder(x.uri)?.uri.fsPath===repo);
     if(dirty && action!=='clear')throw Error(msg("Save your workspace files before reviewing the saved snapshot."));
-    const args=core.guardArgs(repo,action==='verify'?'prove':action,config().get('testRoots',[]));
+    const fixtures=config().get('fixtureRoots',[]);
+    const trace=config().get('traceCalls',false),parallel=config().get('parallelReplay',false);
+    const args=core.guardArgs(repo,action==='verify'?'prove':action,config().get('testRoots',[]),fixtures,trace,parallel);
     if(action==='check'||action==='prove')return execute(repo,'guard',args);
     if(action==='verify'){
       const plan=await execute(repo,'guard',args);
-      if(!plan || plan.status!=='PLANNED')return plan;
+      if(!core.canVerify(plan,trace))return plan;
       const token=plan.guard.plan_id;
       if(!/^[a-f0-9]{64}$/.test(token))throw Error(msg("Invalid guard snapshot."));
       const yes=msg("Run trusted tests");
       const chosen=await vscode.window.showWarningMessage(msg("Run experimental verification with the saved and current tests?"),{
-        modal:true,detail:repo+'\n'+msg("This runs both versions and up to two additional test modules with file and network access. Only continue if you trust the code, tests and dependencies.")+'\n'+msg("Only Python files and root test settings are copied. Data files are omitted.")
+        modal:true,detail:repo+'\n'+msg("This runs both versions and up to two additional test modules with file and network access. Only continue if you trust the code, tests and dependencies.")+'\n'+core.fixtureNotice(plan)+(trace?'\n'+msg('Additional discovery runs may select different functions from the static preview.'):'')+(parallel?'\n'+msg('Concurrent test processes enabled.'):'')
       },yes);
       if(chosen!==yes||plan!==last)return plan;
       guard();
@@ -304,7 +307,7 @@ function activate(context) {
     const start=action==='start';
     const yes=start?msg("Save snapshot"):msg("Remove snapshot");
     const answer=await vscode.window.showWarningMessage(start?msg("Protect the current tests?"):msg("Remove the saved default snapshot?"),{
-      modal:true,detail:repo+'\n'+(start?msg("Test and settings contents will be saved unencrypted inside the local Git directory until you remove the snapshot."):msg("Your working files and Git index are left untouched."))
+      modal:true,detail:repo+'\n'+(start?msg("Test and settings contents will be saved unencrypted inside the local Git directory until you remove the snapshot.")+(fixtures.length?'\n'+msg("Included fixture paths · ")+fixtures.join(', '):''):msg("Your working files and Git index are left untouched."))
     },yes);
     if(answer!==yes)return;
     guard();

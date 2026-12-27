@@ -45,3 +45,6 @@ jobs:
       - run: python -m ruff format --check .
       - run: python -m mypy src
       - run: node --test vscode/test/core.test.js
+      - run: python -I -S -B tools/build_site.py --out candidate/docs
+      - run: python -I -S -B tools/package_action.py --out candidate/review
+      - run: python -I -S -B tools/check_candidate.py --site candidate/docs --action candidate/review.zip

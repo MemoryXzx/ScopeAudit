@@ -2,6 +2,10 @@
 // Runtime text follows the VS Code display locale unless overridden in settings.
 // Only strings shipped with this extension are looked up.
 const zh={
+  "Included fixture paths · ": "包含的测试数据目录 · ",
+  "Additional discovery runs may select different functions from the static preview.": "将额外运行两侧测试追踪实际调用，复验目标可能与静态预览不同。",
+  "Concurrent test processes enabled.": "将并行执行新旧两组测试进程。",
+  "Fixture data changed.": "测试数据有变化。",
   "Invalid guard action.": "无效的保护操作。",
   "Invalid guard snapshot.": "保护快照无效。",
   "Saved test snapshot \u00b7 ": "保护快照 · ",
