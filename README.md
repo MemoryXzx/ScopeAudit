@@ -5,7 +5,7 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
+**English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
 **Your tests still pass. What did they stop checking?**
 
@@ -32,12 +32,26 @@ Open **`demo-pr/review.html`**. Look for the budget example above and a list com
 
 > The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit`. The command is `scopeaudit`. Use a new output folder for each demo or PR review.
 
+## Protect an AI coding task
+
+With version 1.1, save the files you want to protect, then run the following commands from the Git root. Before the release reaches PyPI, install the local wheel with `python -m pip install ./pytest_scopeaudit-1.1.0-py3-none-any.whl` or install the reviewed source tree with `python -m pip install .`.
+
+```bash
+scopeaudit guard start
+# Let the assistant make the change. Save the files.
+scopeaudit guard check --out review-task
+scopeaudit guard prove
+```
+
+The starting point includes your own unfinished edits. Check the report before accepting a change. A plan runs zero tests. After review, remove the unencrypted local test and configuration snapshot with `scopeaudit guard clear`. See the [complete session](docs/guard.md) and [agent instructions](examples/AGENTS.md.example). The guard detects changes regardless of who made them.
+
 ## Review your project
 
 Run one of these commands from your Git repository.
 
 | What do you want to check? | Command |
 | --- | --- |
+| Check Git, Python, test policy and shallow history | `scopeaudit doctor` |
 | Saved changes against HEAD, including untracked tests | `scopeaudit diff` |
 | Only the changes staged for your next commit | `scopeaudit diff --staged` |
 | Existing ineffective assertions in the latest commit | `scopeaudit diff --snapshot --head HEAD` |
@@ -54,6 +68,8 @@ The report folder contains HTML for review, Markdown for sharing, JSON for autom
 
 | Change | What could now pass? |
 | --- | --- |
+| `m.assert_called_once_with(7)` becomes `m.assert_any_call(7)` | Two calls with 7, or a later call with a different argument |
+| A direct assertion is wrapped in `except AssertionError: pass` | The assertion can fail and the test can still pass |
 | `assert items == ["book", "pen"]` becomes `assert set(items) == {"book", "pen"}` | A duplicate book or a different order |
 | `assert all(valid(x) for x in rows)` becomes `assert (valid(x) for x in rows)` | Invalid rows, because the assertion only checks the generator object |
 | `assert actual == expected` loses `assert` | A wrong result, because Python discards the comparison |
@@ -64,7 +80,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Follow the [GitHub Actions setup guide](docs/actions.md). Start in advisory mode. Review the summary and line annotations before deciding which findings should block a merge.
+Follow the [GitHub Actions setup guide](docs/actions.md). Start in advisory mode. The summary puts policy violations first and links old lines, new lines and helper callers. A pinned command previews local verification where supported. The Action requires no write access and never runs project tests.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
@@ -90,7 +106,15 @@ See [configuration and baselines](docs/config.md) for custom paths, rule filters
 
 ## Check actual test protection
 
-**Only run the following checks on trusted code in an isolated environment.** They execute project tests with your account’s permissions. Never run `prove --trust` on unreviewed PRs. Read the [security policy](SECURITY.md) first.
+Preview without running tests using `scopeaudit prove --auto --base HEAD~1`. It follows a bounded call graph, identifies candidate implementation changes and selects tests. For some changed integer predicates it can synthesize a return value that separates them. An [actual example](docs/automatic.md) shows why accepting any nonzero exit code can be intentional.
+
+**Trusted, isolated projects only.** The following command and pytest workflows run project code. Inspect both revisions and dependencies first. Never run trusted replay automatically on unreviewed PRs. Read the [security policy](SECURITY.md).
+
+```bash
+scopeaudit prove --auto --base HEAD~1 --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust
+```
+
+The first confirmed local loss ends the search for other faults. Omit `--stop-on-loss` to enumerate the allocated budget. Compensation and controls can launch extra test processes. See [the verification algorithm and limitations](docs/automatic.md).
 
 <details>
 <summary>Did all the expected pytest tests actually run?</summary>
@@ -121,7 +145,7 @@ Compensation search can run tests outside the initial scope. A confirmed local `
 
 ## Evidence and development
 
-In a replay of 278 changes from 58 repositories, ScopeAudit flagged 45 of 47 labelled weakenings and 2 of 160 other labelled changes. One AI annotator left 71 cases unresolved. The replay followed fixes to two regressions found during evaluation. See [the results and limitations](docs/validation.md) and [reproduction notes](docs/evidence.md).
+On 484 previously unseen edits across 104 repositories, the 1.0 and 1.1 directional queues both detected 73 of 75 labeled weakenings, with 6 false alerts among 284 labeled non-weakenings. One AI reviewer left 125 unresolved. A separate mock-focused panel added 4 detections in 41 other repositories, with just 4 positive labels. The two samples answer different questions. See [1.1 results and limitations](docs/validation-1.1.md), [1.0 validation](docs/validation.md) and [reproduction notes](docs/evidence.md).
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
 

@@ -5,7 +5,7 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-[English](README.md) · **简体中文** · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
+[English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
 **测试依然全绿，这次改动却放过了哪些错误？**
 
@@ -32,12 +32,26 @@ scopeaudit demo --lang zh --out demo-pr
 
 > [PyPI 包名](https://pypi.org/project/pytest-scopeaudit/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。每次运行 `demo` 或导出 PR 报告时，请使用新的输出目录。
 
+## 在 AI 改代码前，先保护已有测试
+
+以下命令需要 1.1。若 PyPI 仍为旧版，请用 `python -m pip install ./pytest_scopeaudit-1.1.0-py3-none-any.whl` 安装本地 wheel，或者在已审查的源码根目录执行 `python -m pip install .`。
+
+```bash
+scopeaudit guard start --lang zh
+# 让助手完成任务，保存修改后的文件
+scopeaudit guard check --out review-task --lang zh
+scopeaudit guard prove --lang zh
+```
+
+检查的起点包含你已有的未提交改动。第三条命令只生成复验计划，不会运行测试。复核结束后，用 `scopeaudit guard clear` 清除保存在 Git 私有目录的未加密测试和配置快照。详见[操作指南](docs/保护模式.md)和[可选编程助手说明](examples/AGENTS.md.example)。
+
 ## 在自己的项目中使用
 
 进入 Git 仓库，按需要选择一条命令。
 
 | 想检查什么 | 命令 |
 | --- | --- |
+| Python、Git、浅克隆和项目配置 | `scopeaudit doctor --lang zh` |
 | 工作区相对 HEAD 的变化，包括未跟踪的测试 | `scopeaudit diff --lang zh` |
 | 即将提交的暂存区改动 | `scopeaudit diff --staged --lang zh` |
 | 当前提交中已经存在的无效断言 | `scopeaudit diff --snapshot --head HEAD --lang zh` |
@@ -54,6 +68,8 @@ scopeaudit demo --lang zh --out demo-pr
 
 | 测试怎么改了 | 可能放过什么 |
 | --- | --- |
+| `m.assert_called_once_with(7)` 改成 `m.assert_any_call(7)` | 以 7 调用两次，或最后一次传入其他参数 |
+| 用 `except AssertionError: pass` 包住断言 | 断言失败却被吞掉，测试仍然通过 |
 | `assert items == ["book", "pen"]` 改为 `assert set(items) == {"book", "pen"}` | 多返回一本书，或商品顺序颠倒 |
 | `assert all(valid(x) for x in rows)` 改为 `assert (valid(x) for x in rows)` | 行数据无效，断言却只检查生成器对象本身 |
 | `assert actual == expected` 改为 `actual == expected` | 返回值错误，比较结果却被直接丢弃 |
@@ -64,7 +80,7 @@ scopeaudit demo --lang zh --out demo-pr
 
 ## 接入 GitHub PR 审查
 
-按照 [GitHub Actions 接入指南](docs/PR审查.md)配置工作流。建议先保留默认的提示模式，观察任务摘要和行内提示，再决定哪些问题应该阻止合并。
+按照 [GitHub Actions 接入指南](docs/PR审查.md)配置工作流。建议先保留默认的提示模式。摘要优先列出触发门禁的条目，可跳转到旧行、新行和辅助函数调用点。适用时还会提供固定提交的静态复验计划命令。Action 无需写权限，不执行项目测试。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |
@@ -90,7 +106,15 @@ scopeaudit demo --lang zh --out demo-pr
 
 ## 验证测试是否真的失去保护
 
+先用 `scopeaudit prove --auto --base HEAD~1 --lang zh` 预览候选故障和测试范围。它沿有限调用链寻找实现，部分整数断言还会直接生成新旧约束可以区分的返回值。[真实案例和算法说明](docs/automatic.md)展示了为什么主动放宽退出码约束也可能合理。
+
 **以下操作会以当前账户权限执行项目代码。请先阅读[安全说明](SECURITY.md)，只在隔离环境中运行已审查的可信代码。** 不要对陌生 PR 自动执行 `prove --trust`。
+
+```bash
+scopeaudit prove --auto --base HEAD~1 --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust --lang zh
+```
+
+确认第一条局部损失后停止寻找其他故障。需要列举预算内的全部故障时去掉 `--stop-on-loss`。补偿搜索和重复对照会额外启动测试进程。
 
 <details>
 <summary>原本应该运行的 pytest 用例，这次都跑了吗？</summary>
@@ -121,7 +145,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 评测与开发
 
-在 58 个仓库的 278 条改动上，最终复测识别出 45/47 条放宽，在 160 条明确非放宽的改动中误报 2 条。单个 AI 标注者将其余 71 条列为不确定。复测前已经修复首次评测暴露的两处回归。详见[评测方法与局限](docs/validation.md)、[复现说明](docs/evidence.md)和 [RC1 历史实验](docs/验证RC1.md)。
+在未参与前期评测的 104 个项目、484 条真实改动上，1.0 和 1.1 均发现 75 条放宽中的 73 条，对 284 条明确非放宽的改动误报 6 条。单个 AI 标注者另有 125 条无法确定。来自另外 41 个项目的 mock 专项新增 4 条命中，但只有 4 条正例。两组分开报告，详见 [1.1 评测](docs/validation-1.1.md)、[1.0 评测](docs/validation.md)和[复现说明](docs/evidence.md)。
 
 在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控动态复验。
 

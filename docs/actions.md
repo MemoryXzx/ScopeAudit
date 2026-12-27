@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-After the 1.0 code is available upstream, copy the following file into `.github/workflows/test-review.yml`. Replace `REVIEWED_COMMIT_SHA` with the **full 40-character commit ID** of a release you have reviewed. No moving `v1` alias is required. Until then, [the vendored example](工作流示例.yml) works by keeping a trusted copy of `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
+Copy the following file into `.github/workflows/test-review.yml`. Replace `REVIEWED_COMMIT_SHA` with the **full 40-character commit ID** of a release you have reviewed. No moving `v1` alias is required. For local 1.1 builds, [the vendored example](工作流示例.yml) works by keeping a trusted copy of `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -49,6 +49,14 @@ jobs:
 ```
 
 Start with `fail_on = "never"` in the target branch policy. The Action inputs `fail-on`, `lang` and `max-annotations` override the corresponding project settings if supplied. `test-roots` accepts additional repo-relative folders on separate lines. `mode` defaults to `pr`. Use `snapshot` or `diff` to select a single view. `merge-base` defaults to `true`.
+
+## Use the 1.1 review queue
+
+The summary separates the selected merge policy from severity. It orders incomplete or blocking findings first, then directional findings, and limits the display to 50 rows. Follow **Before**, **After** or **Caller** to inspect the original Git object. A deleted check has no fabricated head line. The annotation budget changes only what is displayed. The JSON and SARIF files preserve all active findings. For cross-file helpers SARIF includes a related caller location.
+
+For an eligible committed diff the summary includes a static `scopeaudit prove --auto` command with resolved revisions. It retains merge-base behavior when the target moved. Install a reviewed 1.1 build and fetch both revisions locally. When custom roots are supplied explicitly, reapply them with `--test-root`. Never add trusted execution to the incoming review job.
+
+`triage.review_first` lists up to ten finding IDs. The additional numeric outputs `blocking`, `directional` and `omitted` count items triggering the policy, items prioritized by the directional queue and items beyond the annotation limit. The job exit code remains authoritative for a partial scan or a policy-level decision. For example, a maintainer may pass `max-annotations: 5` while reviewing all findings in the job artifacts.
 
 ## Read the results
 

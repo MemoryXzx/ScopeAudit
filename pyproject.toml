@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pytest-scopeaudit"
 version = "1.1.0"
-description = "Review Python test changes and find compensating tests with paired mutation replay"
+description = "Protect Python tests during coding, review PRs and replay potential lost checks on trusted code"
 readme = "PACKAGE.md"
 license = "MIT"
 license-files = ["LICENSE"]

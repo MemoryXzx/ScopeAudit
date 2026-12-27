@@ -103,6 +103,13 @@ def card(d: Fact, s: Fact) -> str:
     level = s["severity"]
     label = (GRADE if zh else EN_GRADE)[level]
     advice = (ACTION if zh else EN_ACTION).get(s.get("direction", ""), "")
+    if s.get("bounds") and s.get("example", {}).get("type") == "int":
+        v = s["example"]["value"]
+        advice = (
+            f"检查实现是否可能返回 {v}，以及业务约定是否允许这个值。"
+            if zh
+            else f"Could the implementation return {v}? Check whether the contract allows it."
+        )
     if s["rule"] == "unused_comparison":
         advice = (
             "先确认预期值本身正确。运行修复后的测试，再用故意错误的返回值检查它能否失败。"
@@ -147,6 +154,7 @@ def render(d: Fact, notes: list[str]) -> str:
             else t("Local review", "本地审查")
         )
     name = t("Snapshot", "提交快照") if d.get("snapshot") else t("Test changes", "测试差异")
+    start = d["base"] if d.get("guard") else d["base"][:12]
     title = (TITLES if zh else EN_TITLE)[d["status"]]
     plan = triage.guide(d, policy)
     action = [s for s in triage.queue(d, policy) if s["severity"] != "info"]
@@ -264,7 +272,7 @@ def render(d: Fact, notes: list[str]) -> str:
 <meta name="referrer" content="no-referrer"><title>ScopeAudit · {e(d["status"])}</title><style>{STYLE}</style></head>
 <body><header><div class="bar"><b>ScopeAudit</b><span>{name}　 /　v{e(d["plugin_version"])}</span></div></header>
 <main><div class="title"><h1>{title}</h1><b class="badge {tone}">{tag} · {e(policy)}</b></div>
-<code>{e(d["base"][:12])} → {e(d["head"][:12])}　·　{e(d["status"])}</code>
+<code>{e(start)} → {e(d["head"][:12])}　·　{e(d["status"])}</code>
 <p class="meta">{subtitle}</p>
 <section class="metrics">{boxes}</section>{alerts}<h2>{t("What to review", "本次需要关注的内容")}</h2>{items}
 <h2>{t("Evidence and history", "依据与归档")}</h2>{archive}<details><summary>{t("Reasoning and scope", "判断依据与适用范围")}</summary>{why}</details>

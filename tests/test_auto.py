@@ -131,9 +131,13 @@ def test_missing_call_and_no_signal(tmp_path):
 
 def test_repeat_loss_plus_compensation(tmp_path):
     root = pair(tmp_path, TEST + BACKUP)
-    d = auto_prove(root, "HEAD^", trust=True, options=Options(limit=1, search_limit=1))
+    # The emulated Linux matrix starts twenty independent pytest processes.
+    # Match the per-process allowance of the manual compensation integration.
+    d = auto_prove(
+        root, "HEAD^", trust=True, options=Options(limit=1, search_limit=1, timeout=160)
+    )
     assert d["status"] == "LOSS" and d["counts"] == {"loss": 1}
-    assert d["search_attempts"] == d["compensated"] == 1
+    assert d["search_attempts"] == d["compensated"] == 1, d["groups"][0].get("search")
     r = d["groups"][0]["results"][0]
     assert r["confirmed"] and r["compensation"]["status"] == "COMPENSATED"
     assert d["tested"] == 1 and d["runs"] >= 8

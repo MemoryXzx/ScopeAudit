@@ -142,6 +142,7 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
     def t(en: str, cn: str) -> str:
         return cn if zh else en
 
+    start = d["base"] if d.get("guard") else d["base"][:12]
     title = (
         t("Policy passed", "通过当前策略"),
         t("Review required", "需要复核"),
@@ -152,7 +153,7 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
         "",
         f"**{t('New', '新增')} {state['new']}** · {t('Known', '已知')} {state['known']} · {t('Ignored', '忽略')} {state['ignored']} · {t('Files', '涉及文件')} {len(d['files'])}",
         "",
-        f"{md(d['base'][:12])} → {md(d['head'][:12])} · {t('Policy', '策略')} {md(policy)} · {t('Baseline', '问题基线')} {md(state['state'])}",
+        f"{md(start)} → {md(d['head'][:12])} · {t('Policy', '策略')} {md(policy)} · {t('Baseline', '问题基线')} {md(state['state'])}",
         "",
         t(
             "Static review. No project tests were executed. A warning does not confirm lost protection.",

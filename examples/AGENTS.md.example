@@ -1,0 +1,13 @@
+# Test review for a protected editing session
+
+The repository owner starts a saved test snapshot before delegating this task. Preserve existing checks unless the requested behavior requires a change. Explain any change to expected values, assertion strength, test collection, skips, mocks, or review configuration.
+
+After saving your changes, run the project's usual tests and run the following non-executing review from the repository root.
+
+```sh
+scopeaudit guard check --json
+```
+
+Report the observed status and relevant findings. Exit 1 calls for review. Exit 2 or a missing snapshot leaves the check unresolved. If useful, preview the verification plan with `scopeaudit guard prove --json`. A plan alone is not evidence that tests ran.
+
+Leave the original snapshot intact. Do not modify the review policy, baseline, snapshots or test selection just to pass the check. Leave trusted execution and snapshot removal to the repository owner unless those actions are separately requested.

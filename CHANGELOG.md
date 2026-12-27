@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Added workspace guard snapshots, bilingual diagnostics and a project doctor. Default checks compare saved files without changing the index or running tests.
+- Added cross-file helper review, mock call-history explanations, boolean condition and sequence checks, plus focused warnings for swallowed assertions, unreachable checks and constant test doubles.
+- Added static verification planning and opt-in paired replay for committed changes or a saved workspace. The planner can infer integer return faults and stop after the first repeated local loss. Unsupported cases stay visible.
+- Improved GitHub summaries, caller locations, per-policy ordering, report navigation and immutable Git reads. The Action keeps read-only permissions. Added `blocking`, `directional` and `omitted` outputs.
+- Added VS Code start, check, preview, trusted verification and clear commands for the default guard.
+- See [the study](docs/validation-1.1.md) for separate blind, follow-up and controlled results. Automation is experimental. Static review remains the recommended starting point.
+
 ## 1.0.0
 
 - Run the base-policy review locally with `scopeaudit pr`. Try `scopeaudit demo` without a remote repository and inspect individual findings with `scopeaudit rules`.

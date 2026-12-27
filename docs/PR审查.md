@@ -22,7 +22,15 @@
 - `base` 为目标提交，`head` 默认当前 HEAD，`path` 为工作区内的 Git 根目录。`merge-base` 默认开启。请获取足够的提交历史。
 - `mode: pr` 默认检查差异。如果存在可信快照基线，就额外检查新提交快照，并按文件、用例、位置和规则合并重复项。快照已知项不能抵扣新差异。指定 `diff` 或 `snapshot` 则只执行对应视图。额外快照会增加大型仓库的耗时。
 - `test-roots` 每行一个附加路径。`max-annotations` 与 `fail-on` 留空时使用项目配置。返回 `status`、`new`、`known`、`ignored`、`high`、`findings`、`priority`、`gate` 和 `report-path`。`findings` 含信息级记录，可能大于 `new`。
-- 本地 `scopeaudit diff --base main --head HEAD --merge-base --out reports` 使用当前工作区配置。要还原 CI 的策略来源，请用 `tools/check_action.py` 在可信的本地仓库副本上运行复合 Action，提供 `--base`、`--head`、`--mode pr`、`--out`。需要 PyYAML 和 POSIX sh。该工具轮流检查四种失败策略。
+- 本地 `scopeaudit diff --base main --head HEAD --out reports` 使用当前工作区配置。要还原 CI 的策略来源，请用 `tools/check_action.py` 在可信的本地仓库副本上运行复合 Action，提供 `--base`、`--head`、`--mode pr`、`--out`。需要 PyYAML 和 POSIX sh。该工具轮流检查四种失败策略。
+
+## 1.1 的审查顺序
+
+先看摘要中导致拦截的条目，再看其他可能放宽约束的提示。表格最多列出 50 条。旧行、新行和辅助函数调用点链接到固定提交，已删除的检查不会错误地挂到另一行新代码。行内预算只影响展示，JSON 和 SARIF 保留完整的活动提示。
+
+新增输出 `blocking` 表示触发当前策略或扫描不完整的条目数，`directional` 表示优先复核的条数，`omitted` 表示超出行内提示预算的条数。最终状态以 `gate` 为准。JSON 的 `triage.review_first` 给出优先查看的前十个问题编号。
+
+对支持的已提交改动，摘要会给出固定提交的本地静态复验计划命令。先获取两个提交，安装已审核的 1.1 版本。手动指定附加测试目录时，请同时传入 `--test-root`。此命令不会执行测试。切勿在审查陌生 PR 的任务里加入 `--trust`。
 
 ## 首次上线验收
 

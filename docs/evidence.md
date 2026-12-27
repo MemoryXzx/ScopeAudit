@@ -1,5 +1,11 @@
 # Reproducing the release evidence
 
+## 1.1
+
+Use the separate `ScopeAudit-1.1.0-validation.zip` and run `python -I -B verify.py` after extraction. Keep the archive line endings unchanged. It contains raw decisions, input hashes, labeled manifests and a local verifier. No upstream checkout, network or project execution is needed for verification. Review the [1.1 methodology](validation-1.1.md) before comparing denominators.
+
+## Archived RC1 evidence
+
 The product tree contains the analyzer, tests, integrations and user guides. Large historical fixtures have a separate download, `ScopeAudit-RC1-evidence.zip`. When publishing a release, include this file alongside the wheel. Its SHA-256 is `57afa01e5432bb5872d06378d6d24511d3d158d2c62c4691fa2b5c2ee4cf57dc`.
 
 Extract the archive without changing line endings. Inside its root, run the following command with Python 3.11 or newer.

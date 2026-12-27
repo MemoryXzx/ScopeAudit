@@ -6,7 +6,7 @@ include action.yml
 recursive-include vscode *.py *.js *.json *.md
 include src/scopeaudit/report.html
 recursive-include tests *.py *.json
-recursive-include examples *.py *.ini
+recursive-include examples *.py *.ini *.example
 recursive-include docs *.md *.html *.toml *.yml *.png
 recursive-include tools *.py
 prune examples/.scopeaudit

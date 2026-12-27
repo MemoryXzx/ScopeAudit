@@ -43,8 +43,9 @@ def terminal(d: Fact) -> str:
     zh = d.get("lang") == "zh"
     b = d["baseline"]
     g = d.get("gate", {})
+    start = d["base"] if d.get("guard") else d["base"][:12]
     lines = [
-        f"ScopeAudit {d['status']}   {d['base'][:12]} → {d['head'][:12]}",
+        f"ScopeAudit {d['status']}   {start} → {d['head'][:12]}",
         (
             f"新增 {b['new']} · 已知 {b['known']} · 忽略 {b['ignored']} · 文件 {len(d['files'])}"
             if zh

@@ -27,7 +27,9 @@ def lines(d: Fact) -> list[str]:
     t = translator(d["lang"])
     a = d["auto"]
     plan = d["mode"] == "plan"
-    result = [f"ScopeAudit prove --auto · {d['status']} · {d['base'][:12]} → {d['head'][:12]}"]
+    command = "guard prove" if d.get("guard") else "prove --auto"
+    start = d["base"] if d.get("guard") else d["base"][:12]
+    result = [f"ScopeAudit {command} · {d['status']} · {start} → {d['head'][:12]}"]
     if g := d.get("guard"):
         result.append(
             t(
@@ -133,13 +135,166 @@ def lines(d: Fact) -> list[str]:
 
 def render(d: Fact) -> str:
     t = translator(d["lang"])
+    a = d["auto"]
+    plan = d["mode"] == "plan"
     content = lines(d)
+    state = d["status"]
     title = escape(content[0])
-    body = "".join("<p>" + escape(s) + "</p>" for s in content[1:])
+    heading = {
+        "PLANNED": t("Verification plan ready", "复验计划已生成"),
+        "LOSS": t("A local loss was reproduced", "已复现局部保护损失"),
+        "NO_LOSS_OBSERVED": t("No loss observed in this sample", "本次抽样未观察到损失"),
+        "INCONCLUSIVE": t("More evidence is needed", "证据不足，尚不能判定"),
+    }[state]
+    subtitle = (
+        t(
+            "This plan has not executed any tests. Review both suites and dependencies before trusted replay.",
+            "仅静态规划，未执行任何测试。请先检查两组测试、实现和依赖。",
+        )
+        if plan
+        else t(
+            "Old and new tests face the same implementation and the same injected fault.",
+            "新旧测试面对相同实现和同一个注入故障。",
+        )
+    )
+    tone = "bad" if state == "LOSS" else "warn" if state == "INCONCLUSIVE" else ""
+    stats = (
+        [
+            (t("Planned", "计划复验"), len(a["selected"])),
+            (t("Possible pairs", "候选组合"), a["candidate_count"]),
+            (t("Processes", "测试进程"), d["runs"]),
+            (t("Unplanned findings", "未纳入提示"), len(a["unplanned"])),
+        ]
+        if plan
+        else [
+            (t("Local losses", "局部损失"), d["counts"].get("loss", 0)),
+            (t("Compensated", "已找到补偿"), d["compensated"]),
+            (t("Attempted pairs", "已试验组合"), d["tested"]),
+            (t("Processes", "测试进程"), d["runs"]),
+        ]
+    )
+    boxes = "".join(f"<div>{k}<strong>{v}</strong></div>" for k, v in stats)
+
+    outcomes = {
+        "killed": t("caught", "拦截"),
+        "survived": t("passed", "放过"),
+        "not_exercised": t("not reached", "未执行到"),
+    }
+
+    def label(s: str) -> str:
+        return escape(outcomes.get(s, s))
+
+    pieces = []
+    for g in d["groups"]:
+        status = escape(g["status"])
+        titlebar = "high" if status == "LOSS" else "review" if status == "INCONCLUSIVE" else ""
+        selector = escape(", ".join(g["selector"]))
+        section = [
+            f'<article class="{titlebar}"><div class="top"><b>{status}</b><span>{escape(g["target"])}</span></div><h3>{selector}</h3>'
+        ]
+        if clean := g.get("clean"):
+            passed = f"{clean['old']['passed']} / {clean['new']['passed']}"
+            section.append(
+                "<p class='meta'>"
+                + t("Clean passes · old / new ", "无故障对照通过 · 旧 / 新 ")
+                + passed
+                + "</p>"
+            )
+        for m in g["results"]:
+            where = "L" + str(m["line"])
+            witness = escape(", ".join(m.get("old_witnesses", [])[:2]))
+            change = escape(m["change"])
+            for candidate in a["selected"]:
+                if (
+                    candidate["target"] == g["target"]
+                    and candidate["line"] == m["line"]
+                    and candidate["selectors"] == g["selector"]
+                    and candidate.get("return_values")
+                    and m["operator"] == "integer-return"
+                ):
+                    change += " · " + " → ".join(str(v) for v in candidate["return_values"])
+                    break
+            section.append(
+                f'<p class="idea"><strong>{where}　{change}</strong>　{t("Old", "旧测试")} {label(m["old"])} → {t("New", "新测试")} {label(m["new"])}</p>'
+            )
+            if m.get("confirmed") and m["outcome"] == "loss":
+                section.append(
+                    "<p>"
+                    + t("Confirmed twice. Old failure ", "两次均复现。旧测试失败位置 ")
+                    + "<code>"
+                    + witness
+                    + "</code></p>"
+                )
+            if c := m.get("compensation"):
+                section.append(
+                    "<p><b>"
+                    + escape(c["status"])
+                    + "</b> · "
+                    + escape(
+                        c.get("witness")
+                        or t("No separate witness confirmed.", "尚未确认其他测试拦截。")
+                    )
+                    + "</p>"
+                )
+        section.append("<p class='meta'>" + escape(g["reason"]) + "</p></article>")
+        pieces.append("".join(section))
+    cards = []
+    for rank, row in enumerate(a["selected"], 1):
+        target = escape(row["target"]) + ":" + str(row["line"])
+        edit = escape(row["change"])
+        if pair := row.get("return_values"):
+            edit += " · " + " → ".join(map(str, pair))
+        reasons = escape(" · ".join(t(*WHY[k]) for k in row["reasons"]))
+        cards.append(
+            f'<article><div class="top"><b>#{rank}　{edit}</b><span>{target}</span></div><h3>{escape(row["function"])}</h3><code>{escape(", ".join(row["selectors"]))}</code><p class="idea">{reasons}</p></article>'
+        )
+    warnings = []
+    if d.get("guard"):
+        warnings.append(
+            t(
+                "Workspace replay uses Python files and root test settings only. Data fixtures are excluded.",
+                "工作区复验只含 Python 文件和根目录测试配置，未复制数据文件。",
+            )
+        )
+    if not cards:
+        warnings.append(
+            t(
+                "No supported pair. Inspect the change manually.",
+                "未找到支持的组合。请人工复核变更。",
+            )
+        )
+    if a["unplanned"] or a["truncated"] or a["unreadable"]:
+        warnings.append(
+            t(
+                "Some findings or modules are outside the plan. See the details below.",
+                "部分提示或模块未纳入计划，详见下方记录。",
+            )
+        )
+    if n := d.get("skipped_after_loss"):
+        warnings.append(
+            t(
+                f"Skipped {n} planned faults after confirming a local loss.",
+                f"确认局部损失后提前停止，未执行 {n} 个故障。",
+            )
+        )
+    notes = "".join(f'<section class="note">{w}</section>' for w in warnings)
+    ranked = "".join(cards)
+    if not plan and ranked:
+        ranked = (
+            "<details><summary>"
+            + t("Planned faults and reasons", "原始计划与选择依据")
+            + "</summary>"
+            + ranked
+            + "</details>"
+        )
+    log = escape("\n".join(content[1:]))
     return f"""<!doctype html><html lang="{t("en", "zh-CN")}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
-<title>{title}</title><style>{STYLE}article p{{white-space:pre-wrap}}</style></head>
-<body><header><div class="bar"><b>ScopeAudit</b>{t("Verification plan", "自动复验")} · {escape(d["plugin_version"])}</div></header>
-<main><h1>{escape(d["status"])}</h1><code>{title}</code><article>{body}</article>
-<details><summary>{t("Evidence and rankings (JSON)", "原始证据和排序依据 (JSON)")}</summary><pre>{escape(json.dumps(d, indent=2, ensure_ascii=False))}</pre></details></main></body></html>"""
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>{title}</title><style>{STYLE}</style></head><body><header><div class="bar"><b>ScopeAudit</b><span>{t("Verification", "自动复验")} · {escape(d["plugin_version"])}</span></div></header>
+<main><div class="title"><h1>{heading}</h1><b class="badge {tone}">{escape(state)}</b></div>
+<code>{title}</code><p class="meta">{subtitle}</p><section class="metrics">{boxes}</section>{notes}
+<h2>{t("Planned faults", "候选故障") if plan else t("Paired evidence", "成对复验证据")}</h2>{"".join(pieces)}{ranked}
+<details><summary>{t("Run details", "复验详情")}</summary><pre>{log}</pre></details>
+<details><summary>{t("Full JSON", "完整 JSON")}</summary><pre>{escape(json.dumps(d, indent=2, ensure_ascii=False))}</pre></details>
+<footer>{escape(content[-1])}</footer></main></body></html>"""
