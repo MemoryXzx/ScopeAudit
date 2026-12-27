@@ -1,6 +1,6 @@
 # ScopeAudit
 
-[![PyPI version](https://img.shields.io/pypi/v/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
+[![PyPI version](https://img.shields.io/pypi/v/pytest-scopeaudit?label=PyPI)](https://pypi.org/project/pytest-scopeaudit/)
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
@@ -84,7 +84,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Follow the [GitHub Actions setup guide](docs/actions.md). Start in advisory mode. The summary puts policy violations first and links old lines, new lines and helper callers. A pinned command previews local verification where supported. The Action requires no write access and never runs project tests.
+Copy the [GitHub Actions workflow for 1.1.0](docs/actions.md#install-the-action-in-another-repository). It pins the analyzer to the [release commit](https://github.com/MemoryXzx/ScopeAudit/commit/75e618508e492ba95d643f46c2d5881e7bfdbec9). Start in advisory mode. The summary puts policy violations first and links old lines, new lines and helper callers. A pinned command previews local verification where supported. The Action requires no write access and never runs project tests.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |

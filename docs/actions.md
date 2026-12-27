@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-Copy the following file into `.github/workflows/test-review.yml`. Replace `REVIEWED_COMMIT_SHA` with the **full 40-character commit ID** of a release you have reviewed. No moving `v1` alias is required. For local 1.1 builds, [the vendored example](工作流示例.yml) works by keeping a trusted copy of `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
+Copy the following file into `.github/workflows/test-review.yml`. The example pins ScopeAudit to the full commit ID of [v1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0). Review the new revision before changing the pin. The [vendored example](工作流示例.yml) also works when a trusted copy of `action.yml`, `src/scopeaudit` and `tools/ci_review.py` is kept under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: audit
-        uses: MemoryXzx/ScopeAudit@REVIEWED_COMMIT_SHA
+        uses: MemoryXzx/ScopeAudit@75e618508e492ba95d643f46c2d5881e7bfdbec9 # v1.1.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}

@@ -1,6 +1,6 @@
 # ScopeAudit
 
-[![PyPI version](https://img.shields.io/pypi/v/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
+[![PyPI version](https://img.shields.io/pypi/v/pytest-scopeaudit?label=PyPI)](https://pypi.org/project/pytest-scopeaudit/)
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
@@ -84,7 +84,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按照 [GitHub Actions 接入指南](docs/PR审查.md)配置工作流。建议先保留默认的提示模式。摘要优先列出触发门禁的条目，可跳转到旧行、新行和辅助函数调用点。适用时还会提供固定提交的静态复验计划命令。Action 无需写权限，不执行项目测试。
+按照[中文接入指南](docs/PR审查.md)配置工作流，或直接复制[已固定 1.1.0 提交的 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留默认的提示模式。摘要优先列出触发门禁的条目，可跳转到旧行、新行和辅助函数调用点。适用时还会提供固定提交的静态复验计划命令。Action 无需写权限，不执行项目测试。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |
