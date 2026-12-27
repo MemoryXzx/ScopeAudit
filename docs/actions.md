@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0). For immutable pinning, use the full reviewed commit SHA. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
+Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0). The example pins the [release commit](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa). Review the new commit before changing the pin. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: audit
-        uses: MemoryXzx/ScopeAudit@v1.2.0
+        uses: MemoryXzx/ScopeAudit@5cf7cac9e86a51994abf25658ea32e7540e474aa # v1.2.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}

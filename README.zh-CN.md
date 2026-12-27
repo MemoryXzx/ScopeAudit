@@ -21,7 +21,7 @@ ScopeAudit 审查 Python 测试的变化，标出被删除、放宽或没有真�
 
 ## 从 PyPI 安装并体验
 
-准备好 Python 3.11 或更高版本和 Git，在独立的 Python 环境中运行以下命令。
+准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.2.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -94,7 +94,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制 [1.2.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
+按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[正式版提交](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa)的 [1.2.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |

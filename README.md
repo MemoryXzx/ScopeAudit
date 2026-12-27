@@ -21,7 +21,7 @@ The test still says `assert in_budget(total)`. ScopeAudit points to the helper a
 
 ## Install and try it
 
-Use Python 3.11 or later and Git. In a fresh virtual environment, run the following commands.
+Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.2.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -94,7 +94,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Use the [1.2.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
+Use the [1.2.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [release commit](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
