@@ -76,6 +76,26 @@ async function run(){
  }
  await v.commands.executeCommand('scopeaudit.clear');
  assert.equal(api.getReport(),undefined);
- fs.writeFileSync(process.env.SCOPEAUDIT_TEST_RESULT,JSON.stringify({locales:['en','zh'],policyReload:true,engine:ext.packageJSON.scopeauditEngine,vscode:v.version,extension:ext.packageJSON.version,workspaceReview:result.status,warmHits:repeat.cache.hits,focus:focused.focus,snapshot:committed.status,compare:true,filtered:true,staged:staged.status,diagnostics:messages.map(x=>x.code),branch:branch.status,local:proof.status,compensation:proof.results[0].compensation.status,witness:proof.results[0].compensation.witness,cleared:true},null,2));
+ const callGuard=a=>core.run(opts.get('pythonPath'),ext.extensionPath,'guard',core.guardArgs(ws,a));
+ const begun=await callGuard('start');
+ assert.equal(begun.status,'STARTED');
+ const file=path.join(ws,'test_main.py');
+ const original=fs.readFileSync(file,'utf8');
+ fs.writeFileSync(file,original.replace('check(61)','check(62)'));
+ const check=await v.commands.executeCommand('scopeaudit.guardCheck');
+ assert.equal(check.status,'REVIEW');
+ assert.ok(check.signals.some(x=>x.rule==='input_changed'));
+ const saved=await core.run(opts.get('pythonPath'),ext.extensionPath,'snapshot',[ws,core.savedRef(check),'test_main.py']);
+ assert.match(saved.source,/check\(61\)/);
+ const plan=await v.commands.executeCommand('scopeaudit.guardPlan');
+ assert.equal(plan.status,'PLANNED');
+ assert.equal(plan.runs,0);
+ assert.equal(plan.auto.selected[0].target,'m.py');
+ assert.match(core.reportText(plan),/Static plan/);
+ await assert.rejects(core.run(opts.get('pythonPath'),ext.extensionPath,'guard',[...core.guardArgs(ws,'prove'),'--trust']));
+ assert.equal((await callGuard('clear')).status,'CLEARED');
+ fs.writeFileSync(file,original);
+ await v.commands.executeCommand('scopeaudit.clear');
+ fs.writeFileSync(process.env.SCOPEAUDIT_TEST_RESULT,JSON.stringify({guardSnapshot:true,guardPlan:plan.status,guardTrustDenied:true,locales:['en','zh'],policyReload:true,engine:ext.packageJSON.scopeauditEngine,vscode:v.version,extension:ext.packageJSON.version,workspaceReview:result.status,warmHits:repeat.cache.hits,focus:focused.focus,snapshot:committed.status,compare:true,filtered:true,staged:staged.status,diagnostics:messages.map(x=>x.code),branch:branch.status,local:proof.status,compensation:proof.results[0].compensation.status,witness:proof.results[0].compensation.witness,cleared:true},null,2));
 }
 module.exports={run};

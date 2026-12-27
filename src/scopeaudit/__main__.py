@@ -148,6 +148,11 @@ def parser() -> argparse.ArgumentParser:
     proof.add_argument(
         "--head", default="HEAD", help="new commit (default HEAD; never reads dirty files)"
     )
+    proof.add_argument(
+        "--merge-base",
+        action="store_true",
+        help="--auto only. Keep base policy, compare against the common ancestor",
+    )
     auto = proof.add_mutually_exclusive_group()
     auto.add_argument(
         "--auto",
@@ -517,13 +522,20 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 cache_tag=args.cache_tag or "",
             )
             auto = auto_prove(
-                args.repo, args.base, args.head, trust=args.trust, options=opts, lang=args.lang
+                args.repo,
+                args.base,
+                args.head,
+                trust=args.trust,
+                options=opts,
+                lang=args.lang,
+                merge=args.merge_base,
             )
             return auto, {"PLANNED": 0, "LOSS": 1, "NO_LOSS_OBSERVED": 0, "INCONCLUSIVE": 2}[
                 auto["status"]
             ]
         if (
             not args.target
+            or args.merge_base
             or args.auto_order
             or args.auto_depth is not None
             or args.stop_on_loss

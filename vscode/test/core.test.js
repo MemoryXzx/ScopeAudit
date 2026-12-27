@@ -164,3 +164,19 @@ test('English and Chinese command catalogs cover the same manifest',()=>{
    assert.ok(en[key]&&zh[key]);
  }
 });
+
+
+test('guard actions are opt-in, non-executing and use a pinned local snapshot',()=>{
+  for(const action of ['start','check','prove','clear','status']){
+    assert.ok(!core.guardArgs('C:\\demo',action,['spec']).includes('--trust'));
+  }
+  assert.throws(()=>core.guardArgs('.', 'verify'));
+  assert.throws(()=>core.guardArgs('.', 'start',['../spec']));
+  assert.throws(()=>core.savedRef({guard:{name:'../test',snapshot_id:'a'.repeat(64)}}));
+  const g={name:'default',snapshot_id:'b'.repeat(64)};
+  assert.equal(core.savedRef({guard:g}),'GUARD/default@'+g.snapshot_id);
+  assert.equal(core.savedRef({base:'abc'}),'abc');
+  const plan={plugin_version:'1.1.0',status:'PLANNED',mode:'plan',base:'GUARD/default',head:'WORKTREE',
+    auto:{selected:[],unplanned:[]},groups:[],reason:'awaiting_trust'};
+  assert.match(core.reportText(plan),/No tests ran/);
+});

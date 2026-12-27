@@ -83,15 +83,36 @@ def guide(d: Fact, policy: str) -> Fact:
     if (
         d["status"] == "REVIEW"
         and not d.get("snapshot")
+        and not d.get("demo")
         and all(re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", d[k]) for k in ("base", "head"))
         and any(s["severity"] in {"review", "high"} and not s.get("origin_view") for s in rows)
     ):
         # No paths, branch names, or other project-controlled shell arguments.
-        data["plan"] = f"scopeaudit prove --auto --base {d['base']} --head {d['head']}"
+        base = d.get("policy", {}).get("revision")
+        merge = (
+            d.get("review_mode") == "pr"
+            and d.get("merge_requested")
+            and base != d["base"]
+            and isinstance(base, str)
+            and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", base)
+        )
+        args = (
+            f"scopeaudit prove --auto --base {base if merge else d['base']} --head {d['head']}"
+        )
+        if merge:
+            args += " --merge-base"
+        if d.get("extra_roots"):
+            # A local invocation needs the user's extra paths. Keep any
+            # repository-controlled names out of the generated shell command.
+            data["extra_roots_required"] = True
+        else:
+            data["plan"] = args
     return data
 
 
 def location(remote: str, rev: str, path: str, line: int | None) -> str:
+    if len(quote(path, safe="/")) > 2048:
+        return ""
     if not (
         re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?/[\w.-]+/[\w.-]+", remote)
         and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", rev)

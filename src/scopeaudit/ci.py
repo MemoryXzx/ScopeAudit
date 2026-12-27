@@ -17,7 +17,7 @@ from . import __version__, issues, triage
 from .facts import Fact
 from .file_review import FileCache
 from .gitdiff import review
-from .gitio import InputError, git, relative, resolve, root_path
+from .gitio import InputError, git, pinned_reads, relative, resolve, root_path
 from .model import timestamp
 from .notices import clean
 from .notices import signals as signals
@@ -164,7 +164,7 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
         rows += [
             "",
             t(
-                f"**{guide['blocking']} blocking** · {guide['directional']} priority · {guide['examples']} numeric examples",
+                f"**{guide['blocking']} blocking** · {guide['directional']} priority · Numeric examples {guide['examples']}",
                 f"**触发门禁 {guide['blocking']} 条** · 优先复核 {guide['directional']} 条 · 数值示例 {guide['examples']} 个",
             ),
         ]
@@ -253,11 +253,22 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                 loc.append(link(s["path"], "base", s["old_line"], t("Before", "旧")))
             if not s["deleted"] and (s["line"] or not s["old_line"]):
                 loc.append(link(s["path"], "head", s["line"], t("After", "新")))
-            if caller := s.get("call_path"):
+            if s.get("call_line"):
+                caller = s.get("call_path") or s["path"]
                 loc.append(link(caller, "head", s["call_line"], t("Caller", "调用点")))
             caption = md(s["path"]) + "<br>" + " → ".join(loc)
             note = triage.contrast(s, d.get("lang", "en"))
-            message = (md(note) + "<br>" if note else "") + md(s["message"], 400)
+            message = (
+                md(
+                    note.replace("<=", "≤")
+                    .replace(">=", "≥")
+                    .replace("<", "＜")
+                    .replace(">", "＞")
+                )
+                + "<br>"
+                if note
+                else ""
+            ) + md(s["message"], 400)
             decision = triage.badge(s, d.get("lang", "en")) + " · " + s["severity"]
             if s.get("origin_view"):
                 decision += " · " + t("Snapshot", "快照")
@@ -276,6 +287,14 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                     "只列前 50 条。其余提示请查看报告附件。",
                 ),
             ]
+    if guide.get("extra_roots_required"):
+        rows += [
+            "",
+            t(
+                "Pass the same extra test directories with --test-root when planning locally.",
+                "本地复验时请通过 --test-root 传入相同的附加测试目录。",
+            ),
+        ]
     if plan := guide["plan"]:
         rows += [
             "",
@@ -441,6 +460,7 @@ def review_pr(
     return d
 
 
+@pinned_reads
 def prepare_review(
     repo: Path,
     base: str,
@@ -501,6 +521,7 @@ def prepare_review(
         ).split(b"\0")
         if p
     ]
+    result.update(review_mode=mode, merge_requested=merge, extra_roots=list(extra))
     result["triage"] = triage.guide(result, policy)
     if in_actions:
         result["annotations"] = {"limit": limit, "emitted": min(limit, len(result["signals"]))}
@@ -526,6 +547,7 @@ def report_files(result: Fact) -> dict[str, str]:
     }
 
 
+@pinned_reads
 def workflow() -> int:
     env = os.environ
     workspace = Path(env["GITHUB_WORKSPACE"]).resolve(strict=True)

@@ -100,3 +100,95 @@ def test_narrowing_never_uses_an_unrelated_gate_failure():
     first, second = queue(diff, "directional")
     assert first["path"] == "b.py" and first["blocks"] and not second["blocks"]
     assert not guide(diff | {"status": "PARTIAL"}, "directional")["plan"]
+
+
+def test_merge_base_plan_uses_target_policy_and_avoids_shell_paths(reviewed):
+    from scopeaudit.automatic import auto_prove
+
+    base = git(reviewed, "rev-parse", "HEAD^").decode().strip()
+    proposed = git(reviewed, "rev-parse", "HEAD").decode().strip()
+    git(reviewed, "checkout", "-q", "--detach", base)
+    (reviewed / "scopeaudit.toml").write_text("fail_on='directional'\n")
+    git(reviewed, "add", "scopeaudit.toml")
+    git(reviewed, "commit", "-qm", "independent base settings")
+    target = git(reviewed, "rev-parse", "HEAD").decode().strip()
+    d = prepare_review(reviewed, target, proposed)
+    assert d["base"] == base
+    assert (
+        d["triage"]["plan"]
+        == f"scopeaudit prove --auto --base {target} --head {proposed} --merge-base"
+    )
+    assert auto_prove(reviewed, target, proposed, merge=True)["base"] == base
+    assert prepare_review(reviewed, target, proposed, extra=("spec",))["triage"]["plan"] is None
+
+
+def test_demo_does_not_ask_to_fetch_deleted_temporary_commits():
+    from scopeaudit.demo import run
+
+    d = run()
+    assert d["triage"]["plan"] is None
+    assert "scopeaudit prove --auto" not in report_files(d)["md"]
+
+
+def test_static_guard_and_plan_import_without_pytest(reviewed):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    launcher = Path(__file__).resolve().parents[1] / "vscode/engine.py"
+    if not launcher.is_file():
+        # The Linux source test appliance may contain only the Python distribution.
+        command = [
+            sys.executable,
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "import sys; sys.path.insert(0,sys.argv.pop(1));from scopeaudit.__main__ import main;raise SystemExit(main())",
+            str(Path(__file__).resolve().parents[1] / "src"),
+        ]
+    else:
+        command = [sys.executable, "-I", "-S", "-B", str(launcher), "guard"]
+    for action, status in (
+        ("start", "STARTED"),
+        ("check", "NO_CHANGES"),
+        ("prove", "INCONCLUSIVE"),
+        ("clear", "CLEARED"),
+    ):
+        proc = subprocess.run(
+            [*command, "guard", action, "--repo", str(reviewed), "--json"], capture_output=True
+        )
+        assert proc.stdout, proc.stderr
+        assert json.loads(proc.stdout)["status"] == status
+
+
+def test_reuse_is_confined_to_immutable_objects_in_one_review(reviewed, monkeypatch):
+    from collections import Counter
+
+    from scopeaudit import gitio
+
+    original = gitio._read
+    calls = Counter()
+
+    def track(root, *args, **kwargs):
+        calls[args] += 1
+        return original(root, *args, **kwargs)
+
+    monkeypatch.setattr(gitio, "_read", track)
+    a = prepare_review(reviewed, "HEAD^", "HEAD")
+    for args, count in calls.items():
+        if gitio._can_reuse(args):
+            assert count == 1, args
+    assert calls["rev-parse", "--show-toplevel"] == 1
+    assert not gitio._can_reuse(("rev-parse", "--verify", "--end-of-options", "HEAD^{commit}"))
+    assert not gitio._can_reuse(("ls-files", "--stage", "-z"))
+    assert gitio._PINNED.get() is None
+    (reviewed / "tests/limits.py").write_text("def check(x): assert x<=35\n")
+    git(reviewed, "commit", "-qam", "tighten")
+    b = prepare_review(reviewed, a["base"], "HEAD")
+    assert calls["rev-parse", "--show-toplevel"] == 2
+    assert b["head"] != a["head"]
+    assert a["triage"]["directional"] == 1 and b["triage"]["directional"] == 0
+    with pytest.raises(gitio.InputError):
+        prepare_review(reviewed, "missing", "HEAD")
+    assert gitio._PINNED.get() is None

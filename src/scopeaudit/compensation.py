@@ -15,10 +15,10 @@ from dataclasses import dataclass, field, replace
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
-from .collector import safe_id
 from .facts import Fact
 from .gitio import test_path
 from .history import key_of
+from .identities import safe_id
 from .mutations import Mutation
 
 if TYPE_CHECKING:

@@ -94,8 +94,44 @@ function proofArgs(repo,file,line,selector,budget,roots=[],commit='HEAD') {
   return args;
 }
 
+function guardArgs(repo,action,roots=[]) {
+  if(!['start','check','prove','clear','status'].includes(action))throw Error(msg("Invalid guard action."));
+  const args=['guard',action,'--repo',repo,'--json'];
+  if(action==='start'){
+    for(const root of roots){
+      if(!rel(root)||root.startsWith('-'))throw Error(msg("Invalid test directory."));
+      args.push('--test-root',root);
+    }
+  }
+  if(action==='prove')args.push('--max-mutants','4','--stop-on-loss','--compensate','--search-limit','2');
+  return args;
+}
+
+function savedRef(d) {
+  if(!d.guard)return d.base;
+  if(!/^[a-f0-9]{64}$/.test(d.guard.snapshot_id) || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(d.guard.name))
+    throw Error(msg("Invalid guard snapshot."));
+  return 'GUARD/'+d.guard.name+'@'+d.guard.snapshot_id;
+}
+
 function reportText(d) {
   const lines=['# ScopeAudit '+d.plugin_version+' · '+d.status,'',d.base+' → '+d.head,''];
+  if(d.guard)lines.push(msg("Saved test snapshot · ")+d.guard.name+' · '+d.guard.protected_files+msg(" protected files"),'');
+  if(d.auto){
+    lines.push(d.mode==='plan'?msg("Static plan. No tests ran."):msg("Only the selected tests and faults were exercised."),d.reason,'');
+    for(const s of d.auto.selected){
+      lines.push(s.target+':'+s.line+' · '+s.function+' · '+s.change+(s.return_values?' '+s.return_values.join(' → '):''),
+        '  '+s.selectors.join(', '),'  '+s.reasons.join(', '));
+    }
+    for(const g of d.groups){
+      for(const m of g.results){
+        lines.push(g.target+':'+m.line+' · '+m.outcome+' · '+m.old+' → '+m.new);
+        if(m.compensation)lines.push(m.compensation.status+' · '+(m.compensation.witness||msg("No independent witness confirmed.")));
+      }
+    }
+    lines.push('', d.auto.unplanned.length+msg(" findings outside this plan"),msg("Only Python files and root test settings are copied. Data files are omitted."));
+    return lines.join('\n');
+  }
   if (d.command==='diff') {
     lines.push(msg("Static review. No project tests were executed."),'');
     if(d.baseline)lines.push(msg("New ")+d.baseline.new+msg(" · Known ")+d.baseline.known+msg(" · Ignored ")+d.baseline.ignored+' · '+d.baseline.state);
@@ -105,7 +141,10 @@ function reportText(d) {
     if(d.focus)lines.push(msg("Only reviewing ")+d.focus+msg(", without cross-file moves."));
     if(d.snapshot)lines.push(msg("Committed snapshot only. No historical comparison."));
     if(d.cache)lines.push(msg("Reused ")+d.cache.hits+msg(" files. Analyzed ")+d.cache.misses+msg(" files."),'');
+    if(d.guard?.policy_changed?.length)lines.push(msg("Settings changed. The saved policy is still in use."));
     for (const r of d.signals||[]) {
+      if(r.bounds)lines.push('x '+r.bounds.join(' → x '));
+      if(r.mock_history)lines.push(r.mock_history.before+' → '+r.mock_history.after);
       lines.push('['+r.severity+'] '+r.rule+' · '+r.path+' '+(r.line||msg("Old line ")+(r.old_line||'–')),r.test||'',r.message,'');
     }
     if(!d.signals?.length)lines.push(msg("No new static findings. Check the review scope."));
@@ -125,7 +164,7 @@ function reportText(d) {
   }
   return lines.join('\n');
 }
-module.exports={rel,run,interpreter,staticArgs,proofArgs,reportText};
+module.exports={rel,run,interpreter,staticArgs,proofArgs,reportText,guardArgs,savedRef};
 
 
 // The helper owns one static request at a time. No listening socket, shell,

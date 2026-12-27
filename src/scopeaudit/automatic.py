@@ -12,7 +12,7 @@ from uuid import uuid4
 from . import __version__
 from .ci import prepare_review
 from .facts import Fact
-from .gitio import InputError, root_path
+from .gitio import InputError, pinned_reads, root_path
 from .history import History
 from .model import timestamp
 from .planner import Choice, Planner
@@ -82,6 +82,7 @@ def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> l
     return result
 
 
+@pinned_reads
 def auto_prove(
     repo: Path,
     base: str,
@@ -90,11 +91,12 @@ def auto_prove(
     trust: bool = False,
     options: Options = Options(),
     lang: str | None = None,
+    merge: bool = False,
 ) -> Fact:
     check_options(options)
     root = root_path(repo)
     start = time.perf_counter()
-    review = prepare_review(root, base, head, merge=False, extra=options.extra, lang=lang)
+    review = prepare_review(root, base, head, merge=merge, extra=options.extra, lang=lang)
     if review["status"] == "PARTIAL":
         raise InputError(
             "Static scan incomplete. Resolve unavailable or invalid test files before replay."

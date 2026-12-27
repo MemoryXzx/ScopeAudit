@@ -58,6 +58,20 @@ def main():
         from scopeaudit.ci import main as review
 
         return review(args)
+    if mode == "guard":
+        # Non-executing workspace actions are separate from the trusted,
+        # confirm-every-time replay route below.
+        from scopeaudit.__main__ import main as invoke
+
+        if (
+            len(args) < 2
+            or args[0] != "guard"
+            or args[1] not in ("start", "check", "clear", "status", "prove")
+            or any(x.split("=")[0] == "--trust" for x in args)
+        ):
+            print(json.dumps({"status": "ERROR", "error": "Invalid static guard operation"}))
+            return 2
+        return invoke(args)
     if mode == "dynamic":
         try:
             from scopeaudit.__main__ import main as invoke
@@ -80,12 +94,27 @@ def main():
             repo, commit, file = args
             here = Path(repo)
             file = relative(file)
-            t = tree(here, None, staged=True) if commit == "INDEX" else tree(here, commit)
-            if file not in t.entries:
-                raise InputError("File not in snapshot")
-            raw = read_tree(here, t, [file])[file]
+            if commit.startswith("GUARD/") and "@" in commit:
+                from scopeaudit.gitio import root_path
+                from scopeaudit.guard import _load, _location
+
+                here = root_path(here)
+                name, _, snapshot = commit[6:].partition("@")
+                record, files = _load(_location(here, name, False), here, name)
+                if record["checksum"] != snapshot or file not in files:
+                    raise InputError("Guard snapshot expired or file not captured")
+                raw = files[file]
+                revision = commit
+            else:
+                t = tree(here, None, staged=True) if commit == "INDEX" else tree(here, commit)
+                if file not in t.entries:
+                    raise InputError("File not in snapshot")
+                raw = read_tree(here, t, [file])[file]
+                revision = t.name
             enc = tokenize.detect_encoding(io.BytesIO(raw).readline)[0]
-            print(json.dumps({"source": raw.decode(enc, errors="replace"), "revision": t.name}))
+            print(
+                json.dumps({"source": raw.decode(enc, errors="replace"), "revision": revision})
+            )
             return 0
         except (InputError, ValueError, OSError, LookupError, SyntaxError) as exc:
             print(json.dumps({"status": "ERROR", "error": str(exc)}))

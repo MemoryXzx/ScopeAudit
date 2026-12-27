@@ -26,6 +26,8 @@ function activate(context) {
   const worker=new core.StaticReviewer(context.extensionPath);
   const saves=new core.SavedReview(repo=>{
     if(source)return false;
+    // An ordinary save check must not replace an active protection review with a HEAD diff.
+    if(last?.guard && root===repo)return true;
     if(!vscode.workspace.isTrusted || !config().get('scanOnSave',false))return true;
     if(!(vscode.workspace.workspaceFolders||[]).some(w=>w.uri.fsPath===repo))return true;
     execute(repo,'static',core.staticArgs(repo,'review','HEAD',config().get('testRoots',[])),true)
@@ -95,7 +97,7 @@ function activate(context) {
   }
   function targetOf(d,repo,r){
     const old=!!(r.deleted||(!r.line&&r.old_line));
-    const uri=old?virtual(d.run_id,repo,d.base,r.path):
+    const uri=old?virtual(d.run_id,repo,core.savedRef(d),r.path):
       d.head==='WORKTREE'?currentUri(repo,r.path):virtual(d.run_id,repo,d.head,r.path);
     return {old,uri,line:old?r.old_line:r.line};
   }
@@ -103,7 +105,7 @@ function activate(context) {
     guard();
     if(!last || !items.includes(item) || item.contextValue!=='scopeaudit.change')return;
     const r=item.signal;
-    const before=virtual(last.run_id,root,last.base,r.path);
+    const before=virtual(last.run_id,root,core.savedRef(last),r.path);
     const after=last.head==='WORKTREE'?currentUri(root,r.path):virtual(last.run_id,root,last.head,r.path);
     const i=Math.max(0,(r.line||r.old_line||1)-1);
     return vscode.commands.executeCommand('vscode.diff',before,after,'ScopeAudit · '+r.path,
@@ -137,6 +139,11 @@ function activate(context) {
         const diagnostic=new vscode.Diagnostic(new vscode.Range(row,0,row,1),r.message+(r.test?' · '+r.test:''),severity);
         diagnostic.code=r.rule;
         diagnostic.source='ScopeAudit';
+        if(r.call_path && core.rel(r.call_path) && r.call_line>0){
+          const caller=d.head==='WORKTREE'?currentUri(repo,r.call_path):virtual(d.run_id,repo,d.head,r.call_path);
+          diagnostic.relatedInformation=[new vscode.DiagnosticRelatedInformation(
+            new vscode.Location(caller,new vscode.Position(r.call_line-1,0)),r.caller||msg("Caller"))];
+        }
         if(!dirty.has(uri.toString())){
           if (!groups.has(uri.toString()))groups.set(uri.toString(),[uri,[]]);
           groups.get(uri.toString())[1].push(diagnostic);
@@ -150,10 +157,21 @@ function activate(context) {
         }
       }
       const count=priorityOnly?d.signals.filter(core.matchesPriority).length:d.signals.length;
+      if(d.guard?.policy_changed?.length)entry(msg("Settings changed. The saved policy is still in use."),d.guard.policy_changed.join(', '),msg("Open report"),'warning');
       if(!items.length)entry(priorityOnly?msg("No priority findings. Show all"):msg("No static findings"),msg("Check review scope"),msg("No findings match the active filter."),'check');
       if(!count&&priorityOnly)items[0].command={command:'scopeaudit.priority',title:msg("Show all")};
-      const where=d.focus?path.basename(d.focus):d.snapshot?msg("HEAD snapshot"):d.head==='INDEX'?msg("Staged changes"):d.head==='WORKTREE'?msg("Working tree"):msg("Commit comparison");
+      const where=d.guard?msg("Saved test snapshot · ")+d.guard.name:d.focus?path.basename(d.focus):d.snapshot?msg("HEAD snapshot"):d.head==='INDEX'?msg("Staged changes"):d.head==='WORKTREE'?msg("Working tree"):msg("Commit comparison");
       tree.message=where+(d.baseline?.known?msg(" · Known ")+d.baseline.known:'')+(d.baseline?.ignored?msg(" · Ignored ")+d.baseline.ignored:'')+' · '+(priorityOnly?msg("Priority ")+count+' / ':'')+d.signals.length+msg(" findings")+(count>300?msg(" (first 300 shown, search covers all)"):'')+' · '+d.status;
+    } else if(d.auto) {
+      tree.message=msg("Saved test snapshot · ")+d.status+' · '+d.auto.selected.length+msg(" planned faults");
+      for(const s of d.auto.selected){
+        if(core.rel(s.target))entry(s.function,s.target+':'+s.line,s.change+' · '+s.reasons.join(', '),'beaker',currentUri(repo,s.target),s.line);
+      }
+      for(const g of d.groups)for(const m of g.results){
+        entry(m.outcome,g.target+':'+m.line,m.change,'history',currentUri(repo,g.target),m.line);
+        if(m.compensation?.witness)entry(msg("Confirmed compensating test"),m.compensation.witness,m.compensation.status,'verified');
+      }
+      if(!items.length)entry(d.reason,msg("Check review scope"),msg("Not enough runtime evidence."),'info');
     } else {
       tree.message=msg("Local ")+d.status+msg(" · Compensated ")+(d.search?.confirmed||0);
       for(const m of d.results) {
@@ -208,8 +226,8 @@ function activate(context) {
       if(mode==='dynamic')priorityOnly=false;
       d.elapsedMs=Date.now()-started;
       apply(repo,d);
-      if(!quiet && mode==='dynamic')await report();
-      if(!quiet && mode==='static'){
+      if(!quiet && (mode==='dynamic'||d.auto))await report();
+      if(!quiet && (mode==='static'||(mode==='guard'&&!d.auto))){
         if(d.status==='PARTIAL')vscode.window.showWarningMessage(msg("ScopeAudit could not analyze every file. See the report."));
         else vscode.window.setStatusBarMessage('ScopeAudit · '+d.status+' · '+d.signals.length+msg(" findings · ")+d.elapsedMs+' ms',7000);
       }
@@ -264,6 +282,37 @@ function activate(context) {
       detail:repo+' · '+snapshot.revision.slice(0,12)+'\n'+file+':'+line+' · '+selector+msg("\nThis will run the selected tests and up to ")+budget+msg(" additional modules with your account permissions and normal file and network access. Continue only if you trust both commits and their dependencies.")},confirm);
     if(answer===confirm)return execute(repo,'dynamic',args);
   }
+  async function protect(action) {
+    const repo=await folder();
+    const dirty=vscode.workspace.textDocuments.some(x=>x.isDirty && x.uri.scheme==='file' && vscode.workspace.getWorkspaceFolder(x.uri)?.uri.fsPath===repo);
+    if(dirty && action!=='clear')throw Error(msg("Save your workspace files before reviewing the saved snapshot."));
+    const args=core.guardArgs(repo,action==='verify'?'prove':action,config().get('testRoots',[]));
+    if(action==='check'||action==='prove')return execute(repo,'guard',args);
+    if(action==='verify'){
+      const plan=await execute(repo,'guard',args);
+      if(!plan || plan.status!=='PLANNED')return plan;
+      const token=plan.guard.plan_id;
+      if(!/^[a-f0-9]{64}$/.test(token))throw Error(msg("Invalid guard snapshot."));
+      const yes=msg("Run trusted tests");
+      const chosen=await vscode.window.showWarningMessage(msg("Replay with the saved and current tests?"),{
+        modal:true,detail:repo+'\n'+msg("This runs both versions and up to two additional test modules with file and network access. Only continue if you trust the code, tests and dependencies.")+'\n'+msg("Only Python files and root test settings are copied. Data files are omitted.")
+      },yes);
+      if(chosen!==yes||plan!==last)return plan;
+      guard();
+      return execute(repo,'dynamic',[...args,'--trust','--expect-plan',token]);
+    }
+    const start=action==='start';
+    const yes=start?msg("Save snapshot"):msg("Remove snapshot");
+    const answer=await vscode.window.showWarningMessage(start?msg("Protect the current tests?"):msg("Remove the saved default snapshot?"),{
+      modal:true,detail:repo+'\n'+(start?msg("Test and settings contents will be saved unencrypted inside the local Git directory until you remove the snapshot."):msg("Your working files and Git index are left untouched."))
+    },yes);
+    if(answer!==yes)return;
+    guard();
+    const d=await core.run(config().get('pythonPath'),context.extensionPath,'guard',[...args,'--lang',language()]);
+    if(last?.guard && root===repo)clear();
+    vscode.window.setStatusBarMessage('ScopeAudit · '+d.status+' · '+d.protected_files+msg(" protected files"),7000);
+    return d;
+  }
   function register(name,handler){
     subscriptions.push(vscode.commands.registerCommand('scopeaudit.'+name,async(...params)=>{
       try{return await handler(...params);}
@@ -272,11 +321,13 @@ function activate(context) {
   }
   for(const mode of ['review','staged','branch','snapshot','file']) register(mode,()=>review(mode));
   register('find',()=>find());
+  for(const [name,action] of [['guardStart','start'],['guardCheck','check'],['guardPlan','prove'],['guardVerify','verify'],['guardClear','clear']])
+    register(name,()=>protect(action));
   register('report',()=>report());
   register('compare',compareItem);
   register('jump',jump);
   register('priority',()=>{
-    if(!last?.signals||source)return;
+    if(!last?.signals||last.auto||source)return;
     priorityOnly=!priorityOnly;apply(root,last);
   });
   register('clear',()=>clear());

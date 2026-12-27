@@ -15,5 +15,10 @@
   "scopeaudit.scanOnSave.description": "保存 Python 文件后静态审查工作区。不会自动运行测试。",
   "scopeaudit.searchBudget.description": "仅在确认执行后使用。允许尝试的额外测试模块数。",
   "scopeaudit.testRoots.description": "附加测试根目录，相对项目根目录。",
-  "scopeaudit.language.description": "选择报告和审查结果使用的语言。auto 跟随 VS Code 显示语言。"
+  "scopeaudit.language.description": "选择报告和审查结果使用的语言。auto 跟随 VS Code 显示语言。",
+  "scopeaudit.guardStart.title": "编辑前启动测试保护",
+  "scopeaudit.guardCheck.title": "审查启动保护后的改动",
+  "scopeaudit.guardPlan.title": "预览复验计划（不运行测试）",
+  "scopeaudit.guardVerify.title": "在可信工作区复验受保护的测试…",
+  "scopeaudit.guardClear.title": "清除已保存的保护快照…"
 }

@@ -106,6 +106,36 @@
         "title": "%scopeaudit.priority.title%",
         "category": "ScopeAudit",
         "icon": "$(filter)"
+      },
+      {
+        "command": "scopeaudit.guardStart",
+        "title": "%scopeaudit.guardStart.title%",
+        "category": "ScopeAudit",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "scopeaudit.guardCheck",
+        "title": "%scopeaudit.guardCheck.title%",
+        "category": "ScopeAudit",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "scopeaudit.guardPlan",
+        "title": "%scopeaudit.guardPlan.title%",
+        "category": "ScopeAudit",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "scopeaudit.guardVerify",
+        "title": "%scopeaudit.guardVerify.title%",
+        "category": "ScopeAudit",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "scopeaudit.guardClear",
+        "title": "%scopeaudit.guardClear.title%",
+        "category": "ScopeAudit",
+        "icon": "$(trash)"
       }
     ],
     "views": {
@@ -148,6 +178,31 @@
           "command": "scopeaudit.jump",
           "when": "view == scopeaudit.results",
           "group": "navigation@6"
+        },
+        {
+          "command": "scopeaudit.guardStart",
+          "when": "view == scopeaudit.results",
+          "group": "guard@1"
+        },
+        {
+          "command": "scopeaudit.guardCheck",
+          "when": "view == scopeaudit.results",
+          "group": "guard@2"
+        },
+        {
+          "command": "scopeaudit.guardPlan",
+          "when": "view == scopeaudit.results",
+          "group": "guard@3"
+        },
+        {
+          "command": "scopeaudit.guardVerify",
+          "when": "view == scopeaudit.results",
+          "group": "guard@4"
+        },
+        {
+          "command": "scopeaudit.guardClear",
+          "when": "view == scopeaudit.results",
+          "group": "guard@5"
         }
       ],
       "editor/context": [

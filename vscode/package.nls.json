@@ -15,5 +15,10 @@
   "scopeaudit.scanOnSave.description": "Review working tree changes after saving a test or project configuration. Never run tests automatically.",
   "scopeaudit.searchBudget.description": "Maximum additional test modules after explicit confirmation of a dynamic run.",
   "scopeaudit.testRoots.description": "Additional test directories relative to the Git root.",
-  "scopeaudit.language.description": "Language for findings and reports. Auto follows the VS Code display language."
+  "scopeaudit.language.description": "Language for findings and reports. Auto follows the VS Code display language.",
+  "scopeaudit.guardStart.title": "Start Test Protection Before Editing",
+  "scopeaudit.guardCheck.title": "Review Changes Since Guard Start",
+  "scopeaudit.guardPlan.title": "Preview Verification Plan Without Running Tests",
+  "scopeaudit.guardVerify.title": "Verify Protected Tests in a Trusted Workspace…",
+  "scopeaudit.guardClear.title": "Remove Saved Protection Snapshot…"
 }

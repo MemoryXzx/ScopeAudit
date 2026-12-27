@@ -11,8 +11,8 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from .collector import fingerprint
 from .compare import SAVED_STATES
+from .identities import fingerprint
 from .model import SCHEMA, Baseline, Context
 
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")

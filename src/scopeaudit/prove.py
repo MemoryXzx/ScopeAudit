@@ -342,7 +342,7 @@ class Trial:
         return True
 
     def experiment(self, m: Mutation, modified: bytes) -> Fact:
-        from .collector import safe_id
+        from .identities import safe_id
 
         entry: Fact = m.summary()
         entry["id"] = key_of([self.plan.target, m.summary(), m.replacement.hex()])[:24]

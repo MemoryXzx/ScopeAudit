@@ -118,4 +118,5 @@ def run(lang: str | None = None) -> Fact:
     if (b["new"], b["known"], b["ignored"], review["gate"]["code"]) != (2, 1, 1, 1):
         raise InputError("Demo self-check did not match the expected result")
     review["demo"] = True
+    review["triage"]["plan"] = None
     return review

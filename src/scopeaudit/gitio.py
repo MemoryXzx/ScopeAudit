@@ -9,8 +9,11 @@ import re
 import stat
 import subprocess
 from collections.abc import Callable, Iterable
+from contextvars import ContextVar
 from dataclasses import dataclass
+from functools import wraps
 from pathlib import Path, PurePosixPath
+from typing import ParamSpec, TypeVar
 
 MAX_FILES = 20000
 MAX_BLOB = 12 * 1024 * 1024
@@ -52,7 +55,60 @@ def decode_path(value: bytes) -> str:
         raise InputError("Git filenames must be valid UTF-8") from e
 
 
+Args = ParamSpec("Args")
+Result = TypeVar("Result")
+ReadKey = tuple[Path, tuple[str, ...]]
+_PINNED: ContextVar[dict[ReadKey, bytes] | None] = ContextVar(
+    "scopeaudit_pinned_reads", default=None
+)
+_OBJECT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
+
+
+def pinned_reads(fn: Callable[Args, Result]) -> Callable[Args, Result]:
+    """Reuse verified Git objects only within a single review, including nested adapters."""
+
+    @wraps(fn)
+    def run(*args: Args.args, **kwargs: Args.kwargs) -> Result:
+        if _PINNED.get() is not None:
+            return fn(*args, **kwargs)
+        token = _PINNED.set({})
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _PINNED.reset(token)
+
+    return run
+
+
+def _can_reuse(args: tuple[str, ...]) -> bool:
+    if args == ("rev-parse", "--show-toplevel"):
+        return True
+    if args[:3] == ("rev-parse", "--verify", "--end-of-options") and len(args) == 4:
+        return _OBJECT.fullmatch(args[-1].removesuffix("^{commit}")) is not None
+    if args[:2] == ("cat-file", "blob") and len(args) == 3:
+        return _OBJECT.fullmatch(args[-1]) is not None
+    if (
+        args[:3] in (("ls-tree", "-rz", "--full-tree"), ("ls-tree", "-z", "-l"))
+        and len(args) >= 4
+    ):
+        return _OBJECT.fullmatch(args[3]) is not None
+    return False
+
+
 def git(root: Path, *args: str, request: bytes = b"") -> bytes:
+    memo = _PINNED.get()
+    if memo is None or request or not _can_reuse(args):
+        return _read(root, *args, request=request)
+    key = (root, args)
+    if key in memo:
+        return memo[key]
+    result = _read(root, *args)
+    if len(memo) < 32 and sum(map(len, memo.values())) + len(result) <= 16 * 1024 * 1024:
+        memo[key] = result
+    return result
+
+
+def _read(root: Path, *args: str, request: bytes = b"") -> bytes:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
     env.update(
         GIT_OPTIONAL_LOCKS="0",
@@ -90,7 +146,12 @@ def resolve(root: Path, ref: str) -> str:
     oid = git(root, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     if not re.fullmatch(rb"[0-9a-f]{40,64}", oid):
         raise InputError("Expected a Git commit")
-    return oid.decode("ascii")
+    key = oid.decode("ascii")
+    if (memo := _PINNED.get()) is not None and len(memo) < 32:
+        memo[root, ("rev-parse", "--verify", "--end-of-options", key + "^{commit}")] = (
+            oid + b"\n"
+        )
+    return key
 
 
 @dataclass

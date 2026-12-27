@@ -12,7 +12,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Any
 
-from .collector import safe_id
+from .identities import safe_id
 
 Record = dict[str, Any]
 
