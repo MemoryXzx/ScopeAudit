@@ -1,85 +1,128 @@
 # ScopeAudit
 
-**A pull request can keep tests green by weakening a check. ScopeAudit shows reviewers what now passes.**
+[![PyPI version](https://img.shields.io/pypi/v/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
+[![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-[中文说明](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Evidence and limitations](docs/validation.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
-Suppose a helper changes from `return cost <= 80` to `return cost <= 120`. Its caller still says `assert in_budget(total)`. ScopeAudit flags the changed helper, points back to the call and gives a concrete example. A cost of **81** fails the original condition and satisfies the new one. Whether that input can occur in the application still needs review.
+**Your tests still pass. What did they stop checking?**
 
-## Try a review in one minute
+ScopeAudit compares Python tests across Git revisions and flags changes that could let a bug slip through. Static review runs locally without importing your project, running tests or calling an AI service.
 
-From this checkout, run the demo with Python 3.11+ and Git. It uses a temporary repository, needs no third-party packages and does not connect to a service.
+```diff
+ def in_budget(cost):
+-    return cost <= 80
++    return cost <= 120
+```
+
+The test still says `assert in_budget(total)`. ScopeAudit points to the helper and its caller, then gives you a value to investigate. **81 fails the old check and passes the new one.** Is that intentional?
+
+## Install from PyPI and try it
+
+You need Python 3.11+ and Git. Run these commands in a fresh virtual environment. You can run the demo anywhere without cloning this repository.
 
 ```bash
-python -I -S tools/try_pr.py --out demo-pr
+python -m pip install pytest-scopeaudit
+scopeaudit demo --out demo-pr
 ```
 
-Open `demo-pr/review.html`. The example deliberately triggers the directional policy, so you should see two new findings, one known issue and one ignored item. The demo command itself exits successfully. Use a new output directory each time.
+Open **`demo-pr/review.html`**. Look for the budget example above and a list comparison that now ignores duplicate items. The demo creates a temporary Git repository and leaves your project untouched. The simulated review blocks the change on purpose. The demo itself exits successfully.
 
-![The local report highlights two changed tests, a helper with a counterexample of 81, and a set comparison that loses duplicate counts.](docs/review-en.png)
+> The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit`. The command is `scopeaudit`. Use a new output folder for each demo or PR review.
 
-## Install from source
+## Review your project
 
-In a fresh Python environment, run `python -m pip install .` from this repository. This installs the `scopeaudit` command and the opt-in pytest plugin. For static use alone, you can use `python -m pip install --no-deps .` in a separate environment. Python 3.11–3.14 and Git are the tested prerequisites. Runtime verification additionally requires pytest and the project's dependencies.
+Run one of these commands from your Git repository.
 
-From your target project, choose the command that fits your review.
+| What do you want to check? | Command |
+| --- | --- |
+| Saved changes against HEAD, including untracked tests | `scopeaudit diff` |
+| Only the changes staged for your next commit | `scopeaudit diff --staged` |
+| Existing ineffective assertions in the latest commit | `scopeaudit diff --snapshot --head HEAD` |
+| Committed changes on your branch | `scopeaudit pr --base origin/main --out review-pr` |
+| Why a generator assertion was flagged | `scopeaudit rules generator_assert` |
+
+For `pr`, replace `origin/main` with your target branch and fetch enough history to find the merge base. The command uses the target commit’s policy, just like the GitHub Action. Add `--repository OWNER/REPO` for clickable source links.
+
+The report folder contains HTML for review, Markdown for sharing, JSON for automation and SARIF for analysis tools. Use `--json` for machine-readable terminal output or `--lang zh` for Chinese reports.
+
+![ScopeAudit demo showing two new findings, one known issue and one ignored finding. The report identifies the helper, its call site and the example value 81.](docs/review-en.png)
+
+## What can it catch?
+
+| Change | What could now pass? |
+| --- | --- |
+| `assert items == ["book", "pen"]` becomes `assert set(items) == {"book", "pen"}` | A duplicate book or a different order |
+| `assert all(valid(x) for x in rows)` becomes `assert (valid(x) for x in rows)` | Invalid rows, because the assertion only checks the generator object |
+| `assert actual == expected` loses `assert` | A wrong result, because Python discards the comparison |
+
+See [Faker’s generator assertion](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864) and [the proposed fix](https://github.com/joke2k/faker/pull/2651). In [a msgspec round trip](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269), the expected value also used a set where the input was a dictionary. Adding `assert` alone would have exposed that mismatch.
+
+A static example shows how a condition changed. It cannot tell you whether the application can produce that value, whether the specification changed, or whether another test still catches the same fault.
+
+## Add PR checks to CI
+
+Follow the [GitHub Actions setup guide](docs/actions.md). Start in advisory mode. Review the summary and line annotations before deciding which findings should block a merge.
+
+| `fail_on` | When the review exits with code 1 |
+| --- | --- |
+| `never` (default) | Findings stay advisory |
+| `directional` | A condition may be weaker or a high-priority warning still needs review |
+| `high` | An unsuppressed high-priority finding exists |
+| `review` | The report needs review, including changes of uncertain direction |
+
+A completed scan that meets policy exits 0. Invalid input or an incomplete scan exits 2 even in advisory mode. Try `scopeaudit diff --staged --fail-on directional` before enabling a team-wide policy.
+
+<details>
+<summary>Adopt ScopeAudit in a repository with existing findings</summary>
+
+Run `scopeaudit init` to create `scopeaudit.toml`, or use `[tool.scopeaudit]` in `pyproject.toml`. The standalone file takes precedence.
+
+1. Run `scopeaudit diff --snapshot --head HEAD --out reports`. Review existing findings, fix obvious mistakes and commit those fixes.
+2. Run `scopeaudit baseline create` only when you accept the remaining findings. Review and commit `scopeaudit-baseline.json` alongside your policy.
+3. Run `scopeaudit baseline check` on later commits. An accepted snapshot issue cannot suppress a new PR diff finding.
+
+See [configuration and baselines](docs/config.md) for custom paths, rule filters and safe updates.
+
+</details>
+
+## Check actual test protection
+
+**Only run the following checks on trusted code in an isolated environment.** They execute project tests with your account’s permissions. Never run `prove --trust` on unreviewed PRs. Read the [security policy](SECURITY.md) first.
+
+<details>
+<summary>Did all the expected pytest tests actually run?</summary>
+
+The PyPI package includes a pytest plugin. Save a successful full run, then check the same scope later.
 
 ```bash
-scopeaudit diff
-scopeaudit diff --staged
-scopeaudit diff --snapshot --head HEAD
-scopeaudit pr --base origin/main --head HEAD --out review-pr
-scopeaudit rules unused_comparison
+python -m pytest tests --scope-save=unit-main
+python -m pytest tests --scope-check=unit-main --scope-html
 ```
 
-- `diff` compares HEAD with saved changes, including untracked test files. `--staged` checks the index. `--file tests/test_price.py` limits the scan to one file, excluding cross-file move detection.
-- `diff --snapshot` looks for ineffective checks already present in a commit, including unconsumed generators, nonempty tuples and unused comparisons.
-- `pr` reviews two **committed** revisions with the same policy as the [composite Action](action.yml). It reads rules and baselines from the trusted target commit. Fetch the target and enough history to find a merge base first. Add `--repository OWNER/REPO` to make source links clickable.
-- `--out` produces HTML, JSON, Markdown and SARIF for static reviews. `--json` emits machine-readable output. Use `--lang zh` for Chinese. Identifiers and exit codes are independent of language.
+This execution inventory is separate from the static issue baseline. Add `--scope-lang zh` for a Chinese report.
 
-## Add it to CI
+</details>
 
-Start with the [consumer workflow and setup instructions](docs/actions.md). The default is advisory. The static analyzer reads Git objects and Python syntax using the standard library. It does not import the target application, start pytest, send code to a model, or post a PR comment.
+<details>
+<summary>Would another test still catch the same fault?</summary>
 
-To adopt an existing repository, run `scopeaudit init` and edit `scopeaudit.toml`, or use a `[tool.scopeaudit]` table in `pyproject.toml`. A standalone file takes precedence.
-
-```toml
-version = 1
-lang = "en"
-fail_on = "never"
-baseline = "auto"
-max_annotations = 10
-test_roots = ["qa"]
-```
-
-Review `scopeaudit diff --snapshot --head HEAD` first. Fix obvious mistakes and commit the changes. Only when the remaining findings are acceptable, run `scopeaudit baseline create`. Review and commit the resulting `scopeaudit-baseline.json` alongside the policy. `scopeaudit baseline check` reports new snapshot issues. `scopeaudit pr` keeps new diff findings separate from accepted snapshot findings.
-
-| Policy | Exit 1 when |
-|---|---|
-| `never` | No ordinary finding blocks the review |
-| `directional` | A condition may accept more values or a high-priority finding still needs review |
-| `high` | An unsuppressed high-priority raw finding exists |
-| `review` | The review status is `REVIEW`, including some changes of uncertain direction |
-
-A complete review that meets policy exits 0. An incomplete scan or input error exits 2. Try `--fail-on directional` after assessing your own alert volume. See the [configuration reference](docs/config.md).
-
-## Real examples
-
-- [Faker's Lorem test](https://github.com/joke2k/faker/blob/a96131c9f9cec3be92b137505c0a7fc70bc06fb7/tests/providers/test_lorem.py#L862-L864) asserted a generator object without checking its elements. [PR #2651](https://github.com/joke2k/faker/pull/2651) proposes a test-only fix.
-- [A msgspec round trip](https://github.com/msgspec/msgspec/blob/9cda16ed7147b43a64a53aafd9920ef39dec64e8/tests/unit/test_msgpack.py#L264-L269) computed equality but discarded the answer. The expected struct also used a set where the input was a dictionary. A reviewer must check the expectation before adding `assert`.
-
-Both are test gaps. They do not establish production failures. On 278 new edits from 58 repositories, the final replay and RC1 both caught 45 of 47 labelled widenings. The first attempts exposed two regressions before fixes. See [the study design and raw denominators](docs/validation.md). No accuracy claim applies to all Python projects.
-
-## Verify a suspected loss on trusted code
-
-`python examples/demo.py` runs a controlled example. The optional `prove` command compares old and new tests against the same implementation and injected fault. It can look for a separate test that still catches that fault.
+The experimental `prove` command compares old and new tests against the same implementation and injected fault. Replace the file, line and test selector with paths from your project.
 
 ```bash
 scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/test_grade.py --compensate --search-limit 3 --trust --out reports
 ```
 
-Replace the file, line and test selector with real paths. A confirmed local `LOSS` returns 1 even when a compensating test is found. `NO_LOSS_OBSERVED` returns 0 for the selected faults. `INCONCLUSIVE` returns 2. The search budget limits the checked scope.
+Compensation search can run tests outside the initial scope. A confirmed local `LOSS` still exits 1 if another test catches the fault. `NO_LOSS_OBSERVED` exits 0 for the faults checked. `INCONCLUSIVE` exits 2. A limited search cannot rule out other protection.
 
-The pytest plugin also compares test inventories. Run `python -m pytest tests --scope-save=unit-main` on a clean full run, then `python -m pytest tests --scope-check=unit-main --scope-html`. These records are separate from the static baseline. Add `--scope-lang zh` for Chinese reports.
+</details>
 
-**Only run dynamic checks on reviewed projects and dependencies in isolation.** A temporary directory does not isolate credentials, files or the network. Never run `prove --trust` on an untrusted PR. [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md).
+## Evidence and development
+
+In a replay of 278 changes from 58 repositories, ScopeAudit flagged 45 of 47 labelled weakenings and 2 of 160 other labelled changes. One AI annotator left 71 cases unresolved. The replay followed fixes to two regressions found during evaluation. See [the results and limitations](docs/validation.md) and [reproduction notes](docs/evidence.md).
+
+From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
+
+[PyPI](https://pypi.org/project/pytest-scopeaudit/) · [Releases](https://github.com/MemoryXzx/ScopeAudit/releases) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
