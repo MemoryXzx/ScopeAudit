@@ -1,8 +1,8 @@
-# ScopeAudit 1.2 candidate evaluation
+# ScopeAudit 1.2 evaluation
 
 [Usage](1.2.md) · [中文指南](1.2-使用指南.md) · [1.1 evidence](validation-1.1.md) · [Reproduction](evidence.md)
 
-**The candidate reached more targets at the same four-pair budget. Static recall was unchanged on new projects.** A proposed fault, a fault at the intended line, and a repeated old-fails / new-passes result answer different questions.
+**At the same four-pair budget, 1.2 reached more edited checks. Static recall stayed the same on new projects.** This page reports experiments on 1.2.0rc1, preserved under their original version. The 1.2.0 release retains that analysis engine. A proposed fault, an exact target match and a repeated loss of protection answer different questions.
 
 ## Held-out changes
 
@@ -10,7 +10,7 @@ The study sampled 514 distinct historical commits in 121 repositories. The colle
 
 One AI annotator judged anonymized checks without explicit project names or detector results. We fixed the protocol, samples, source hashes and then labels locally before prediction. This was an internal holdout with no independent human adjudication or external preregistration. Both versions inspected the same pre-change and post-change files. Only findings at the reference test and edit were scored.
 
-| Target-level measure | 1.1 | 1.2 candidate |
+| Target-level measure | 1.1 | 1.2 RC1 |
 |---|---:|---:|
 | Recall | 73/79 (92.41%) | 73/79 (92.41%) |
 | Recall excluding direct deletions | 40/45 (88.89%) | 40/45 (88.89%) |
@@ -59,7 +59,16 @@ We separately checked [a later checkout at db592cc](https://github.com/pudo/data
 
 Ten predicate templates crossed with ten access patterns produced 100 deterministic tests of a predefined first line **and** operator. 1.1 selected 3/100, the initial candidate 89/100 and the revised candidate 100/100. The initial misses involved a sorted literal and an exception raised by a property. These fixtures were developed alongside the operators and favor the new implementation. Ten direct cases were executed. In 1.2 all ten detected the inserted fault twice. Reusing the identical fault with a second test retaining the original requirement eliminated all ten apparent losses. There is no claim that all 100 were executed.
 
-An additional end-to-end panel used 20 previously reviewed open-source functions, controlled test edits and five controls. In the initial two reversed rounds with four candidate pairs and early stop, the mean total per 25 items was 99.69 s on 1.1, 102.66 s on serial 1.2 and 57.90 s on parallel 1.2. The 1.2 arms launched 220 processes versus 208. Nineteen of twenty local losses were confirmed in 1.1 and twenty in 1.2. No control was called a loss. Inconclusive controls rose from one to three before tracing. These are paired wall clocks on one development machine under variable load. The two versions may choose different faults. The validation archive includes both early measurements and a second, four-arm comparison of the packaged engine.
+A controlled panel used 20 previously reviewed open-source functions, controlled test edits and five controls. Each mode had a four-pair budget and stopped after a repeatable loss. In the first two rounds the average total times for 1.1, serial 1.2 and parallel 1.2 were 99.69, 102.66 and 57.90 seconds. A second, four-arm run used the packaged RC engine. The table shows averages for two rounds run in opposite order on one Windows machine with Python 3.14.7 and pytest 9.2.0.
+
+| Mode | Seconds per 25 cases | Processes per round | Reproduced / 20 | Inconclusive controls / 5 |
+| --- | ---: | ---: | ---: | ---: |
+| 1.1 | 111.97 | 208 | 19 | 1 |
+| 1.2 serial | 119.99 | 220 | 20 | 3 |
+| 1.2 parallel | 66.67 | 220 | 20 | 3 |
+| 1.2 parallel with tracing | 91.56 | 262 | 20 | 1 |
+
+No control was reported as a loss. Serial and parallel 1.2 produced the same decisions and selected fault IDs. Wall time fell by 40.5% in parallel compared with 1.1, while serial 1.2 took 7.2% longer. The versions can choose different faults. Background load varied. These measurements do not predict the speed of other projects.
 
 The separate [pytest-gremlins comparison](https://pytest-gremlins.readthedocs.io/en/stable/architecture/mutation-switching/) used just two identical comparison substitutions and two test suites, four rounds under Python 3.12.16 and pytest 9.2.0. Gremlins 1.19.0 was invoked once per suite. ScopeAudit checked old/new outcomes, repeating differential trials. All identified the same one-sided failure and one shared kill. Median times were 10.13 s for the two Gremlins invocations and 4.09, 3.74 and 1.83 s for the paired 1.1, 1.2 serial and 1.2 parallel arms. The tools answer different questions, startup dominates this miniature case and the numbers cannot predict large-suite speed or establish an advantage over mutation switching.
 

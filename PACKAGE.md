@@ -1,32 +1,44 @@
 # ScopeAudit
 
-**What stopped being tested?** ScopeAudit compares Python test changes across Git revisions and saved editing sessions. It identifies weaker checks, suggests distinguishing values and highlights selected changes to CI, snapshots and application code. Static review is local. It neither imports the reviewed application nor asks a language model to evaluate your files.
+**Your Python tests still pass. What did they stop checking?**
 
-## 1.2 release candidate
+ScopeAudit compares tests across Git revisions or a saved editing session. It highlights removed checks, relaxed assertions and changes in how CI handles failures. Static review reads local files and Git objects. It does not run your application, execute its tests or contact a language model.
 
-This local candidate needs Python 3.11+ and Git. Install the supplied wheel in a fresh environment. The publicly released version is still 1.1.0.
+[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/README.zh-CN.md) · [Release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0)
+
+## Install and try it
+
+Use Python 3.11 or later and Git in a fresh virtual environment.
 
 ```bash
-python -m pip install ./pytest_scopeaudit-1.2.0rc1-py3-none-any.whl
+python -m pip install --upgrade pytest-scopeaudit
 scopeaudit --version
 scopeaudit demo --out demo-pr
 ```
 
-Open `demo-pr/review.html`. The demo shows how an unchanged test now accepts 81 when the upper bound in a helper changes from 80 to 120. Use a new output folder for every demo.
+Open `demo-pr/review.html`. An unchanged test calls a helper whose upper bound moved from 80 to 120. The report links both locations and shows that **81 fails the old check and passes the new one**. Use a fresh report directory for each run.
 
-## Review an AI coding task
+## Review your own project
 
-Use `scopeaudit guard start` at the Git root before editing and `scopeaudit guard check --out review-task` after saving the changes. Optionally include specific test data directories with `--fixture-root tests/data` at start. Tests, settings and selected data are stored unencrypted in the local Git directory. Remove the snapshot with `scopeaudit guard clear` when done. Never include sensitive fixture files.
+| When | Command |
+| --- | --- |
+| Before committing | `scopeaudit gate` |
+| Compare saved changes with HEAD | `scopeaudit diff` |
+| Review committed changes against a target branch | `scopeaudit pr --base origin/main --out review-pr` |
+| Preview a coding assistant hook | `scopeaudit agent config --client codex` |
 
-- `scopeaudit gate` reviews the staged content using HEAD policy. A pre-commit manifest ships in the source distribution.
-- `scopeaudit agent config --client codex` prints a client configuration. The Claude Code and Cursor adapters use `claude` and `cursor`. No hooks are installed by default.
-- `scopeaudit mcp --repo .` serves five local read-only review tools over standard input and output.
-- `scopeaudit pr --base origin/main --out review-pr` reviews committed changes and exports Markdown, HTML, SARIF and JSON.
+For an editing session, run `scopeaudit guard start` before editing and `scopeaudit guard check --out review-task` after saving. Optionally add `--fixture-root tests/data` when starting. The local Git directory holds unencrypted tests, settings and selected data. Exclude sensitive fixtures and remove the snapshot with `scopeaudit guard clear` when finished.
 
-## Automatic dynamic verification (experimental)
+Version 1.2 includes a [pre-commit hook, Codex, Claude Code and Cursor adapters, and five read-only MCP tools](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/1.2.md). No hooks are installed automatically. The [GitHub Action](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/actions.md) uses the target branch policy and only runs static checks.
 
-`scopeaudit guard prove` and `scopeaudit prove --auto --base HEAD~1` preview candidates without executing tests. A plan is neither execution nor proof of lost protection. The planner follows bounded fixture and call relationships. When explicitly requested, `--trace` can collect calls under trusted execution and `--parallel` can run the two sides concurrently.
+## Dynamic verification is experimental
 
-**Only enable `--trust` in a credential-free isolated environment after reviewing both versions and dependencies.** Execution has normal account privileges and may access the network. Leave concurrency off for tests with shared external state. A local fault witness does not establish intent or an upstream bug. The GitHub Action stays static.
+`scopeaudit guard prove` and `scopeaudit prove --auto --base HEAD~1` preview a fault and test plan without running project tests. Inspect the selectors, target lines, skipped findings and data dependencies. A plan alone does not demonstrate a loss of protection.
 
-[Source](https://github.com/MemoryXzx/ScopeAudit) · [Stable release](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [Report a problem](https://github.com/MemoryXzx/ScopeAudit/issues)
+**Use `--trust` only after reviewing the code and dependencies in an isolated environment without credentials.** This runs code with your account permissions. Optional `--trace` adds discovery runs and can change which functions are selected. Only use `--parallel` for independent tests. A repeated loss applies to the injected fault and selected tests. A clean sample cannot prove that a change is safe.
+
+## 中文快速开始
+
+ScopeAudit 帮你复核 Python 测试在提交或 AI 编辑后放过了哪些错误。安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。在自己的仓库中用 `scopeaudit gate --lang zh` 检查暂存的改动。**动态验证仍为实验性功能**，请仅在可信、隔离且无凭据的环境中显式启用。
+
+[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/validation-1.2.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)

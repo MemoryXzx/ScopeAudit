@@ -1,17 +1,21 @@
 # Changelog
 
-## 1.2.0rc1 · local candidate
+## [1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0) · 2026-12-27
+
+Upgrade with `python -m pip install --upgrade pytest-scopeaudit`. Python 3.11+ and Git are required. Existing guard commands and the read-only Action remain available. No hooks or replay jobs are enabled by installation.
+
+**Dynamic verification remains experimental.** Review both versions and their dependencies in an isolated environment without credentials before using `--trust`. A static plan executes zero tests.
 
 - Follow saved checks through local assignments, selected pytest fixtures, factories, inheritance, properties, type evidence and up to five additional calls. Inspect the chain and preflight limits in a static Git preview.
 - Generate predicate-specific faults for numerical, textual, sequence, mapping, boolean and exception checks. Optional execution, direct-call tracing, compensation search and concurrent paired replay remain **experimental** and require explicit trust.
 - Declare selected non-Python test data before a guard begins. Review changes to data separately. Preview a restricted committed snapshot with `--python-only`.
 - Add the staged gate and pre-commit manifest, project-level hook adapters and five read-only MCP tools. New signals cover validation workflows, suppressions, snapshots and bounded implementation patterns.
 - Review one accepted finding with an expiry. The PR helper previews a single comment offline. Its optional write workflow lives outside active workflows.
-- Bundle a bilingual offline guide, a standalone composite Action packager and a local VS Code preview. Published 1.1 artifacts and user settings are unchanged.
+- Download the bilingual offline guide, independent static Action package and VS Code 1.2.0 extension from GitHub Releases.
 
 Read [the guide](docs/1.2.md), [中文指南](docs/1.2-使用指南.md), [measurements](docs/validation-1.2.md) and [distribution checklist](docs/marketplace-1.2.md).
 
-1.2.0rc1 是本地候选版。新增针对断言变化的故障、按需读取、显式测试数据、提交门禁、编程助手接入与限期接受机制。自动化动态验证仍为实验性功能。
+**中文说明。** 1.2.0 增加提交门禁、编程助手钩子、只读 MCP、快照与 CI 变化检测，以及带截止日期的单条复核记录。支持按需读取 Git 源码、选择测试数据和根据断言生成针对性故障。**动态验证仍为实验性功能。** 预览计划不会运行项目测试。仅在审阅代码和依赖后，在可信、隔离且无凭据的环境中使用 `--trust`。
 
 ## [1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · 2026-12-27
 

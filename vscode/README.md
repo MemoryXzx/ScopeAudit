@@ -1,6 +1,6 @@
 # ScopeAudit for VS Code
 
-Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. This candidate bundles ScopeAudit 1.2.0rc1 in VSIX version 1.1.901.
+Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. The [1.2.0 VSIX](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0.vsix) bundles the matching ScopeAudit 1.2.0 engine.
 
 ## Setup
 
@@ -38,12 +38,12 @@ This action **executes code** with your permissions, including tests outside the
 
 开始任务前保存文件，运行“编辑前启动测试保护”。完成后选择“审查启动保护后的改动”或“预览复验计划（实验性，不运行测试）”。确认信任代码、两版测试及依赖后，才使用“在可信工作区复验受保护的测试（实验性）”。默认快照与命令行共享，测试和配置原文未加密。用“清除已保存的保护快照”明确删除。仅清空视图不会删除快照。
 
-## Candidate settings
+## Test data and experimental replay settings
 
 - `scopeaudit.fixtureRoots` accepts test-data directories such as `tests/data`. The default is empty. Only supported file extensions are copied. These files are stored unencrypted inside the local Git directory along with the guard. Use an explicit project root and remove the snapshot after review.
 - `scopeaudit.traceCalls` enables two extra clean discovery runs after trusted confirmation. The discovered lines can change the order shown in the static plan. An observation is not proof of a protection loss.
 - `scopeaudit.parallelReplay` runs old and new processes concurrently. Leave this off if your tests share a database, a port, or any other external resource.
 
-Settings are user-level and off by default. Neither enabling a setting nor saving a file authorizes code execution. This VSIX is a local release candidate. No publisher account, availability or Marketplace review is implied.
+Settings are user-level and off by default. Neither enabling a setting nor saving a file authorizes code execution. Install the local VSIX from GitHub Releases. Dynamic verification remains experimental and requires separate confirmation.
 
 在用户设置里可以用 `scopeaudit.fixtureRoots` 显式选择测试数据目录。文件以未加密形式保存，复核完成后请清除快照。`scopeaudit.traceCalls` 会在用户确认后额外运行两份测试来定位调用。`scopeaudit.parallelReplay` 仅适合彼此独立的测试。若两组测试共用端口或数据库，请保持关闭。自动化动态验证仍为实验性功能。

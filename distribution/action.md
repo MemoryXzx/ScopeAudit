@@ -2,9 +2,9 @@
 
 This read-only composite action checks a Python change against the base branch's review policy. It identifies weaker assertions, removed checks, snapshot changes, CI failure overrides and selected changes in application code. It needs Python 3.11+ and Git on the runner. The action does not install dependencies, run project tests, publish comments or upload source code.
 
-## Test a local candidate
+## Use the standalone Action
 
-Place this entire extracted action under `tools/scopeaudit` in the **trusted base** repository. Retain the MIT license and both subdirectories. The two checkouts must stay separate. After a dedicated Action repository is published, replace the local `uses` path with its full reviewed release commit.
+Place this entire extracted action under `tools/scopeaudit` in the **trusted base** repository. Retain the MIT license and both subdirectories. The two checkouts must stay separate. To use the hosted Action instead, follow the [1.2.0 workflow](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/actions.md).
 
 ```yaml
 name: Review Python tests

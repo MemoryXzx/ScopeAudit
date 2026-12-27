@@ -7,8 +7,8 @@
 ## 将本地复合 Action 放进项目
 
 - 在 ScopeAudit 源码仓库自身使用 [内置工作流](../.github/workflows/scopeaudit.yml)。该工作流从目标提交检出 `control`，从待审提交检出带完整历史的 `source`。两个路径分开。
-- 在你自己的另一个仓库预演时，把本候选源码的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。复制时请保留 [MIT 版权与许可声明](../LICENSE)。
-- [远程 Action 示例](actions.md#install-the-action-in-another-repository)已固定到 [v1.1.0 的完整提交](https://github.com/MemoryXzx/ScopeAudit/commit/75e618508e492ba95d643f46c2d5881e7bfdbec9)，可以直接复制到 `.github/workflows/test-review.yml`。升级时请先审核目标版本。维护者还应保护工作流、分析器、基线和配置文件本身。PR 若可修改运行它的工作流，应用层的目标分支设置并不能保护工作流本身。
+- 在你自己的另一个仓库预演时，把本仓库中的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。复制时请保留 [MIT 版权与许可声明](../LICENSE)。
+- [远程 Action 示例](actions.md#install-the-action-in-another-repository)使用 [v1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0)，可直接复制到 `.github/workflows/test-review.yml`。要固定不可变的版本，请使用审核后的完整提交 SHA。维护者还应保护工作流、分析器、基线和配置文件本身。
 
 ## 读取报告
 
@@ -24,13 +24,13 @@
 - `test-roots` 每行一个附加路径。`max-annotations` 与 `fail-on` 留空时使用项目配置。返回 `status`、`new`、`known`、`ignored`、`high`、`findings`、`priority`、`gate` 和 `report-path`。`findings` 含信息级记录，可能大于 `new`。
 - 本地 `scopeaudit diff --base main --head HEAD --out reports` 使用当前工作区配置。要还原 CI 的策略来源，请用 `tools/check_action.py` 在可信的本地仓库副本上运行复合 Action，提供 `--base`、`--head`、`--mode pr`、`--out`。需要 PyYAML 和 POSIX sh。该工具轮流检查四种失败策略。
 
-## 1.1 的审查顺序
+## 审查顺序
 
 先看摘要中导致拦截的条目，再看其他可能放宽约束的提示。表格最多列出 50 条。旧行、新行和辅助函数调用点链接到固定提交，已删除的检查不会错误地挂到另一行新代码。行内预算只影响展示，JSON 和 SARIF 保留完整的活动提示。
 
 新增输出 `blocking` 表示触发当前策略或扫描不完整的条目数，`directional` 表示优先复核的条数，`omitted` 表示超出行内提示预算的条数。最终状态以 `gate` 为准。JSON 的 `triage.review_first` 给出优先查看的前十个问题编号。
 
-**自动化动态验证为实验性功能。** 对支持的已提交改动，摘要会给出固定提交的本地静态复验计划命令。先获取两个提交，安装已审核的 1.1 版本。手动指定附加测试目录时，请同时传入 `--test-root`。此命令不会执行测试。切勿在审查陌生 PR 的任务里加入 `--trust`。
+**自动化动态验证为实验性功能。** 对支持的已提交改动，摘要会给出固定提交的本地静态复验计划命令。先获取两个提交，安装已审核的 1.2 版本。手动指定附加测试目录时，请同时传入 `--test-root`。此命令不会执行测试。切勿在审查陌生 PR 的任务里加入 `--trust`。
 
 ## 首次上线验收
 
@@ -40,9 +40,9 @@
 
 [项目设置](项目设置.md) · [返回首页](../README.md)
 
-## 候选版评论预览
+## 可选的 PR 评论
 
-先按[独立 Action 包说明](../distribution/action.md)从可信基点部署审查器。公开示例仍固定 1.1。用本地 PR 审查生成的 `review.json` 测试以下预览命令，填入对应仓库、PR 编号和完整的 head 提交。
+[独立 Action 包](../distribution/action.md)可以从可信基点部署。评论预览工具位于完整的 ScopeAudit 源码目录。用本地审查生成的 `review.json` 尝试以下命令，填入对应仓库、PR 编号和完整的 head 提交。
 
 ```sh
 python -I -S -B tools/pr_comment.py --review pr-review/review.json --repo owner/project --pr 42 --head FULL_HEAD_SHA

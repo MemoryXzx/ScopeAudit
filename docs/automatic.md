@@ -1,6 +1,6 @@
 # Automatic dynamic verification (experimental)
 
-**Experimental in 1.2.** Target selection can miss relevant code. Use static review for everyday checks. See [the 1.2 guide](1.2.md) for runnable examples.
+**Dynamic verification remains experimental in 1.2.** Target selection can miss relevant code. Use static review for everyday checks. See [the 1.2 guide](1.2.md) for runnable examples.
 
 [Guard workflow](guard.md) · [中文指南](保护模式.md) · [What was measured](validation-1.1.md)
 

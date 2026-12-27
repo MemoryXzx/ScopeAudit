@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-Copy the following file into `.github/workflows/test-review.yml`. The example pins ScopeAudit to the full commit ID of [v1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0). Review the new revision before changing the pin. The [vendored example](工作流示例.yml) also works when a trusted copy of `action.yml`, `src/scopeaudit` and `tools/ci_review.py` is kept under `tools/scopeaudit` on the base branch.
+Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0). For immutable pinning, use the full reviewed commit SHA. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: audit
-        uses: MemoryXzx/ScopeAudit@75e618508e492ba95d643f46c2d5881e7bfdbec9 # v1.1.0
+        uses: MemoryXzx/ScopeAudit@v1.2.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
@@ -50,11 +50,11 @@ jobs:
 
 Start with `fail_on = "never"` in the target branch policy. The Action inputs `fail-on`, `lang` and `max-annotations` override the corresponding project settings if supplied. `test-roots` accepts additional repo-relative folders on separate lines. `mode` defaults to `pr`. Use `snapshot` or `diff` to select a single view. `merge-base` defaults to `true`.
 
-## Use the 1.1 review queue
+## Use the review queue
 
 The summary separates the selected merge policy from severity. It orders incomplete or blocking findings first, then directional findings, and limits the display to 50 rows. Follow **Before**, **After** or **Caller** to inspect the original Git object. A deleted check has no fabricated head line. The annotation budget changes only what is displayed. The JSON and SARIF files preserve all active findings. For cross-file helpers SARIF includes a related caller location.
 
-Automatic dynamic verification is **experimental**. For an eligible committed diff the summary includes a static `scopeaudit prove --auto` command with resolved revisions. It retains merge-base behavior when the target moved. Install a reviewed 1.1 build and fetch both revisions locally. When custom roots are supplied explicitly, reapply them with `--test-root`. Never add trusted execution to the incoming review job.
+Automatic dynamic verification is **experimental**. For an eligible committed diff the summary includes a static `scopeaudit prove --auto` command with resolved revisions. It retains merge-base behavior when the target moved. Install a reviewed 1.2 build and fetch both revisions locally. When custom roots are supplied explicitly, reapply them with `--test-root`. Never add trusted execution to the incoming review job.
 
 `triage.review_first` lists up to ten finding IDs. The additional numeric outputs `blocking`, `directional` and `omitted` count items triggering the policy, items prioritized by the directional queue and items beyond the annotation limit. The job exit code remains authoritative for a partial scan or a policy-level decision. For example, a maintainer may pass `max-annotations: 5` while reviewing all findings in the job artifacts.
 
@@ -69,9 +69,9 @@ This repository's [self-review workflow](../.github/workflows/scopeaudit.yml) ch
 
 See [GitHub workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands) and [secure use of actions](https://docs.github.com/en/actions/reference/security/secure-use).
 
-## Local 1.2 candidate and optional review comment
+## Optional PR comment
 
-Use the [standalone review tree](../distribution/action.md) on a trusted base to test 1.2. Keep the PR working tree separate. The public workflow above still pins the published version.
+The [standalone Action](../distribution/action.md) also works from a trusted checkout. Keep the proposed working tree separate from the analyzer. The optional comment helper is in the full ScopeAudit source tree.
 
 Run from trusted ScopeAudit source with a locally generated PR report. Supply the full PR head commit and the matching repository and number.
 

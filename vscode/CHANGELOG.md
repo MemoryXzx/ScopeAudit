@@ -1,6 +1,6 @@
 # ScopeAudit for VS Code
 
-## 1.1.901 · Local preview of engine 1.2.0rc1
+## 1.2.0 · 2026-12-27
 
 - Inspect changed snapshots, CI failure overrides, suppression comments and selected implementation changes.
 - Review the bounded call chain from tests through fixtures, aliases, factories and properties.

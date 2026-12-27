@@ -1,8 +1,8 @@
 # Reproducing the release evidence
 
-## 1.2 candidate
+## 1.2.0
 
-Use the separate `ScopeAudit-1.2.0rc1-validation.zip`. Extract it and run `python -I -B verify.py` from its root. The [1.2 evaluation](validation-1.2.md) separates statement decisions, planning and dynamic evidence.
+Extract [ScopeAudit-1.2.0-validation.zip](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-validation.zip) and run `python -I -B verify.py` at its root. It preserves the original 1.2.0rc1 measurements and labels. The [evaluation](validation-1.2.md) separates static decisions, planning and repeated execution. [Sample reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-reports.zip) and the [offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-docs.zip) can be opened without installing the package.
 
 ## 1.1
 
