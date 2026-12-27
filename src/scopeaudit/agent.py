@@ -141,8 +141,8 @@ def list_sessions(root: Path) -> list[Fact]:
 
 
 def _once(root: Path, name: str, checksum: str) -> bool:
-    # A session receives at most one automatic follow-up even if the
-    # client does not supply a continuation counter. Do not clear a guard.
+    # At most one follow-up while the gate remains red, even if the host
+    # sends no loop counter. A later passing stop rearms the notice only.
     target = _location(root, name, False).with_suffix(".notice")
     try:
         _publish(target, checksum)
@@ -166,6 +166,8 @@ def hook(repo: Path, client: str, action: str, event: Fact, policy: str) -> Fact
         return {}
     data, rc = session(root, "check", name=name, fail_on=policy)
     if not rc:
+        if policy != "never":
+            _location(root, name, False).with_suffix(".notice").unlink(missing_ok=True)
         return {}
     if event.get("stop_hook_active") or event.get("loop_count", 0):
         return {}

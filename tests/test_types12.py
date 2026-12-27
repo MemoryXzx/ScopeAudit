@@ -98,3 +98,41 @@ def test_mapping():
         test + "assert lookup()['a']==1",
     )[0]
     assert top["operator"] == "extra-field"
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("[2,1]", "sorted(records())==[1,2]"),
+        ("['a','a','b']", "['a','a','b']==sorted(records())"),
+        ("[2,1,2]", "sorted(records())==[1,2,2]"),
+    ],
+)
+def test_sorted_literal_with_same_multiplicity(old, new):
+    d = review("def test_it():", "assert records()==" + old, "assert " + new)
+    assert d["signals"][0]["direction"] == "sequence_order"
+
+
+@pytest.mark.parametrize(
+    "check",
+    [
+        "sorted(records())==[2,1]",
+        "sorted(records())==[1,2,2]",
+        "sorted(records())==[1,3]",
+        "sorted(records())==[1,True]",
+        "sorted(records())==[1,v]",
+        "sorted(records(),reverse=True)==[1,2]",
+        "sorted(records())==[1.0,2.0]",
+    ],
+)
+def test_sorted_literal_does_not_invent_widening(check):
+    for pre in ["def test_it():", "def test_it(sorted):"]:
+        d = review(pre, "assert records()==[1,2]", "assert " + check)
+        assert not any(s.get("direction") == "sequence_order" for s in d["signals"])
+
+
+def test_property_access_under_exception_handler():
+    code = "class K:\n    @property\n    def missing(self):raise KeyError('id')"
+    test = "import pytest\nfrom shop import K\ndef test_lookup():\n    with pytest.raises(KeyError): K().missing"
+    c = selection({"shop.py": code}, test, test.replace("KeyError", "Exception"))[0]
+    assert c["function"] == "K.missing" and c["operator"] == "exception-kind"

@@ -128,7 +128,14 @@ def auto_prove(
     roots = fixture_roots(options.fixtures, extra)
     pair: ReplayPair | Preview
     if not trust:
-        pair = preview(root, review["base"], review["head"], extra)
+        pair = preview(
+            root,
+            review["base"],
+            review["head"],
+            extra,
+            python_only=options.python_only,
+            fixtures=roots,
+        )
     else:
         pair = snapshots(
             root,
@@ -143,6 +150,16 @@ def auto_prove(
         "python_and_selected_data" if options.python_only else "repository"
     )
     result["auto"]["fixture_roots"] = list(roots)
+    if isinstance(pair, ReplayPair):
+        from .gitio import CONFIGS, test_path
+
+        result["auto"]["test_data_changes"] = sum(
+            not p.endswith(".py")
+            and p not in CONFIGS
+            and test_path(p, extra)
+            and pair.old.get(p) != pair.new.get(p)
+            for p in pair.old.keys() | pair.new.keys()
+        )
     return result
 
 
@@ -296,6 +313,8 @@ def verify_pair(
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         chosen = planner.select(signals, options.limit, options.order)
+    if options.trace:
+        trace["filtered_pairs"] = planner.unreached
     plans = _group(chosen, options, extra)
     covered = {k for c in chosen for k in c.evidence}
     unplanned = [

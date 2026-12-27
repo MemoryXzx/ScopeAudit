@@ -118,6 +118,9 @@ def dependencies(fn: Function, line: int | None) -> Slice:
         elif isinstance(n, (ast.With, ast.AsyncWith)) and n.lineno == line:
             out.check = n
             active.extend(n.body)
+            for action in n.body:
+                if isinstance(action, ast.Expr) and isinstance(action.value, ast.Attribute):
+                    out.observed.add(action.value)
     visited: set[ast.AST] = set()
     while active and len(visited) < 512:
         node = active.pop()

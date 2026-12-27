@@ -3,21 +3,55 @@
 from __future__ import annotations
 
 import ast
-from collections import defaultdict
+from collections import Counter, defaultdict
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .facts import Fact
 from .gitio import test_path
 from .prove import Plan, ReplayPair, _execute, clean_ok
-from .provenance import dependencies
+from .provenance import Slice, dependencies
 
 if TYPE_CHECKING:
     from .automatic import Options
     from .planner import Location, Planner
 
 
+@dataclass
+class Sites:
+    lines: set[int]
+    outputs: dict[int, set[str]]
+
+    def produces(self, line: int, symbol: str) -> bool:
+        names = self.outputs.get(line, set())
+        return "*" in names or symbol.split(".")[-1] in names
+
+
+def sites(slice_: Slice) -> Sites:
+    """Distinguish calls feeding the receiver from the value being checked.
+
+    Trace frames identify caller lines, not the expression evaluated. When
+    nested calls share a line require a matching method or function name.
+    Dynamic dispatch is safe to associate only on an unambiguous call line.
+    """
+    counts = Counter(c.lineno for c in slice_.calls)
+    outputs: dict[int, set[str]] = defaultdict(set)
+    for item in slice_.observed:
+        if isinstance(item, ast.Attribute):
+            outputs[item.lineno].add(item.attr)
+        elif isinstance(item, ast.Call):
+            target = item.func
+            if counts[item.lineno] == 1:
+                outputs[item.lineno].add("*")
+            elif isinstance(target, ast.Attribute):
+                outputs[item.lineno].add(target.attr)
+            elif isinstance(target, ast.Name):
+                outputs[item.lineno].add(target.id)
+    return Sites(set(counts) | set(outputs), outputs)
+
+
 def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: Options) -> Fact:
-    selected: dict[str, list[tuple[str, set[int], set[int]]]] = {}
+    selected: dict[str, list[tuple[str, Sites, Sites]]] = {}
     for s in sorted(signals, key=lambda x: not x.get("priority"))[:128]:
         path = s.get("call_path") or s["path"]
         name = s.get("caller") or s["test"]
@@ -32,12 +66,9 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
         line_a = s.get("previous_call_line") or s.get("old_line")
         line_b = s.get("call_line") or s.get("line")
 
-        def sites(nodes: set[ast.Call]) -> set[int]:
-            return {n.lineno for n in nodes}
-
-        a = sites(dependencies(old.tests[name], line_a).calls)
-        b = sites(dependencies(new.tests[name], line_b).calls)
-        if a and b:
+        a = sites(dependencies(old.tests[name], line_a))
+        b = sites(dependencies(new.tests[name], line_b))
+        if a.lines and b.lines:
             selected.setdefault(key, []).append((s["id"], a, b))
     out: Fact = {
         "state": "no_shared_call",
@@ -57,6 +88,7 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
         timeout=options.timeout,
     )
     recordings = []
+    producers: list[set[tuple[tuple[str, str], Location]]] = [set(), set()]
     for i, files in enumerate((pair.old, pair.new)):
         result = _execute(files, plan, 0)
         out["runs"] += 1
@@ -73,10 +105,14 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
             if path not in pair.new or test_path(path, planner.extra):
                 continue
             for item in selected.get(sel, []):
-                if caller in item[1 + i]:
+                scope = item[1] if i == 0 else item[2]
+                if caller in scope.lines:
                     indexed[(sel, item[0])][(path, symbol)].add(line)
+                    if scope.produces(caller, symbol):
+                        producers[i].add(((sel, item[0]), (path, symbol)))
         recordings.append(indexed)
     left, right = recordings
+    shared_outputs = producers[0] & producers[1]
     hits = 0
     for key in sorted(left.keys() & right.keys()):
         for loc in sorted(left[key].keys() & right[key].keys()):
@@ -87,6 +123,12 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
                 out.update(state="trace_limit", observed=hits)
                 return out
             planner.traces.setdefault(key, {})[loc] = both
+            if (key, loc) in shared_outputs:
+                planner.trace_outputs.add((key, loc))
             hits += 1
-    out.update(state="observed" if hits else "no_shared_line", observed=hits)
+    out.update(
+        state="observed" if hits else "no_shared_line",
+        observed=hits,
+        producers=len(planner.trace_outputs),
+    )
     return out

@@ -72,6 +72,10 @@ def view(s: ast.stmt, bound: frozenset[str]) -> View | None:
         return View(m, left, right)
     if n == "unique" and isinstance(left, ast.Set):
         return View(n, right, left)
+    if m == "counts" and isinstance(right, ast.List):
+        return View("sorted_literal", left, right)
+    if n == "counts" and isinstance(left, ast.List):
+        return View("sorted_literal", right, left)
     if m or n:
         return None
     return View("ordered", x, y)
@@ -101,6 +105,27 @@ def _distinct(e: ast.expr) -> bool:
     if all(isinstance(i, ast.Constant) for i in e.elts):
         return len({i.value for i in e.elts if isinstance(i, ast.Constant)}) > 1
     return len({sig(i) for i in e.elts}) > 1
+
+
+def _ordered_target(before: ast.expr, after: ast.expr) -> bool:
+    """Require a real sorted list with exactly the original multiplicities.
+
+    Only compare homogeneous built-in literals. Never sort user objects or
+    interpret arbitrary expressions, keys or reverse arguments.
+    """
+    if not isinstance(before, (ast.List, ast.Tuple)) or not isinstance(after, ast.List):
+        return False
+    values = [*before.elts, *after.elts]
+    if not values or len(values) > 512 or not all(isinstance(x, ast.Constant) for x in values):
+        return False
+    kinds = {type(x.value) for x in values if isinstance(x, ast.Constant)}
+    if len(kinds) != 1 or not kinds <= {int, float, str, bytes}:
+        return False
+    return sorted(
+        x.value
+        for x in before.elts
+        if isinstance(x, ast.Constant) and isinstance(x.value, (int, float, str, bytes))
+    ) == [x.value for x in after.elts if isinstance(x, ast.Constant)]
 
 
 def loss(
@@ -145,6 +170,16 @@ def loss(
                 and any(sig(i) == sig(y.right) for i in expected.elts)
             ):
                 return "sequence_member", "exact_sequence_to_one_member"
+            continue
+        if y.mode == "sorted_literal":
+            if (
+                x.mode == "ordered"
+                and sig(obs) == sig(y.left)
+                and _distinct(expected)
+                and last.kind(y.left, q) in ORDERED | {""}
+                and _ordered_target(expected, y.right)
+            ):
+                return "sequence_order", "ordered_values_with_possible_permutations"
             continue
         for left, right in ((y.left, y.right), (y.right, y.left)):
             if sig(obs) != sig(left) or not _same(target, right):

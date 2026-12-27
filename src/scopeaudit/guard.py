@@ -35,7 +35,7 @@ from .source_index import fixture_file, fixture_roots
 from .store import NAME, StoreError, _publish, _reject_link
 
 SCHEMA = "scopeaudit.guard/1"
-# Only test/config contents are retained. Source files contribute digests.
+# Save tests, configuration and explicit fixture data. Product bodies stay on disk.
 MAX_SAVED = 48 * 1024 * 1024
 MAX_RECORD = 80 * 1024 * 1024
 POLICY_FILES = {*FILES, ".gitignore"}
@@ -158,6 +158,7 @@ def _load(file: Path, root: Path, name: str) -> tuple[Fact, dict[str, bytes]]:
             != issues.digest({k: v for k, v in record.items() if k != "checksum"})
         ):
             raise ValueError
+        integrity.validate_saved(record.get("integrity", {}))
         for key in ("files", "products", "policy"):
             items = record[key]
             if (
@@ -353,6 +354,7 @@ def review_session(
                     path, record["integrity"].get(path, []), index.get(path, []), change
                 )
             )
+        integrity.link_inputs(additional, after, set(products), cfg.test_roots)
         integrity.attach(d, additional)
     # A guard never accepts a new finding based on a post-edit baseline.
     issues.apply(d, cfg, None, True)

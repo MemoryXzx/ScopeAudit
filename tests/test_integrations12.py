@@ -205,3 +205,40 @@ def test_install_local_never_replaces_settings(cart, kind, path):
     with pytest.raises(InputError):
         install(cart, kind, "directional")
     assert (cart / path).read_text() == "preserve"
+
+
+def test_agent_rearms_after_clean_stop_without_replacing_snapshot(cart):
+    event = {"session_id": "long-task"}
+    name = guard_name("codex", event)
+
+    def call(op):
+        return hook(cart, "codex", op, event, "directional")
+
+    call("start")
+    initial = session(cart, "status", name=name)[0]["snapshot_id"]
+    for _ in range(2):
+        (cart / "test_cart.py").write_text(BAD)
+        assert call("stop")["decision"] == "block"
+        assert call("stop") == {}
+        (cart / "test_cart.py").write_text(GOOD)
+        assert call("stop") == {}
+        call("start")
+        assert session(cart, "status", name=name)[0]["snapshot_id"] == initial
+
+
+def test_staged_reads_commit_specific_index(cart, monkeypatch):
+    # Git prepares a different index while committing selected paths.
+    target = cart / ".git" / "next-index-1111.lock"
+    path = cart / "test_cart.py"
+    path.write_text(BAD)
+    git(cart, "add", ".")
+    shutil.copyfile(cart / ".git/index", target)
+    path.write_text(GOOD)
+    git(cart, "add", ".")
+    assert staged(cart)[1] == 0
+    for alt in (target, target.relative_to(cart)):
+        monkeypatch.setenv("GIT_INDEX_FILE", str(alt))
+        assert staged(cart)[1] == 1
+    monkeypatch.setenv("GIT_INDEX_FILE", str(path))
+    with pytest.raises(InputError, match="commit index"):
+        staged(cart)

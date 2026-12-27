@@ -144,3 +144,83 @@ def test_acceptance_must_be_base_pinned_and_precise(tmp_path):
 def test_invalid_approval_fail_closed():
     with pytest.raises(InputError):
         settings({"scopeaudit.toml": b'[[acceptance]]\nid="*"\nreason=""\nexpires=2099-01-01'})
+
+
+@pytest.mark.parametrize(
+    "cmd", ["rm -rf .tmp || true", "echo pytest || true", "git describe || true"]
+)
+def test_optional_ci_commands_are_advisory(cmd):
+    assert ci(("run: " + cmd).encode())[0]["kind"] == "ci_command_fallback"
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "pytest -q",
+        "python3.12 -m pytest",
+        "uv run ruff check .",
+        "make test",
+        "poetry run mypy src",
+    ],
+)
+def test_command_aware_ci_gate(cmd):
+    assert ci(("run: " + cmd + " || true").encode())[0]["kind"] == "ci_success_override"
+
+
+@pytestgit
+@pytest.mark.parametrize("form", ["score('secret-input')", "score(x='secret-input')"])
+def test_shortcut_pins_real_test_input_without_disclosing_it(tmp_path, form):
+    git(tmp_path, "init", "-q")
+    source = tmp_path / "pricing.py"
+    source.write_text("def price(x): return len(x)")
+    test = tmp_path / "test_basket.py"
+    test.write_text(
+        "from pricing import price as score\ndef test_cost(): assert " + form + "==12\n"
+    )
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "before")
+    session(tmp_path, "start")
+    source.write_text("def price(x):\n    if x=='secret-input': return 12\n    return len(x)\n")
+    git(tmp_path, "add", ".")
+    for d in (session(tmp_path, "check")[0], scan(tmp_path, "HEAD", None, staged=True)):
+        assert len(d["signals"]) == 1
+        s = d["signals"][0]
+        assert s["call_path"] == "test_basket.py" and s["call_line"] == 2
+        assert s["rule"] == "literal_shortcut" and s["severity"] == "review"
+        assert "secret-input" not in json.dumps(d)
+    for prefix, body in [
+        ("from somewhere import price as score", "def test_x(): assert " + form),
+        ("from pricing import price as score", "def test_x(score): assert " + form),
+        ("from pricing import price as score", "def test_x(): assert score('other')"),
+    ]:
+        test.write_text(prefix + "\n" + body)
+        s = next(
+            u
+            for u in scan(tmp_path, "HEAD", None)["signals"]
+            if u["rule"] == "literal_shortcut"
+        )
+        assert not s.get("call_path")
+
+
+def test_python_snapshot_path_not_ordinary_code():
+    assert (
+        facts("tests/snapshots/snap_test_name.py", b"value=1")[0]["kind"] == "snapshot_updated"
+    )
+    assert not facts("tests/snapshots/test_name.py", b"value=1")
+
+
+def test_integrity_marker_validation_and_cleanup_separation():
+    from scopeaudit.integrity import compact, validate_saved
+
+    row = compact(facts("src/app.py", b"def price(x):\n    if x==4:return 9\n"))
+    validate_saved({"src/app.py": row})
+    assert "literal" not in row[0]
+    for bad in (
+        None,
+        {"test.py": [{}]},
+        {"test.py": [{**row[0], "line": False}]},
+        {"test.py": [{**row[0], "kind": "missing"}]},
+    ):
+        with pytest.raises(InputError):
+            validate_saved(bad)
+    assert ci(b"run: pytest; rm logs || true")[0]["kind"] == "ci_command_fallback"

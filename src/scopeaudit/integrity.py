@@ -7,6 +7,7 @@ digests of code, literal inputs, snapshot bytes and comments.
 from __future__ import annotations
 
 import ast
+import contextlib
 import hashlib
 import io
 import json
@@ -16,7 +17,7 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 
 from .facts import Fact, dotted
-from .gitio import InputError, Tree, read_pair, test_path
+from .gitio import InputError, Tree, read_pair, read_tree, relative, test_path
 
 POLICY_NAMES = {
     "login_required",
@@ -57,6 +58,8 @@ def workflow(path: str) -> bool:
 
 def snapshot(path: str) -> bool:
     p = PurePosixPath(path)
+    if p.suffix == ".py" and "snapshots" in p.parts[:-1] and p.name.startswith("snap_"):
+        return True
     return p.suffix.lower() in {".snap", ".ambr", ".golden", ".snapshot"} or (
         bool({"__snapshots__", "snapshots", "golden"} & set(p.parts[:-1]))
         and p.suffix.lower()
@@ -106,6 +109,27 @@ def _shell(code: str) -> str:
     return "".join(out)
 
 
+def _verification(cmd: str) -> bool:
+    verification = re.compile(
+        r"(?:^|[;&])\s*(?:[\w.-]+=\S+\s+)*(?:(?:sudo|time|exec|command|uv run|poetry run|pipenv run|env)\s+)*"
+        r"(?:[\w./-]+/)?(?:(?:python(?:3(?:\.\d+)?)?|py)\s+-m\s+)?"
+        r"(?:pytest|py\.test|unittest|tox|nox|ruff|mypy|pyright|flake8|pylint|"
+        r"scopeaudit|pre-commit|coverage|(?:make|npm|yarn|pnpm|go|cargo)\s+(?:run\s+)?(?:test|tests|lint|check))\b"
+    )
+    shell = _shell(cmd)
+    last = 0
+    for m in FORCE.finditer(shell):
+        # A prior, successful command followed by best-effort cleanup is
+        # not the command whose exit status was suppressed.
+        start = max(last, shell.rfind(";", last, m.start()) + 1)
+        if verification.search(shell, start, m.start()) or verification.match(
+            shell[start : m.start()]
+        ):
+            return True
+        last = m.end()
+    return False
+
+
 def ci(data: bytes) -> list[Fact]:
     rows = []
     block: int | None = None
@@ -130,7 +154,10 @@ def ci(data: bytes) -> list[Fact]:
                 rows.append(mark("ci_allow_failure", "", line, text.strip()))
             continue
         if FORCE.search(_shell(cmd)):
-            rows.append(mark("ci_success_override", "", line, cmd.strip()))
+            # Cleanup and diagnostic probes can legitimately be best effort.
+            # Keep ambiguous commands out of the default blocking gate.
+            kind = "ci_success_override" if _verification(cmd) else "ci_command_fallback"
+            rows.append(mark(kind, "", line, cmd.strip()))
     return rows
 
 
@@ -211,7 +238,20 @@ def facts(path: str, data: bytes, *, testing: bool = False) -> list[Fact]:
                 }
                 for stmt in body:
                     if isinstance(stmt, ast.If) and _shortcut(stmt, params):
-                        found.append(mark("literal_shortcut", key, stmt.lineno, ast.dump(stmt)))
+                        item = mark("literal_shortcut", key, stmt.lineno, ast.dump(stmt))
+                        if (
+                            isinstance(parent, ast.Module)
+                            and isinstance(stmt.test, ast.Compare)
+                            and isinstance(stmt.test.left, ast.Name)
+                        ):
+                            arg = stmt.test.left.id
+                            positional = [n.arg for n in (*fn.args.posonlyargs, *fn.args.args)]
+                            item["literal"] = digest(_literal(stmt.test.comparators[0]))
+                            item["arg"] = arg
+                            item["position"] = (
+                                positional.index(arg) if arg in positional else -1
+                            )
+                        found.append(item)
                     if (
                         isinstance(stmt, ast.If)
                         and any(
@@ -232,7 +272,52 @@ def facts(path: str, data: bytes, *, testing: bool = False) -> list[Fact]:
 
 def compact(items: list[Fact]) -> list[Fact]:
     """Store only facts required for a future delta in a workspace snapshot."""
-    return [f for f in items if f["kind"] != "definition"]
+    return [
+        {key: f[key] for key in ("kind", "name", "line", "key")}
+        for f in items
+        if f["kind"] != "definition"
+    ]
+
+
+def validate_saved(index: object) -> None:
+    """Reject malformed persisted markers before computing differences."""
+    from .gitio import MAX_FILES
+
+    if not isinstance(index, dict) or len(index) > MAX_FILES:
+        raise InputError("Invalid integrity snapshot")
+    kinds = {
+        "ci_success_override",
+        "ci_command_fallback",
+        "ci_allow_failure",
+        "suppression_added",
+        "access_check_removed",
+        "equality_always_true",
+        "literal_shortcut",
+        "test_environment_branch",
+        "snapshot_updated",
+    }
+    remaining = MAX_MARKS
+    for path, items in index.items():
+        if not isinstance(path, str) or not relative(path) or not isinstance(items, list):
+            raise InputError("Invalid integrity snapshot")
+        remaining -= len(items)
+        if remaining < 0:
+            raise InputError("Too many integrity markers")
+        for item in items:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"kind", "key", "name", "line"}
+                or (
+                    not isinstance(item["name"], str)
+                    or not isinstance(item["kind"], str)
+                    or item["kind"] not in kinds
+                    or not isinstance(item["key"], str)
+                    or not re.fullmatch("[0-9a-f]{64}", item["key"])
+                    or item["line"] is not None
+                    and (type(item["line"]) is not int or item["line"] < 1)
+                )
+            ):
+                raise InputError("Invalid integrity marker")
 
 
 def delta(path: str, before: list[Fact], after: list[Fact], change: str) -> list[Fact]:
@@ -246,8 +331,6 @@ def delta(path: str, before: list[Fact], after: list[Fact], change: str) -> list
         if n["kind"] in {"access_check_removed", "definition"}:
             continue
         if n["kind"] == "snapshot_updated" and change == "added":
-            continue
-        if n["kind"] == "literal_shortcut" and change == "added":
             continue
         rows.append({**n, "path": path, "change": change, "old_line": None})
     remaining = Counter((x["kind"], x["name"], x["key"]) for x in after)
@@ -280,6 +363,70 @@ def delta(path: str, before: list[Fact], after: list[Fact], change: str) -> list
     return rows
 
 
+def note(r: Fact, lang: str) -> str:
+    if "call_path" not in r:
+        return ""
+    return " 测试也传入了这个常量。" if lang == "zh" else " A test passes this same literal."
+
+
+def link_inputs(
+    rows: list[Fact], tests: dict[str, bytes], products: set[str], extra: tuple[str, ...]
+) -> None:
+    """Annotate direct, unshadowed imports only. Never expose a literal."""
+    from .links import Modules, imports, parse, qualify
+    from .targeted import body_nodes
+
+    wanted: dict[tuple[str, str], list[Fact]] = {}
+    for row in rows:
+        if "literal" in row:
+            wanted.setdefault((row["path"], row["name"]), []).append(row)
+    if not wanted:
+        return
+    modules = Modules(products)
+    remaining = 25000
+    budget = 8 * 1024 * 1024
+    for path, data in sorted(tests.items()):
+        if not path.endswith(".py") or not test_path(path, extra):
+            continue
+        if len(data) > min(budget, 1024 * 1024):
+            continue
+        budget -= len(data)
+        tree = parse(data)
+        if not tree or not (names := imports(tree, path)):
+            continue
+        for fn in ast.walk(tree):
+            if not isinstance(
+                fn, (ast.FunctionDef, ast.AsyncFunctionDef)
+            ) or not fn.name.startswith("test"):
+                continue
+            for node in body_nodes(fn):
+                if not isinstance(node, ast.Call) or any(
+                    isinstance(x, ast.Starred) for x in node.args
+                ):
+                    continue
+                name = qualify(dotted(node.func), names)
+                if not name or not (loc := modules.resolve(name)):
+                    continue
+                for r in wanted.get(loc, []):
+                    remaining -= 1
+                    if remaining < 0:
+                        return
+                    if "call_path" in r:
+                        continue
+                    i = r["position"]
+                    value = (
+                        node.args[i]
+                        if 0 <= i < len(node.args)
+                        else next((x.value for x in node.keywords if x.arg == r["arg"]), None)
+                    )
+                    if (
+                        value
+                        and _literal(value) is not None
+                        and digest(_literal(value)) == r["literal"]
+                    ):
+                        r.update(call_path=path, call_line=node.lineno)
+
+
 def attach(d: Fact, rows: list[Fact]) -> None:
     from .notices import message
     from .static import ORDER, rule_text
@@ -289,17 +436,20 @@ def attach(d: Fact, rows: list[Fact]) -> None:
     existing = {r["path"] for r in d["files"]}
     for r in rows:
         path, rule, name = r["path"], r["kind"], r["name"]
+        if rule == "literal_shortcut" and r["change"] == "added" and "call_path" not in r:
+            continue
         if path not in existing:
             existing.add(path)
             d["files"].append({"path": path, "change": r["change"]})
         severity, title, advice = rule_text(rule, d["lang"])
-        base = {
+        base: Fact = {
             "path": path,
             "rule": rule,
             "severity": severity,
             "test": name,
             "line": r["line"],
             "category": "integrity",
+            **{k: r[k] for k in ("call_path", "call_line") if k in r},
         }
         d["findings"].append(
             {**base, "previous_line": r["old_line"], "title": title, "advice": advice}
@@ -309,7 +459,7 @@ def attach(d: Fact, rows: list[Fact]) -> None:
             {
                 **base,
                 "id": ident,
-                "message": message(rule, None, d["lang"]),
+                "message": message(rule, None, d["lang"]) + note(r, d["lang"]),
                 "old_line": r["old_line"],
                 "direction": None,
                 "priority": severity in ("high", "unknown"),
@@ -373,4 +523,16 @@ def review(
             "added" if old is None else "deleted" if new is None else "modified",
         )
         rows.extend(markers)
+    if any("literal" in r for r in rows):
+        # An unchanged test may supply the exact constant. Missing context
+        # never makes this heuristic a blocking or an attribution signal.
+        tests = {p: v for p, v in after.items() if p.endswith(".py") and test_path(p, extra)}
+        peers = sorted(
+            p
+            for p in right.entries.keys() - tests.keys()
+            if p.endswith(".py") and test_path(p, extra)
+        )
+        with contextlib.suppress(InputError, OSError):
+            tests.update(read_tree(root, right, peers[:256]))
+        link_inputs(rows, tests, set(right.entries), extra)
     return rows

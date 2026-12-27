@@ -141,7 +141,9 @@ class Planner:
         self.depth = depth
         self.legacy_weights = False
         self.targeted = False
+        self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
+        self.trace_outputs: set[tuple[tuple[str, str], Location]] = set()
         self.return_ids: dict[tuple[str, int, str, str], int] = {}
         self.modules = Modules(pair.new.keys() | pair.old.keys())
         self.units: dict[tuple[str, bool], Unit | None] = {}
@@ -516,7 +518,8 @@ class Planner:
                     continue
                 target = mod.definitions[name]
                 path_nodes = (path + "::" + test, where + "::" + name)
-                if self.operator == "default":
+                producer = (trace_key, (where, name)) in self.trace_outputs
+                if producer and self.operator == "default" and not signal.get("helper"):
                     self.targeted_returns(
                         where, name, target, signal, sel, checks, path_nodes, ("traced",), 0
                     )
@@ -531,7 +534,9 @@ class Planner:
                         and "line_reached" not in c.reasons
                     ):
                         c.reasons.append("line_reached")
-                        c.score += 280
+                        if producer:
+                            c.reasons.append("observed_output")
+                        c.score += 280 if producer else 70
         if before_count == len(self.choices) and not any(
             signal["id"] in c.evidence for c in self.choices.values()
         ):
@@ -558,7 +563,23 @@ class Planner:
         covered: set[str] = set()
         frequencies: Counter[tuple[str, str]] = Counter()
         selected: list[Choice] = []
-        queue = list(self.choices.values())
+        self.unreached = 0
+        queue = []
+        for c in self.choices.values():
+            if self.traces:
+                # Only filter inside a positively identified function. An
+                # absent trace is not evidence that a line was unexecuted.
+                coverage = [
+                    self.traces.get((selector, alert), {}).get((c.target, c.function))
+                    for selector in sorted(c.selectors)
+                    for alert in sorted(c.evidence)
+                ]
+                if coverage and all(
+                    lines and c.mutation.line not in lines for lines in coverage
+                ):
+                    self.unreached += 1
+                    continue
+            queue.append(c)
         while queue and len(selected) < limit:
 
             def priority(c: Choice) -> tuple[float, str, int]:

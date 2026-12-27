@@ -108,8 +108,10 @@ def git(root: Path, *args: str, request: bytes = b"") -> bytes:
     return result
 
 
-def _read(root: Path, *args: str, request: bytes = b"") -> bytes:
+def _read(root: Path, *args: str, request: bytes = b"", index: Path | None = None) -> bytes:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    if index is not None:
+        env["GIT_INDEX_FILE"] = os.fspath(index)
     env.update(
         GIT_OPTIONAL_LOCKS="0",
         GIT_TERMINAL_PROMPT="0",
@@ -179,7 +181,25 @@ def tree(
         rows = git(root, "ls-tree", "-rz", "--full-tree", name)
     else:
         name = "INDEX" if staged else "WORKTREE"
-        rows = git(root, "ls-files", "--cached", "--stage", "-z")
+        args = ("ls-files", "--cached", "--stage", "-z")
+        if staged and (override := os.getenv("GIT_INDEX_FILE")):
+            # git commit --only and partial commits may use a temporary
+            # index. Do not silently scan the wrong set of changes.
+            folder = Path(
+                git(root, "rev-parse", "--absolute-git-dir").decode("utf8").rstrip("\r\n")
+            )
+            index = root / override
+            if (
+                not index.is_file()
+                or index.is_symlink()
+                or index.resolve().parent != folder.resolve()
+            ):
+                raise InputError(
+                    "Expected an ordinary commit index in this worktree's Git directory"
+                )
+            rows = _read(root, *args, index=index.resolve())
+        else:
+            rows = git(root, *args)
         if not staged:
             untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z")
             rows += b"".join(b"100644 - 0\t" + p + b"\0" for p in untracked.split(b"\0") if p)

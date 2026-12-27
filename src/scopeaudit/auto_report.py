@@ -10,6 +10,7 @@ from .locale_text import translator
 from .pr_html import STYLE
 
 WHY = {
+    "observed_output": ("observed output producer", "实测断言值来源"),
     "traced": ("observed direct call", "实测直接调用"),
     "line_reached": ("line reached on both clean sides", "两侧无故障运行均命中此行"),
     "predicate_contrast": ("fault derived from the edited check", "由变更约束推导候选故障"),
@@ -50,10 +51,38 @@ def lines(d: Fact) -> list[str]:
             + " · "
             + trace["state"]
         )
+    if (a.get("trace") or {}).get("filtered_pairs"):
+        n = a["trace"]["filtered_pairs"]
+        result.append(
+            t(
+                f"Excluded {n} pairs not jointly reached during discovery. This narrows the sample.",
+                f"追踪时两侧未共同命中的 {n} 个组合已排除，结论仅覆盖采样范围。",
+            )
+        )
     if a.get("parallel"):
         result.append(t("Old and new tests may run concurrently.", "新旧测试可能并行执行。"))
     if blockers := a.get("replay_blockers"):
-        result.append(t("Full replay blocked by ", "完整复验受限于 ") + ", ".join(blockers))
+        result.append(
+            t("Replay scope blocked by ", "所选复验范围受限于 ") + ", ".join(blockers)
+        )
+        if a.get("source_scope") == "repository" and set(blockers) <= {
+            "size_limit",
+            "special_entries",
+            "file_count",
+        }:
+            result.append(
+                t(
+                    "Inspect the data dependencies before previewing --python-only with optional --fixture-root.",
+                    "请先检查数据依赖，再用 --python-only 和可选的 --fixture-root 预览较小范围。",
+                )
+            )
+    if ndata := a.get("test_data_changes"):
+        result.append(
+            t(
+                f"Test data files also changed ({ndata}). Results may reflect those changes.",
+                f"另有 {ndata} 个测试数据文件发生变化，复验结果可能受其影响。",
+            )
+        )
     if a.get("source_scope") == "python_and_selected_data":
         result.append(
             t(

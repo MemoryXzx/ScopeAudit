@@ -93,6 +93,7 @@ class Inventory:
     sources: dict[str, str] = field(default_factory=dict)
     configs: dict[str, str] = field(default_factory=dict)
     lengths: dict[str, int] = field(default_factory=dict)
+    data: dict[str, str] = field(default_factory=dict)
     special: int = 0
     count: int = 0
     data_bytes: int = 0
@@ -101,14 +102,21 @@ class Inventory:
     test_max: int = 0
 
 
-def inventory(root: Path, rev: str, extra: tuple[str, ...]) -> Inventory:
+def inventory(
+    root: Path,
+    rev: str,
+    extra: tuple[str, ...],
+    *,
+    python_only: bool = False,
+    fixtures: tuple[str, ...] = (),
+) -> Inventory:
     import re
 
     if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", rev):
         raise InputError("Use a pinned revision for source indexing")
     out = Inventory()
     raw = git(root, "ls-tree", "-rlz", "--full-tree", rev)
-    for row in raw.split(b"\0"):
+    for pos, row in enumerate(raw.split(b"\0"), 1):
         if not row:
             continue
         meta, filename = row.split(b"\t", 1)
@@ -120,9 +128,18 @@ def inventory(root: Path, rev: str, extra: tuple[str, ...]) -> Inventory:
             b".venv",
         }:
             continue
-        out.count += 1
-        if out.count > MAX_ENTRIES:
+        if pos > MAX_ENTRIES:
             raise InputError("Git preview index exceeds 250,000 paths")
+        try:
+            path = decode_path(filename)
+        except InputError:
+            out.special += 1
+            continue
+        if python_only and not (
+            path.endswith(".py") or path in CONFIGS or fixture_file(path, fixtures)
+        ):
+            continue
+        out.count += 1
         mode, kind, oid, n = meta.split()
         if mode not in (b"100644", b"100755") or kind != b"blob" or n == b"-":
             out.special += 1
@@ -130,12 +147,9 @@ def inventory(root: Path, rev: str, extra: tuple[str, ...]) -> Inventory:
         length = int(n)
         out.data_bytes += length
         out.max_size = max(length, out.max_size)
-        try:
-            path = decode_path(filename)
-        except InputError:
-            out.special += 1
-            continue
         if test_path(path, extra):
+            if not path.endswith(".py") and path not in CONFIGS:
+                out.data[path] = oid.decode("ascii")
             out.old_tests_size += length
             out.test_max = max(out.test_max, length)
         if path in CONFIGS:
@@ -201,10 +215,12 @@ class Preview:
     new: Sources
     product_changes: set[str]
     blockers: list[str]
+    data_changes: int = 0
 
     def details(self) -> Fact:
         return {
             "scope": "static_index",
+            "test_data_changes": self.data_changes,
             "replay_blockers": self.blockers,
             "indexed_python_files": len(self.new.keys() | self.old.keys()),
             "planner_blobs_read": len(self.new.pool.cached),
@@ -212,8 +228,22 @@ class Preview:
         }
 
 
-def preview(root: Path, base: str, head: str, extra: tuple[str, ...]) -> Preview:
-    a, b = inventory(root, base, extra), inventory(root, head, extra)
+def preview(
+    root: Path,
+    base: str,
+    head: str,
+    extra: tuple[str, ...],
+    *,
+    python_only: bool = False,
+    fixtures: tuple[str, ...] = (),
+) -> Preview:
+    a, b = (
+        inventory(root, rev, extra, python_only=python_only, fixtures=fixtures)
+        for rev in (base, head)
+    )
+    for folder in fixtures:
+        if not any(fixture_file(p, (folder,)) for p in a.data.keys() | b.data.keys()):
+            raise InputError("No supported fixture data under " + folder)
     pool = Pool(root, {**a.lengths, **b.lengths})
     test_old = {p: v for p, v in a.sources.items() if test_path(p, extra)}
     products = {p: v for p, v in b.sources.items() if not test_path(p, extra)}
@@ -241,4 +271,5 @@ def preview(root: Path, base: str, head: str, extra: tuple[str, ...]) -> Preview
         Sources(b.sources, pool),
         {p for p, v in products.items() if a.sources.get(p) != v},
         blockers,
+        sum(a.data.get(p) != b.data.get(p) for p in a.data.keys() | b.data.keys()),
     )

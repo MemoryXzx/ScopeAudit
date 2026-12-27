@@ -18,6 +18,10 @@ EN: dict[str, tuple[str, str]] = {
         "A CI command now masks failure",
         "Check whether test errors still fail the job.",
     ),
+    "ci_command_fallback": (
+        "A CI command now has a success fallback",
+        "Confirm whether the command is optional.",
+    ),
     "ci_allow_failure": (
         "A CI step can now continue after failure",
         "Confirm this step is intentionally advisory.",

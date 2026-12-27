@@ -16,6 +16,7 @@ from .facts import Fact
 # Severity is a review priority, not a probability of a bug.
 RULES_ZH = {
     "ci_success_override": ("high", "CI 命令可能屏蔽失败", "复核测试失败时任务能否仍然通过。"),
+    "ci_command_fallback": ("review", "CI 命令新增成功兜底", "确认这一命令是否允许失败。"),
     "ci_allow_failure": ("review", "CI 允许失败后继续", "核实该步骤是否应当只提示。"),
     "suppression_added": ("review", "新增或改变了消音注释", "核实忽略提示的范围和原因。"),
     "equality_always_true": ("high", "相等比较现在恒为真", "确认不相等的值仍然能比较失败。"),

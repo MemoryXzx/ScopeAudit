@@ -133,6 +133,8 @@ def test_sizes_block_execution_but_not_preview(tmp_path):
     )
     assert d["auto"]["planner_bytes_read"] < 1024
     assert any("blocked" in z for z in lines(d))
+    narrow = auto_prove(p, "HEAD^", options=Options(python_only=True))
+    assert not narrow["auto"]["replay_blockers"] and not narrow["runs"]
     with pytest.raises(InputError, match="size limit"):
         auto_prove(p, "HEAD^", trust=True)
     result = auto_prove(
@@ -240,3 +242,24 @@ def test_exception_kinds():
         old.replace("ValueError", "Exception"),
     )[0]
     assert top["operator"] == "exception-kind"
+
+
+@requires_git
+def test_scoped_preview_reports_only_selected_data(tmp_path):
+    root = pair(tmp_path, more={"tests/data/table.csv": "item\n", "tests/more/new.txt": "a"})
+    (root / "tests/data/table.csv").write_text("items\n")
+    (root / "tests/more/new.txt").write_text("b")
+    git(root, "add", ".")
+    git(root, "commit", "-qm", "data updated")
+    for opts, expected in [
+        (Options(), 2),
+        (Options(python_only=True), 0),
+        (Options(python_only=True, fixtures=("tests/data",)), 1),
+    ]:
+        d = auto_prove(root, "HEAD~2", options=opts)
+        assert d["auto"]["test_data_changes"] == expected and d["runs"] == 0
+        assert any("Test data files" in z for z in lines(d)) == bool(expected)
+    with pytest.raises(InputError, match="No supported"):
+        auto_prove(
+            root, "HEAD~2", options=Options(python_only=True, fixtures=("tests/absent",))
+        )
