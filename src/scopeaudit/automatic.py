@@ -257,6 +257,7 @@ def verify_pair(
     report: Fact = {
         "command": "prove",
         "auto": schedule,
+        "experimental": True,
         "schema_version": 1,
         "plugin_version": __version__,
         "created_at": timestamp(),

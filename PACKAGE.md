@@ -1,14 +1,16 @@
 # ScopeAudit
 
-Review Python test changes in Git. A change can leave a suite green while broadening an assertion. ScopeAudit compares conditions, points to callers of simple helpers and offers a concrete example when possible.
+**Your tests still pass. What did they stop checking?** ScopeAudit reviews Python tests before you accept an AI edit or merge a pull request. If a helper changes from `cost <= 80` to `cost <= 120`, the report shows where the check changed and why 81 now passes. Static review runs locally without executing project tests or sending code to a model.
 
 [Getting started](https://github.com/MemoryXzx/ScopeAudit) · [Source](https://github.com/MemoryXzx/ScopeAudit) · [Report a problem](https://github.com/MemoryXzx/ScopeAudit/issues)
 
-## Try a review
+## Install or upgrade
 
-The installed command includes a local demonstration. It creates two temporary commits with a simulated policy and writes the review files to a new directory.
+Use Python 3.11+ and Git in a fresh virtual environment. The demo creates a temporary Git repository and saves the report in a new folder.
 
 ```bash
+python -m pip install --upgrade pytest-scopeaudit
+scopeaudit --version
 scopeaudit demo --out demo-pr
 ```
 
@@ -18,7 +20,7 @@ Open `demo-pr/review.html`. The demo includes a helper that now accepts 81 inste
 
 Save your files, then run `scopeaudit guard start` at the Git root. After you or a coding agent edits the files, run `scopeaudit guard check --out review-task`. This compares the saved workspace with the starting snapshot, including pre-existing local test changes. Inspect the report, then use `scopeaudit guard clear` when done. The snapshot contains unencrypted tests and settings inside the local Git directory.
 
-`scopeaudit guard prove` and `scopeaudit prove --auto --base HEAD~1` preview a bounded verification plan. Planning is static. Adding `--trust` runs tests outside a sandbox. Use only reviewed code, tests and dependencies in an isolated environment. A reproduced local loss is evidence for one injected fault. Other tests may still catch it.
+See the [guard guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/docs/guard.md) or the [Chinese quick start](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/README.zh-CN.md).
 
 ## Use it in a Git repository
 
@@ -32,6 +34,12 @@ scopeaudit rules generator_assert
 
 The PR command needs both revisions and enough history to find their merge base. It reviews committed changes against the target branch policy. The default is advisory. Use `--fail-on directional` after reviewing your own results. New reviews can produce HTML, Markdown, JSON and SARIF. English is the default, with Chinese available via `--lang zh`.
 
-Static review uses Python's standard library and Git. It does not require an AI service or execute target tests. A flag does not prove a regression. Dynamic mutation checks and pytest inventory checks execute project code. Run them only on trusted revisions and dependencies in an isolated environment.
+## Automatic dynamic verification (experimental)
+
+Try `scopeaudit guard prove` for a saved task or `scopeaudit prove --auto --base HEAD~1` for two commits. Both commands preview a plan without executing tests. `PLANNED` means no tests have run.
+
+**Experimental.** Adding `--trust` runs project code with your account's permissions. Use only reviewed code, tests and dependencies in an isolated environment. Never enable trusted replay on unreviewed PRs. A reproduced local loss covers one injected fault. Other tests may still catch it.
+
+[1.1.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [Verification limits](https://github.com/MemoryXzx/ScopeAudit/blob/v1.1.0/docs/automatic.md)
 
 Python 3.11 or later is required. Licensed under MIT.

@@ -1,13 +1,26 @@
 # Changelog
 
-## 1.1.0
+## [1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · 2026-12-27
+
+Upgrade with `python -m pip install --upgrade pytest-scopeaudit`. Run `scopeaudit --version` and `scopeaudit demo --out demo-pr` to check the installation. Python 3.11+ and Git are required.
+
+### Static review and integrations
 
 - Added workspace guard snapshots, bilingual diagnostics and a project doctor. Default checks compare saved files without changing the index or running tests.
 - Added cross-file helper review, mock call-history explanations, boolean condition and sequence checks, plus focused warnings for swallowed assertions, unreachable checks and constant test doubles.
-- Added static verification planning and opt-in paired replay for committed changes or a saved workspace. The planner can infer integer return faults and stop after the first repeated local loss. Unsupported cases stay visible.
 - Improved GitHub summaries, caller locations, per-policy ordering, report navigation and immutable Git reads. The Action keeps read-only permissions. Added `blocking`, `directional` and `omitted` outputs.
 - Added VS Code start, check, preview, trusted verification and clear commands for the default guard.
-- See [the study](docs/validation-1.1.md) for separate blind, follow-up and controlled results. Automation is experimental. Static review remains the recommended starting point.
+### Experimental automatic dynamic verification
+
+- `scopeaudit guard prove` and `scopeaudit prove --auto` preview targets, selectors and candidate faults. `PLANNED` indicates that no tests were executed.
+- `--trust` permits paired execution on the same implementation. Use it only in an isolated environment after reviewing the code and dependencies. `--stop-on-loss` ends the search for additional faults after the first repeatable local loss. `--compensate` searches for other tests that catch it.
+- Static review is the recommended default. In [the study](docs/validation-1.1.md), the ordinary holdout stayed at 73/75 detections. The mock-focused follow-up added four detections. The early-exit option reduced process launches from 348 to 208 on a separate controlled workload.
+
+### 中文说明
+
+- 新增工作区测试保护、跨文件辅助函数分析、Mock 调用约束解释和 `scopeaudit doctor` 环境检查。PR 报告支持跳转到改动前后及调用位置，VS Code 也可启动保护和检查改动。
+- **自动化动态验证为实验性功能。** 默认仅生成计划。只有显式传入 `--trust` 才会执行项目代码。请在隔离环境中使用已审查的代码和依赖。GitHub Action 保持只读静态审查。
+- [中文使用指南](docs/保护模式.md) · [评测结果及局限](docs/validation-1.1.md)
 
 ## 1.0.0
 

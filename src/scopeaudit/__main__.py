@@ -47,7 +47,8 @@ def parser() -> argparse.ArgumentParser:
     )
     proof = sub.add_parser(
         "prove",
-        help="experimental: run trusted test suites on paired mutants",
+        help="experimental paired verification of trusted tests",
+        description="Experimental verification of test changes. With --auto, preview a plan first. Only --trust executes project code.",
         allow_abbrev=False,
     )
     score = sub.add_parser(
@@ -157,7 +158,7 @@ def parser() -> argparse.ArgumentParser:
     auto.add_argument(
         "--auto",
         action="store_true",
-        help="infer targets and test selectors from committed edits. Without --trust, print a static plan only",
+        help="experimental automatic verification. Infer targets and tests from committed edits. Preview only unless --trust is supplied",
     )
     proof.add_argument(
         "--auto-order",
@@ -288,6 +289,7 @@ def parser() -> argparse.ArgumentParser:
     guard = sub.add_parser(
         "guard",
         help="protect the saved workspace across AI or manual edits",
+        description="Protect saved tests across edits. The prove action is experimental and previews a plan without --trust.",
         allow_abbrev=False,
     )
     for cmd in (doctor, guard):
@@ -318,7 +320,7 @@ def parser() -> argparse.ArgumentParser:
     guard.add_argument(
         "--trust",
         action="store_true",
-        help="guard prove only. Run trusted Python snapshots outside a sandbox",
+        help="experimental guard prove only. Run trusted Python snapshots outside a sandbox",
     )
     guard.add_argument("--max-mutants", type=int, help="guard prove global budget (1..32)")
     guard.add_argument("--timeout", type=float, help="guard prove per-process timeout")

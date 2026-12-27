@@ -179,4 +179,5 @@ test('guard actions are opt-in, non-executing and use a pinned local snapshot',(
   const plan={plugin_version:'1.1.0',status:'PLANNED',mode:'plan',base:'GUARD/default',head:'WORKTREE',
     auto:{selected:[],unplanned:[]},groups:[],reason:'awaiting_trust'};
   assert.match(core.reportText(plan),/No tests ran/);
+  assert.match(core.reportText(plan),/Experimental automatic verification/);
 });

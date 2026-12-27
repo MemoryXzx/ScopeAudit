@@ -18,7 +18,7 @@
   "scopeaudit.language.description": "选择报告和审查结果使用的语言。auto 跟随 VS Code 显示语言。",
   "scopeaudit.guardStart.title": "编辑前启动测试保护",
   "scopeaudit.guardCheck.title": "审查启动保护后的改动",
-  "scopeaudit.guardPlan.title": "预览复验计划（不运行测试）",
-  "scopeaudit.guardVerify.title": "在可信工作区复验受保护的测试…",
+  "scopeaudit.guardPlan.title": "预览复验计划（实验性，不运行测试）",
+  "scopeaudit.guardVerify.title": "在可信工作区复验受保护的测试（实验性）…",
   "scopeaudit.guardClear.title": "清除已保存的保护快照…"
 }

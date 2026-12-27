@@ -29,7 +29,9 @@ def lines(d: Fact) -> list[str]:
     plan = d["mode"] == "plan"
     command = "guard prove" if d.get("guard") else "prove --auto"
     start = d["base"] if d.get("guard") else d["base"][:12]
+    feature = t("Experimental automatic verification", "自动化动态验证（实验性功能）")
     result = [f"ScopeAudit {command} · {d['status']} · {start} → {d['head'][:12]}"]
+    result.append(feature)
     if g := d.get("guard"):
         result.append(
             t(
@@ -291,7 +293,7 @@ def render(d: Fact) -> str:
     return f"""<!doctype html><html lang="{t("en", "zh-CN")}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
-<title>{title}</title><style>{STYLE}</style></head><body><header><div class="bar"><b>ScopeAudit</b><span>{t("Verification", "自动复验")} · {escape(d["plugin_version"])}</span></div></header>
+<title>{title}</title><style>{STYLE}</style></head><body><header><div class="bar"><b>ScopeAudit</b><span>{t("Experimental automatic verification", "自动化动态验证（实验性功能）")} · {escape(d["plugin_version"])}</span></div></header>
 <main><div class="title"><h1>{heading}</h1><b class="badge {tone}">{escape(state)}</b></div>
 <code>{title}</code><p class="meta">{subtitle}</p><section class="metrics">{boxes}</section>{notes}
 <h2>{t("Planned faults", "候选故障") if plan else t("Paired evidence", "成对复验证据")}</h2>{"".join(pieces)}{ranked}

@@ -61,7 +61,12 @@ def test_plan_does_not_run_any_code(tmp_path, capsys):
     assert d["status"] == "PLANNED" and d["runs"] == 0
     assert d["auto"]["selected"][0]["line"] == 6
     assert "input_at_boundary" in d["auto"]["selected"][0]["reasons"]
+    assert d["experimental"] is True
     assert "未执行" in render(d)
+    assert "实验性功能" in render(d) and "实验性功能" in "\n".join(lines(d))
+    english = {**d, "lang": "en"}
+    assert "Experimental automatic verification" in render(english)
+    assert "Experimental automatic verification" in "\n".join(lines(english))
     assert main([*args, "--out", str(tmp_path / "plan")]) == 0
     assert any((tmp_path / "plan").glob("*.html"))
     assert not marker.exists()
@@ -137,6 +142,8 @@ def test_repeat_loss_plus_compensation(tmp_path):
         root, "HEAD^", trust=True, options=Options(limit=1, search_limit=1, timeout=160)
     )
     assert d["status"] == "LOSS" and d["counts"] == {"loss": 1}
+    assert d["experimental"] and d["mode"] == "replay"
+    assert "Experimental automatic verification" in render(d)
     assert d["search_attempts"] == d["compensated"] == 1, d["groups"][0].get("search")
     r = d["groups"][0]["results"][0]
     assert r["confirmed"] and r["compensation"]["status"] == "COMPENSATED"

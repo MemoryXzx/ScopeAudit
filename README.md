@@ -9,7 +9,7 @@
 
 **Your tests still pass. What did they stop checking?**
 
-ScopeAudit compares Python tests across Git revisions and flags changes that could let a bug slip through. Static review runs locally without importing your project, running tests or calling an AI service.
+ScopeAudit reviews Python test changes before you accept an AI edit or merge a pull request. It highlights checks that disappeared or became less strict and gives you an example of what could now pass. Static review runs locally without importing your project, running tests or calling an AI service.
 
 ```diff
  def in_budget(cost):
@@ -19,31 +19,35 @@ ScopeAudit compares Python tests across Git revisions and flags changes that cou
 
 The test still says `assert in_budget(total)`. ScopeAudit points to the helper and its caller, then gives you a value to investigate. **81 fails the old check and passes the new one.** Is that intentional?
 
-## Install from PyPI and try it
+[What's new in 1.1.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.1.0/ScopeAudit-1.1.0.vsix) · [Evaluation](docs/validation-1.1.md)
 
-You need Python 3.11+ and Git. Run these commands in a fresh virtual environment. You can run the demo anywhere without cloning this repository.
+## Install or upgrade from PyPI
+
+Use Python 3.11+ and Git. Run the demo in a fresh virtual environment from any writable folder.
 
 ```bash
-python -m pip install pytest-scopeaudit
+python -m pip install --upgrade pytest-scopeaudit
+scopeaudit --version
 scopeaudit demo --out demo-pr
 ```
 
-Open **`demo-pr/review.html`**. Look for the budget example above and a list comparison that now ignores duplicate items. The demo creates a temporary Git repository and leaves your project untouched. The simulated review blocks the change on purpose. The demo itself exits successfully.
+Open **`demo-pr/review.html`** to see the budget change and a list comparison that now misses duplicates. The demo uses a temporary repository. Its policy deliberately flags the change, and the demo command itself exits successfully. Choose a new output folder for each report.
 
-> The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit`. The command is `scopeaudit`. Use a new output folder for each demo or PR review.
+The [PyPI package](https://pypi.org/project/pytest-scopeaudit/) is `pytest-scopeaudit`. The command is `scopeaudit`. For this exact release, use `python -m pip install pytest-scopeaudit==1.1.0`.
 
-## Protect an AI coding task
+## Protect a coding task
 
-With version 1.1, save the files you want to protect, then run the following commands from the Git root. Before the release reaches PyPI, install the local wheel with `python -m pip install ./pytest_scopeaudit-1.1.0-py3-none-any.whl` or install the reviewed source tree with `python -m pip install .`.
+**New in 1.1.** A guard uses your saved files as its starting point, including unfinished test edits. Save your files and run these commands at the Git root.
 
 ```bash
 scopeaudit guard start
-# Let the assistant make the change. Save the files.
+# Let your coding assistant make the change. Save the files again.
 scopeaudit guard check --out review-task
-scopeaudit guard prove
 ```
 
-The starting point includes your own unfinished edits. Check the report before accepting a change. A plan runs zero tests. After review, remove the unencrypted local test and configuration snapshot with `scopeaudit guard clear`. See the [complete session](docs/guard.md) and [agent instructions](examples/AGENTS.md.example). The guard detects changes regardless of who made them.
+Open `review-task/review.html`. The default guard exits 1 when a change needs review and 2 if the scan cannot finish. Your files and Git index remain intact. When finished, run `scopeaudit guard clear` to remove the unencrypted test and configuration snapshot from the local Git directory.
+
+See the [complete session](docs/guard.md) and [agent instructions](examples/AGENTS.md.example). Optional [automatic verification](docs/automatic.md) is **experimental**.
 
 ## Review your project
 
@@ -104,17 +108,35 @@ See [configuration and baselines](docs/config.md) for custom paths, rule filters
 
 </details>
 
-## Check actual test protection
+## Automatic dynamic verification (experimental)
 
-Preview without running tests using `scopeaudit prove --auto --base HEAD~1`. It follows a bounded call graph, identifies candidate implementation changes and selects tests. For some changed integer predicates it can synthesize a return value that separates them. An [actual example](docs/automatic.md) shows why accepting any nonzero exit code can be intentional.
+> **Experimental in 1.1.** Use static review for routine PR checks. Automatic selection can miss targets, and a clean sample cannot establish that a change is safe. The GitHub Action never executes project tests.
 
-**Trusted, isolated projects only.** The following command and pytest workflows run project code. Inspect both revisions and dependencies first. Never run trusted replay automatically on unreviewed PRs. Read the [security policy](SECURITY.md).
+Preview a plan with **one** of the following commands. The first uses a saved guard. The second compares two commits.
 
 ```bash
-scopeaudit prove --auto --base HEAD~1 --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust
+scopeaudit guard prove
+scopeaudit prove --auto --base HEAD~1 --head HEAD
 ```
 
-The first confirmed local loss ends the search for other faults. Omit `--stop-on-loss` to enumerate the allocated budget. Compensation and controls can launch extra test processes. See [the verification algorithm and limitations](docs/automatic.md).
+`PLANNED` means targets and tests were selected. Zero tests have run. Check the candidate faults, selectors and unresolved findings before deciding whether to replay them.
+
+<details>
+<summary>Run an experimental replay on trusted code only</summary>
+
+Adding `--trust` runs project code and dependencies with your account's permissions. Review both revisions and use an isolated environment. Never enable trusted replay on unreviewed PRs. Read the [security policy](SECURITY.md) first.
+
+```bash
+scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust
+```
+
+`LOSS` means a selected fault twice failed the old tests and passed the new ones under the same implementation. Another test may still catch it. `--stop-on-loss` ends the search for other faults after the first confirmed loss. Compensation can launch other test modules.
+
+See [the algorithm and a real portability change](docs/automatic.md) for the limits of the evidence.
+
+</details>
+
+## Other ways to verify tests
 
 <details>
 <summary>Did all the expected pytest tests actually run?</summary>

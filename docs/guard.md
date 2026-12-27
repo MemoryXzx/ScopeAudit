@@ -24,7 +24,7 @@ Read `review-cart/review.html` for both locations, newly accepted values and sug
 
 A completed check exits 0 when the selected policy passes, 1 for a review gate and 2 for incomplete analysis or an input error. Guard checks default to `review`, including policy changes. Choose `--fail-on directional` for a narrower gate or `--fail-on never` for advisory checks. Review intentionally changed requirements with a maintainer.
 
-## When to replay
+## Automatic dynamic verification (experimental)
 
 For a new item of concern, preview candidate faults and selectors first.
 

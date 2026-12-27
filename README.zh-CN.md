@@ -9,7 +9,7 @@
 
 **测试依然全绿，这次改动却放过了哪些错误？**
 
-ScopeAudit 对比 Git 中两个版本的 Python 测试，找出被删除、放宽或没有真正生效的检查。静态审查在本地完成，无需导入项目、执行测试或调用大模型。
+ScopeAudit 审查 Python 测试的变化，标出被删除、放宽或没有真正生效的检查，并尽可能给出具体反例。接受 AI 修改或合并 PR 前，你可以先看一眼哪些错误现在能通过测试。静态审查在本地完成，无需导入项目、执行测试或调用大模型。
 
 ```diff
  def in_budget(cost):
@@ -19,31 +19,35 @@ ScopeAudit 对比 Git 中两个版本的 Python 测试，找出被删除、放�
 
 测试里的 `assert in_budget(total)` 一字未改。ScopeAudit 会指出改动的辅助函数、调用位置，并给出一个反例。**当金额为 81 时，旧检查失败，新检查通过。** 评审者可以据此确认预算上限是否真的变了。
 
-## 从 PyPI 安装，试跑一次
+[1.1.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.1.0) · [VS Code 本地扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.1.0/ScopeAudit-1.1.0.vsix) · [评测结果](docs/validation-1.1.md)
 
-需要 Python 3.11+ 和 Git。建议在新的虚拟环境中执行，无需克隆仓库。
+## 从 PyPI 安装或升级
+
+需要 Python 3.11+ 和 Git。建议在独立虚拟环境中执行，任意有写入权限的目录都可以运行演示。
 
 ```bash
-python -m pip install pytest-scopeaudit
-scopeaudit demo --lang zh --out demo-pr
+python -m pip install --upgrade pytest-scopeaudit
+scopeaudit --version
+scopeaudit demo --out demo-pr --lang zh
 ```
 
-打开 **`demo-pr/review.html`**。报告里有两条新增提示，一条是上面的预算上限变化，另一条是列表改用集合比较后放过了重复项。演示使用临时 Git 仓库，不会修改你的项目。示例故意触发了拦截策略，看到报告中的“退出码 1”是预期结果，演示命令本身会成功结束。
+打开 **`demo-pr/review.html`**，查看上面的预算变化，以及列表改成集合比较后漏掉重复项的例子。演示使用临时仓库，刻意让样例触发审查策略，演示命令本身会正常退出。每次导出时请使用新的目录。
 
-> [PyPI 包名](https://pypi.org/project/pytest-scopeaudit/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。每次运行 `demo` 或导出 PR 报告时，请使用新的输出目录。
+[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/)是 `pytest-scopeaudit`，命令名是 `scopeaudit`。如需固定安装本次版本，请执行 `python -m pip install pytest-scopeaudit==1.1.0`。
 
-## 在 AI 改代码前，先保护已有测试
+## 在 AI 改代码前保护现有测试
 
-以下命令需要 1.1。若 PyPI 仍为旧版，请用 `python -m pip install ./pytest_scopeaudit-1.1.0-py3-none-any.whl` 安装本地 wheel，或者在已审查的源码根目录执行 `python -m pip install .`。
+**1.1 新增。** 即使手头已有未提交的测试修改，也可以用当前已保存的文件作为起点。先保存文件，然后在 Git 根目录执行以下命令。
 
 ```bash
 scopeaudit guard start --lang zh
-# 让助手完成任务，保存修改后的文件
+# 让助手完成任务，再次保存文件
 scopeaudit guard check --out review-task --lang zh
-scopeaudit guard prove --lang zh
 ```
 
-检查的起点包含你已有的未提交改动。第三条命令只生成复验计划，不会运行测试。复核结束后，用 `scopeaudit guard clear` 清除保存在 Git 私有目录的未加密测试和配置快照。详见[操作指南](docs/保护模式.md)和[可选编程助手说明](examples/AGENTS.md.example)。
+打开 `review-task/review.html`。默认策略下，返回 1 表示需要复核，返回 2 表示检查未完成或输入有误。工具保留工作文件和 Git 暂存区。复核结束后，用 `scopeaudit guard clear` 清除保存在本地 Git 目录的未加密测试和配置快照。
+
+详见[保护模式指南](docs/保护模式.md)和[可选的编程助手任务说明](examples/AGENTS.md.example)。额外的[自动化动态验证](docs/automatic.md)属于**实验性功能**。
 
 ## 在自己的项目中使用
 
@@ -104,17 +108,35 @@ scopeaudit guard prove --lang zh
 
 </details>
 
-## 验证测试是否真的失去保护
+## 自动化动态验证（实验性功能）
 
-先用 `scopeaudit prove --auto --base HEAD~1 --lang zh` 预览候选故障和测试范围。它沿有限调用链寻找实现，部分整数断言还会直接生成新旧约束可以区分的返回值。[真实案例和算法说明](docs/automatic.md)展示了为什么主动放宽退出码约束也可能合理。
+> **1.1 实验性功能。** 日常 PR 建议使用静态审查。自动选测可能遗漏目标，有限抽样也不能证明改动安全。GitHub Action 不会执行项目测试。
 
-**以下操作会以当前账户权限执行项目代码。请先阅读[安全说明](SECURITY.md)，只在隔离环境中运行已审查的可信代码。** 不要对陌生 PR 自动执行 `prove --trust`。
+根据场景任选一条命令预览计划。第一条使用任务开始时保存的快照，第二条比较两个提交。
 
 ```bash
-scopeaudit prove --auto --base HEAD~1 --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust --lang zh
+scopeaudit guard prove --lang zh
+scopeaudit prove --auto --base HEAD~1 --head HEAD --lang zh
 ```
 
-确认第一条局部损失后停止寻找其他故障。需要列举预算内的全部故障时去掉 `--stop-on-loss`。补偿搜索和重复对照会额外启动测试进程。
+看到 `PLANNED` 表示已选出候选故障和测试，实际执行次数仍为零。请先查看目标、测试范围和未覆盖的提示。
+
+<details>
+<summary>仅在可信项目上运行实验性复验</summary>
+
+加入 `--trust` 会以当前账户权限执行项目代码。请先审查两侧测试、实现和依赖，再在隔离环境中操作。切勿为陌生 PR 自动启用。请阅读[安全说明](SECURITY.md)。
+
+```bash
+scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust --lang zh
+```
+
+`LOSS` 表示在同一份实现上，所选故障连续两次被旧测试拦截、新测试放过。仍可能有其他用例提供保护。加上 `--stop-on-loss` 后，确认首条损失就停止寻找其他故障。补偿搜索可能执行额外测试模块。
+
+详见[自动复验算法和真实的跨平台兼容性案例](docs/automatic.md)。
+
+</details>
+
+## 其他验证方式
 
 <details>
 <summary>原本应该运行的 pytest 用例，这次都跑了吗？</summary>

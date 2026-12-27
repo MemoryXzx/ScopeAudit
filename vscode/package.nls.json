@@ -18,7 +18,7 @@
   "scopeaudit.language.description": "Language for findings and reports. Auto follows the VS Code display language.",
   "scopeaudit.guardStart.title": "Start Test Protection Before Editing",
   "scopeaudit.guardCheck.title": "Review Changes Since Guard Start",
-  "scopeaudit.guardPlan.title": "Preview Verification Plan Without Running Tests",
-  "scopeaudit.guardVerify.title": "Verify Protected Tests in a Trusted Workspace…",
+  "scopeaudit.guardPlan.title": "Preview Verification Plan Without Running Tests (Experimental)",
+  "scopeaudit.guardVerify.title": "Verify Protected Tests in a Trusted Workspace (Experimental)…",
   "scopeaudit.guardClear.title": "Remove Saved Protection Snapshot…"
 }

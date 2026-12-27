@@ -19,11 +19,11 @@ Save your files. In the command palette use **ScopeAudit** and one of the follow
 
 1. **Start Test Protection Before Editing** confirms before storing tests and configuration unencrypted in the local Git directory. This uses the default guard shared with the CLI.
 2. **Review Changes Since Guard Start** reads the original saved state even after commits. Compare the current file with the captured version. The editor rejects a stale snapshot after a session is replaced. Helper diagnostics link to their callers. An active guard result stays visible on save until you start another review or clear the results.
-3. **Preview Verification Plan Without Running Tests** displays proposed faults, selectors and unresolved items. The static worker does not need pytest.
-4. **Verify Protected Tests in a Trusted Workspace…** first shows the plan and requests explicit confirmation. It checks the planned workspace fingerprint and uses up to four fault pairs, stopping on the first reproduced local loss. It may examine up to two additional modules. Only Python files and root test configuration are copied. Project code has normal access to your machine. Use an isolated environment for trusted tests.
+3. **Preview Verification Plan Without Running Tests (Experimental)** displays proposed faults, selectors and unresolved items. The static worker does not need pytest.
+4. **Verify Protected Tests in a Trusted Workspace (Experimental)…** first shows the plan and requests explicit confirmation. It checks the planned workspace fingerprint and uses up to four fault pairs, stopping on the first reproduced local loss. It may examine up to two additional modules. Only Python files and root test configuration are copied. Project code has normal access to your machine. Use an isolated environment for trusted tests.
 5. **Remove Saved Protection Snapshot…** asks for confirmation. Clearing the view alone leaves the snapshot intact. Use the CLI for independent named sessions.
 
-## Runtime verification
+## Runtime verification (experimental)
 
 **Find compensating test** checks the selected implementation line against the previous and current commits. Enter a test path or node ID. Verify the commit, selector and budget before confirming. The interpreter needs pytest and the project's dependencies. `scopeaudit.searchBudget` defaults to two additional modules. A missing witness does not rule out other protection.
 
@@ -33,7 +33,7 @@ This action **executes code** with your permissions, including tests outside the
 
 选择“扩展 → 从 VSIX 安装”，打开可信的本地 Git 仓库根目录。命令面板中搜索 ScopeAudit，先使用“审查工作区变化”。也可以核对暂存区、当前文件或 HEAD 快照。设置 `scopeaudit.language` 为 `zh` 可切换中文结果，命令名称跟随编辑器显示语言。保存时自动审查默认关闭。
 
-静态审查不运行项目测试。动态验证会运行两个提交中的代码，可能额外执行原范围以外的模块。请在独立环境确认提交、依赖和搜索预算，勿对陌生 PR 启用。
+静态审查不运行项目测试。自动化动态验证为实验性功能。动态验证会运行两个提交中的代码，可能额外执行原范围以外的模块。请在独立环境确认提交、依赖和搜索预算，勿对陌生 PR 启用。
 
 
-开始任务前保存文件，运行“编辑前启动测试保护”。完成后选择“审查启动保护后的改动”或“预览复验计划”。确认信任代码、两版测试及依赖后，才使用“在可信工作区复验受保护的测试”。默认快照与命令行共享，测试和配置原文未加密。用“清除已保存的保护快照”明确删除。仅清空视图不会删除快照。
+开始任务前保存文件，运行“编辑前启动测试保护”。完成后选择“审查启动保护后的改动”或“预览复验计划（实验性，不运行测试）”。确认信任代码、两版测试及依赖后，才使用“在可信工作区复验受保护的测试（实验性）”。默认快照与命令行共享，测试和配置原文未加密。用“清除已保存的保护快照”明确删除。仅清空视图不会删除快照。

@@ -16,6 +16,8 @@ Review policy and baseline changes separately. The PR mode uses the base commit'
 
 ## Runtime execution
 
+Automatic dynamic verification is **experimental**. A static plan or the absence of a reproduced fault does not establish that a change is safe.
+
 Pytest runs tests and their dependencies as usual. `prove --trust` executes code from the selected revisions, including fixtures, optional plugins and additional test modules during compensation search. Temporary directories do not isolate the machine, account, files, network or credentials. Cancellation cannot undo side effects. Use disposable isolated environments with no secrets, private data or production privileges. Do not run untrusted PRs with `--trust`.
 
 Reports can expose paths, test IDs, selected parameters, examples and commit hashes. Review them before sharing. Keep artifacts private when the source repository is private. Offline SARIF export does not upload findings to a third party.

@@ -118,6 +118,7 @@ function reportText(d) {
   const lines=['# ScopeAudit '+d.plugin_version+' · '+d.status,'',d.base+' → '+d.head,''];
   if(d.guard)lines.push(msg("Saved test snapshot · ")+d.guard.name+' · '+d.guard.protected_files+msg(" protected files"),'');
   if(d.auto){
+    lines.push(msg("Experimental automatic verification"));
     lines.push(d.mode==='plan'?msg("Static plan. No tests ran."):msg("Only the selected tests and faults were exercised."),d.reason,'');
     for(const s of d.auto.selected){
       lines.push(s.target+':'+s.line+' · '+s.function+' · '+s.change+(s.return_values?' '+s.return_values.join(' → '):''),

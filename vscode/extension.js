@@ -294,7 +294,7 @@ function activate(context) {
       const token=plan.guard.plan_id;
       if(!/^[a-f0-9]{64}$/.test(token))throw Error(msg("Invalid guard snapshot."));
       const yes=msg("Run trusted tests");
-      const chosen=await vscode.window.showWarningMessage(msg("Replay with the saved and current tests?"),{
+      const chosen=await vscode.window.showWarningMessage(msg("Run experimental verification with the saved and current tests?"),{
         modal:true,detail:repo+'\n'+msg("This runs both versions and up to two additional test modules with file and network access. Only continue if you trust the code, tests and dependencies.")+'\n'+msg("Only Python files and root test settings are copied. Data files are omitted.")
       },yes);
       if(chosen!==yes||plan!==last)return plan;

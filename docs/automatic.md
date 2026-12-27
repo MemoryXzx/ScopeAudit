@@ -1,4 +1,6 @@
-# From a changed assertion to an executable counterexample
+# Automatic dynamic verification (experimental)
+
+**Experimental in 1.1.** Automatic target selection can miss relevant code. Static review is the recommended starting point. Only run trusted replay in an isolated environment.
 
 [Guard workflow](guard.md) · [中文指南](保护模式.md) · [What was measured](validation-1.1.md)
 
