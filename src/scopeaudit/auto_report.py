@@ -10,6 +10,7 @@ from .locale_text import translator
 from .pr_html import STYLE
 
 WHY = {
+    "integer_contrast": ("integer accepted only by the edited check", "仅新断言接受的整数"),
     "direct_call": ("direct call", "直接调用"),
     "transitive_call": ("transitive call", "间接调用"),
     "changed_assertion": ("call in the edited check", "调用位于变更断言中"),
@@ -76,6 +77,8 @@ def lines(d: Fact) -> list[str]:
             )
     for i, row in enumerate(a["selected"], 1):
         reasons = ", ".join(t(*WHY[k]) for k in row["reasons"])
+        if vals := row.get("return_values"):
+            reasons += f" · {vals[0]} → {vals[1]}"
         result.extend(
             [
                 f"{i}. {row['target']}:{row['line']}:{row['column']} · {row['function']} · {row['change']}",

@@ -54,17 +54,19 @@ def _history(root: Path, options: Options) -> History | None:
 def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> list[Plan]:
     # Group only identical scopes. Unioning different scopes can conceal a
     # local loss when one of the tests is a compensating witness.
-    grouped: dict[tuple[str, tuple[str, ...]], list[int]] = {}
-    for candidate in choices:
-        grouped.setdefault((candidate.target, tuple(sorted(candidate.selectors))), []).append(
-            candidate.index
-        )
+    grouped: dict[tuple[str, tuple[str, ...], int | None], list[Choice]] = {}
+    for c in choices:
+        key = (c.target, tuple(sorted(c.selectors)), c.index if c.edit else None)
+        grouped.setdefault(key, []).append(c)
     result = []
-    for (target, tests), indices in grouped.items():
+    for (target, tests, _), items in grouped.items():
+        explicit = items[0].edit
+        indices = () if explicit else tuple(c.index for c in items)
         plan = Plan(
             target,
             operator=options.operator,
-            limit=len(indices),
+            limit=len(items),
+            edit=explicit,
             timeout=options.timeout,
             tests=tests,
             plugins=options.plugins,
@@ -311,7 +313,7 @@ def verify_pair(
         )
         if options.stop_on_loss and d["status"] == "LOSS":
             report["skipped_after_loss"] = d.get("skipped_after_loss", 0) + sum(
-                len(group.indices) for group in plans[group_index + 1 :]
+                group.limit for group in plans[group_index + 1 :]
             )
             break
     states = {g["status"] for g in report["groups"]}

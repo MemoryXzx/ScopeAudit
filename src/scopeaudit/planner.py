@@ -10,6 +10,8 @@ import ast
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
+from . import edits, targeted
+from .alignment import subject
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
@@ -89,6 +91,7 @@ class Choice:
     depth: int
     score: int
     reasons: list[str]
+    edit: Fact | None = None
     selectors: set[str] = field(default_factory=set)
     evidence: set[str] = field(default_factory=set)
 
@@ -97,7 +100,12 @@ class Choice:
             "target": self.target,
             "function": self.function,
             "depth": self.depth,
-            "index": self.index,
+            "index": self.index if self.edit is None else None,
+            **(
+                {"return_values": [self.edit["input"], self.edit["output"]]}
+                if self.edit
+                else {}
+            ),
             "score": self.score,
             "reasons": self.reasons,
             "selectors": sorted(self.selectors),
@@ -115,6 +123,8 @@ class Planner:
         self.extra = extra
         self.depth = depth
         self.legacy_weights = False
+        self.targeted = False
+        self.return_ids: dict[tuple[str, int, int, int], int] = {}
         self.modules = Modules(pair.new.keys() | pair.old.keys())
         self.units: dict[tuple[str, bool], Unit | None] = {}
         self.mutants: dict[str, list[Mutation]] = {}
@@ -183,6 +193,15 @@ class Planner:
                 key = stmt.targets[0].id
                 ref = self.resolve(path, u, dotted(stmt.value.func), aliases, prior)
                 if ref:
+                    module, symbol = ref
+                    unit = self.module(module, prior)
+                    if (
+                        unit
+                        and "." in symbol
+                        and (factory_fn := unit.definitions.get(symbol))
+                        and targeted.class_factory(factory_fn)
+                    ):
+                        ref = (module, symbol.rpartition(".")[0])
                     objects[key] = ref
         refs = []
         for call in _calls(fn):
@@ -203,6 +222,37 @@ class Planner:
             if link:
                 refs.append((link, call))
         return refs
+
+    def targeted_returns(
+        self, path: str, symbol: str, fn: Function, signal: Fact, sel: str
+    ) -> None:
+        if test_path(path, self.extra) or path not in self.pair.new:
+            return
+        data = self.pair.new[path]
+        for rank, item in enumerate(targeted.return_sites(fn, path, data, signal["bounds"])):
+            if len(self.choices) >= MAX_CHOICES:
+                self.truncated = True
+                break
+            ident = path, item["site"], item["input"], item["output"]
+            i = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
+            k = path, i, sel
+            if k not in self.choices:
+                try:
+                    mut = edits.mutation(path, data, item)
+                except InputError:
+                    continue
+                self.choices[k] = Choice(
+                    path,
+                    i,
+                    mut,
+                    symbol,
+                    0,
+                    242 - rank,
+                    ["direct_call", "changed_assertion", "integer_contrast"],
+                    edit=item,
+                )
+            self.choices[k].evidence.add(signal["id"])
+            self.choices[k].selectors.add(sel)
 
     def consider(
         self,
@@ -309,8 +359,24 @@ class Planner:
             )
             owner = test.partition("::")[0] if "::" in test else ""
             pending: deque[tuple[Location, int, set[int | float], bool]] = deque()
+            observed = set()
+            if (
+                self.targeted
+                and self.operator == "default"
+                and signal.get("bounds")
+                and not signal.get("helper")
+            ):
+                observed = {
+                    subject(n)
+                    for n in targeted.body_nodes(fn)
+                    if isinstance(n, (ast.Assert, ast.Expr)) and n.lineno == line
+                }
             for loc, call in self.edges(path, fn, u, owner, prior):
                 near = bool(line and call.lineno <= line <= (call.end_lineno or call.lineno))
+                if call in observed:
+                    parent = self.module(loc[0], prior)
+                    if parent and (function := parent.definitions.get(loc[1])):
+                        self.targeted_returns(*loc, function, signal, sel)
                 pending.append((loc, 0, literals(call), near))
             seen: set[tuple[Location, bool]] = set()
             visits = 0
@@ -344,6 +410,8 @@ class Planner:
 
     def select(self, signals: list[Fact], limit: int, order: str = "adaptive") -> list[Choice]:
         self.legacy_weights = order == "ranked"
+        self.targeted = order == "adaptive"
+        self.return_ids.clear()
         self.choices.clear()
         self.unresolved.clear()
         pending = sorted(

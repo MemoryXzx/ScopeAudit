@@ -7,6 +7,7 @@ import unicodedata
 from .catalog import family
 from .facts import Fact
 from .static import rule_text
+from .targeted import values as integer_values
 
 
 def clean(value: str, limit: int = 400) -> str:
@@ -135,6 +136,8 @@ def signals(d: Fact) -> list[Fact]:
     wider: dict[tuple[str, str, int], list[Fact]] = {}
     for x in d.get("predicate_changes", []):
         if x["relation"] == "wider":
+            if x.get("bounds") and (contrast := integer_values(x["bounds"])):
+                x = {**x, "example": {"type": "int", "value": contrast[1]}}
             wider.setdefault((x["path"], x["test"], x["line"]), []).append(x)
     for f in d["findings"]:
         key = f["path"], f["test"], f.get("line")
