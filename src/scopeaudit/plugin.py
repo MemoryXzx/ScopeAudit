@@ -152,6 +152,10 @@ class Audit:
                         dict.fromkeys([*config.option.scope_data, *names])
                     )
         self.execution = Execution(config, self.run, self.sources)
+        if self.base and self.base.context.python == self.run.context.python:
+            recipes = (self.base.structure or {}).get("import_syntax_v1")
+            if isinstance(recipes, dict):
+                self.execution.inputs.prior = recipes
 
     @pytest.hookimpl(wrapper=True, tryfirst=True)
     def pytest_sessionfinish(self, session: pytest.Session) -> Generator[None, object, object]:
@@ -170,7 +174,7 @@ class Audit:
             payload = self._finalize()
             lang = session.config.option.scope_lang
             payload["lang"] = lang
-            if lang == "zh":
+            if lang == "zh" and payload["static"]["findings"]:
                 from .static import rule_text
 
                 for item in payload["static"]["findings"]:
@@ -235,6 +239,11 @@ class Audit:
             if assessment.verdict == "SAVED" and issue:
                 assessment = Assessment("NOT_SAVED", issue)
             if assessment.verdict == "SAVED":
+                inputs = self.execution.inputs
+                self.sources["import_syntax_v1"] = {
+                    name: [inputs.start[name], recipe]
+                    for name, recipe in inputs.recipes.items()
+                }
                 candidate = Baseline(
                     self.name, self.run_id, end, run.context, states, self.sources
                 )
@@ -275,7 +284,12 @@ class Audit:
             "started_at": self.start,
             "ended_at": end,
             "session_finished": True,
-            "run": asdict(run),
+            # Finalization is read-only. Avoid deep-copying every phase record.
+            "run": {
+                **vars(run),
+                "context": vars(run.context),
+                "phases": {k: [vars(p) for p in phases] for k, phases in run.phases.items()},
+            },
             "outcomes": states,
             "observed": {
                 "selected": len(run.selected),

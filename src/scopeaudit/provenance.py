@@ -25,6 +25,7 @@ MAX_CHAIN = 8
 class Link:
     target: Location
     via: tuple[str, ...] = ()
+    receiver: Location | None = None
 
 
 def peel(expr: ast.expr) -> ast.expr:
@@ -92,12 +93,58 @@ class Slice:
     check: ast.stmt | None
 
 
+def removed_checks(fn: Function) -> Slice:
+    """Deleting a test points at its definition. Slice from its actual checks."""
+    result = Slice(set(), set(), set(), None)
+    checks = [
+        n
+        for n in body_nodes(fn)
+        if isinstance(n, (ast.Assert, ast.With, ast.AsyncWith))
+        or (
+            isinstance(n, ast.Expr)
+            and isinstance(n.value, ast.Call)
+            and dotted(n.value.func).rsplit(".", 1)[-1].startswith("assert")
+        )
+    ]
+    for node in checks[:24]:
+        part = dependencies(fn, node.lineno)
+        result.calls.update(part.calls)
+        result.sources.update(part.sources)
+        result.observed.update(part.observed)
+        if len(checks) == 1:
+            result.check = part.check
+    return result
+
+
 def dependencies(fn: Function, line: int | None) -> Slice:
     """A small backwards slice, preserving the producer separately from its inputs."""
     out = Slice(set(), set(), set(), None)
     if not line:
         return out
     binds = assignments(fn)
+    # Resolve rebindings in the straight-line block immediately before the
+    # check. Stop at joins and nested writes rather than crossing them.
+    recent: dict[str, ast.expr] = {}
+    for stmt in fn.body:
+        if stmt.lineno >= line:
+            break
+        if not isinstance(
+            stmt, (ast.Assign, ast.AnnAssign, ast.Expr, ast.Assert, ast.Pass)
+        ) or any(isinstance(n, ast.NamedExpr) for n in ast.walk(stmt)):
+            recent.clear()
+        elif (
+            isinstance(stmt, ast.Assign)
+            and len(stmt.targets) == 1
+            and isinstance(stmt.targets[0], ast.Name)
+        ):
+            recent[stmt.targets[0].id] = peel(stmt.value)
+        elif (
+            isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name) and stmt.value
+        ):
+            recent[stmt.target.id] = peel(stmt.value)
+        elif isinstance(stmt, (ast.Assign, ast.AnnAssign)):
+            recent.clear()
+    binds.update(recent)
     active: list[ast.AST] = []
     for n in body_nodes(fn):
         if isinstance(n, (ast.Expr, ast.Assert)) and n.lineno <= line <= (
@@ -173,6 +220,7 @@ def result_values(f: Function) -> list[ast.expr]:
 class Origins:
     def __init__(self, index: Planner, path: str, prior: bool, owner: str = ""):
         self.db = index
+        self.receiver: Location | None = None
         self.path = path
         self.prior = prior
         self.owner = owner
@@ -228,6 +276,22 @@ class Origins:
                 break
         return self._fixtures[name]
 
+    def lineage(self, path: str, cls: str) -> list[Location]:
+        seen: list[Location] = []
+        for _ in range(5):
+            if (path, cls) in seen:
+                break
+            seen.append((path, cls))
+            unit = self.module(path)
+            node = unit.classes.get(cls) if unit else None
+            if not unit or not node or len(node.bases) != 1:
+                break
+            parent = self.db.resolve(path, unit, dotted(node.bases[0]), unit.names, self.prior)
+            if parent is None:
+                break
+            path, cls = parent
+        return seen
+
     def member(self, obj: Link, name: str, depth: int = 0) -> Link | None:
         if depth > 4:
             return None
@@ -237,14 +301,16 @@ class Origins:
             return None
         symbol = cls + "." + name
         if symbol in u.definitions:
-            return Link((path, symbol), obj.via)
+            return Link((path, symbol), obj.via, obj.receiver or obj.target)
         c = u.classes.get(cls)
         if not c or len(c.bases) != 1:
             return None
         parent = self.db.resolve(path, u, dotted(c.bases[0]), u.names, self.prior)
         if not parent:
             return None
-        return self.member(Link(parent, obj.via + ("inherited",)), name, depth + 1)
+        return self.member(
+            Link(parent, obj.via + ("inherited",), obj.receiver or obj.target), name, depth + 1
+        )
 
     def annotation(self, path: str, fn: Function, ann: ast.expr | None) -> Location | None:
         if (
@@ -301,6 +367,11 @@ class Origins:
         expr = peel(expr)
         name = dotted(expr)
         if name in {"self", "cls"} and owner:
+            if path == self.path and owner == self.owner and self.receiver:
+                return Link(
+                    self.receiver,
+                    ("receiver_dispatch",) if self.receiver != (path, owner) else (),
+                )
             return Link((path, owner))
         if fn not in self._binds:
             self._binds[fn] = assignments(fn)
@@ -336,17 +407,39 @@ class Origins:
                 any(dotted(d) == "property" for d in prop.decorator_list)
             ):
                 return self.returns(p, klass + "." + expr.attr, prop, depth + 1)
-            for source in ("setUp", "setup_method", "setup_class", "__init__"):
-                init = unit.definitions.get(klass + "." + source)
-                if init is None:
-                    continue
-                rhs = assignments(init).get("self." + expr.attr) or assignments(init).get(
-                    "cls." + expr.attr
-                )
-                if rhs and (resolved := self.object(p, init, rhs, klass, depth + 1)):
-                    return Link(
-                        resolved.target, base.via + resolved.via + ("instance_attribute",)
+            cls = unit.classes.get(klass)
+            if cls:
+                # A test class may supply a shared instance as a class variable.
+                fields = [
+                    s.value
+                    for s in cls.body
+                    if isinstance(s, ast.Assign)
+                    and len(s.targets) == 1
+                    and dotted(s.targets[0]) == expr.attr
+                ]
+                if len(fields) == 1 and isinstance(fields[0], ast.Call):
+                    loc = self.db.resolve(
+                        p, unit, dotted(fields[0].func), unit.names, self.prior
                     )
+                    if loc and (mod := self.module(loc[0])) and loc[1] in mod.classes:
+                        return Link(loc, base.via + ("class_attribute",))
+            for source in ("setUp", "setup_method", "setup_class", "__init__"):
+                # Keep the concrete receiver for virtual calls made by base methods.
+                for parent_path, symbol in self.lineage(p, klass):
+                    parent = self.module(parent_path)
+                    init = parent.definitions.get(symbol + "." + source) if parent else None
+                    if init is None:
+                        continue
+                    binds = assignments(init)
+                    rhs = binds.get("self." + expr.attr) or binds.get("cls." + expr.attr)
+                    if rhs:
+                        resolved = self.object(parent_path, init, rhs, symbol, depth + 1)
+                        if resolved:
+                            return Link(
+                                resolved.target,
+                                base.via + resolved.via + ("instance_attribute",),
+                            )
+                        return None
         if isinstance(expr, ast.Name):
             key = (fn, name)
             if key in self._objects:

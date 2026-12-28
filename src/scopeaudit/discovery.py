@@ -88,6 +88,10 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
         timeout=options.timeout,
     )
     recordings = []
+    nested: list[dict[tuple[tuple[str, str], tuple[Location, ...]], set[int]]] = [
+        defaultdict(set),
+        defaultdict(set),
+    ]
     producers: list[set[tuple[tuple[str, str], Location]]] = [set(), set()]
     for i, files in enumerate((pair.old, pair.new)):
         result = _execute(files, plan, 0)
@@ -110,6 +114,17 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
                     indexed[(sel, item[0])][(path, symbol)].add(line)
                     if scope.produces(caller, symbol):
                         producers[i].add(((sel, item[0]), (path, symbol)))
+        # Descendants of a checked call are observed execution evidence.
+        # They do not automatically produce the asserted return value.
+        for sel, caller, route, line in result.get("call_paths", []):
+            if not 2 <= len(route) <= options.depth + 1:
+                continue
+            chain = tuple((p, n) for p, n in route)
+            if any(p not in pair.new or test_path(p, planner.extra) for p, _ in chain):
+                continue
+            for alert, before, after in selected.get(sel, []):
+                if caller in (before if i == 0 else after).lines:
+                    nested[i][((sel, alert), chain)].add(line)
         recordings.append(indexed)
     left, right = recordings
     shared_outputs = producers[0] & producers[1]
@@ -126,7 +141,21 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
             if (key, loc) in shared_outputs:
                 planner.trace_outputs.add((key, loc))
             hits += 1
+    for key, chain in sorted(nested[0].keys() & nested[1].keys(), key=lambda k: (len(k[1]), k)):
+        both = nested[0][key, chain] & nested[1][key, chain]
+        if not both:
+            continue
+        loc = chain[-1]
+        if hits >= 128:
+            out.update(state="trace_limit", observed=hits)
+            return out
+        entries = planner.traces.setdefault(key, {})
+        if loc not in entries:
+            hits += 1
+            planner.trace_routes[key, loc] = chain
+        entries.setdefault(loc, set()).update(both)
     out.update(
+        nested=len(planner.trace_routes),
         state="observed" if hits else "no_shared_line",
         observed=hits,
         producers=len(planner.trace_outputs),

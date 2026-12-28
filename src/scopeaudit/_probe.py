@@ -45,6 +45,7 @@ class Recorder:
         self.discovery = False
         self.root = os.path.normcase(str(Path.cwd().resolve())) + os.sep
         self.calls: set[tuple[str, str, str, int, int]] = set()
+        self.nested: set[tuple[str, int, tuple[tuple[str, str], ...], int]] = set()
         self.capped = False
 
     def filename(self, code: CodeType) -> str:
@@ -112,6 +113,36 @@ class Recorder:
             mon.register_callback(self.tool, event, None)
         mon.free_tool_id(self.tool)
 
+    def observe_path(self, frame: Any, test: str) -> None:
+        """Keep bounded, project-only call paths to the active test, never frame values."""
+        test_file, _, target = test.partition("::")
+        if not target:
+            return
+        origin = os.path.normcase(os.path.join(self.root, test_file))
+        route: list[tuple[str, str]] = []
+        cursor = frame
+        for _ in range(6):
+            parent = cursor.f_back
+            if parent is None:
+                return
+            code = cursor.f_code
+            path = os.path.relpath(code.co_filename, Path.cwd()).replace(os.sep, "/")
+            route.append((path, code.co_qualname))
+            source = self.filename(parent.f_code)
+            if source == origin and parent.f_code.co_name == target.rsplit("::", 1)[-1]:
+                if len(route) == 1:
+                    self.calls.add(
+                        (test, path, code.co_qualname, parent.f_lineno, frame.f_lineno)
+                    )
+                else:
+                    self.nested.add(
+                        (test, parent.f_lineno, tuple(reversed(route)), frame.f_lineno)
+                    )
+                return
+            if not source.startswith(self.root) or not source.endswith(".py"):
+                return
+            cursor = parent
+
     def trace(self, frame: Any, event: str, arg: Any) -> Any:
         filename = self.filename(frame.f_code)
         if (
@@ -121,28 +152,10 @@ class Recorder:
             and filename.endswith(".py")
         ):
             if event == "line":
-                if len(self.calls) < 20000:
-                    # Only direct test -> implementation edges. Avoid storing
-                    # arguments, parameter IDs, locals, values or source.
-                    parent = frame.f_back
-                    origin = self.filename(parent.f_code) if parent else ""
-                    path = frame.f_code.co_filename
-                    test = self.active.partition("[")[0]
-                    if parent and origin == os.path.normcase(
-                        os.path.join(self.root, test.partition("::")[0])
-                    ):
-                        rel = os.path.relpath(path, Path.cwd()).replace(os.sep, "/")
-                        self.calls.add(
-                            (
-                                test,
-                                rel,
-                                frame.f_code.co_qualname,
-                                parent.f_lineno,
-                                frame.f_lineno,
-                            )
-                        )
-                else:
+                if len(self.calls) + len(self.nested) >= 20000:
                     self.capped = True
+                else:
+                    self.observe_path(frame, self.active.partition("[")[0])
             return self.trace
         if event == "call" and self.graph is not None and filename.startswith(self.graph.root):
             self.graph.enter(frame.f_code, filename, frame.f_globals)
@@ -245,6 +258,7 @@ class Recorder:
             invalid = True
         return {
             "observed_calls": sorted(self.calls),
+            "call_paths": sorted(self.nested),
             "trace_capped": self.capped,
             "resources": self.graph.report() if self.graph is not None else {},
             "profile": {k: sorted(v) for k, v in self.profile.items()},

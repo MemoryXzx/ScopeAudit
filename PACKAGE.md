@@ -1,6 +1,6 @@
 # ScopeAudit
 
-**1.3.0rc1 is a local preview.** A passing test may describe an earlier version of a file. Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain`. The preview also offers opt-in xdist and agent evidence checks. Run `scopeaudit selection --help` for details. Dynamic verification is experimental.
+**1.3.0rc2 is a local preview.** A passing test may describe an earlier version of a file. Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain`. The preview also offers opt-in xdist and agent evidence checks. Run `scopeaudit selection --help` for details. Dynamic verification is experimental.
 
 **Your Python tests still pass. What did they stop checking?**
 

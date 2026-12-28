@@ -10,13 +10,22 @@ import ast
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
-from . import contrasts, edits
+from . import contrasts, edits, site_faults
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
 from .mutations import Mutation, generate
 from .prove import ReplayPair
-from .provenance import Link, Origins, Slice, assignments, dependencies, result_values, upstream
+from .provenance import (
+    Link,
+    Origins,
+    Slice,
+    assignments,
+    dependencies,
+    removed_checks,
+    result_values,
+    upstream,
+)
 from .source_index import Preview
 from .witness import functions
 
@@ -140,10 +149,13 @@ class Planner:
         self.extra = extra
         self.depth = depth
         self.legacy_weights = False
+        self.hints = site_faults.Hints()
+        self.removed = False
         self.targeted = False
         self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
         self.trace_outputs: set[tuple[tuple[str, str], Location]] = set()
+        self.trace_routes: dict[tuple[tuple[str, str], Location], tuple[Location, ...]] = {}
         self.return_ids: dict[tuple[str, int, str, str], int] = {}
         self.modules = Modules(pair.new.keys() | pair.old.keys())
         self.units: dict[tuple[str, bool], Unit | None] = {}
@@ -177,49 +189,56 @@ class Planner:
         return self.units[key]
 
     def reexport(self, path: str, u: Unit, symbol: str, prior: bool) -> str | None:
-        """A single local star export with an explicit, unambiguous definition."""
-        if "." in symbol or not symbol.isidentifier() or symbol.startswith("_"):
+        """Resolve one public name across a bounded set of explicit star sources.
+
+        Keep only a unique local origin. An opaque or conflicting export cannot
+        justify guessing which object is used.
+        """
+        first, dot, rest = symbol.partition(".")
+        if not first.isidentifier() or first.startswith("_"):
             return None
         stars = [
             n
             for n in u.tree.body
             if isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names)
         ]
-        if len(stars) != 1 or any(
-            isinstance(n, ast.Name) and n.id == symbol and isinstance(n.ctx, ast.Store)
+        if not 1 <= len(stars) <= 16 or any(
+            isinstance(n, ast.Name) and n.id == first and isinstance(n.ctx, ast.Store)
             for stmt in u.tree.body
             for n in ast.iter_child_nodes(stmt)
         ):
             return None
-        star = stars[0]
-        explicit = ast.ImportFrom(
-            module=star.module, level=star.level, names=[ast.alias(name=symbol)]
-        )
-        q = imports(ast.Module(body=[explicit], type_ignores=[]), path, strict=False).get(
-            symbol
-        )
-        if not q:
-            return None
-        hit = self.modules.resolve(q)
-        if not hit or hit[0] == path:
-            return None
-        mod = self.module(hit[0], prior)
-        if not mod or symbol not in mod.definitions and symbol not in mod.classes:
-            return None
-        for node in mod.tree.body:
-            if (
-                isinstance(node, ast.Assign)
-                and any(dotted(t) == "__all__" for t in node.targets)
-                and (
-                    not isinstance(node.value, (ast.Tuple, ast.List))
-                    or not any(
-                        isinstance(v, ast.Constant) and v.value == symbol
-                        for v in node.value.elts
-                    )
-                )
-            ):
+        candidates = set()
+        for star in stars:
+            explicit = ast.ImportFrom(
+                module=star.module, level=star.level, names=[ast.alias(name=first)]
+            )
+            q = imports(ast.Module(body=[explicit], type_ignores=[]), path, strict=False).get(
+                first
+            )
+            hit = self.modules.resolve(q) if q else None
+            if not q or not hit or hit[0] == path:
                 return None
-        return q
+            mod = self.module(hit[0], prior)
+            if not mod:
+                return None
+            exports = [
+                n.value
+                for n in mod.tree.body
+                if isinstance(n, ast.Assign) and any(dotted(t) == "__all__" for t in n.targets)
+            ]
+            if exports:
+                if len(exports) != 1 or not isinstance(exports[0], (ast.Tuple, ast.List)):
+                    return None
+                if not any(
+                    isinstance(v, ast.Constant) and v.value == first for v in exports[0].elts
+                ):
+                    continue
+            if first in mod.definitions or first in mod.classes:
+                candidates.add(q + dot + rest)
+            elif first in mod.names:
+                candidates.add(mod.names[first] + dot + rest)
+        return next(iter(candidates)) if len(candidates) == 1 else None
 
     def resolve(
         self, path: str, u: Unit, name: str, aliases: dict[str, str], prior: bool
@@ -252,9 +271,17 @@ class Planner:
         return None
 
     def edges(
-        self, path: str, fn: Function, owner: str, prior: bool, focus: Slice | None = None
+        self,
+        path: str,
+        fn: Function,
+        owner: str,
+        prior: bool,
+        focus: Slice | None = None,
+        *,
+        receiver: Location | None = None,
     ) -> list[tuple[Link, ast.Call]]:
         scope = Origins(self, path, prior, owner)
+        scope.receiver = receiver
         edges = []
         for call in sorted(
             _calls(fn), key=lambda c: (not focus or c not in focus.calls, c.lineno)
@@ -369,6 +396,38 @@ class Planner:
             except (InputError, RecursionError, OverflowError, ValueError):
                 self.failures.add(path)
                 self.mutants[path] = []
+        ranks = {}
+        if self.targeted and self.operator == "default":
+            ranks = site_faults.relevance(fn, self.hints)
+            data = self.pair.new[path]
+            for rank, (item, score) in enumerate(
+                site_faults.faults(fn, path, data, self.hints, near, self.removed)
+            ):
+                if len(self.choices) >= MAX_CHOICES or rank >= 12:
+                    self.truncated = True
+                    break
+                ident = path, item["site"], item["operator"], item["after"]
+                edit_idx = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
+                edit_key = path, edit_idx, sel
+                if edit_key not in self.choices:
+                    try:
+                        change = edits.mutation(path, data, item)
+                    except InputError:
+                        continue
+                    why = ["transitive_call" if depth else "direct_call", "input_flow", *via]
+                    self.choices[edit_key] = Choice(
+                        path,
+                        edit_idx,
+                        change,
+                        symbol,
+                        depth,
+                        score - 12 * depth,
+                        list(dict.fromkeys(why)),
+                        edit=item,
+                        chain=chain,
+                    )
+                self.choices[edit_key].selectors.add(sel)
+                self.choices[edit_key].evidence.add(signal["id"])
         # Match a literal input only to a comparison on the mutation's line.
         comparisons = {
             n.lineno: literals(n) for n in ast.walk(fn) if isinstance(n, ast.Compare)
@@ -409,6 +468,10 @@ class Planner:
                 reasons.append("matching_operator")
             if self.legacy_weights and mut.operator == "condition":
                 weight -= 5
+            if mut.line in ranks:
+                bonus, reason = ranks[mut.line]
+                weight += bonus
+                reasons.append(reason)
             weight = max(1, weight - 16 * depth)
             key = path, i, sel
             if key not in self.choices:
@@ -467,6 +530,14 @@ class Planner:
             if test in b.tests
             else Slice(set(), set(), set(), None)
         )
+        if self.targeted and signal["rule"] == "test_removed" and test in a.tests:
+            left = removed_checks(a.tests[test])
+        self.hints = site_faults.Hints()
+        self.removed = signal["rule"] == "test_removed"
+        if self.targeted:
+            for unit, focus in ((a, left), (b, right)):
+                if test in unit.tests:
+                    self.hints.update(unit.tests[test], focus, self.removed)
         checks = (left.check, right.check)
         for prior, u, slice_, line in (
             (True, a, left, left_line),
@@ -484,6 +555,7 @@ class Planner:
                     tuple[str, ...],
                     tuple[str, ...],
                     bool,
+                    Location | None,
                 ]
             ] = deque()
             for link, call in self.edges(path, fn, owner, prior, slice_):
@@ -499,16 +571,25 @@ class Planner:
                     via += ("slice",)
                 near = on_line or observed or call in slice_.calls
                 pending.append(
-                    (link.target, 0, literals(call), near, via, (path + "::" + test,), observed)
+                    (
+                        link.target,
+                        0,
+                        literals(call),
+                        near,
+                        via,
+                        (path + "::" + test,),
+                        observed,
+                        link.receiver,
+                    )
                 )
-            seen: set[tuple[Location, bool, bool]] = set()
+            seen: set[tuple[Location, bool, bool, Location | None]] = set()
             visits = 0
             while pending:
                 if visits >= MAX_NODES:
                     self.truncated = True
                     break
                 visits += 1
-                loc, hops, args, near, via, chain, observed = pending.popleft()
+                loc, hops, args, near, via, chain, observed, receiver = pending.popleft()
                 p, key = loc
                 node = self.module(p, prior)
                 if not node:
@@ -519,17 +600,21 @@ class Planner:
                 if not candidate:
                     continue
                 chain = (*chain, p + "::" + key)
+                # Traverse either revision but only emit sites from the
+                # implementation used by the paired replay.
+                head = self.module(p)
+                impl = head.definitions.get(key) if head else None
                 if (
-                    observed
+                    impl
+                    and observed
                     and self.targeted
                     and self.operator == "default"
                     and not signal.get("helper")
                 ):
-                    self.targeted_returns(
-                        p, key, candidate, signal, sel, checks, chain, via, hops
-                    )
-                self.consider((p, key), candidate, signal, sel, hops, args, near, via, chain)
-                marker = ((p, key), near, observed)
+                    self.targeted_returns(p, key, impl, signal, sel, checks, chain, via, hops)
+                if impl:
+                    self.consider((p, key), impl, signal, sel, hops, args, near, via, chain)
+                marker = ((p, key), near, observed, receiver)
                 if marker in seen or hops >= self.depth:
                     continue
                 seen.add(marker)
@@ -537,7 +622,9 @@ class Planner:
                 # Follow only identity-preserving, single-assignment forwards.
                 # Transformations can change the meaning of a predicate.
                 returns = {upstream(expr, bindings) for expr in result_values(candidate)}
-                for child, stmt in self.edges(p, candidate, key.rpartition(".")[0], prior):
+                for child, stmt in self.edges(
+                    p, candidate, key.rpartition(".")[0], prior, receiver=receiver
+                ):
                     pending.append(
                         (
                             child.target,
@@ -547,6 +634,7 @@ class Planner:
                             via + child.via + (("return_flow",) if stmt in returns else ()),
                             chain,
                             observed and stmt in returns,
+                            child.receiver,
                         )
                     )
         trace_key = sel, signal["id"]
@@ -556,22 +644,35 @@ class Planner:
                 if not mod or name not in mod.definitions:
                     continue
                 target = mod.definitions[name]
-                path_nodes = (path + "::" + test, where + "::" + name)
+                route = self.trace_routes.get((trace_key, (where, name)), ((where, name),))
+                path_nodes = (path + "::" + test, *(p + "::" + symbol for p, symbol in route))
+                via = ("traced", "nested_call") if len(route) > 1 else ("traced",)
                 producer = (trace_key, (where, name)) in self.trace_outputs
                 if producer and self.operator == "default" and not signal.get("helper"):
                     self.targeted_returns(
                         where, name, target, signal, sel, checks, path_nodes, ("traced",), 0
                     )
                 self.consider(
-                    (where, name), target, signal, sel, 0, set(), True, ("traced",), path_nodes
+                    (where, name),
+                    target,
+                    signal,
+                    sel,
+                    len(route) - 1,
+                    set(),
+                    True,
+                    via,
+                    path_nodes,
                 )
                 for c in self.choices.values():
                     if (
                         (c.target, c.function) == (where, name)
                         and sel in c.selectors
+                        and signal["id"] in c.evidence
                         and c.mutation.line in hits
                         and "line_reached" not in c.reasons
                     ):
+                        if len(route) > 1 and "nested_call" not in c.reasons:
+                            c.reasons.append("nested_call")
                         c.reasons.append("line_reached")
                         if producer:
                             c.reasons.append("observed_output")

@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 SCHEMA = 1
+BASE_FORMAT = 1
 
 
 def timestamp() -> str:

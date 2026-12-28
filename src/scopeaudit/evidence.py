@@ -71,6 +71,8 @@ def closure(graph: Fact, case: str) -> set[str]:
 
 def impact(graph: Fact, paths: set[str]) -> dict[str, list[str]]:
     """Reverse reachability from modified inputs, retaining one shortest explanation."""
+    if not paths:
+        return {}
     reverse: dict[str, list[str]] = {}
     for parent, children in graph["imports"].items():
         for dep in children:
@@ -108,6 +110,9 @@ class Inputs:
         self.defaults: set[str] = set()
         self.total = self.count = 0
         self.known: dict[str, str | None] = {}
+        self.prior: Fact = {}
+        self.recipes: dict[str, list[list[Any]]] = {}
+        self.reused = 0
         self.lookups: dict[tuple[str, str], set[str]] = {}
         self.running = ""
         self.roots = {""}
@@ -193,10 +198,69 @@ class Inputs:
                 found.update(self.lookups[key])
         return found
 
+    def cached_imports(self, name: str) -> set[str] | None:
+        """Reuse import syntax only. Resolve names against today's roots and files."""
+        record = self.prior.get(name)
+        if not (
+            isinstance(record, list)
+            and len(record) == 2
+            and record[0] == self.start[name]
+            and isinstance(record[1], list)
+            and len(record[1]) <= 512
+        ):
+            return None
+        found: set[str] = set()
+        for entry in record[1]:
+            if not isinstance(entry, list) or len(entry) != 3:
+                return None
+            level, module, names = entry
+            if not (
+                type(level) is int
+                and -1 <= level <= 128
+                and isinstance(module, str)
+                and isinstance(names, list)
+                and names
+                and len(names) <= 512
+            ):
+                return None
+            if not all(
+                isinstance(s, str)
+                and len(s) <= 512
+                and all(t.isidentifier() for t in s.split("."))
+                for s in [*([module] if module else []), *names]
+                if s != "*"
+            ):
+                return None
+            aliases = [ast.alias(name=n) for n in names]
+            node = (
+                ast.Import(names=aliases)
+                if level == -1
+                else ast.ImportFrom(module=module or None, level=level, names=aliases)
+            )
+            found.update(self.imports(name, node))
+        self.reused += 1
+        return found - {name}
+
     def references(self, name: str, data: bytes) -> set[str]:
         # A file with no candidate imports or file reads needs no extra parse.
         if not any(word in data for word in (b"import", b"Path", b"open", b"with_name")):
             return set()
+        # Dynamic imports and literal data paths stay on the full parser.
+        # Never store source lines or data literals in the syntax cache.
+        simple = not any(
+            key in data
+            for key in (
+                b"Path",
+                b"open",
+                b"with_name",
+                b"import_module",
+                b"__import__",
+                b"__file__",
+            )
+        )
+        if simple and self.prior and (cached := self.cached_imports(name)) is not None:
+            return cached
+        recipe: list[list[Any]] = []
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             tree = ast.parse(data, filename=name)
@@ -204,6 +268,13 @@ class Inputs:
         for node in ast.walk(tree):
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 found.update(self.imports(name, node))
+                if simple:
+                    level, mod = (
+                        (node.level, node.module or "")
+                        if isinstance(node, ast.ImportFrom)
+                        else (-1, "")
+                    )
+                    recipe.append([level, mod, [a.name for a in node.names]])
             if not isinstance(node, ast.Call) or not node.args:
                 continue
             call = node.func
@@ -230,6 +301,8 @@ class Inputs:
                     and (self.root / key).is_file()
                 ):
                     found.add(key)
+        if simple and 0 < len(recipe) <= 512:
+            self.recipes[name] = recipe
         if b"__file__" not in data:
             return found - {name}
         for node in ast.walk(tree):
@@ -361,6 +434,7 @@ class Inputs:
             "issues": sorted(self.errors),
             "trace": self.trace,
             "declared": self.declared,
+            "reused_imports": self.reused,
         }
 
 

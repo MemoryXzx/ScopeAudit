@@ -40,7 +40,8 @@ def audit(
                 watched[path] = current(root, path)
             if watched[path] != prior:
                 changed.add(path)
-        chains = impact(old, changed.union(graph["changed"]))
+        if missing:
+            chains = impact(old, changed.union(graph["changed"]))
     suspects = sorted(missing.intersection(chains))
     return {
         "history": "AVAILABLE" if historical else "UNAVAILABLE",

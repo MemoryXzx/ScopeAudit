@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+from typing import Any
 
-from .facts import BASE_FORMAT, Fact, parse
 from .gitio import InputError, read_disk, relative
-from .model import Assessment, Baseline
-from .static import compare_sources
+from .model import BASE_FORMAT, Assessment, Baseline
+
+Fact = dict[str, Any]
 
 
 def capture(
@@ -46,6 +47,8 @@ def capture(
                 sources[key] = saved
                 reused += 1
             else:
+                from .facts import parse
+
                 sources[key] = parse(key, data)
                 sources[key]["source_hash"] = digest
         except (InputError, OSError, ValueError, RecursionError):
@@ -70,7 +73,25 @@ def review_snapshot(base: Baseline | None, sources: Fact, intent: str, a: Assess
             + sources.get("ignored", 0),
         }
     # A path outside the current collection isn't proof of a deleted test.
-    result = compare_sources({k: old[k] for k in matched}, current)
+    # Reuse only digest-matched, readable structures. A worker may have
+    # serialized the structures, so object identity is not sufficient.
+    if len(matched) == len(current) == sources.get("reused") and all(
+        "error" not in f and old[k] == f for k, f in current.items()
+    ):
+        count = sum(len(f.get("tests", {})) for f in current.values())
+        result: Fact = {
+            "status": "NO_SIGNAL",
+            "findings": [],
+            "counts": dict.fromkeys(("high", "review", "unknown", "info"), 0),
+            "old_tests": count,
+            "new_tests": count,
+            "matched_moves": 0,
+            "scanned_files": len(current),
+        }
+    else:
+        from .static import compare_sources
+
+        result = compare_sources({k: old[k] for k in matched}, current)
     result.update(
         unseen_files=len(old) - len(matched),
         common_files=len(matched),

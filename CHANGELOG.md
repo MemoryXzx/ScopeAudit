@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0rc2 · local candidate
+
+- Trace removed checks from their assertions. Resolve unique wildcard exports, straight-line assignments, shared test instances and selected overrides of inherited methods.
+- Propose seven additional source-pinned mutations and use shared nested call paths in trusted trace mode. A matching source line is a hypothesis. Confirm loss with paired execution and clean controls.
+- Reuse simple import syntax and identical test structures after byte checks. Resolve file paths again and keep the closing read. Old baselines remain readable.
+- [RC2 measurements](docs/validation-1.3-rc2.md) · [中文使用指南](docs/1.3-使用指南.md) · [English guide](docs/1.3.md)
+
 ## 1.3.0rc1 · local candidate
 
 - Record project input digests before test collection, refuse drifting baselines and recheck stored evidence after edits.

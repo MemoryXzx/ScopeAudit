@@ -11,7 +11,7 @@ import subprocess
 from collections.abc import Callable, Iterable
 from contextvars import ContextVar
 from dataclasses import dataclass
-from functools import wraps
+from functools import lru_cache, wraps
 from pathlib import Path, PurePosixPath
 from typing import ParamSpec, TypeVar
 
@@ -24,6 +24,7 @@ class InputError(Exception):
     """Controlled CLI error; never convert it to a successful scan."""
 
 
+@lru_cache(maxsize=4096)
 def relative(value: str) -> str:
     """Reject ambiguous paths before copying any content to a scratch tree."""
     path = PurePosixPath(value)

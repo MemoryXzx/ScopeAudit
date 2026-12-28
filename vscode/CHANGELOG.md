@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.2.902 · preview
+
+Includes the 1.3.0rc2 engine. Fault planning now follows more local exports and receivers. Keep trusted execution in an isolated Python environment.
+
 ## 1.2.901 · preview
 
 Bundles the 1.3.0rc1 engine for local review. Run inventory audits and selection replay from the CLI in your project's Python environment. Replay is experimental.

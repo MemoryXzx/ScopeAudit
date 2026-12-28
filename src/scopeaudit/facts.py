@@ -14,10 +14,10 @@ from typing import Any
 from . import tolerances
 from .localinfo import Environment
 from .meaning import ALIASES, bindings, boolean, key_access
+from .model import BASE_FORMAT as BASE_FORMAT
 
 Fact = dict[str, Any]
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
-BASE_FORMAT = 1
 
 
 def _shape(x: object) -> object:
