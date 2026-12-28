@@ -24,7 +24,7 @@ code,.num,.mono{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anyw
 .panel{background:white;border-radius:12px;border:1px solid var(--line);min-width:0;overflow:hidden}
 .hero{padding:22px 25px 19px}
 .token{padding:4px 10px;font:bold 13px/1.6 Consolas,monospace;display:inline-block;background:var(--shade);color:var(--color);border-radius:5px;letter-spacing:.5px}
-#note{color:var(--muted);font-size:14px}
+#runInputs{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px;overflow-wrap:anywhere}#inputRows code{display:block;margin:6px 0;font-size:13px}#inputRows p{padding-top:4px}#note{color:var(--muted);font-size:14px}
 .stats{margin:20px 0 0;display:grid;grid-template-columns:1.55fr repeat(4,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
 .stat{border-left:1px solid var(--line);padding:0 19px}
 .stat:first-child{padding-left:0;border-left:none}
@@ -73,7 +73,7 @@ footer{padding-bottom:28px;line-height:1.8}
 <div class="row meta"><span>基线　<code id="baseline"></code>　·　<span id="intent"></span></span><span id="time"></span></div>
 <section class="panel hero">
 <div class="row"><span class="token" id="verdict"></span><code id="exit"></code></div>
-<h1 id="headline"></h1><p id="note"></p>
+<h1 id="headline"></h1><p id="note"></p><section id="runInputs" hidden><b id="runInputsLabel"></b><div id="inputRows"></div></section>
 <div class="stats">
 <div class="stat"><small id="first">基线必查项正常通过</small><b id="ratio"></b><div class="track" id="track"><div id="bar"></div></div></div>
 <div class="stat"><small>选中</small><b id="selected"></b></div>
@@ -138,6 +138,19 @@ for(const item of review.findings){
 const a=r.assessment, o=r.observed, run=r.run, ctx=run.context;
 const phaseNames = {setup:"准备", call:"调用", teardown:"清理"};
 const outcomes={passed:"通过",failed:"失败",skipped:"跳过",xfail:"预期失败",xpass:"意外通过",strict_xpass:"严格模式意外通过",rerun:"重试"};
+if(r.evidence && r.selection){
+ const zh = r.lang==="zh";
+ $("runInputs").hidden=false;
+ set("runInputsLabel",(zh?"执行证据":"Input evidence")+" · "+r.evidence.status+"   |   "+(zh?"未执行":"Missing")+" "+r.selection.missing.length+"   |   "+(zh?"建议复跑":"Rerun candidates")+" "+r.selection.candidates.length);
+ const panel=$("inputRows");
+ for(const path of r.evidence.changed.slice(0,8)) panel.append(create("code",path));
+ const links=Object.entries({...r.evidence.affected,...r.selection.chains});
+ for(const [item,path] of links.slice(0,6)){
+    panel.append(create("p",item),create("code",path.join(" → "),"muted"));
+ }
+ if(links.length>6)panel.append(create("small",(links.length-6)+" more"));
+ if(r.selection.candidates.length)panel.append(create("code","scopeaudit selection explain --baseline "+r.baseline_id+" --run-id "+r.run_id));
+}
 const ok = ["SAVED","VERIFIED"].includes(a.verdict)&&["REFERENCE","NO_SIGNAL"].includes(review.status);
 const red = ["FAILED","INCOMPLETE","NOT_SAVED"].includes(a.verdict) || run.exit_code===1;
 const theme = red?["#a33326","#ffebe6"]:ok?["#006955","#def3eb"]:["#8c5308","#fff1d6"];

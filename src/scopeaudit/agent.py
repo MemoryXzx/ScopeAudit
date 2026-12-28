@@ -19,6 +19,7 @@ from .model import timestamp
 from .project import POLICIES, Settings
 from .store import StoreError, _publish
 
+EVIDENCE = ("off", "observe", "warn", "strict")
 CLIENTS = ("claude", "codex", "cursor")
 MAX_EVENT = 1024 * 1024
 
@@ -40,6 +41,13 @@ def add(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
         else:
             cmd.add_argument("event", choices=("config", "install", "start", "stop", "list"))
             cmd.add_argument("--client", choices=CLIENTS, default="codex")
+            cmd.add_argument(
+                "--evidence",
+                choices=EVIDENCE,
+                default="off",
+                help="Check local run evidence before stopping",
+            )
+            cmd.add_argument("--baseline", default="unit")
 
 
 def staged(
@@ -75,12 +83,19 @@ def staged(
     return d, rc
 
 
-def configuration(client: str, policy: str) -> Fact:
+def configuration(
+    client: str, policy: str, evidence: str = "off", baseline: str = "unit"
+) -> Fact:
+    from .store import NAME
+
+    if evidence not in EVIDENCE or not NAME.fullmatch(baseline):
+        raise InputError("Invalid evidence mode or baseline")
     if client not in CLIENTS or policy not in POLICIES:
         raise InputError("Unsupported client or policy")
 
     def invoke(event: str) -> str:
-        return f"scopeaudit agent {event} --client {client} --fail-on {policy}"
+        suffix = f" --evidence {evidence} --baseline {baseline}" if evidence != "off" else ""
+        return f"scopeaudit agent {event} --client {client} --fail-on {policy}" + suffix
 
     if client == "cursor":
         return {
@@ -98,7 +113,9 @@ def configuration(client: str, policy: str) -> Fact:
     }
 
 
-def install(root: Path, client: str, policy: str) -> Fact:
+def install(
+    root: Path, client: str, policy: str, evidence: str = "off", baseline: str = "unit"
+) -> Fact:
     from .store import _reject_link
 
     mapping = {
@@ -118,7 +135,7 @@ def install(root: Path, client: str, policy: str) -> Fact:
     file = dest / name
     if file.exists() or file.is_symlink():
         raise InputError("Settings already exist. Merge the output of agent config manually")
-    payload = configuration(client, policy)
+    payload = configuration(client, policy, evidence, baseline)
     _publish(file, json.dumps(payload, indent=2) + "\n")
     return {"status": "CREATED", "client": client, "path": file.relative_to(root).as_posix()}
 
@@ -151,7 +168,19 @@ def _once(root: Path, name: str, checksum: str) -> bool:
         return False
 
 
-def hook(repo: Path, client: str, action: str, event: Fact, policy: str) -> Fact:
+def hook(
+    repo: Path,
+    client: str,
+    action: str,
+    event: Fact,
+    policy: str,
+    evidence: str = "off",
+    baseline: str = "unit",
+) -> Fact:
+    from .store import NAME
+
+    if evidence not in EVIDENCE or not NAME.fullmatch(baseline):
+        raise InputError("Invalid evidence mode or baseline")
     if client not in CLIENTS or policy not in POLICIES or action not in {"start", "stop"}:
         raise InputError("Unsupported event")
     root = root_path(repo)
@@ -165,8 +194,42 @@ def hook(repo: Path, client: str, action: str, event: Fact, policy: str) -> Fact
     if client == "cursor" and event.get("status") in {"aborted", "cancelled", "error"}:
         return {}
     data, rc = session(root, "check", name=name, fail_on=policy)
+    message = ""
+    if evidence != "off":
+        from .selection import review
+
+        try:
+            status = review(root, baseline)
+            code = (
+                status["status"]
+                if status["started_at"] >= data["guard"]["started"]
+                else "BEFORE_SESSION"
+            )
+        except (
+            InputError,
+            OSError,
+            StoreError,
+            ValueError,
+            TypeError,
+            KeyError,
+            AttributeError,
+            RecursionError,
+        ):
+            code = "UNKNOWN"
+        if code != "CURRENT":
+            message = (
+                f"ScopeAudit evidence {code}. Check scopeaudit selection explain --baseline {baseline} --json. "
+                "Inspect missing tests and rerun the trusted suite on the final sources. "
+                "Do not run trusted replay automatically."
+            )
+        if evidence == "observe":
+            print(f"ScopeAudit evidence {code}", file=sys.stderr)
+        elif evidence == "warn" and message:
+            print(message, file=sys.stderr)
+        if evidence == "strict" and message:
+            rc = 1
     if not rc:
-        if policy != "never":
+        if policy != "never" or evidence == "strict":
             _location(root, name, False).with_suffix(".notice").unlink(missing_ok=True)
         return {}
     if event.get("stop_hook_active") or event.get("loop_count", 0):
@@ -183,6 +246,8 @@ def hook(repo: Path, client: str, action: str, event: Fact, policy: str) -> Fact
         "Restore unintended losses or explain intended changes and remaining uncertainty to the user. "
         "Do not run trusted replay automatically."
     )
+    if message and evidence == "strict":
+        reason = (reason + " " if data["gate"]["code"] else "") + message
     return (
         {"followup_message": reason}
         if client == "cursor"
@@ -203,9 +268,11 @@ def run(args: argparse.Namespace) -> int:
             print(json.dumps(data, ensure_ascii=True) if args.json else terminal(data))
             return rc
         if args.event == "config":
-            result = configuration(args.client, args.fail_on)
+            result = configuration(args.client, args.fail_on, args.evidence, args.baseline)
         elif args.event == "install":
-            result = install(root_path(args.repo), args.client, args.fail_on)
+            result = install(
+                root_path(args.repo), args.client, args.fail_on, args.evidence, args.baseline
+            )
         elif args.event == "list":
             result = {"sessions": list_sessions(root_path(args.repo))}
         else:
@@ -215,7 +282,15 @@ def run(args: argparse.Namespace) -> int:
             event = json.loads(body)
             if not isinstance(event, dict):
                 raise InputError("Expected a JSON hook event")
-            result = hook(args.repo, args.client, args.event, event, args.fail_on)
+            result = hook(
+                args.repo,
+                args.client,
+                args.event,
+                event,
+                args.fail_on,
+                args.evidence,
+                args.baseline,
+            )
         print(json.dumps(result, ensure_ascii=True))
         return 0
     except (

@@ -45,10 +45,15 @@
 </div></div>
 <h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
 <p>{{Use Python 3.11 or later and Git. Install from PyPI in a fresh environment. Use a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中从 PyPI 安装。请选择新的演示目录。}}</p>
-<pre data-copy>python -m pip install pytest-scopeaudit==@VERSION@
+<pre data-copy>python -m pip install ./pytest_scopeaudit-@VERSION@-py3-none-any.whl
 scopeaudit --version
 scopeaudit demo --out demo-pr@ZH@</pre>
 <p class="minor">{{Open <code>demo-pr/review.html</code>. The temporary example intentionally triggers two review items. The demo command exits successfully.|打开 <code>demo-pr/review.html</code>。演示使用临时仓库，刻意触发两条需要复核的提示。演示命令本身正常退出。}}</p>
+<div class="panel"><h3>{{Check the files behind a passing run|检查通过记录对应的文件}}</h3>
+<p>{{Run the first command once on a complete passing suite. Subsequent audits show edited inputs and tests to consider rerunning.|先在完整通过的测试套件上执行第一条命令。之后可以查看哪些输入发生了变化，哪些测试值得补跑。}}</p>
+<pre data-copy>python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html
+scopeaudit selection explain@ZH@</pre></div>
 <div class="pair"><div class="panel"><h3>{{Review in place|本地审查}}</h3><p>{{Run <code>scopeaudit diff</code> in a Git root or <code>scopeaudit gate</code> to inspect staged changes under HEAD policy.|在 Git 根目录运行 <code>scopeaudit diff</code>。只看暂存的改动时，运行 <code>scopeaudit gate</code>，按 HEAD 中的策略检查。}}</p></div>
 <div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Download the VSIX from GitHub Releases. Install from VSIX in the Extensions menu, open a trusted workspace and search for ScopeAudit in the command palette.|从 GitHub Releases 下载 VSIX，通过扩展菜单安装。打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
 </section>
@@ -69,7 +74,7 @@ scopeaudit guard start --name cart@ZH@</pre>
 <button data-panel="codex" aria-pressed="true">Codex</button><button data-panel="claude" aria-pressed="false">Claude Code</button><button data-panel="cursor" aria-pressed="false">Cursor</button><button data-panel="mcp" aria-pressed="false">MCP</button><button data-panel="pre" aria-pressed="false">pre-commit</button>
 </div>
 @CLIENTS@
-<div data-content="mcp" hidden><p>{{Set the server working directory to the Git root. The host fixes the repository. Five read-only tools expose static review, staged review, guard listing, guard comparison and plan preview.|把服务器工作目录设为 Git 根目录。仓库由宿主指定。五个只读工具提供工作区和暂存区审查、保护会话列表、保护检查与静态复验计划。}}</p>
+<div data-content="mcp" hidden><p>{{Set the server working directory to the Git root. The host fixes the repository. Six read-only tools cover static and staged reviews, guard sessions, experiment previews and test evidence audits.|把服务器工作目录设为 Git 根目录。仓库由宿主指定。六个只读工具提供工作区和暂存区审查、保护会话列表、保护检查、静态复验计划和测试证据核对。}}</p>
 <pre data-copy>@MCP@</pre></div>
 <div data-content="pre" hidden><p>{{Merge these entries into <code>.pre-commit-config.yaml</code>. Install pre-commit with Python 3.11 or later. The hook reviews staged changes against the committed policy.|把以下内容合并到 <code>.pre-commit-config.yaml</code>。用 Python 3.11 或更高版本安装 pre-commit。提交钩子按已提交的策略复核暂存改动。}}</p>
 <pre data-copy>repos:

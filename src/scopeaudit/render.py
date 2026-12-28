@@ -9,6 +9,9 @@ from typing import Any
 from .locale_text import translator
 
 REASONS = {
+    "input_drift": "执行期间输入文件变化，不能确认最终版本。请复跑。",
+    "input_incomplete": "未能完整观察测试输入。",
+    "dynamic_scope": "本次启用了增量选测，请查看独立审计。",
     "baseline_saved": "已保存用户指定的测试清单",
     "baseline_missing": "未找到基线。请核对项目根目录与名称，或先按常规入口保存基线",
     "baseline_exists": "同名基线已存在，原文件未覆盖。请使用新名称",
@@ -79,6 +82,9 @@ STATIC = {
 
 
 REASONS_EN = {
+    "input_drift": "Inputs changed during execution. Rerun on the final sources.",
+    "input_incomplete": "Test inputs could not be fully observed.",
+    "dynamic_scope": "Incremental selection detected. Inspect selection evidence.",
     "baseline_saved": "Saved the requested test inventory.",
     "baseline_missing": "Baseline not found. Verify the name and repository root, or save a full run first.",
     "baseline_exists": "That baseline already exists. Use a new name.",
@@ -180,6 +186,26 @@ def summary(report: dict[str, Any], path: str | None) -> list[str]:
             f"正常通过 {observed['passed']}  |  失败或错误 {observed['errors']}  |  过滤 {observed['deselected']}",
         )
     )
+    if "evidence" in report:
+        e, sel = report["evidence"], report["selection"]
+        lines.append(
+            t("Input evidence  ", "执行证据  ")
+            + e["status"]
+            + "  |  "
+            + t("Missing  ", "未执行  ")
+            + str(len(sel["missing"]))
+            + "  |  "
+            + t("Rerun candidates  ", "建议复跑  ")
+            + str(len(sel["candidates"]))
+        )
+        lines.extend("  " + p for p in e["changed"][:5])
+        if sel["candidates"] or e["changed"]:
+            lines.append(
+                "scopeaudit selection explain --baseline "
+                + report["baseline_id"]
+                + " --run-id "
+                + report["run_id"]
+            )
     if result["differences"]:
         lines.append(t("Differences  ", "差异项  ") + ", ".join(result["differences"]))
     if run["unsupported"]:

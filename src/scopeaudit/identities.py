@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 _ABS_ID = re.compile(r"(?:^|[\[\s(='\"-])(?:[A-Za-z]:[\\/]|/|\\\\|\.\.[\\/])")
 
 
@@ -17,7 +18,7 @@ def fingerprint(value: object) -> str:
 
 def safe_id(value: str) -> str:
     """Do not persist absolute paths, including common path-valued parameters."""
-    if _ABS_ID.search(value) or any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+    if _ABS_ID.search(value) or _CONTROL.search(value):
         prefix = value.partition("[")[0]
         if _ABS_ID.search(prefix) or not prefix.isprintable():
             prefix = "case"

@@ -18,6 +18,7 @@ from .gitio import InputError
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 LIMIT = 1024 * 1024
 TOOLS = {
+    "scopeaudit_selection": "Audit a named local pytest baseline for stale evidence and missed candidates. Never executes tests.",
     "scopeaudit_diff": "Review the saved working tree against HEAD policy without executing tests.",
     "scopeaudit_staged": "Review staged changes against HEAD policy without executing tests.",
     "scopeaudit_sessions": "List local saved guard names. No file contents are returned.",
@@ -28,11 +29,11 @@ TOOLS = {
 
 def describe(key: str) -> Fact:
     props: Fact = {}
-    if key.startswith("scopeaudit_guard_"):
+    if key.startswith("scopeaudit_guard_") or key == "scopeaudit_selection":
         props["name"] = {
             "type": "string",
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
-            "default": "default",
+            "default": "unit" if key == "scopeaudit_selection" else "default",
         }
     return {
         "name": key,
@@ -60,6 +61,23 @@ def invoke(root: Path, key: str, args: Fact) -> Fact:
         raise ValueError
     if key not in TOOLS or args.keys() - describe(key)["inputSchema"]["properties"].keys():
         raise ValueError
+    if key == "scopeaudit_selection":
+        from .selection import review
+        from .store import StoreError
+
+        try:
+            data = review(root, args.get("name", "unit"))
+        except (ValueError, StoreError, OSError, AttributeError, KeyError, TypeError) as exc:
+            raise InputError("Evidence unavailable") from exc
+        return {
+            "status": data["status"],
+            "evidence": data["evidence"],
+            "run_id": data["run_id"],
+            "missing": len(data["missing"]),
+            "failed": len(data["failed"]),
+            "candidates": [clean(case, 320) for case in data["candidates"][:30]],
+            "truncated": len(data["candidates"]) > 30,
+        }
     if key == "scopeaudit_sessions":
         return {"sessions": list_sessions(root)}
     if key == "scopeaudit_guard_plan":

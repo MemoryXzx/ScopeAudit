@@ -398,6 +398,16 @@ class Origins:
             if item := self.object(path, fn, c.func, owner, depth + 1):
                 return self.member(item, "__call__")
             return None
+        if isinstance(c.func, ast.Name):
+            if fn not in self._binds:
+                self._binds[fn] = assignments(fn)
+            source = upstream(c.func, self._binds[fn])
+            if (
+                source is not c.func
+                and isinstance(source, (ast.Name, ast.Attribute))
+                and (alias := self.resolve(path, fn, source))
+            ):
+                return Link(alias, ("callable_alias",))
         if loc := self.resolve(path, fn, c.func):
             return Link(loc)
         return None

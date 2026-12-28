@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.2.901 · preview
+
+Bundles the 1.3.0rc1 engine for local review. Run inventory audits and selection replay from the CLI in your project's Python environment. Replay is experimental.
+
 ## 1.2.0 · 2026-12-27
 
 - Inspect changed snapshots, CI failure overrides, suppression comments and selected implementation changes.

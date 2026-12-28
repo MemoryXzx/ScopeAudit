@@ -96,11 +96,16 @@ class Observer:
     """Read-only hooks. Preserve each event, even when a test fails twice."""
 
     def __init__(
-        self, run: Run, sources: dict[str, Any], baseline: Baseline | None = None
+        self,
+        run: Run,
+        sources: dict[str, Any],
+        baseline: Baseline | None = None,
+        frozen: dict[str, bytes] | None = None,
     ) -> None:
         self.run = run
         self.baseline = baseline
         self.sources = sources
+        self.frozen = frozen
         self.paths: set[Path] = set()
         self.seen: set[str] = set()
 
@@ -126,9 +131,19 @@ class Observer:
         # Plugins can remove items without notifying pytest_deselected.
         if self.seen.difference(run.selected, run.deselected):
             run.unsupported.append("silent_selection")
+        worker = getattr(session.config, "workerinput", None)
+        if worker is not None and not worker.get("scope_inventory"):
+            if self.frozen is not None:
+                self.frozen.clear()
+            return
         from .snapshot import capture
 
-        self.sources.update(capture(session.config.rootpath, self.paths, self.baseline))
+        self.sources.update(
+            capture(session.config.rootpath, self.paths, self.baseline, self.frozen)
+        )
+
+        if self.frozen is not None:
+            self.frozen.clear()
 
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
         expected = ""

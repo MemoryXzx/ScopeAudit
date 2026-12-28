@@ -118,7 +118,8 @@ def test_mcp_static_only_and_protocol(cart):
     )
     assert server.dispatch({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     tools = msg("tools/list")["result"]["tools"]
-    assert len(tools) == 5 and all(r["annotations"]["readOnlyHint"] for r in tools)
+    assert "scopeaudit_selection" in {t["name"] for t in tools}
+    assert len(tools) == 6 and all(r["annotations"]["readOnlyHint"] for r in tools)
     for bad in ({"trust": True}, {"repo": "other"}, {"name": "../other"}, {"command": "exec"}):
         assert (
             msg("tools/call", name="scopeaudit_guard_check", arguments=bad)["error"]["code"]

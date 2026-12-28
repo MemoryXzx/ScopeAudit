@@ -45,6 +45,9 @@ def parser() -> argparse.ArgumentParser:
     from . import agent
 
     agent.add(sub)
+    from . import selection
+
+    selection.add(sub)
     diff = sub.add_parser(
         "diff", help="read-only Git + AST comparison, never executes tests", allow_abbrev=False
     )
@@ -631,6 +634,10 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.command == "selection":
+        from . import selection
+
+        return selection.main(args)
     if args.command in ("agent", "gate", "mcp"):
         from .agent import run
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0rc1 · local candidate
+
+- Record project input digests before test collection, refuse drifting baselines and recheck stored evidence after edits.
+- Audit omissions independently of the selector. Trace a short dependency path and optionally replay selected candidates twice in fresh Python interpreters. **Selection replay and mutation verification are experimental.**
+- Add explicit local xdist aggregation, optional per-test call observation, agent evidence policies, a read-only MCP selection tool and bilingual inventory summaries.
+- Follow locally aliased calls, simple returned temporaries and selected star exports when planning faults. Prefer diverse sites in the adaptive budget.
+- [English walkthrough](docs/1.3.md) · [中文说明](docs/1.3-使用指南.md) · [Measurements and limitations](docs/validation-1.3.md)
+
 ## [1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0) · 2026-12-27
 
 Upgrade with `python -m pip install --upgrade pytest-scopeaudit`. Python 3.11+ and Git are required. Existing guard commands and the read-only Action remain available. No hooks or replay jobs are enabled by installation.

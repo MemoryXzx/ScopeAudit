@@ -98,7 +98,7 @@ def source_metadata():
     check(
         editor["scopeauditEngine"] == version
         and editor["version"]
-        == ("1.1.90" + version.rsplit("rc", 1)[1] if "rc" in version else version),
+        == ("1.2.90" + version.rsplit("rc", 1)[1] if "rc" in version else version),
         "Inconsistent VS Code version",
     )
     check(editor["license"] == metadata["license"], "Check the editor license")

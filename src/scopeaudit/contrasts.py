@@ -93,7 +93,20 @@ def transform(
                 "truncate-sequence",
                 "_sa[:-1] if type(_sa) in (tuple,list,str,bytes) and _sa else _sa",
             )
-        if family == "scalar" or signal.get("rule") in {"exact_to_truth", "exact_to_type"}:
+        if signal.get("rule") == "assertion_removed":
+            expected = a.comparators[0]
+            if isinstance(expected, ast.Constant) and type(expected.value) is bool:
+                return "flip-return", "not _sa if type(_sa) is bool else _sa"
+            if isinstance(expected, ast.Dict):
+                return (
+                    "extra-field",
+                    "{**_sa, '__scopeaudit_extra__': 0} if type(_sa) is dict else _sa",
+                )
+        if family == "scalar" or signal.get("rule") in {
+            "exact_to_truth",
+            "exact_to_type",
+            "assertion_removed",
+        }:
             expected = a.comparators[0]
             if isinstance(expected, ast.Constant):
                 val = expected.value

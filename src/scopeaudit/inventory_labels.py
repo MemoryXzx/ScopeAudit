@@ -3,6 +3,9 @@
 import re
 
 EN = {
+    "执行证据": "Input evidence",
+    "建议复跑": "Rerun candidates",
+    "未执行": "Missing",
     "本地测试报告": "Local test report",
     "测试范围核对": "test inventory",
     "离线报告": "Offline report",

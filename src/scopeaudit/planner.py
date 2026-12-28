@@ -10,13 +10,13 @@ import ast
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
-from . import contrasts, edits, targeted
+from . import contrasts, edits
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
 from .mutations import Mutation, generate
 from .prove import ReplayPair
-from .provenance import Link, Origins, Slice, dependencies
+from .provenance import Link, Origins, Slice, assignments, dependencies, result_values, upstream
 from .source_index import Preview
 from .witness import functions
 
@@ -176,12 +176,57 @@ class Planner:
             self.units[key] = u
         return self.units[key]
 
+    def reexport(self, path: str, u: Unit, symbol: str, prior: bool) -> str | None:
+        """A single local star export with an explicit, unambiguous definition."""
+        if "." in symbol or not symbol.isidentifier() or symbol.startswith("_"):
+            return None
+        stars = [
+            n
+            for n in u.tree.body
+            if isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names)
+        ]
+        if len(stars) != 1 or any(
+            isinstance(n, ast.Name) and n.id == symbol and isinstance(n.ctx, ast.Store)
+            for stmt in u.tree.body
+            for n in ast.iter_child_nodes(stmt)
+        ):
+            return None
+        star = stars[0]
+        explicit = ast.ImportFrom(
+            module=star.module, level=star.level, names=[ast.alias(name=symbol)]
+        )
+        q = imports(ast.Module(body=[explicit], type_ignores=[]), path, strict=False).get(
+            symbol
+        )
+        if not q:
+            return None
+        hit = self.modules.resolve(q)
+        if not hit or hit[0] == path:
+            return None
+        mod = self.module(hit[0], prior)
+        if not mod or symbol not in mod.definitions and symbol not in mod.classes:
+            return None
+        for node in mod.tree.body:
+            if (
+                isinstance(node, ast.Assign)
+                and any(dotted(t) == "__all__" for t in node.targets)
+                and (
+                    not isinstance(node.value, (ast.Tuple, ast.List))
+                    or not any(
+                        isinstance(v, ast.Constant) and v.value == symbol
+                        for v in node.value.elts
+                    )
+                )
+            ):
+                return None
+        return q
+
     def resolve(
         self, path: str, u: Unit, name: str, aliases: dict[str, str], prior: bool
     ) -> Location | None:
         if name in u.classes or name in u.definitions or name + ".__init__" in u.definitions:
             return path, name
-        qualified = qualify(name, aliases)
+        qualified = qualify(name, aliases) or self.reexport(path, u, name, prior)
         if not qualified:
             return None
         seen = set()
@@ -200,7 +245,7 @@ class Planner:
                 or symbol + ".__init__" in mod.definitions
             ):
                 return hit
-            nxt = qualify(symbol, mod.names)
+            nxt = qualify(symbol, mod.names) or self.reexport(p, mod, symbol, prior)
             if not nxt:
                 return hit
             qualified = nxt
@@ -342,6 +387,8 @@ class Planner:
             reasons.extend(r for r in via if r not in reasons)
             if "slice" in via:
                 weight += 23
+            if self.targeted and near and "return_flow" in via:
+                weight += 18
             if path in self.pair.product_changes:
                 reasons.append("changed_module")
                 weight += 12
@@ -486,11 +533,10 @@ class Planner:
                 if marker in seen or hops >= self.depth:
                     continue
                 seen.add(marker)
-                returns = {
-                    v.value
-                    for v in targeted.body_nodes(candidate)
-                    if isinstance(v, ast.Return) and v.value
-                }
+                bindings = assignments(candidate)
+                # Follow only identity-preserving, single-assignment forwards.
+                # Transformations can change the meaning of a predicate.
+                returns = {upstream(expr, bindings) for expr in result_values(candidate)}
                 for child, stmt in self.edges(p, candidate, key.rpartition(".")[0], prior):
                     pending.append(
                         (
@@ -498,16 +544,9 @@ class Planner:
                             hops + 1,
                             args | literals(stmt),
                             near,
-                            via + child.via,
+                            via + child.via + (("return_flow",) if stmt in returns else ()),
                             chain,
-                            observed
-                            and (
-                                stmt in returns
-                                or any(
-                                    isinstance(ret, ast.Await) and ret.value is stmt
-                                    for ret in returns
-                                )
-                            ),
+                            observed and stmt in returns,
                         )
                     )
         trace_key = sel, signal["id"]
@@ -598,6 +637,16 @@ class Planner:
                         else 0
                     )
                 )
+                if (
+                    order == "adaptive"
+                    and not gain
+                    and any(
+                        (x.target, x.mutation.line, x.selectors)
+                        == (c.target, c.mutation.line, c.selectors)
+                        for x in selected
+                    )
+                ):
+                    value *= 0.72
                 return (-value if order != "path" else 0.0, c.target, c.index)
 
             best = min(queue, key=priority)

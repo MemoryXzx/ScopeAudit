@@ -5,6 +5,8 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
+**1.3.0rc1 is a local preview.** A passing test may describe an earlier version of a file. Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain`. The preview also offers opt-in xdist and agent evidence checks. [Guide](docs/1.3.md) · [Measured results](docs/validation-1.3.md). Install the bundled wheel to try these commands. The stable examples below refer to the public release.
+
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
 **Your tests still pass. What did they stop checking?**

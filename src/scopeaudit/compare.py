@@ -194,7 +194,13 @@ def compare(
 ) -> Assessment:
     """Only comparable runs get per-case differences. Never compare raw counts alone."""
     invalid = invalid_run(run)
-    if invalid:
+    dynamic = issues(run) == ["dynamic_selection"] and baseline is not None
+    if invalid and (
+        not dynamic
+        or invalid[1] != "unsupported"
+        or run.collect_only
+        or not run.collection_finished
+    ):
         return Assessment(*invalid)
     if baseline is None:
         return Assessment("UNKNOWN", missing_reason)
@@ -221,12 +227,14 @@ def compare(
     states = set(results.values())
     if run.early_stop or "stopped_early" in states:
         status, reason = "INCOMPLETE", "stopped_early"
-    elif run.exit_code or states & ERRORS:
+    elif (run.exit_code and not (dynamic and run.exit_code == 5)) or states & ERRORS:
         status, reason = "FAILED", "test_failure"
     elif states & {"not_started", "incomplete_phases"}:
         status, reason = "INCOMPLETE", "incomplete_phases"
     elif run.collection_skips:
         status, reason = "INCOMPLETE", "collection_skipped"
+    elif dynamic:
+        status, reason = "PARTIAL", "dynamic_scope"
     elif focus:
         status, reason = "PARTIAL", "focus"
     elif findings:

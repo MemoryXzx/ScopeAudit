@@ -12,7 +12,29 @@ if TYPE_CHECKING:
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addini(
+        "scopeaudit_baseline",
+        "Opt in to checking a named baseline on ordinary pytest runs",
+        default="",
+    )
     group = parser.getgroup("scopeaudit", "ScopeAudit (opt-in test inventory checks)")
+    group.addoption(
+        "--scope-data",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="Include a local input file in evidence. Repeat for additional files.",
+    )
+    group.addoption(
+        "--scope-trace",
+        action="store_true",
+        help="Record project Python calls per test (experimental)",
+    )
+    group.addoption(
+        "--scope-xdist",
+        action="store_true",
+        help="Merge observations from local xdist workers (experimental)",
+    )
     group.addoption(
         "--scope-save",
         metavar="NAME",
@@ -44,12 +66,18 @@ def pytest_configure(config: pytest.Config) -> None:
         "markers", "scope_depends(*nodeids): prerequisites for scopeaudit graph selection"
     )
     opt = config.option
+    if opt.scope_save is None and opt.scope_check is None:
+        opt.scope_check = config.getini("scopeaudit_baseline") or None
     if (
         opt.scope_save is None
         and opt.scope_check is None
         and not opt.scope_focus
         and not opt.scope_html
     ):
+        if opt.scope_trace or opt.scope_data or opt.scope_xdist:
+            raise pytest.UsageError(
+                "ScopeAudit evidence options require --scope-save or --scope-check"
+            )
         return
     if opt.scope_save is not None and opt.scope_check is not None:
         raise pytest.UsageError("--scope-save and --scope-check are mutually exclusive")
@@ -62,13 +90,25 @@ def pytest_configure(config: pytest.Config) -> None:
 
     if not NAME.fullmatch(name):
         raise pytest.UsageError("scope name must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}")
-    if hasattr(config, "workerinput"):
+    from .evidence import valid
+
+    if not all(valid(x) for x in opt.scope_data):
+        raise pytest.UsageError("--scope-data requires project-relative files")
+    if hasattr(config, "workerinput") and not opt.scope_xdist:
         return
     from .collector import Observer
 
     audit = Audit(config, name)
-    config.pluginmanager.register(Observer(audit.run, audit.sources, audit.base))
-    config.pluginmanager.register(audit)
+    config.pluginmanager.register(
+        Observer(audit.run, audit.sources, audit.base, audit.execution.inputs.captured)
+    )
+    config.pluginmanager.register(audit.execution)
+    if opt.scope_trace:
+        from .execution import Trace
+
+        config.pluginmanager.register(Trace(audit.execution.inputs))
+    if not hasattr(config, "workerinput"):
+        config.pluginmanager.register(audit)
 
 
 class Audit:
@@ -90,6 +130,8 @@ class Audit:
         )
         self.run = observe_config(config)
         self.sources: dict[str, Any] = {}
+        from .execution import Execution
+
         self.base: Baseline | None = None
         self.problem = "baseline_missing"
         if self.intent != "save":
@@ -97,6 +139,19 @@ class Audit:
                 self.base = load(self.root, name)
             except StoreError as error:
                 self.problem = str(error)
+        if self.base and isinstance(self.base.structure, dict):
+            prior = self.base.structure.get("inputs")
+            if isinstance(prior, dict):
+                from .evidence import valid
+
+                names = prior.get("declared", [])
+                if isinstance(names, list) and all(
+                    isinstance(n, str) and valid(n) for n in names
+                ):
+                    config.option.scope_data = list(
+                        dict.fromkeys([*config.option.scope_data, *names])
+                    )
+        self.execution = Execution(config, self.run, self.sources)
 
     @pytest.hookimpl(wrapper=True, tryfirst=True)
     def pytest_sessionfinish(self, session: pytest.Session) -> Generator[None, object, object]:
@@ -120,6 +175,9 @@ class Audit:
 
                 for item in payload["static"]["findings"]:
                     _, item["title"], item["advice"] = rule_text(item["rule"], lang)
+            from .identities import fingerprint
+
+            payload["checksum"] = fingerprint(payload)
             try:
                 path = publish_report(self.root, self.run_id, payload)
             except StoreError:
@@ -162,11 +220,20 @@ class Audit:
         from .store import StoreError, save
 
         run = self.run
+        from .evidence import summarize
+        from .selection import audit
+
+        graph = self.execution.finish()
         run.unsupported = issues(run)
         states = outcomes(run)
+        graph = summarize(graph, states)
+        self.sources["inputs"] = graph
+        issue = {"DRIFT": "input_drift", "INCOMPLETE": "input_incomplete"}.get(graph["status"])
         end = timestamp()
         if self.intent == "save":
             assessment = save_assessment(run, states)
+            if assessment.verdict == "SAVED" and issue:
+                assessment = Assessment("NOT_SAVED", issue)
             if assessment.verdict == "SAVED":
                 candidate = Baseline(
                     self.name, self.run_id, end, run.context, states, self.sources
@@ -185,6 +252,11 @@ class Audit:
                 focus=self.intent == "focus",
                 missing_reason=self.problem,
             )
+        if issue and assessment.verdict == "VERIFIED":
+            assessment.verdict, assessment.reason = "INCOMPLETE", issue
+        selection = audit(run, states, self.base, graph, self.root)
+        if self.intent != "save" and selection["failed"] and assessment.verdict == "UNKNOWN":
+            assessment = Assessment("FAILED", "test_failure")
         review = review_snapshot(self.base, self.sources, self.intent, assessment)
         totals = Counter(states.values())
         return {
@@ -217,6 +289,8 @@ class Audit:
             },
             "assessment": asdict(assessment),
             "static": review,
+            "selection": selection,
+            "evidence": graph,
             "limits": [
                 "single_run_only",
                 "syntax_is_not_a_semantic_proof",

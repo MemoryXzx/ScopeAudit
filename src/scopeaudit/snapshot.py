@@ -11,7 +11,12 @@ from .model import Assessment, Baseline
 from .static import compare_sources
 
 
-def capture(root: Path, paths: set[Path], baseline: Baseline | None = None) -> Fact:
+def capture(
+    root: Path,
+    paths: set[Path],
+    baseline: Baseline | None = None,
+    frozen: dict[str, bytes] | None = None,
+) -> Fact:
     sources: dict[str, Fact] = {}
     ignored = 0
     prior = baseline.structure if baseline else None
@@ -30,7 +35,7 @@ def capture(root: Path, paths: set[Path], baseline: Baseline | None = None) -> F
             ignored += 1
             continue
         try:
-            data = read_disk(root, key)
+            data = frozen[key] if frozen is not None and key in frozen else read_disk(root, key)
             digest = hashlib.sha256(data).hexdigest()
             saved = cache.get(key)
             if (

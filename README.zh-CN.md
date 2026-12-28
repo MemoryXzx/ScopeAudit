@@ -5,6 +5,8 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
+**1.3.0rc1 本地预览。** 测试通过之后，代码又改过吗？先用 `python -m pytest --scope-save=unit` 保存完整基线，下次用 `python -m pytest --scope-check=unit --scope-html --scope-lang zh` 检查，再用 `scopeaudit selection explain --lang zh` 查看漏选候选和影响路径。另有可选的 xdist 与编程助手结束检查。[使用指南](docs/1.3-使用指南.md) · [实测结果](docs/validation-1.3.md)。请先安装随包的 wheel。下方稳定版示例仍对应已发布版本。
+
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
 **测试依然全绿，这次改动却放过了哪些错误？**
