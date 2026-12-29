@@ -92,6 +92,10 @@ class Recorder:
                 self.target_codes[id(code)] = code
                 if self.interest and any(n in self.interest for _, _, n in code.co_lines()):
                     self.monitor.set_local_events(self.tool, code, self.monitor.events.LINE)
+            # A compact function can share the entry event with the
+            # watched line. Preserve every caller for impact selection.
+            if sys.version_info >= (3, 13) and code.co_firstlineno in self.watch:
+                return None
         # Once per bytecode offset and test, not once per loop iteration.
         return self.monitor.DISABLE
 

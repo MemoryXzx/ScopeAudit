@@ -301,6 +301,7 @@ class LineMonitor:
         self.inputs = inputs
         self.index: CaseIndex = inputs.index
         self.monitor: Any = getattr(sys, "monitoring", None)
+        self.preserve_start = sys.version_info >= (3, 13)
         self.owner = threading.get_ident()
         self.get_ident = threading.get_ident
         self.tool: int | None = None
@@ -332,6 +333,10 @@ class LineMonitor:
 
     def enter(self, code: Any, offset: int) -> Any:
         mon = self.monitor
+        # On CPython 3.13+ a one-line function can share its first line
+        # event with entry. Disabling PY_START can hide later callers.
+        if self.preserve_start and id(code) in self.active:
+            return None
         # Never disable the handoff site on first execution. Another test
         # can submit work through the same code object.
         if self.index.handoff(code, self.inputs.running):
@@ -346,6 +351,8 @@ class LineMonitor:
             if id(code) not in self.active:
                 self.active[id(code)] = (code, name)
                 mon.set_local_events(self.tool, code, mon.events.LINE)
+            if self.preserve_start:
+                return None
         return mon.DISABLE
 
     def line(self, code: Any, line: int) -> Any:
