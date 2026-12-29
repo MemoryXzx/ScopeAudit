@@ -8,7 +8,7 @@
 
 - 在 ScopeAudit 源码仓库自身使用 [内置工作流](../.github/workflows/scopeaudit.yml)。该工作流从目标提交检出 `control`，从待审提交检出带完整历史的 `source`。两个路径分开。
 - 在你自己的另一个仓库预演时，把本仓库中的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。复制时请保留 [MIT 版权与许可声明](../LICENSE)。
-- [远程 Action 示例](actions.md#install-the-action-in-another-repository)使用 [v1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)，可直接复制到 `.github/workflows/test-review.yml`。示例已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0)，升级前请审核新的提交。维护者还应保护工作流、分析器、基线和配置文件本身。
+- [远程 Action 示例](actions.md#install-the-action-in-another-repository)使用 [v1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)，可直接复制到 `.github/workflows/test-review.yml`。示例已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b)，升级前请审核新的提交。维护者还应保护工作流、分析器、基线和配置文件本身。
 
 ## 读取报告
 

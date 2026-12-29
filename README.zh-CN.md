@@ -109,7 +109,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0)的 [1.3.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
+按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b)的 [1.3.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |

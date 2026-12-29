@@ -109,7 +109,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Use the [1.3.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.3.0 Action source commit](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
+Use the [1.3.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.3.0 Action source commit](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
