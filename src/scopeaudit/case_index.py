@@ -103,6 +103,12 @@ def changed_names(data: bytes, lines: set[int]) -> set[str]:
 
 class CaseIndex:
     def __init__(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Thread
+
+        self.thread_start = getattr(Thread.start, "__code__", None)
+        self.submit = getattr(ThreadPoolExecutor.submit, "__code__", None)
+        self.handoffs: set[str] = set()
         self.hits: dict[str, dict[str, set[int]]] = {}
         self.observed: set[str] = set()
         self.tokens: dict[str, str] = {}
@@ -111,6 +117,16 @@ class CaseIndex:
         self.lines = 0
         self.visits = 0
         self.reason = ""
+
+    def handoff(self, code: Any, case: str) -> bool:
+        # A worker can execute a changed line outside the main thread.
+        # Preserve the file candidate, without attaching unrelated worker
+        # callbacks to an active test or changing global threading hooks.
+        if code is self.thread_start or code is self.submit:
+            if case:
+                self.handoffs.add(case)
+            return True
+        return False
 
     def note(self, case: str, path: str, line: int) -> None:
         if self.reason or line <= 0:
@@ -139,7 +155,8 @@ class CaseIndex:
         paths = self.hits.keys() if worker else self.tokens.keys()
         result: Fact = {
             "state": "recorded",
-            "observed": sorted(self.observed),
+            "observed": sorted(self.observed - self.handoffs),
+            "thread_handoffs": sorted(self.handoffs),
             "shared": {k: sorted(v) for k, v in self.shared.items() if k in paths},
             "visits": {p: {k: sorted(v) for k, v in self.hits[p].items()} for p in paths},
         }
@@ -152,6 +169,7 @@ class CaseIndex:
             self.reason = record.get("state", "incomplete_worker")
             return
         self.observed.update(record["observed"])
+        self.handoffs.update(record.get("thread_handoffs", ()))
         for path, lines in record.get("shared", {}).items():
             self.shared.setdefault(path, set()).update(lines)
         for path, cases in record["visits"].items():
@@ -289,6 +307,10 @@ class LineMonitor:
 
     def enter(self, code: Any, offset: int) -> Any:
         mon = self.monitor
+        # Never disable the handoff site on first execution. Another test
+        # can submit work through the same code object.
+        if self.index.handoff(code, self.inputs.running):
+            return None
         if self.index.reason or not code.co_filename.endswith(".py"):
             return mon.DISABLE
         name = self.inputs.local(code.co_filename)

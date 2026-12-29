@@ -18,6 +18,17 @@ class Probe:
         self.selected = [i.nodeid for i in session.items]
 
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
+        # Native passing subtests have the same node ID as the parent.
+        # They are not retries. Never substitute them for the parent report.
+        if type(report).__name__ in ("SubtestReport", "SubTestReport"):
+            if (
+                report.nodeid not in self.selected
+                or report.when != "call"
+                or not report.passed
+                or hasattr(report, "wasxfail")
+            ):
+                self.invalid = True
+            return
         if report.when != "call":
             self.invalid |= not report.passed
             return

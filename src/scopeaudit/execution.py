@@ -188,6 +188,8 @@ class Trace:
     def record(self, frame: Any, event: str, arg: Any) -> Any:
         if event != "call":
             return None
+        if self.inputs.index and self.inputs.index.handoff(frame.f_code, self.inputs.running):
+            return None
         filename = frame.f_code.co_filename
         if not filename.endswith(".py"):
             return None
