@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0rc3 · local candidate
+
+- Follow removed checks through local helpers and function-scoped fixtures during trusted discovery. Compare executed lines and transitions on a fixed implementation. Replay remains experimental.
+- Store bounded case-level observations on a full pytest save. See baseline lines in selection reports. Use `--include-deferred` to widen the replay queue or `--scope-no-case-index` for file-only saves.
+- Preserve broader candidates on shared setup, changed line counts or incomplete evidence. Continue to read older file-level reports.
+- Include `tests.py` in default discovery. Reuse parsed code, call edges and fault descriptions within one planning session.
+- Prevent importing a one-line function from counting as a call during mutation replay.
+- [RC3 evaluation](docs/validation-1.3-rc3.md) · [中文使用指南](docs/1.3-使用指南.md) · [English guide](docs/1.3.md)
+
 ## 1.3.0rc2 · local candidate
 
 - Trace removed checks from their assertions. Resolve unique wildcard exports, straight-line assignments, shared test instances and selected overrides of inherited methods.

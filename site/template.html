@@ -44,7 +44,7 @@
 <small id="outcome"></small>
 </div></div>
 <h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
-<p>{{Use Python 3.11 or later and Git. Install from PyPI in a fresh environment. Use a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中从 PyPI 安装。请选择新的演示目录。}}</p>
+<p>{{Use Python 3.11 or later and Git. Use the bundled RC3 wheel in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中安装随包的 RC3 wheel。请选择新的演示目录。}}</p>
 <pre data-copy>python -m pip install ./pytest_scopeaudit-@VERSION@-py3-none-any.whl
 scopeaudit --version
 scopeaudit demo --out demo-pr@ZH@</pre>
@@ -53,9 +53,12 @@ scopeaudit demo --out demo-pr@ZH@</pre>
 <p>{{Run the first command once on a complete passing suite. Subsequent audits show edited inputs and tests to consider rerunning.|先在完整通过的测试套件上执行第一条命令。之后可以查看哪些输入发生了变化，哪些测试值得补跑。}}</p>
 <pre data-copy>python -m pytest --scope-save=unit
 python -m pytest --scope-check=unit --scope-html
-scopeaudit selection explain@ZH@</pre></div>
+scopeaudit selection explain@ZH@</pre>
+<p>{{A full save now records line digests and case visits. Earlier hits rank missed tests. Other file candidates remain visible. Use <code>--scope-no-case-index</code> on save for file-only evidence.|完整基线默认记录行摘要和用例覆盖行，优先列出曾命中变更行的漏跑测试，其他文件级候选仍可复核。保存时可加 <code>--scope-no-case-index</code> 只保留文件级证据。}}</p>
+<pre data-copy>scopeaudit selection verify --include-deferred --limit 24@ZH@</pre>
+<p class="minor">{{This previews up to 24 candidates without running them.|这条命令最多预览 24 条候选，不执行补跑。}}</p></div>
 <div class="pair"><div class="panel"><h3>{{Review in place|本地审查}}</h3><p>{{Run <code>scopeaudit diff</code> in a Git root or <code>scopeaudit gate</code> to inspect staged changes under HEAD policy.|在 Git 根目录运行 <code>scopeaudit diff</code>。只看暂存的改动时，运行 <code>scopeaudit gate</code>，按 HEAD 中的策略检查。}}</p></div>
-<div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Download the VSIX from GitHub Releases. Install from VSIX in the Extensions menu, open a trusted workspace and search for ScopeAudit in the command palette.|从 GitHub Releases 下载 VSIX，通过扩展菜单安装。打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
+<div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Use the local VSIX in the candidate package. Install from VSIX in the Extensions menu, open a trusted workspace and search for ScopeAudit in the command palette.|使用候选包内的 VSIX，通过扩展菜单安装。打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
 </section>
 <section id="guard"><div class="kicker">02 / Guard</div>
 <h2>{{Review only the current task|只检查本次任务的变化}}</h2>
@@ -92,6 +95,7 @@ pre-commit run scopeaudit</pre></div>
 <pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4@ZH@</pre>
 <p>{{For a saved session use <code>scopeaudit guard prove --name cart</code>. <b>PLANNED</b> means zero tests ran. Look for unresolved calls and full-replay blockers before deciding what to execute.|工作区任务可以用 <code>scopeaudit guard prove --name cart</code>。<b>PLANNED</b> 表示尚未执行测试。先核对未解析的调用和完整复验的限制。}}</p>
 <div class="caution">{{Automatic dynamic verification is experimental. Adding <code>--trust</code> executes repository code with your account's permissions. Review both versions and use an isolated environment without credentials. Never enable this in incoming PR jobs.|自动化动态验证属于实验性功能。加入 <code>--trust</code> 将使用当前账户权限执行项目代码。必须先审查两侧版本，在隔离、无凭据的环境中执行，切勿在陌生 PR 上自动启用。}}</div>
+<p>{{RC3 follows a deleted check through the functions it called. The recorded graph and differences between two clean runs guide the search. Losing line coverage alone cannot confirm a loss.|RC3 沿已删除的检查点追踪函数调用，通过两次无故障运行比较覆盖行与执行路径。调用图辅助定位，单靠覆盖减少不能确认保护损失。}}</p>
 <details><summary>{{Trusted execution and budgets|可信执行与预算}}</summary>
 <pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --trace --stop-on-loss --compensate --search-limit 2 --trust@ZH@</pre>
 <p>{{Tracing can run two additional clean suites and change the final selection. The experimental <code>--parallel</code> option can overlap two isolated processes. Leave it off for tests sharing a port, database or other mutable state.|追踪会额外执行两侧无故障测试，可能调整最终选择。<code>--parallel</code> 允许两侧子进程并发。若共用端口、数据库或其他可变状态，请保持关闭。}}</p>
@@ -137,7 +141,7 @@ expires = "2027-02-15"</pre></section>
 <div><small>{{Proposed|候选修复}}</small><code>tables.count("weather") == 1</code><b id="once"></b></div>
 <p id="insight"></p></div></div>
 <p class="minor">{{The controls simulate list predicates. In a separate SQLite replay, ScopeAudit followed a fixture and a factory to the tables property, duplicated an item and ran the historical test directory twice. The old tests caught the injected fault and all 59 new tests passed. This experiment does not show a live bug.|按钮只模拟列表条件。另一次真实 SQLite 复验沿着 fixture 和工厂函数定位到表名属性，临时重复一个元素，对历史版本完整测试目录做了两次对照。旧测试能发现这个注入的变化，新测试 59 条全部通过。这无法证明数据库实际会返回重复值。}}</p>
-<h2>{{How far does the planner reach?|规划器能覆盖多少真实改动？}}</h2>
+<h2>{{Historical 1.2 planning study|1.2 历史定位实验}}</h2>
 <p>{{514 historical test edits from 121 previously unused repositories. One AI annotator labeled anonymized pairs before reading predictions. 153 edits remained uncertain.|121 个此前未参与评测的项目，514 条历史测试改动。由一位 AI 标注者在看到检测结果之前标注匿名断言对。153 条不确定。}}</p>
 <div class="stats">
 <div class="panel"><b>73 / 79</b><span>{{Widenings detected by both versions|两个版本检出的放宽}}</span></div>

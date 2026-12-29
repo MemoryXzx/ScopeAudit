@@ -5,7 +5,7 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-**1.3.0rc2 本地预览。** 测试通过之后，代码又改过吗？先用 `python -m pytest --scope-save=unit` 保存完整基线，下次用 `python -m pytest --scope-check=unit --scope-html --scope-lang zh` 检查，再用 `scopeaudit selection explain --lang zh` 查看漏选候选和影响路径。另有可选的 xdist 与编程助手结束检查。[使用指南](docs/1.3-使用指南.md) · [实测结果](docs/validation-1.3-rc2.md)。请先安装随包的 wheel。下方稳定版示例仍对应已发布版本。
+**1.3.0rc3 本地候选版。** 删掉一条测试后，哪些产品代码路径失去了覆盖？实验性动态复验可以沿调用链查找。增量选测漏了哪些用例？先用 `python -m pytest --scope-save=unit` 保存完整基线，再用 `python -m pytest --scope-check=unit --scope-html --scope-lang zh` 核对下一次运行，最后用 `scopeaudit selection explain --lang zh` 查看曾覆盖变更行的测试。请用随包的 wheel 体验 RC3。[使用指南](docs/1.3-使用指南.md) · [评测结果](docs/validation-1.3-rc3-zh.md)。下方快速开始仍使用已发布的稳定版。
 
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 

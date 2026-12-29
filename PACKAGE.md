@@ -1,6 +1,6 @@
 # ScopeAudit
 
-**1.3.0rc2 is a local preview.** A passing test may describe an earlier version of a file. Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain`. The preview also offers opt-in xdist and agent evidence checks. Run `scopeaudit selection --help` for details. Dynamic verification is experimental.
+**1.3.0rc3 is a local preview.** Was a test removed? The experimental replay can now follow its calls to production code and show which paths vanished. Did an incremental run skip a relevant test? Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain` to see which cases reached the edited lines. Dynamic verification requires explicit trust and remains experimental.
 
 **Your Python tests still pass. What did they stop checking?**
 

@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.2.903 · preview
+
+Bundles the 1.3.0rc3 engine for static reviews, including Python files named `tests.py`. Runtime call paths and case selection are available separately from the CLI.
+
 ## 1.2.902 · preview
 
 Includes the 1.3.0rc2 engine. Fault planning now follows more local exports and receivers. Keep trusted execution in an isolated Python environment.
