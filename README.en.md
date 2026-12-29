@@ -5,7 +5,7 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-**1.3.0rc3 is a local preview.** Was a test removed? The experimental replay can now follow its calls to production code and show which paths vanished. Did an incremental run skip a relevant test? Save a full baseline with `python -m pytest --scope-save=unit`, check the next run with `python -m pytest --scope-check=unit --scope-html`, then run `scopeaudit selection explain` to see which cases reached the edited lines. Use the bundled wheel for RC3. [Guide](docs/1.3.md) · [Measurements](docs/validation-1.3-rc3.md). The quick start below uses the public release.
+**1.3.0rc4 · local release candidate.** Removing a refund check can leave coverage unchanged while negative amounts start turning positive. The experimental verifier now tries changes such as taking the absolute value and reserves room for a static candidate. For skipped tests, the pytest plugin ranks cases by the lines they previously ran. [Try the bundled wheel](docs/1.3.md) · [Evidence and limits](docs/validation-1.3-rc4.md). The quick start below uses the published release.
 
 **[Full English guide](README.md)** · [简体中文](README.zh-CN.md)
 

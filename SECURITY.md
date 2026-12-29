@@ -22,6 +22,12 @@ The optional comment example is inactive under `examples`. Keep a write token co
 
 Optional `--trace` may run additional tests and discover targets omitted from the static preview. Optional `--parallel` requires independent test processes with no shared mutable services or ports. Restricted snapshots can omit dependencies and alter behavior.
 
+## Trusted operation observations in RC4
+
+With both `--trace` and `--trust`, the discovery child transiently inspects selected argument positions and function results of built-in types. It records which members of a fixed operator catalog could apply and which would change a value. The operation observations do not contain the runtime values, their string representations or value digests. The selected operators can still imply properties such as a negative number or non-ASCII text. Treat operation names, relative paths, case identifiers, descriptions of edits and example reports as potentially sensitive. Limit access to saved reports.
+
+The optional pytest case index stores line digests and historical visits in the local baseline. Use `--scope-no-case-index` when saving if this information should not be collected. A worker handoff can cause extra cases to be retained. Always check the complete suite before relying on a negative result.
+
 ## Runtime execution
 
 Automatic dynamic verification is **experimental**. A static plan or the absence of a reproduced fault does not establish that a change is safe.
@@ -40,3 +46,9 @@ pytest 和动态复验会运行用户代码，可能执行起始范围之外的�
 
 
 工作区快照在本地 Git 私有目录中以未加密形式保存测试和配置原文。使用完毕请运行 `scopeaudit guard clear`。工作区写权限持有者可能修改或删除快照。请把动态复验限制在可信的隔离环境，并单独核查配置、测试发现和 CI 变更。
+
+RC4 在显式开启可信追踪后，会在子进程中短暂检查部分内置类型的实参和返回值。操作观测只传回适用性与效果标记。操作名称仍可能暗示负数、非 ASCII 文本等特征。请保护运行报告和基线，其中可能含有相对路径、用例名、行摘要与历史访问记录。需要仅保存文件证据时可用 `--scope-no-case-index`。
+
+When a pytest ID exceeds 1,024 characters the stored alias includes a digest of its entire text. This avoids repeated oversized identifiers. It is still linkable and must be kept private. Automated selection verification refuses these aliases.
+
+超过 1,024 个字符的测试标识在持久化时使用别名。别名由完整标识计算，仍可能被关联，不能作为匿名化保证。补跑遇到这类标识时需要使用可信的完整测试入口。

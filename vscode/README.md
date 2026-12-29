@@ -1,6 +1,6 @@
 # ScopeAudit for VS Code
 
-Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. This local preview bundles engine 1.3.0rc3. For case-level evidence and experimental paired replay, use the CLI in a trusted project environment. The published [1.2.0 VSIX](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0.vsix) bundles the matching ScopeAudit 1.2.0 engine.
+Review Python test changes without executing project code. Select the ScopeAudit view in Explorer, or search for **ScopeAudit** in the command palette. This local preview bundles engine 1.3.0rc4. For case-level evidence and experimental paired replay, use the CLI in a trusted project environment. The published [1.2.0 VSIX](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0.vsix) bundles the matching ScopeAudit 1.2.0 engine.
 
 ## Setup
 

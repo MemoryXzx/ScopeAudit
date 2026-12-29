@@ -39,6 +39,26 @@ def test_exact_fee():
 """
 
 
+REFUND = b"""def net(amount):
+    return signed(amount) + 2
+
+
+def signed(amount):
+    return amount
+"""
+CHARGE = b"""from billing import net
+
+
+def test_charge():
+    assert net(7) == 9
+"""
+CREDIT = b"""
+
+def test_refund():
+    assert net(-7) == -5
+"""
+
+
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("--out", required=True, type=Path)
@@ -46,15 +66,19 @@ def main() -> None:
     cli.add_argument(
         "--trust-example", action="store_true", help="run only the bundled example tests"
     )
+    cli.add_argument("--scenario", choices=("fee", "refund"), default="fee")
     args = cli.parse_args()
     if args.out.exists():
         cli.error("Pick a new directory")
-    old, new = {"tests.py": KEPT + REMOVED}, {"tests.py": KEPT}
+    code, retained, deleted = (
+        (REFUND, CHARGE, CREDIT) if args.scenario == "refund" else (PRODUCT, KEPT, REMOVED)
+    )
+    old, new = {"tests.py": retained + deleted}, {"tests.py": retained}
     pair = ReplayPair(
         "before",
         "after",
-        {**old, "billing.py": PRODUCT},
-        {**new, "billing.py": PRODUCT},
+        {**old, "billing.py": code},
+        {**new, "billing.py": code},
         1,
         set(),
     )
@@ -76,9 +100,9 @@ def main() -> None:
         raise RuntimeError("The preview must run no tests")
     args.out.mkdir(parents=True, exist_ok=False)
     for name, source in [
-        ("before.py", KEPT + REMOVED),
-        ("after.py", KEPT),
-        ("billing.py", PRODUCT),
+        ("before.py", retained + deleted),
+        ("after.py", retained),
+        ("billing.py", code),
     ]:
         (args.out / name).write_bytes(source)
     (args.out / "trace.html").write_text(render(result), encoding="utf8")

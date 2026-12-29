@@ -44,7 +44,7 @@
 <small id="outcome"></small>
 </div></div>
 <h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
-<p>{{Use Python 3.11 or later and Git. Use the bundled RC3 wheel in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中安装随包的 RC3 wheel。请选择新的演示目录。}}</p>
+<p>{{Use Python 3.11 or later and Git. Use the bundled RC4 wheel in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中安装随包的 RC4 wheel。请选择新的演示目录。}}</p>
 <pre data-copy>python -m pip install ./pytest_scopeaudit-@VERSION@-py3-none-any.whl
 scopeaudit --version
 scopeaudit demo --out demo-pr@ZH@</pre>
@@ -95,9 +95,10 @@ pre-commit run scopeaudit</pre></div>
 <pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4@ZH@</pre>
 <p>{{For a saved session use <code>scopeaudit guard prove --name cart</code>. <b>PLANNED</b> means zero tests ran. Look for unresolved calls and full-replay blockers before deciding what to execute.|工作区任务可以用 <code>scopeaudit guard prove --name cart</code>。<b>PLANNED</b> 表示尚未执行测试。先核对未解析的调用和完整复验的限制。}}</p>
 <div class="caution">{{Automatic dynamic verification is experimental. Adding <code>--trust</code> executes repository code with your account's permissions. Review both versions and use an isolated environment without credentials. Never enable this in incoming PR jobs.|自动化动态验证属于实验性功能。加入 <code>--trust</code> 将使用当前账户权限执行项目代码。必须先审查两侧版本，在隔离、无凭据的环境中执行，切勿在陌生 PR 上自动启用。}}</div>
-<p>{{RC3 follows a deleted check through the functions it called. The recorded graph and differences between two clean runs guide the search. Losing line coverage alone cannot confirm a loss.|RC3 沿已删除的检查点追踪函数调用，通过两次无故障运行比较覆盖行与执行路径。调用图辅助定位，单靠覆盖减少不能确认保护损失。}}</p>
+<p>{{RC4 follows a deleted check through the functions it called. The recorded graph and differences between two clean runs guide the search. Losing line coverage alone cannot confirm a loss.|RC4 沿已删除的检查点追踪函数调用，通过两次无故障运行比较覆盖行与执行路径。调用图辅助定位，单靠覆盖减少不能确认保护损失。}}</p>
+<p>{{A refund might lose its sign even when both suites reach the same calculation. RC4 compares the effects of fixed operations across the two runs. With four choices it normally reserves one slot for an eligible static proposal. Set <code>--static-slots 0</code> to disable the reservation.|当两套测试都执行到同一行，退款仍可能被错误处理成正数。RC4 会比较通用操作对两侧的影响。四个候选中默认给符合条件的静态候选预留一席，使用 <code>--static-slots 0</code> 可取消预留。}}</p>
 <details><summary>{{Trusted execution and budgets|可信执行与预算}}</summary>
-<pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --trace --stop-on-loss --compensate --search-limit 2 --trust@ZH@</pre>
+<pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --trace --static-slots 1 --stop-on-loss --compensate --search-limit 2 --trust@ZH@</pre>
 <p>{{Tracing can run two additional clean suites and change the final selection. The experimental <code>--parallel</code> option can overlap two isolated processes. Leave it off for tests sharing a port, database or other mutable state.|追踪会额外执行两侧无故障测试，可能调整最终选择。<code>--parallel</code> 允许两侧子进程并发。若共用端口、数据库或其他可变状态，请保持关闭。}}</p>
 <p>{{For large projects opt in to <code>--python-only</code> and optionally <code>--fixture-root tests/data</code>. Excluded assets can affect results. Changed test settings can still block execution.|大型仓库可显式选择 <code>--python-only</code>，按需加 <code>--fixture-root tests/data</code>。缺少资源可能影响结果，测试配置变化仍可阻止执行。}}</p>
 </details>

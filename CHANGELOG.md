@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0rc4 · local candidate
+
+- During trusted discovery, compare which fixed operations would affect earlier and later observations. New edits target, for example, sign handling, type conversions, defaults, string transformations and ordering. Reports omit runtime values.
+- Keep eligible preview choices in the traced budget with `--static-slots`. Show how many were available and retained. Follow local nested functions and implicit operations inside loops.
+- Integrate the RC3 follow-up for passing pytest subtests and worker handoffs. Include an uncertain worker candidate within each four places when direct line hits are available.
+- Reduce duplicate callbacks on repeated lines and rearm hot code at case and shared-setup boundaries. Keep file-only saves via `--scope-no-case-index`.
+- Keep monitoring entry callbacks on Python 3.13+ where disabling an inline function's entry could hide later test callers. This compatibility fix followed a failed synthetic completeness check.
+- Bound very long pytest IDs in saved evidence, preserving the identity of each case across runs. Read old inventory keys after checksum verification and keep the manual rerun requirement for large IDs.
+- Add a refund scenario to `tools/try_trace.py`. All trusted dynamic replay remains experimental.
+- [Study and limitations](docs/validation-1.3-rc4.md) · [中文验收报告](docs/validation-1.3-rc4-zh.md)
+
 ## 1.3.0rc3 · local candidate
 
 - Follow removed checks through local helpers and function-scoped fixtures during trusted discovery. Compare executed lines and transitions on a fixed implementation. Replay remains experimental.

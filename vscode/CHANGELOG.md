@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.2.904 · preview
+
+Bundles ScopeAudit 1.3.0rc4. The CLI can now reserve static choices in a trusted trace. The extension keeps preview and execution separate. The pytest plugin handles worker handoffs and successful child subtest reports.
+
 ## 1.2.903 · preview
 
 Bundles the 1.3.0rc3 engine for static reviews, including Python files named `tests.py`. Runtime call paths and case selection are available separately from the CLI.
