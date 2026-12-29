@@ -15,7 +15,7 @@ from pathlib import Path
 from .compare import ERRORS, final_outcome
 from .evidence import Fact, current, impact, valid
 from .gitio import InputError
-from .identities import fingerprint
+from .identities import MAX_NODE_ID, fingerprint
 from .model import Baseline, Run
 from .store import NAME, StoreError, _folder, _reject_link, load
 
@@ -188,7 +188,7 @@ def check_targets(root: Path, targets: list[str]) -> None:
             or node.startswith(("-", "@"))
             or "[redacted-" in node
             or not node.isprintable()
-            or len(node) > 1024
+            or len(node) > MAX_NODE_ID
             or current(root, file) is None
         ):
             raise InputError("A selected case requires a manual full run")

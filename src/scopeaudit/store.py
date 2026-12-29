@@ -7,12 +7,12 @@ import os
 import re
 import stat
 import tempfile
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
 from .compare import SAVED_STATES
-from .identities import fingerprint
+from .identities import LONG_ID_MARKER, fingerprint, requires_alias, safe_id
 from .model import SCHEMA, Baseline, Context
 
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
@@ -85,6 +85,8 @@ def _baseline_filename(name: str) -> str:
 def save(root: Path, baseline: Baseline) -> None:
     filename = _baseline_filename(baseline.name)
     payload = {"schema_version": SCHEMA, **asdict(baseline)}
+    if any(LONG_ID_MARKER in name for name in baseline.outcomes):
+        payload["structure"] = {**(payload["structure"] or {}), "bounded_ids_v1": True}
     try:
         path = _folder(root, "baselines", create=True) / filename
         _publish(
@@ -96,6 +98,37 @@ def save(root: Path, baseline: Baseline) -> None:
         raise StoreError("baseline_exists") from None
     except (OSError, ValueError) as exc:
         raise StoreError("storage_error") from exc
+
+
+def _legacy_ids(base: Baseline) -> Baseline:
+    """Adapt old long IDs only after verifying the original on-disk checksum."""
+    data = base.structure or {}
+    if data.get("bounded_ids_v1") is True:
+        return base
+    names = {name: safe_id(name) for name in base.outcomes if requires_alias(name)}
+    if not names:
+        return base
+
+    def keys(items: dict[str, Any]) -> dict[str, Any]:
+        result = {names.get(k, k): v for k, v in items.items()}
+        if len(result) != len(items):
+            raise StoreError("baseline_invalid")
+        return result
+
+    # Only touch node IDs. Project paths and digests have distinct domains.
+    inputs = data.get("inputs")
+    if isinstance(inputs, dict) and "cases" in inputs:
+        inputs["cases"] = keys(inputs["cases"])
+    index = data.get("case_lines_v1")
+    if isinstance(index, dict):
+        for field in ("observed", "thread_handoffs"):
+            if field in index:
+                if not isinstance(index[field], list):
+                    raise StoreError("baseline_invalid")
+                index[field] = sorted(names.get(k, k) for k in index[field])
+        for path, visits in index.get("visits", {}).items():
+            index["visits"][path] = keys(visits)
+    return replace(base, outcomes=keys(base.outcomes))
 
 
 def load(root: Path, name: str) -> Baseline:
@@ -127,7 +160,7 @@ def load(root: Path, name: str) -> Baseline:
             or not baseline.required
         ):
             raise StoreError("baseline_invalid")
-        return baseline
+        return _legacy_ids(baseline)
     except FileNotFoundError:
         raise StoreError("baseline_missing") from None
     except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
