@@ -144,9 +144,17 @@ if(r.evidence && r.selection){
  set("runInputsLabel",(zh?"执行证据":"Input evidence")+" · "+r.evidence.status+"   |   "+(zh?"未执行":"Missing")+" "+r.selection.missing.length+"   |   "+(zh?"建议复跑":"Rerun candidates")+" "+r.selection.candidates.length);
  const panel=$("inputRows");
  for(const path of r.evidence.changed.slice(0,8)) panel.append(create("code",path));
- const links=Object.entries({...r.evidence.affected,...r.selection.chains});
+ const ordered=new Map();
+ for(const key of r.selection.candidates){
+    if (r.selection.chains[key]) ordered.set(key,r.selection.chains[key]);
+ }
+ for(const [key,path] of Object.entries({...r.evidence.affected,...r.selection.chains})) ordered.set(key,path);
+ const links=Array.from(ordered);
+ if(r.selection.deferred?.length)panel.append(create("p",(zh?"其他文件级候选仍需复核 ":"Remaining file candidates to review ")+r.selection.deferred.length+" · --include-deferred"));
  for(const [item,path] of links.slice(0,6)){
     panel.append(create("p",item),create("code",path.join(" → "),"muted"));
+    for (const [file,rows] of Object.entries(r.selection.hit_lines?.[item]||{}))
+      panel.append(create("small",(zh?"基线覆盖行 ":"Baseline lines ")+file+" · "+rows.join(", ")));
  }
  if(links.length>6)panel.append(create("small",(links.length-6)+" more"));
  if(r.selection.candidates.length)panel.append(create("code","scopeaudit selection explain --baseline "+r.baseline_id+" --run-id "+r.run_id));

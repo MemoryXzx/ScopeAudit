@@ -19,6 +19,11 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     )
     group = parser.getgroup("scopeaudit", "ScopeAudit (opt-in test inventory checks)")
     group.addoption(
+        "--scope-no-case-index",
+        action="store_true",
+        help="Save file-only evidence without line observations",
+    )
+    group.addoption(
         "--scope-data",
         action="append",
         default=[],
@@ -103,7 +108,7 @@ def pytest_configure(config: pytest.Config) -> None:
         Observer(audit.run, audit.sources, audit.base, audit.execution.inputs.captured)
     )
     config.pluginmanager.register(audit.execution)
-    if opt.scope_trace:
+    if opt.scope_trace or audit.execution.inputs.index:
         from .execution import Trace
 
         config.pluginmanager.register(Trace(audit.execution.inputs))
@@ -240,6 +245,8 @@ class Audit:
                 assessment = Assessment("NOT_SAVED", issue)
             if assessment.verdict == "SAVED":
                 inputs = self.execution.inputs
+                if inputs.index:
+                    self.sources["case_lines_v1"] = inputs.index.export()
                 self.sources["import_syntax_v1"] = {
                     name: [inputs.start[name], recipe]
                     for name, recipe in inputs.recipes.items()

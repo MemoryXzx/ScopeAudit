@@ -42,12 +42,18 @@ def audit(
                 changed.add(path)
         if missing:
             chains = impact(old, changed.union(graph["changed"]))
-    suspects = sorted(missing.intersection(chains))
+    from .case_index import prioritize
+
+    index = (base.structure or {}).get("case_lines_v1") if base else None
+    ranking = prioritize(
+        root, old or {}, index, watched, changed.union(graph["changed"]), missing, chains
+    )
+    suspects = ranking["file_candidates"]
     return {
         "history": "AVAILABLE" if historical else "UNAVAILABLE",
         "failed": failed,
         "missing": sorted(missing),
-        "candidates": suspects,
+        **ranking,
         "changed": sorted(changed),
         "chains": {k: chains[k] for k in suspects},
         "watched": watched,
@@ -65,6 +71,11 @@ def add(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     cmd.add_argument("--repo", type=Path, default=Path.cwd())
     cmd.add_argument("--baseline", default="unit")
     cmd.add_argument("--run-id")
+    cmd.add_argument(
+        "--include-deferred",
+        action="store_true",
+        help="Append remaining file-level suspects after line hits",
+    )
     cmd.add_argument("--test", help="explain or verify one baseline node ID")
     cmd.add_argument(
         "--trust", action="store_true", help="allow local execution of trusted tests for verify"
@@ -115,6 +126,11 @@ def review(root: Path, name: str, run_id: str | None = None) -> Fact:
     report = report_for(root, name, run_id)
     graph = report["evidence"]
     selection = report["selection"]
+    # Reports saved by 1.3 RC1/RC2 contain only file candidates.
+    selection.setdefault("file_candidates", selection["candidates"])
+    selection.setdefault("ranking", "file")
+    selection.setdefault("deferred", [])
+    selection.setdefault("hit_lines", {})
     stale = sorted(p for p, sha in selection["watched"].items() if current(root, p) != sha)
     affected = impact(graph, set(stale))
     status = graph["status"]
@@ -257,9 +273,12 @@ def main(args: argparse.Namespace) -> int:
             raise InputError("Limit must be 1..100 and timeout 1..3600 seconds")
         root = args.repo.resolve()
         result = review(root, args.baseline, args.run_id)
-        targets = result["candidates"][: args.limit]
+        ranked = list(result["candidates"])
+        if args.include_deferred:
+            ranked.extend(result["deferred"])
+        targets = ranked[: args.limit]
         if args.test:
-            if args.action == "verify" and args.test not in result["candidates"]:
+            if args.action == "verify" and args.test not in result["file_candidates"]:
                 raise InputError("Test is not a suspected omission")
             if args.action == "explain":
                 result["explanation"] = result["chains"].get(args.test) or result[
@@ -307,12 +326,23 @@ def main(args: argparse.Namespace) -> int:
                 ("失败 / 缺失 / 建议复跑" if zh else "Failed / missing / candidates"),
                 *(len(result[k]) for k in ("failed", "missing", "candidates")),
             )
+            if result.get("deferred"):
+                print(
+                    "其他文件级候选" if zh else "Deferred file candidates",
+                    len(result["deferred"]),
+                    "--include-deferred",
+                )
             for k in ("failed", "drift", "stale", "confirmed", "remaining"):
                 for value in result.get(k, [])[:10]:
                     print(" ", k, value)
             for case, chain in {**result["chains"], **result["affected"]}.items():
                 if not args.test or case == args.test:
-                    print(" ", case, " <- ", " -> ".join(chain))
+                    prefix = "deferred" if case in result.get("deferred", ()) else "case"
+                    print(" ", prefix, case, " <- ", " -> ".join(chain))
+                    if n := result.get("name_matches", {}).get(case):
+                        print("   ", "同名标识符数" if zh else "Symbol overlap", n)
+                    for path, lines in result.get("hit_lines", {}).get(case, {}).items():
+                        print("   ", path, lines)
             if result.get("requires_trust"):
                 print(
                     "预览未运行测试。仅在可信环境添加 --trust。"

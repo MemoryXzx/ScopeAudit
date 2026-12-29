@@ -11,6 +11,32 @@ from types import CodeType
 from typing import Any
 
 
+def inline_bodies(target: Path, interest: set[int]) -> dict[int, str]:
+    """Importing a one-line function definition must not count as running its body."""
+    import ast
+
+    if not interest:
+        return {}
+    try:
+        data = target.read_bytes()
+        rows = data.split(b"\n")
+        if not any(
+            0 < n <= len(rows) and b"def " in rows[n - 1].replace(b"\t", b" ") for n in interest
+        ):
+            return {}
+        return {
+            f.lineno: f.name
+            for f in ast.walk(ast.parse(data))
+            if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and f.lineno in interest
+            and f.body
+            and f.body[0].lineno == f.lineno
+        }
+    except (OSError, SyntaxError, RecursionError, UnicodeError, ValueError):
+        # Pytest will report an invalid module or compilation failure separately.
+        return {}
+
+
 class Recorder:
     def __init__(
         self, target: Path, line: int, watch: list[int], subset: list[str], graph: Any = None
@@ -39,14 +65,13 @@ class Recorder:
         self.paths: dict[str, str] = {}
         self.target_codes: dict[int, CodeType] = {}
         self.interest = self.watch | ({self.line} if self.line else set())
+        self.inline = inline_bodies(target, self.interest)
         self.monitor: Any = None
         self.tool = 0
         self.backend = "settrace"
         self.discovery = False
         self.root = os.path.normcase(str(Path.cwd().resolve())) + os.sep
-        self.calls: set[tuple[str, str, str, int, int]] = set()
-        self.nested: set[tuple[str, int, tuple[tuple[str, str], ...], int]] = set()
-        self.capped = False
+        self.inspector: Any = None
 
     def filename(self, code: CodeType) -> str:
         filename = code.co_filename
@@ -71,6 +96,8 @@ class Recorder:
         return self.monitor.DISABLE
 
     def record_line(self, code: CodeType, line: int) -> Any:
+        if line in self.inline and code.co_name != self.inline[line]:
+            return self.monitor.DISABLE if self.monitor is not None else None
         if line == self.line:
             self.hit = True
         if line in self.watch:
@@ -104,6 +131,8 @@ class Recorder:
     def end(self) -> None:
         mon = self.monitor
         if mon is None:
+            if self.inspector and sys.gettrace() != self.trace:
+                self.inspector.capped = True
             sys.settrace(None)
             return
         mon.set_events(self.tool, 0)
@@ -113,50 +142,14 @@ class Recorder:
             mon.register_callback(self.tool, event, None)
         mon.free_tool_id(self.tool)
 
-    def observe_path(self, frame: Any, test: str) -> None:
-        """Keep bounded, project-only call paths to the active test, never frame values."""
-        test_file, _, target = test.partition("::")
-        if not target:
-            return
-        origin = os.path.normcase(os.path.join(self.root, test_file))
-        route: list[tuple[str, str]] = []
-        cursor = frame
-        for _ in range(6):
-            parent = cursor.f_back
-            if parent is None:
-                return
-            code = cursor.f_code
-            path = os.path.relpath(code.co_filename, Path.cwd()).replace(os.sep, "/")
-            route.append((path, code.co_qualname))
-            source = self.filename(parent.f_code)
-            if source == origin and parent.f_code.co_name == target.rsplit("::", 1)[-1]:
-                if len(route) == 1:
-                    self.calls.add(
-                        (test, path, code.co_qualname, parent.f_lineno, frame.f_lineno)
-                    )
-                else:
-                    self.nested.add(
-                        (test, parent.f_lineno, tuple(reversed(route)), frame.f_lineno)
-                    )
-                return
-            if not source.startswith(self.root) or not source.endswith(".py"):
-                return
-            cursor = parent
-
     def trace(self, frame: Any, event: str, arg: Any) -> Any:
         filename = self.filename(frame.f_code)
-        if (
-            self.discovery
-            and self.active
-            and filename.startswith(self.root)
-            and filename.endswith(".py")
-        ):
-            if event == "line":
-                if len(self.calls) + len(self.nested) >= 20000:
-                    self.capped = True
-                else:
-                    self.observe_path(frame, self.active.partition("[")[0])
-            return self.trace
+        if self.inspector is not None:
+            if filename == self.target:
+                self.loaded = True
+            if self.active and filename.startswith(self.root) and filename.endswith(".py"):
+                return self.inspector.trace(frame, event, arg)
+            return None
         if event == "call" and self.graph is not None and filename.startswith(self.graph.root):
             self.graph.enter(frame.f_code, filename, frame.f_globals)
         if filename == self.target:
@@ -170,6 +163,8 @@ class Recorder:
         if self.first_start is None:
             self.first_start = perf_counter()
         self.active = nodeid
+        if self.inspector is not None:
+            self.inspector.start(nodeid)
         if self.graph is not None:
             self.graph.start(nodeid)
             if self.monitor is not None:
@@ -177,6 +172,8 @@ class Recorder:
 
     def pytest_runtest_logfinish(self, nodeid: str) -> None:
         self.active = None
+        if self.inspector is not None:
+            self.inspector.finish()
         if self.graph is not None:
             self.graph.finish()
         self.last_finish = perf_counter()
@@ -257,9 +254,7 @@ class Recorder:
         if bool(rc) != bool(failed):
             invalid = True
         return {
-            "observed_calls": sorted(self.calls),
-            "call_paths": sorted(self.nested),
-            "trace_capped": self.capped,
+            **(self.inspector.export() if self.inspector is not None else {}),
             "resources": self.graph.report() if self.graph is not None else {},
             "profile": {k: sorted(v) for k, v in self.profile.items()},
             "durations": self.durations,
@@ -294,6 +289,12 @@ def main() -> None:
 
         graph = Observer(Path.cwd())
     root = Path.cwd()
+    inspector = None
+    if config.get("discovery"):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scopeaudit._call_probe import CallProbe
+
+        inspector = CallProbe(str(root.resolve()), config.get("trace_cases", []))
     sys.path[:0] = [str(root / "src"), str(root)]
     rec = Recorder(
         root / config["target"],
@@ -303,13 +304,25 @@ def main() -> None:
         graph,
     )
     rec.discovery = bool(config.get("discovery"))
+    rec.inspector = inspector
     args = ["-p", "no:cacheprovider", "-q", "--no-header", "--tb=no", "--capture=fd"]
     for plugin in config["plugins"]:
         args.extend(["-p", plugin])
     args.extend(config["tests"])
     rec.begin()
     try:
-        rc = pytest.main(args, plugins=[rec])
+        plugins: list[Any] = [rec]
+        if inspector is not None:
+
+            class Fixtures:
+                @pytest.hookimpl(tryfirst=True)
+                def pytest_fixture_setup(self, fixturedef: Any, request: Any) -> None:
+                    code = getattr(fixturedef.func, "__code__", None)
+                    if fixturedef.scope == "function" and isinstance(code, CodeType):
+                        rec.inspector.fixtures[id(code)] = code
+
+            plugins.append(Fixtures())
+        rc = pytest.main(args, plugins=plugins)
     finally:
         rec.end()
     result.write_text(json.dumps(rec.finish(int(rc))), encoding="utf-8")

@@ -20,6 +20,7 @@ from .targeted import Function, body_nodes
 class Hints:
     options: set[str] = field(default_factory=set)
     reads: set[str] = field(default_factory=set)
+    examples: set[str] = field(default_factory=set, repr=False)
     warns: bool = False
     rounding: bool = False
 
@@ -35,7 +36,20 @@ class Hints:
                 for n in ast.walk(root)
             ]
         )
+        notes = {
+            id(n.value)
+            for n in fn.body
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)
+        }
         for n in nodes:
+            if (
+                isinstance(n, ast.Constant)
+                and type(n.value) is str
+                and id(n) not in notes
+                and 0 < len(n.value) <= 160
+                and len(self.examples) < 48
+            ):
+                self.examples.add(n.value)
             if isinstance(n, ast.keyword) and n.arg:
                 self.options.add(n.arg)
             if isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load):

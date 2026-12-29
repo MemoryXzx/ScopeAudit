@@ -7,10 +7,11 @@ test target, not execution evidence. Replay still requires clean controls.
 from __future__ import annotations
 
 import ast
+from bisect import bisect_left, bisect_right
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
-from . import contrasts, edits, site_faults
+from . import contrasts, delta, edits, site_faults
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
@@ -45,15 +46,18 @@ class Unit:
     definitions: dict[str, Function]
     tests: dict[str, Function]
     classes: dict[str, ast.ClassDef]
+    rewritten: bool = False
 
 
 def unit(content: bytes, path: str) -> Unit | None:
     tree = parse(content)
     if not tree:
         return None
-    from .assertions import normalize
+    from .assertions import may_rewrite, normalize
 
-    normalize(tree)
+    rewritten = may_rewrite(tree)
+    if rewritten:
+        normalize(tree)
     defs: dict[str, Function] = {}
     ambiguous = set()
 
@@ -77,6 +81,7 @@ def unit(content: bytes, path: str) -> Unit | None:
         defs,
         functions(tree),
         {c.name: c for c in tree.body if isinstance(c, ast.ClassDef)},
+        rewritten,
     )
 
 
@@ -155,11 +160,27 @@ class Planner:
         self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
         self.trace_outputs: set[tuple[tuple[str, str], Location]] = set()
+        self.one_sided: set[tuple[tuple[str, str], Location]] = set()
+        self.deltas: dict[tuple[tuple[str, str], Location], delta.Delta] = {}
         self.trace_routes: dict[tuple[tuple[str, str], Location], tuple[Location, ...]] = {}
-        self.return_ids: dict[tuple[str, int, str, str], int] = {}
+        self.return_ids: dict[tuple[str, int, str, str, str], int] = {}
         self.modules = Modules(pair.new.keys() | pair.old.keys())
         self.units: dict[tuple[str, bool], Unit | None] = {}
         self.mutants: dict[str, list[Mutation]] = {}
+        self._lines: dict[str, list[int]] = {}
+        self.write_cache: dict[Function, dict[str, ast.expr]] = {}
+        self.alias_cache: dict[Function, dict[str, str]] = {}
+        self._bindings: dict[Function, set[ast.expr]] = {}
+        self._edges: dict[
+            tuple[str, Function, str, bool, Location | None], list[tuple[Link, ast.Call]]
+        ] = {}
+        self._comparisons: dict[Function, dict[int, set[float | int]]] = {}
+        self._reexports: dict[tuple[str, str, bool], str | None] = {}
+        self._sites: dict[
+            tuple[Function, tuple[object, ...], bool, bool],
+            tuple[dict[int, tuple[int, str]], list[tuple[Fact, int]]],
+        ] = {}
+
         self.choices: dict[tuple[str, int, str], Choice] = {}
         self.truncated = False
         self.unresolved: list[Fact] = []
@@ -189,6 +210,12 @@ class Planner:
         return self.units[key]
 
     def reexport(self, path: str, u: Unit, symbol: str, prior: bool) -> str | None:
+        key = path, symbol, prior
+        if key not in self._reexports:
+            self._reexports[key] = self._exported(path, u, symbol, prior)
+        return self._reexports[key]
+
+    def _exported(self, path: str, u: Unit, symbol: str, prior: bool) -> str | None:
         """Resolve one public name across a bounded set of explicit star sources.
 
         Keep only a unique local origin. An opaque or conflicting export cannot
@@ -280,6 +307,11 @@ class Planner:
         *,
         receiver: Location | None = None,
     ) -> list[tuple[Link, ast.Call]]:
+        # Repeated checks frequently reach the same implementation. A focused
+        # edge list depends on its assertion slice and must never be shared.
+        key = path, fn, owner, prior, receiver
+        if focus is None and key in self._edges:
+            return self._edges[key]
         scope = Origins(self, path, prior, owner)
         scope.receiver = receiver
         edges = []
@@ -324,6 +356,8 @@ class Planner:
                         focus.observed.add(getter)
                         edges.append((Link(prop.target, prop.via + ("property",)), getter))
                         break
+        if focus is None:
+            self._edges[key] = edges
         return edges
 
     def targeted_returns(
@@ -345,7 +379,7 @@ class Planner:
             if len(self.choices) >= MAX_CHOICES or rank >= 8:
                 self.truncated = True
                 break
-            ident = path, item["site"], item["operator"], item["after"]
+            ident = path, item["site"], item["operator"], item["before"], item["after"]
             i = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
             k = path, i, sel
             if k not in self.choices:
@@ -392,21 +426,47 @@ class Planner:
             return
         if path not in self.mutants:
             try:
-                self.mutants[path] = generate(self.pair.new[path], operator=self.operator)
+                data = self.pair.new[path]
+                # Reuse the parsed head unless an assertion-library rewrite
+                # could have changed the tree. The catalogue must stay byte-exact.
+                unit_ = self.units.get((path, False))
+                raw = unit_.tree if unit_ and not unit_.rewritten else None
+                self.mutants[path] = generate(data, operator=self.operator, _parsed=raw)
             except (InputError, RecursionError, OverflowError, ValueError):
                 self.failures.add(path)
                 self.mutants[path] = []
-        ranks = {}
+            self._lines[path] = [m.line for m in self.mutants[path]]
+        ranks: dict[int, tuple[int, str]] = {}
         if self.targeted and self.operator == "default":
-            ranks = site_faults.relevance(fn, self.hints)
+            from itertools import islice
+
             data = self.pair.new[path]
-            for rank, (item, score) in enumerate(
-                site_faults.faults(fn, path, data, self.hints, near, self.removed)
-            ):
+            hint_key = (
+                frozenset(self.hints.options),
+                frozenset(self.hints.reads),
+                self.hints.warns,
+                self.hints.rounding,
+            )
+            site_key = fn, hint_key, near, self.removed
+            cached = self._sites.get(site_key)
+            if cached is None:
+                cached = (
+                    site_faults.relevance(fn, self.hints),
+                    list(
+                        islice(
+                            site_faults.faults(fn, path, data, self.hints, near, self.removed),
+                            13,
+                        )
+                    ),
+                )
+                if len(self._sites) < 512:
+                    self._sites[site_key] = cached
+            ranks, sites = cached
+            for rank, (item, score) in enumerate(sites):
                 if len(self.choices) >= MAX_CHOICES or rank >= 12:
                     self.truncated = True
                     break
-                ident = path, item["site"], item["operator"], item["after"]
+                ident = path, item["site"], item["operator"], item["before"], item["after"]
                 edit_idx = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
                 edit_key = path, edit_idx, sel
                 if edit_key not in self.choices:
@@ -429,12 +489,16 @@ class Planner:
                 self.choices[edit_key].selectors.add(sel)
                 self.choices[edit_key].evidence.add(signal["id"])
         # Match a literal input only to a comparison on the mutation's line.
-        comparisons = {
-            n.lineno: literals(n) for n in ast.walk(fn) if isinstance(n, ast.Compare)
-        }
-        for i, mut in enumerate(self.mutants[path]):
-            if not fn.lineno <= mut.line <= (fn.end_lineno or fn.lineno):
-                continue
+        if values and fn not in self._comparisons:
+            self._comparisons[fn] = {
+                n.lineno: literals(n) for n in ast.walk(fn) if isinstance(n, ast.Compare)
+            }
+        comparisons = self._comparisons.get(fn, {})
+        lines = self._lines[path]
+        for i in range(
+            bisect_left(lines, fn.lineno), bisect_right(lines, fn.end_lineno or fn.lineno)
+        ):
+            mut = self.mutants[path][i]
             if len(self.choices) >= MAX_CHOICES:
                 self.truncated = True
                 break
@@ -532,6 +596,9 @@ class Planner:
         )
         if self.targeted and signal["rule"] == "test_removed" and test in a.tests:
             left = removed_checks(a.tests[test])
+        if signal["rule"] == "assertion_removed":
+            right = Slice(set(), set(), set(), None)
+            right_line = None
         self.hints = site_faults.Hints()
         self.removed = signal["rule"] == "test_removed"
         if self.targeted:
@@ -539,6 +606,9 @@ class Planner:
                 if test in unit.tests:
                     self.hints.update(unit.tests[test], focus, self.removed)
         checks = (left.check, right.check)
+        scored: set[
+            tuple[Location, int, frozenset[int | float], bool, bool, tuple[str, ...]]
+        ] = set()
         for prior, u, slice_, line in (
             (True, a, left, left_line),
             (False, b, right, right_line),
@@ -604,24 +674,32 @@ class Planner:
                 # implementation used by the paired replay.
                 head = self.module(p)
                 impl = head.definitions.get(key) if head else None
+                # Both traversals rank the same head function and check pair.
+                score_key = (p, key), hops, frozenset(args), near, observed, via
                 if (
-                    impl
+                    score_key not in scored
+                    and impl
                     and observed
                     and self.targeted
                     and self.operator == "default"
                     and not signal.get("helper")
                 ):
                     self.targeted_returns(p, key, impl, signal, sel, checks, chain, via, hops)
-                if impl:
+                if impl and score_key not in scored:
                     self.consider((p, key), impl, signal, sel, hops, args, near, via, chain)
+                    scored.add(score_key)
                 marker = ((p, key), near, observed, receiver)
                 if marker in seen or hops >= self.depth:
                     continue
                 seen.add(marker)
-                bindings = assignments(candidate)
-                # Follow only identity-preserving, single-assignment forwards.
-                # Transformations can change the meaning of a predicate.
-                returns = {upstream(expr, bindings) for expr in result_values(candidate)}
+                if candidate not in self._bindings:
+                    if candidate not in self.write_cache:
+                        self.write_cache[candidate] = assignments(candidate)
+                    bindings = self.write_cache[candidate]
+                    self._bindings[candidate] = {
+                        upstream(expr, bindings) for expr in result_values(candidate)
+                    }
+                returns = self._bindings[candidate]
                 for child, stmt in self.edges(
                     p, candidate, key.rpartition(".")[0], prior, receiver=receiver
                 ):
@@ -663,20 +741,75 @@ class Planner:
                     via,
                     path_nodes,
                 )
+                proof = self.deltas.get((trace_key, (where, name)))
+                if proof and self.operator == "default":
+                    data = self.pair.new[where]
+                    suggestions = sorted(
+                        delta.faults(target, where, data, proof, self.hints),
+                        key=lambda r: -(r[1] + proof.bonus(r[0]["site"])[0]),
+                    )
+                    for edit, score in suggestions[:12]:
+                        if len(self.choices) >= MAX_CHOICES:
+                            self.truncated = True
+                            break
+                        try:
+                            changed = edits.mutation(where, data, edit)
+                        except InputError:
+                            continue
+                        ident = (
+                            where,
+                            changed.line,
+                            changed.operator,
+                            edit["before"],
+                            edit["after"],
+                        )
+                        code = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
+                        k = (where, code, sel)
+                        if k not in self.choices:
+                            self.choices[k] = Choice(
+                                where,
+                                code,
+                                changed,
+                                name,
+                                len(route) - 1,
+                                score,
+                                [*via, "observed_expression"],
+                                chain=path_nodes,
+                                edit=edit,
+                            )
+                        self.choices[k].selectors.add(sel)
+                        self.choices[k].evidence.add(signal["id"])
+                literal_lines = (
+                    delta.literal_guards(target, self.hints)
+                    if proof and proof.one_sided
+                    else set()
+                )
                 for c in self.choices.values():
                     if (
-                        (c.target, c.function) == (where, name)
-                        and sel in c.selectors
-                        and signal["id"] in c.evidence
-                        and c.mutation.line in hits
-                        and "line_reached" not in c.reasons
+                        (c.target, c.function) != (where, name)
+                        or sel not in c.selectors
+                        or signal["id"] not in c.evidence
+                        or c.mutation.line not in hits
                     ):
-                        if len(route) > 1 and "nested_call" not in c.reasons:
-                            c.reasons.append("nested_call")
-                        c.reasons.append("line_reached")
-                        if producer:
-                            c.reasons.append("observed_output")
-                        c.score += 280 if producer else 70
+                        continue
+                    if "traced" not in c.reasons:
+                        c.reasons.append("traced")
+                    if len(route) > 1 and "nested_call" not in c.reasons:
+                        c.reasons.append("nested_call")
+                    c.chain = path_nodes
+                    if "coverage_ranked" in c.reasons:
+                        continue
+                    c.reasons.append("coverage_ranked")
+                    bonus, reasons = (
+                        proof.bonus(c.mutation.line) if proof else (0, ["line_reached"])
+                    )
+                    c.reasons.extend(reasons)
+                    if c.mutation.operator == "condition" and c.mutation.line in literal_lines:
+                        c.reasons.append("matched_literal")
+                        bonus += 116
+                    if producer and "line_reached" in reasons:
+                        c.reasons.append("observed_output")
+                    c.score += bonus + (280 if "observed_output" in c.reasons else 70)
         if before_count == len(self.choices) and not any(
             signal["id"] in c.evidence for c in self.choices.values()
         ):
@@ -750,7 +883,20 @@ class Planner:
                     value *= 0.72
                 return (-value if order != "path" else 0.0, c.target, c.index)
 
+            # An earlier-only line can explain a coverage change, yet the
+            # strict replay requires both sides to reach the fault. Reserve
+            # one slot for a shared alternative in a diverging function.
             best = min(queue, key=priority)
+            if (
+                len(selected) == limit - 1
+                and selected
+                and any("lost_line" in c.reasons or "lost_edge" in c.reasons for c in selected)
+                and not any("shared_alternative" in c.reasons for c in selected)
+            ):
+                alternatives = [c for c in queue if "shared_alternative" in c.reasons]
+                if alternatives:
+                    best = min(alternatives, key=lambda c: (-c.score, priority(c)))
+                    best.reasons.append("paired_probe")
             selected.append(best)
             queue.remove(best)
             covered.update(best.evidence)

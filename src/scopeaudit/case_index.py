@@ -1,0 +1,323 @@
+"""Optional case-to-line evidence for ranking omissions, never proof of independence."""
+
+from __future__ import annotations
+
+import ast
+import base64
+import binascii
+import hashlib
+import re
+import warnings
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from .gitio import InputError, read_disk, test_path
+
+Fact = dict[str, Any]
+MAX_LINES = 200_000
+MAX_VISITS = 400_000
+MAX_PER_FILE = 32_768
+WIDTH = 12
+
+
+def _tokens(data: bytes) -> bytes | None:
+    """Compare line identities without persisting their contents."""
+    if not data or data.count(b"\n") >= MAX_PER_FILE:
+        return None
+    # Match Python's universal newlines without splitting on form feeds.
+    lines = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")
+    if len(lines) > MAX_PER_FILE:
+        return None
+    return b"".join(hashlib.blake2b(line, digest_size=WIDTH).digest() for line in lines)
+
+
+def replaced(encoded: str, data: bytes) -> tuple[set[int], bool, set[int]]:
+    """Use old coordinates. An insertion or ambiguous shift needs a wider fallback."""
+    if not isinstance(encoded, str) or len(encoded) > 2 * MAX_PER_FILE * WIDTH:
+        return set(), True, set()
+    try:
+        old = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        return set(), True, set()
+    new = _tokens(data)
+    if not new or not old or len(old) % WIDTH or new == old:
+        return set(), True, set()
+    if len(old) == len(new):
+        changes = {
+            i // WIDTH + 1
+            for i in range(0, len(old), WIDTH)
+            if old[i : i + WIDTH] != new[i : i + WIDTH]
+        }
+        return changes, False, changes
+    # For length changes use the envelope of all edits, not a quadratic diff.
+    start = 0
+    while (
+        start < min(len(old), len(new))
+        and old[start : start + WIDTH] == new[start : start + WIDTH]
+    ):
+        start += WIDTH
+    end = len(old)
+    tail = len(new)
+    while min(end, tail) > start and old[end - WIDTH : end] == new[tail - WIDTH : tail]:
+        end -= WIDTH
+        tail -= WIDTH
+    # Include the two neighbours to prioritize tests for a pure insertion.
+    return (
+        set(range(max(1, start // WIDTH), min(end // WIDTH + 1, len(old) // WIDTH) + 1)),
+        True,
+        set(range(start // WIDTH + 1, tail // WIDTH + 1)),
+    )
+
+
+def _words(name: str) -> set[str]:
+    # Strip parameters before splitting, never use parameter values as labels.
+    name = name.partition("[")[0]
+    parts = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|[0-9]+", name)
+    return {p.lower() for p in parts if len(p) >= 3} - {"self", "cls", "test", "init"}
+
+
+def changed_names(data: bytes, lines: set[int]) -> set[str]:
+    """Secondary sort for equal line hits only. No new file reads or imports."""
+    if len(lines) > 80 or len(data) > 1 << 20:
+        return set()
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            tree = ast.parse(data.decode("utf-8-sig"))
+    except (SyntaxError, UnicodeError, RecursionError, OverflowError, ValueError):
+        return set()
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if any(node.lineno <= n <= (node.end_lineno or node.lineno) for n in lines):
+                names.update(_words(node.name))
+        elif (
+            isinstance(node, (ast.Name, ast.Attribute))
+            and node.lineno in lines
+            and isinstance(node.ctx, ast.Store)
+        ):
+            names.update(_words(node.id if isinstance(node, ast.Name) else node.attr))
+    return names
+
+
+class CaseIndex:
+    def __init__(self) -> None:
+        self.hits: dict[str, dict[str, set[int]]] = {}
+        self.observed: set[str] = set()
+        self.tokens: dict[str, str] = {}
+        self.shared: dict[str, set[int]] = {}
+        self.shared_depth = 0
+        self.lines = 0
+        self.visits = 0
+        self.reason = ""
+
+    def note(self, case: str, path: str, line: int) -> None:
+        if self.reason or line <= 0:
+            return
+        if self.shared_depth:
+            self.shared.setdefault(path, set()).add(line)
+        used = self.hits.setdefault(path, {}).setdefault(case, set())
+        if line not in used:
+            if self.visits >= MAX_VISITS:
+                self.reason = "case_index_limit"
+                return
+            self.visits += 1
+            used.add(line)
+
+    def seal(self, path: str, body: bytes) -> None:
+        if self.reason or path not in self.hits or test_path(path):
+            return
+        raw = _tokens(body)
+        if raw and self.lines + len(raw) // WIDTH <= MAX_LINES:
+            self.tokens[path] = base64.b64encode(raw).decode("ascii")
+            self.lines += len(raw) // WIDTH
+
+    def export(self, *, worker: bool = False) -> Fact:
+        if self.reason:
+            return {"state": self.reason}
+        paths = self.hits.keys() if worker else self.tokens.keys()
+        result: Fact = {
+            "state": "recorded",
+            "observed": sorted(self.observed),
+            "shared": {k: sorted(v) for k, v in self.shared.items() if k in paths},
+            "visits": {p: {k: sorted(v) for k, v in self.hits[p].items()} for p in paths},
+        }
+        if not worker:
+            result["lines"] = self.tokens
+        return result
+
+    def merge(self, record: Fact) -> None:
+        if record.get("state") != "recorded":
+            self.reason = record.get("state", "incomplete_worker")
+            return
+        self.observed.update(record["observed"])
+        for path, lines in record.get("shared", {}).items():
+            self.shared.setdefault(path, set()).update(lines)
+        for path, cases in record["visits"].items():
+            for case, lines in cases.items():
+                for line in lines:
+                    self.note(case, path, line)
+
+
+def prioritize(
+    root: Path,
+    old: Fact,
+    index: Fact | None,
+    watched: Fact,
+    changes: set[str],
+    missing: set[str],
+    chains: dict[str, list[str]],
+) -> Fact:
+    """Retain every file-level suspect as a reviewable fallback."""
+    from .evidence import digest, impact, valid
+
+    suspects = missing.intersection(chains)
+    result: Fact = {
+        "candidates": sorted(suspects),
+        "file_candidates": sorted(suspects),
+        "deferred": [],
+        "hit_lines": {},
+        "ranking": "file",
+    }
+    if not suspects or not isinstance(index, dict) or index.get("state") != "recorded":
+        return result
+    if not all(isinstance(index.get(k), dict) for k in ("lines", "visits")):
+        return result
+    ids = index.get("observed")
+    if not isinstance(ids, list) or not all(isinstance(k, str) for k in ids):
+        return result
+    observed = set(ids)
+    affinity: Counter[str] = Counter()
+    scores: Counter[str] = Counter()
+    detail: dict[str, dict[str, list[int]]] = {}
+    fallback = set(changes)
+    for path in sorted(changes):
+        if path not in index["lines"] or not valid(path) or not watched.get(path):
+            continue
+        try:
+            body = read_disk(root, path)
+        except (OSError, InputError):
+            continue
+        if digest(body) != watched[path]:
+            continue
+        affected, uncertain, new_lines = replaced(index["lines"][path], body)
+        if not affected:
+            continue
+        visits = index["visits"].get(path)
+        if not isinstance(visits, dict):
+            continue
+        found = False
+        symbols = changed_names(body, new_lines) if len(suspects) > 1 else set()
+        for case, visited in visits.items():
+            if case not in suspects:
+                continue
+            if not isinstance(visited, list) or not all(
+                type(n) is int and n > 0 for n in visited
+            ):
+                return result
+            overlap = affected.intersection(visited)
+            if not overlap:
+                continue
+            found = True
+            scores[case] += len(overlap)
+            if symbols:
+                affinity[case] += len(symbols.intersection(_words(case.partition("::")[2])))
+            detail.setdefault(case, {})[path] = sorted(overlap)[:20]
+        shared = index.get("shared", {})
+        if not isinstance(shared, dict) or not isinstance(shared.get(path, []), list):
+            return result
+        common = shared.get(path, [])
+        if not all(type(n) is int and n > 0 for n in common):
+            return result
+        if found and not uncertain and not affected.intersection(common):
+            fallback.discard(path)
+    if not scores:
+        return result
+    # Keep file-level evidence for files with no direct hit and cases with
+    # uncertain tracing. The remaining cases are not silently called safe.
+    keep = set(scores) | suspects.difference(observed)
+    if fallback:
+        keep.update(suspects.intersection(impact(old, fallback)))
+    result.update(
+        candidates=sorted(keep, key=lambda k: (-scores[k], -affinity[k], k)),
+        name_matches={k: n for k, n in affinity.items() if n},
+        deferred=sorted(suspects - keep),
+        hit_lines=detail,
+        ranking="case_lines",
+    )
+    return result
+
+
+class LineMonitor:
+    """PEP 669 for saving an index on CPython 3.12+. Do not restart other tools."""
+
+    def __init__(self, inputs: Any) -> None:
+        import sys
+        import threading
+
+        self.inputs = inputs
+        self.index: CaseIndex = inputs.index
+        self.monitor: Any = getattr(sys, "monitoring", None)
+        self.owner = threading.get_ident()
+        self.get_ident = threading.get_ident
+        self.tool: int | None = None
+        self.active: dict[int, tuple[Any, str]] = {}
+
+    def begin(self) -> bool:
+        mon = self.monitor
+        if mon is None:
+            return False
+        for tool in (3, 4):
+            if mon.get_tool(tool) is not None:
+                continue
+            try:
+                mon.use_tool_id(tool, "scopeaudit-cases")
+            except ValueError:
+                continue
+            self.tool = tool
+            try:
+                mon.register_callback(tool, mon.events.PY_START, self.enter)
+                mon.register_callback(tool, mon.events.PY_RESUME, self.enter)
+                mon.register_callback(tool, mon.events.LINE, self.line)
+                mon.set_events(tool, mon.events.PY_START | mon.events.PY_RESUME)
+            except BaseException:
+                self.close()
+                raise
+            return True
+        return False
+
+    def enter(self, code: Any, offset: int) -> Any:
+        mon = self.monitor
+        if self.index.reason or not code.co_filename.endswith(".py"):
+            return mon.DISABLE
+        name = self.inputs.local(code.co_filename)
+        if name in self.inputs.start and name not in self.inputs.scanned_tests:
+            if len(self.active) >= MAX_LINES:
+                self.index.reason = "case_index_limit"
+                return mon.DISABLE
+            if id(code) not in self.active:
+                self.active[id(code)] = (code, name)
+                mon.set_local_events(self.tool, code, mon.events.LINE)
+        return mon.DISABLE
+
+    def line(self, code: Any, line: int) -> None:
+        case = self.inputs.running
+        if case and self.get_ident() == self.owner and case in self.inputs.cases:
+            self.index.note(case, self.active[id(code)][1], line)
+
+    def close(self) -> None:
+        mon, tool = self.monitor, self.tool
+        if tool is None:
+            return
+        if mon.get_tool(tool) != "scopeaudit-cases":
+            self.index.reason = "tracer_changed"
+            return
+        mon.set_events(tool, 0)
+        for code, _ in self.active.values():
+            mon.set_local_events(tool, code, 0)
+        for event in (mon.events.PY_START, mon.events.PY_RESUME, mon.events.LINE):
+            mon.register_callback(tool, event, None)
+        mon.free_tool_id(tool)
+        self.tool = None
+        self.active.clear()

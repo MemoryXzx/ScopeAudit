@@ -166,7 +166,7 @@ class Index:
             return name not in ("conftest.py", "__init__.py") and (
                 name.startswith("test_")
                 or name.endswith("_test.py")
-                or name == "test.py"
+                or name in {"test.py", "tests.py"}
                 or p in plan.search_roots
                 or any(s.partition("::")[0] == p for s in plan.tests)
             )

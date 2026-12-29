@@ -43,6 +43,7 @@ class Plan:
     indices: tuple[
         int, ...
     ] = ()  # zero-based positions in the deterministic mutation catalogue
+    trace_cases: tuple[str, ...] = ()
 
 
 def validate(plan: Plan) -> None:
@@ -151,6 +152,7 @@ def _execute(
             "subset": subset,
             "graph": plan.observe_graph,
             "discovery": plan.discovery,
+            "trace_cases": plan.trace_cases,
         }
         try:
             p = subprocess.run(

@@ -44,7 +44,11 @@ class Mutation:
 
 
 def generate(
-    content: bytes, *, lines: tuple[int, int] | None = None, operator: str = "default"
+    content: bytes,
+    *,
+    lines: tuple[int, int] | None = None,
+    operator: str = "default",
+    _parsed: ast.Module | None = None,
 ) -> list[Mutation]:
     """Column numbers in reports are 1-based UTF-8 byte columns, as in ast."""
     if operator not in ("default", *OPERATORS):
@@ -53,7 +57,7 @@ def generate(
         encoding, _ = tokenize.detect_encoding(io.BytesIO(content).readline)
         if encoding not in ("utf-8", "utf-8-sig"):
             raise InputError("Mutation targets must use UTF-8")
-        root = ast.parse(content)
+        root = ast.parse(content) if _parsed is None else _parsed
         source = content.decode("utf-8-sig")
         text = source.split("\n")
         starts = [len(content) - len(source.encode())]

@@ -94,6 +94,8 @@ EN = {
     "收集错误": "Collection errors",
     "收集跳过": "Collection skips",
     "工具版本": "Tool version",
+    "其他文件级候选仍需复核": "Remaining file candidates to review",
+    "基线覆盖行": "Baseline lines",
     "判定依据": "Decision",
 }
 

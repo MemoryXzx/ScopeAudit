@@ -316,7 +316,9 @@ def test_path(name: str, extra: tuple[str, ...] = ()) -> bool:
         or (
             p.suffix == ".py"
             and (
-                p.name.startswith("test_") or p.name.endswith("_test.py") or p.name == "test.py"
+                p.name.startswith("test_")
+                or p.name.endswith("_test.py")
+                or p.name in {"test.py", "tests.py"}
             )
         )
         or any(name == prefix or name.startswith(prefix + "/") for prefix in extra)

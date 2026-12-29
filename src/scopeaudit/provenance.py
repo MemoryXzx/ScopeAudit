@@ -106,8 +106,9 @@ def removed_checks(fn: Function) -> Slice:
             and dotted(n.value.func).rsplit(".", 1)[-1].startswith("assert")
         )
     ]
+    writes = assignments(fn) if checks else {}
     for node in checks[:24]:
-        part = dependencies(fn, node.lineno)
+        part = dependencies(fn, node.lineno, writes)
         result.calls.update(part.calls)
         result.sources.update(part.sources)
         result.observed.update(part.observed)
@@ -116,12 +117,14 @@ def removed_checks(fn: Function) -> Slice:
     return result
 
 
-def dependencies(fn: Function, line: int | None) -> Slice:
+def dependencies(
+    fn: Function, line: int | None, writes: dict[str, ast.expr] | None = None
+) -> Slice:
     """A small backwards slice, preserving the producer separately from its inputs."""
     out = Slice(set(), set(), set(), None)
     if not line:
         return out
-    binds = assignments(fn)
+    binds = assignments(fn) if writes is None else writes.copy()
     # Resolve rebindings in the straight-line block immediately before the
     # check. Stop at joins and nested writes rather than crossing them.
     recent: dict[str, ast.expr] = {}
@@ -226,8 +229,10 @@ class Origins:
         self.owner = owner
         self.budget = MAX_ORIGINS
         self.fixture_edges: dict[str, tuple[Link, ast.Call]] = {}
-        self._aliases: dict[Function, dict[str, str]] = {}
-        self._binds: dict[Function, dict[str, ast.expr]] = {}
+        # These two maps depend only on a specific parsed function, never
+        # on the current receiver or path through the call graph.
+        self._aliases = index.alias_cache
+        self._binds = index.write_cache
         self._fixtures: dict[str, tuple[str, Function] | None] = {}
         self._objects: dict[tuple[Function, str], Link | None] = {}
 

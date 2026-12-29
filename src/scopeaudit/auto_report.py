@@ -10,8 +10,28 @@ from .locale_text import translator
 from .pr_html import STYLE
 
 WHY = {
+    "matched_literal": ("literal from the changed test", "命中变更测试中的常量"),
     "observed_output": ("observed output producer", "实测断言值来源"),
-    "traced": ("observed direct call", "实测直接调用"),
+    "traced": ("observed call", "实测调用"),
+    "return_flow": ("forwarded return value", "返回值转发"),
+    "input_flow": ("argument or output perturbation", "输入或输出扰动"),
+    "nested_call": ("nested call path", "嵌套调用路径"),
+    "receiver_dispatch": ("concrete receiver", "实际接收对象"),
+    "class_attribute": ("class attribute", "类属性"),
+    "callable_alias": ("local alias", "局部别名"),
+    "option_guard": ("option guard", "参数条件"),
+    "controls_option": ("controls an option", "控制选项"),
+    "type_guard": ("type guard", "类型条件"),
+    "read_back": ("field read by a test", "测试读取的字段"),
+    "precondition": ("precondition", "前置条件"),
+    "single_side": ("earlier check only", "单侧检查点"),
+    "lost_line": ("no later line hit in this scope", "新侧范围内未覆盖该行"),
+    "lost_edge": ("earlier transition absent in later run", "执行路径差异"),
+    "shared_alternative": ("shared line on a divergent path", "分歧路径中的共同执行行"),
+    "paired_probe": ("reserved for paired replay", "为双侧复验预留"),
+    "prior_execution": ("covered by earlier check", "旧检查覆盖"),
+    "coverage_ranked": ("ranked by execution", "实测排序"),
+    "observed_expression": ("observed expression", "实测表达式"),
     "line_reached": ("line reached on both clean sides", "两侧无故障运行均命中此行"),
     "predicate_contrast": ("fault derived from the edited check", "由变更约束推导候选故障"),
     "fixture": ("pytest fixture", "pytest 依赖注入"),
@@ -51,12 +71,40 @@ def lines(d: Fact) -> list[str]:
             + " · "
             + trace["state"]
         )
+        if trace.get("earlier_paths"):
+            result.append(
+                t(
+                    "Earlier paths only for removed files. No comparable execution.",
+                    "已删除文件仅有旧侧路径，没有可比的新侧执行。",
+                )
+            )
+            for item in trace["earlier_paths"][:6]:
+                result.append("  " + " → ".join(item["chain"]))
+        if trace.get("state") == "observed":
+            result.append(
+                t(
+                    "Earlier-only locations / lost lines / graph edges",
+                    "单侧位置 / 覆盖减少行 / 调用边",
+                )
+                + "  "
+                + " / ".join(
+                    str(trace.get(k, 0))
+                    for k in ("one_sided_locations", "uncovered_lines", "edge_count")
+                )
+            )
+            if trace.get("single_side"):
+                result.append(
+                    t(
+                        "Coverage differences guide the search. They do not establish protection loss.",
+                        "覆盖差异仅用于定位，不能据此确认保护损失。",
+                    )
+                )
     if (a.get("trace") or {}).get("filtered_pairs"):
         n = a["trace"]["filtered_pairs"]
         result.append(
             t(
-                f"Excluded {n} pairs not jointly reached during discovery. This narrows the sample.",
-                f"追踪时两侧未共同命中的 {n} 个组合已排除，结论仅覆盖采样范围。",
+                f"Excluded {n} pairs outside the observed trace. This narrows the sample.",
+                f"追踪时未命中的 {n} 个组合已排除，结论仅覆盖采样范围。",
             )
         )
     if a.get("parallel"):
@@ -150,7 +198,7 @@ def lines(d: Fact) -> list[str]:
                 )
             )
     for i, row in enumerate(a["selected"], 1):
-        reasons = ", ".join(t(*WHY[k]) for k in row["reasons"])
+        reasons = ", ".join(t(*WHY.get(k, (k, k))) for k in row["reasons"])
         if chain := row.get("chain"):
             reasons += " · " + " → ".join(chain)
         if vals := row.get("return_values"):
@@ -318,7 +366,7 @@ def render(d: Fact) -> str:
         edit = escape(row["change"])
         if pair := row.get("return_values"):
             edit += " · " + " → ".join(map(str, pair))
-        reasons = escape(" · ".join(t(*WHY[k]) for k in row["reasons"]))
+        reasons = escape(" · ".join(t(*WHY.get(k, (k, k))) for k in row["reasons"]))
         if chain := row.get("chain"):
             reasons += " · " + escape(" → ".join(chain))
         cards.append(
@@ -362,6 +410,34 @@ def render(d: Fact) -> str:
             )
         )
     notes = "".join(f'<section class="note">{w}</section>' for w in warnings)
+    trace = a.get("trace") or {}
+    if trace.get("state") == "observed":
+        paths = "\n".join(" → ".join(edge) for edge in trace.get("edges", []))
+        label_graph = t("Recorded call graph", "实测调用图")
+        suffix = (
+            t(" (partial)", "（局部）")
+            if (trace.get("graph_limited") or trace.get("depth_limited"))
+            else ""
+        )
+        notes += (
+            "<details><summary>"
+            + label_graph
+            + suffix
+            + " · "
+            + str(trace.get("edge_count", 0))
+            + "</summary><pre>"
+            + escape(paths)
+            + "</pre></details>"
+        )
+        if trace.get("single_side") or trace.get("uncovered_lines"):
+            notes += (
+                "<p>"
+                + t(
+                    "Coverage changes suggest where to look. Only repeated paired replay can confirm loss.",
+                    "覆盖差异提示复核位置。只有重复的双侧复验才能确认保护损失。",
+                )
+                + "</p>"
+            )
     ranked = "".join(cards)
     if not plan and ranked:
         ranked = (

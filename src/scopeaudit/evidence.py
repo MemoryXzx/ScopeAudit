@@ -9,7 +9,10 @@ import warnings
 from collections import deque
 from pathlib import Path, PurePosixPath
 from types import FrameType
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .case_index import CaseIndex
 
 from .gitio import InputError, read_disk, relative
 from .identities import safe_id
@@ -98,6 +101,7 @@ class Inputs:
 
     def __init__(self, root: Path, extra: list[str], trace: bool) -> None:
         self.root = root
+        self.index: CaseIndex | None = None
         self.trace = trace
         self.declared = sorted(set(extra))
         self.scanned_tests: set[str] = set()
@@ -423,16 +427,31 @@ class Inputs:
                 self.scan(key)
             self.cases[self.running].add(key)
 
+    def close_digest(self, path: str) -> str | None:
+        if self.index is None:
+            return current(self.root, path)
+        try:
+            if not valid(path):
+                return None
+            data = read_disk(self.root, path)
+            self.index.seal(path, data)
+            return digest(data)
+        except (InputError, OSError):
+            return None
+
     def finish(self) -> Fact:
         return {
             "files": self.start,
             "imports": {k: sorted(v) for k, v in self.edges.items() if v},
             "cases": {k: sorted(v) for k, v in self.cases.items()},
             "changed": sorted(
-                p for p, old in self.start.items() if current(self.root, p) != old
+                p for p, old in self.start.items() if self.close_digest(p) != old
             ),
             "issues": sorted(self.errors),
             "trace": self.trace,
+            "case_index": (self.index.reason or "recorded")
+            if self.index is not None
+            else "off",
             "declared": self.declared,
             "reused_imports": self.reused,
         }

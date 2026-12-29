@@ -326,7 +326,7 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument(
             "--trace",
             action="store_true",
-            help="discover direct production calls in reviewed clean runs (requires --trust to execute)",
+            help="compare earlier and later paths, including removed checks (requires --trust to execute)",
         )
         command.add_argument(
             "--parallel",

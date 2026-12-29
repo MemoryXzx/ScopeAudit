@@ -24,14 +24,18 @@ OPS: dict[str, type[ast.cmpop]] = {
 }
 
 
-def normalize(tree: ast.Module) -> ast.Module:
-    if not any(
+def may_rewrite(tree: ast.Module) -> bool:
+    return any(
         isinstance(n, ast.ImportFrom)
         and n.module in {"assertpy", "hamcrest"}
         or isinstance(n, ast.Import)
         and any(i.name in {"hamcrest", "assertpy"} for i in n.names)
         for n in tree.body
-    ):
+    )
+
+
+def normalize(tree: ast.Module) -> ast.Module:
+    if not may_rewrite(tree):
         return tree
     env = imports(tree, "checks.py")
 

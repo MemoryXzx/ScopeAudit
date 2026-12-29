@@ -20,6 +20,13 @@ class Execution:
         self.inputs = Inputs(
             config.rootpath, config.option.scope_data, config.option.scope_trace
         )
+        if (
+            getattr(config.option, "scope_save", None) is not None
+            and not config.option.scope_no_case_index
+        ):
+            from .case_index import CaseIndex
+
+            self.inputs.index = CaseIndex()
         self.worker = hasattr(config, "workerinput")
         self.enabled = bool(config.option.scope_xdist)
         self.pending: set[str] = set()
@@ -81,6 +88,7 @@ class Execution:
         config: Any = session.config
         config.workeroutput["scope_inputs"] = {
             "inputs": self.inputs.finish(),
+            "case_lines": self.inputs.index.export(worker=True) if self.inputs.index else None,
             "sources": self.sources if config.workerinput.get("scope_inventory") else None,
             "project": self.run.context.project,
             "selected": self.run.selected,
@@ -113,6 +121,8 @@ class Execution:
         self.run.collection_errors.extend(part["errors"])
         self.run.collection_skips.extend(part["skipped"])
         self.run.unsupported.extend(part["problems"])
+        if self.inputs.index:
+            self.inputs.index.merge(part.get("case_lines") or {})
         graph = part["inputs"]
         self.changed.update(graph["changed"])
         self.inputs.errors.update(graph["issues"])
@@ -142,20 +152,96 @@ class Execution:
 class Trace:
     def __init__(self, inputs: Inputs) -> None:
         self.inputs = inputs
+        self.monitoring = False
 
     @pytest.hookimpl(wrapper=True, tryfirst=True)
-    def pytest_runtest_protocol(self, item: pytest.Item) -> Generator[None, object, object]:
-        if sys.getprofile() is not None:
-            self.inputs.errors.add("profiler_busy")
+    def pytest_runtestloop(self, session: pytest.Session) -> Generator[None, object, object]:
+        # Explicit import tracing still needs the frame callback. The cheap
+        # baseline-only path instruments lines in already known local code.
+        if not self.inputs.index or self.inputs.trace or not self.inputs.cases:
             return (yield)
-        callback = self.inputs.observe
-        self.inputs.running = safe_id(item.nodeid)
-        sys.setprofile(callback)
+        from .case_index import LineMonitor
+
+        monitor = LineMonitor(self.inputs)
+        if sys.gettrace() is None and sys.getprofile() is None:
+            self.monitoring = monitor.begin()
         try:
             return (yield)
         finally:
-            if sys.getprofile() is callback:
-                sys.setprofile(None)
+            monitor.close()
+            self.monitoring = False
+
+    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    def pytest_fixture_setup(
+        self, fixturedef: Any, request: Any
+    ) -> Generator[None, object, object]:
+        # Setup of a wider fixture is often charged to just the first test.
+        index = self.inputs.index
+        if not index or fixturedef.scope == "function":
+            return (yield)
+        index.shared_depth += 1
+        try:
+            return (yield)
+        finally:
+            index.shared_depth -= 1
+
+    def record(self, frame: Any, event: str, arg: Any) -> Any:
+        if event != "call":
+            return None
+        filename = frame.f_code.co_filename
+        if not filename.endswith(".py"):
+            return None
+        key = self.inputs.local(filename)
+        if key is None or self.inputs.running not in self.inputs.cases:
+            return None
+        if self.inputs.trace:
+            self.inputs.observe(frame, event, arg)
+        index = self.inputs.index
+        if (
+            not index
+            or key not in self.inputs.start
+            or key in self.inputs.scanned_tests
+            or index.reason
+        ):
+            return None
+        case = self.inputs.running
+
+        def line_call(live: Any, kind: str, unused: Any) -> Any:
+            if kind == "line" and self.inputs.running == case:
+                index.note(case, key, live.f_lineno)
+            return line_call
+
+        return line_call
+
+    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    def pytest_runtest_protocol(self, item: pytest.Item) -> Generator[None, object, object]:
+        index = self.inputs.index
+        if sys.getprofile() is not None or (index and sys.gettrace() is not None):
+            if self.inputs.trace:
+                self.inputs.errors.add("profiler_busy")
+            if index:
+                index.reason = "tracer_busy"
+            return (yield)
+        callback = self.record if index else self.inputs.observe
+        setter = sys.settrace if index else sys.setprofile
+        getter = sys.gettrace if index else sys.getprofile
+        self.inputs.running = safe_id(item.nodeid)
+        if index:
+            index.observed.add(self.inputs.running)
+        if self.monitoring:
+            try:
+                return (yield)
+            finally:
+                self.inputs.running = ""
+        setter(callback)
+        try:
+            return (yield)
+        finally:
+            if getter() is callback:
+                setter(None)
             else:
-                self.inputs.errors.add("profiler_changed")
+                if self.inputs.trace:
+                    self.inputs.errors.add("profiler_changed")
+                if index:
+                    index.reason = "tracer_changed"
             self.inputs.running = ""
