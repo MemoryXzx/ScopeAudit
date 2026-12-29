@@ -326,6 +326,15 @@ def main(args: argparse.Namespace) -> int:
                 ("失败 / 缺失 / 建议复跑" if zh else "Failed / missing / candidates"),
                 *(len(result[k]) for k in ("failed", "missing", "candidates")),
             )
+            if workers := result.get("untraced_workers"):
+                print(
+                    (
+                        "线程交接，保留文件级证据"
+                        if zh
+                        else "Thread handoffs with file evidence"
+                    ),
+                    len(workers),
+                )
             if result.get("deferred"):
                 print(
                     "其他文件级候选" if zh else "Deferred file candidates",

@@ -42,6 +42,7 @@ class Options:
     incremental: bool = False
     cache_dir: Path | None = None
     cache_tag: str = ""
+    static_slots: int | None = None
 
 
 def _history(root: Path, options: Options) -> History | None:
@@ -172,6 +173,14 @@ def check_options(options: Options) -> None:
         or not 0 <= options.search_limit <= 24
     ):
         raise InputError("Invalid mutation, search or timeout budget")
+    if options.static_slots is not None and (
+        not options.trace
+        or type(options.static_slots) is not int
+        or not 0 <= options.static_slots <= options.limit
+    ):
+        raise InputError(
+            "Use --static-slots with --trace and a value between 0 and the mutation budget"
+        )
     if options.trace and options.order != "adaptive":
         raise InputError("Use adaptive ordering with --trace")
     if options.impact == "direct" and not options.audit:
@@ -257,6 +266,7 @@ def guard_prove(
             options.search_limit,
             options.stop_on_loss,
             options.trace,
+            options.static_slots,
             options.parallel,
             options.timeout,
             options.plugins,
@@ -298,6 +308,7 @@ def verify_pair(
         and s["severity"] in ("high", "review")
     ]
     planner = Planner(pair, extra, options.operator, options.depth)
+    planner.static_slots = options.static_slots
     trace: Fact = {"runs": 0, "case_reports": 0, "state": "requires_trust"}
     if trust:
         try:
@@ -330,6 +341,7 @@ def verify_pair(
         "budget": options.limit,
         "parallel": options.parallel,
         "trace": trace if options.trace else None,
+        "static_retention": planner.retention or None,
         "search_budget": options.search_limit,
         "stop_on_loss": options.stop_on_loss,
         "candidate_count": len(planner.choices),

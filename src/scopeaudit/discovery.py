@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import ast
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from .contrastive import Contrast, eligible
 from .delta import Delta
 from .facts import Fact
 from .gitio import test_path
@@ -22,6 +23,7 @@ if TYPE_CHECKING:
 class Sites:
     lines: set[int]
     outputs: dict[int, set[str]]
+    related: set[int] = field(default_factory=set)
 
     def produces(self, line: int, symbol: str) -> bool:
         names = self.outputs.get(line, set())
@@ -49,6 +51,81 @@ def sites(slice_: Slice) -> Sites:
             elif isinstance(target, ast.Name):
                 outputs[item.lineno].add(target.id)
     return Sites(set(counts) | set(outputs), outputs)
+
+
+def _assignment_sites(fn: ast.AST, line: int, sources: set[str]) -> set[int]:
+    """Trace implicit operators in one straight-line block, including loop bodies."""
+    found: set[int] = set()
+    for block in ast.walk(fn):
+        for _, nodes in ast.iter_fields(block):
+            if not isinstance(nodes, list) or not nodes or not isinstance(nodes[0], ast.stmt):
+                continue
+            end = next(
+                (i for i, node in enumerate(nodes) if getattr(node, "lineno", 0) == line), None
+            )
+            if end is None:
+                continue
+            wanted = set(sources)
+            for stmt in reversed(nodes[max(0, end - 16) : end]):
+                if isinstance(stmt, ast.Assert):
+                    continue
+                if not (
+                    isinstance(stmt, ast.Assign)
+                    and len(stmt.targets) == 1
+                    and isinstance(stmt.targets[0], ast.Name)
+                ):
+                    break
+                name = stmt.targets[0].id
+                if name not in wanted:
+                    continue
+                wanted.remove(name)
+                for part in ast.walk(stmt.value):
+                    if isinstance(
+                        part,
+                        (
+                            ast.Call,
+                            ast.BinOp,
+                            ast.UnaryOp,
+                            ast.Subscript,
+                            ast.Attribute,
+                            ast.Compare,
+                        ),
+                    ):
+                        found.add(part.lineno)
+                    if isinstance(part, ast.Name) and isinstance(part.ctx, ast.Load):
+                        wanted.add(part.id)
+            return found
+    return found
+
+
+def _removed_calls(old: ast.AST, new: ast.AST, line: int) -> set[int]:
+    """Side effects can reach an assertion without a direct value dependency.
+
+    Use only absent calls in the same block. Do not cross unrelated statements.
+    This evidence never qualifies as an observed output producer.
+    """
+    surviving = {ast.dump(c) for c in ast.walk(new) if isinstance(c, ast.Call)}
+    for parent in ast.walk(old):
+        for _, group in ast.iter_fields(parent):
+            if not isinstance(group, list) or not group or not isinstance(group[0], ast.stmt):
+                continue
+            i = next((i for i, n in enumerate(group) if getattr(n, "lineno", 0) == line), None)
+            if i is None:
+                continue
+            result = set()
+            for stmt in reversed(group[max(0, i - 4) : i]):
+                if not isinstance(stmt, (ast.Expr, ast.Assign, ast.With)):
+                    break
+                lost = {
+                    c.lineno
+                    for c in ast.walk(stmt)
+                    if isinstance(c, ast.Call) and ast.dump(c) not in surviving
+                }
+                if not lost:
+                    break
+                result.update(lost)
+            return result
+    return set()
 
 
 @dataclass(frozen=True)
@@ -89,7 +166,14 @@ def focus_set(planner: Planner, signals: list[Fact]) -> list[Focus]:
         right = Sites(set(), {})
         if new and name in new.tests and s["rule"] != "assertion_removed":
             right = sites(dependencies(new.tests[name], s.get("call_line") or s.get("line")))
-        if not left.lines and not removed:
+        if not removed and new and s["rule"] == "assertion_removed":
+            line = s.get("previous_call_line") or s.get("old_line")
+            if line:
+                prior = old.tests[name]
+                source = dependencies(prior, line)
+                left.lines.update(_assignment_sites(prior, line, source.sources))
+                left.related.update(_removed_calls(prior, new.tests[name], line))
+        if not left.lines and not removed and not left.related:
             continue
         names.add(key)
         result.append(Focus(key, s["id"], path if removed else key, left, right, removed))
@@ -114,7 +198,7 @@ def routes(
         if case != req.key or not steps:
             continue
         anchored = caller in scope.lines
-        if not anchored and not (earlier and req.removed):
+        if not anchored and not (earlier and (req.removed or caller in scope.related)):
             continue
         route = tuple((p, n) for p, n in steps)
         path, symbol = location = route[-1]
@@ -145,6 +229,10 @@ def register(
     later = {p: dict(counts) for p, counts in right.get("coverage", {}).items()}
     arcs = {tuple(e) for e in right.get("arcs", [])}
     graph: set[tuple[str, str]] = set()
+    effects = eligible(left, right)
+    successors: dict[tuple[str, int], set[int]] = defaultdict(set)
+    for filename, first, second in arcs:
+        successors[filename, first].add(second)
     old_cases = {t.partition("[")[0] for t in left["passed"]}
     new_cases = {t.partition("[")[0] for t in right["passed"]}
     lost: set[tuple[str, int]] = set()
@@ -194,6 +282,16 @@ def register(
         planner.deltas[item] = Delta(
             uncovered, changed, {n: later.get(p, {}).get(n, 0) for n in keep}, obs.anchored, one
         )
+        observed_arcs = {
+            (line, step) for line in changed for step in successors.get((p, line), ())
+        }
+        planner.contrasts[item] = Contrast(
+            effects.get((req.key, loc), ()),
+            frozenset(
+                (a, b) for a, b in obs.arcs if a in changed and (a, b) not in observed_arcs
+            ),
+            frozenset(observed_arcs),
+        )
         lost.update((p, n) for n in uncovered)
         diverged.update((p, n) for n in changed)
         nodes = [req.key, *[f"{f}::{symbol}" for f, symbol in obs.route]]
@@ -202,6 +300,8 @@ def register(
     out.update(
         state="observed" if used else "no_observed_path",
         observed=used,
+        effect_sites=sum(len(t.slots) for t in planner.contrasts.values()),
+        effect_limit=bool(left.get("effects_limited") or right.get("effects_limited")),
         nested=len(planner.trace_routes),
         producers=len(planner.trace_outputs),
         one_sided_locations=len(planner.one_sided),

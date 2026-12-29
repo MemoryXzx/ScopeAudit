@@ -11,6 +11,8 @@ from collections import Counter, defaultdict
 from types import CodeType, FrameType
 from typing import Any
 
+from ._effects import Spectrum
+
 Location = tuple[str, str]
 Route = tuple[Location, ...]
 Key = tuple[str, int, Route]
@@ -37,6 +39,7 @@ class CallProbe:
         self.active = ""
         self.skipped_depth = 0
         self.standalone = 0
+        self.spectrum = Spectrum()
         self.fixtures: dict[int, CodeType] = {}
 
     def start(self, node: str) -> None:
@@ -110,12 +113,24 @@ class CallProbe:
             return None
         last = 0
         active = self.active
+        focus = active if key else ""
+        code = frame.f_code
+        # Generators, coroutines and comprehensions have ambiguous return events.
+        ordinary = not code.co_name.startswith("<") and not code.co_flags & 0x3A0
+        if ordinary:
+            self.spectrum.arguments(frame, location, focus)
+        exceptional = False
 
         def record(live: FrameType, kind: str, value: Any) -> Any:
-            nonlocal last
+            nonlocal last, exceptional
             if self.capped or self.active != active:
                 return None
-            if kind == "line":
+            if kind == "exception":
+                exceptional = True
+            elif kind == "return" and ordinary and last and not exceptional:
+                self.spectrum.add(location, live.f_lineno, value, focus)
+            elif kind == "line":
+                exceptional = False
                 line = live.f_lineno
                 if (file, line) not in self.seen:
                     self.seen.add((file, line))
@@ -145,6 +160,8 @@ class CallProbe:
     def export(self) -> dict[str, Any]:
         return {
             "trace_capped": self.capped,
+            "effects": self.spectrum.export(),
+            "effects_limited": self.spectrum.limited,
             "deep_paths": self.skipped_depth,
             "coverage": {p: sorted(counts.items()) for p, counts in self.counts.items()},
             "arcs": sorted(self.all_arcs),

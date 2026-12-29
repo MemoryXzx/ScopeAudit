@@ -23,8 +23,12 @@ class Hints:
     examples: set[str] = field(default_factory=set, repr=False)
     warns: bool = False
     rounding: bool = False
+    type_check: bool = False
+    subclass: bool = False
 
-    def update(self, fn: Function, focus: Slice, deleted: bool) -> None:
+    def update(
+        self, fn: Function, focus: Slice, deleted: bool, *, semantic: bool = False
+    ) -> None:
         # A removed test can have several assertions. Otherwise keep unrelated
         # calls, option names and attributes off the evidence path.
         nodes = (
@@ -36,6 +40,16 @@ class Hints:
                 for n in ast.walk(root)
             ]
         )
+        if semantic:
+            self.type_check |= any(
+                isinstance(n, ast.Call)
+                and dotted(n.func).rsplit(".", 1)[-1]
+                in {"type", "isinstance", "assertIsInstance", "assertIs", "issubclass"}
+                for n in nodes
+            )
+            self.subclass |= any(
+                isinstance(n, ast.ClassDef) and bool(n.bases) for n in ast.walk(fn)
+            )
         notes = {
             id(n.value)
             for n in fn.body

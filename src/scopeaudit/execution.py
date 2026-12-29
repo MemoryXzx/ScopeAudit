@@ -152,7 +152,7 @@ class Execution:
 class Trace:
     def __init__(self, inputs: Inputs) -> None:
         self.inputs = inputs
-        self.monitoring = False
+        self.monitor: Any = None
 
     @pytest.hookimpl(wrapper=True, tryfirst=True)
     def pytest_runtestloop(self, session: pytest.Session) -> Generator[None, object, object]:
@@ -163,13 +163,13 @@ class Trace:
         from .case_index import LineMonitor
 
         monitor = LineMonitor(self.inputs)
-        if sys.gettrace() is None and sys.getprofile() is None:
-            self.monitoring = monitor.begin()
+        if sys.gettrace() is None and sys.getprofile() is None and monitor.begin():
+            self.monitor = monitor
         try:
             return (yield)
         finally:
             monitor.close()
-            self.monitoring = False
+            self.monitor = None
 
     @pytest.hookimpl(wrapper=True, tryfirst=True)
     def pytest_fixture_setup(
@@ -179,6 +179,9 @@ class Trace:
         index = self.inputs.index
         if not index or fixturedef.scope == "function":
             return (yield)
+        # Shared setup can repeat a line already covered by this case.
+        if self.monitor is not None and not index.shared_depth:
+            self.monitor.rearm()
         index.shared_depth += 1
         try:
             return (yield)
@@ -207,10 +210,15 @@ class Trace:
         ):
             return None
         case = self.inputs.running
+        seen: set[int] = set()
 
         def line_call(live: Any, kind: str, unused: Any) -> Any:
             if kind == "line" and self.inputs.running == case:
-                index.note(case, key, live.f_lineno)
+                number = live.f_lineno
+                if number not in seen or index.shared_depth:
+                    index.note(case, key, number)
+                    if not index.reason:
+                        seen.add(number)
             return line_call
 
         return line_call
@@ -230,11 +238,12 @@ class Trace:
         self.inputs.running = safe_id(item.nodeid)
         if index:
             index.observed.add(self.inputs.running)
-        if self.monitoring:
+        if self.monitor is not None:
             try:
                 return (yield)
             finally:
                 self.inputs.running = ""
+                self.monitor.rearm()
         setter(callback)
         try:
             return (yield)

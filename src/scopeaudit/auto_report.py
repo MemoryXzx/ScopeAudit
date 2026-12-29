@@ -10,6 +10,14 @@ from .locale_text import translator
 from .pr_html import STYLE
 
 WHY = {
+    "contrast_fault": ("paired candidate", "成对故障候选"),
+    "profile_effect": (
+        "operation would affect earlier observations only",
+        "操作预计只改变旧侧观测",
+    ),
+    "branch_effect": ("guard outcomes differ across suites", "两侧分支走向不同"),
+    "structural_edit": ("syntax change at a shared site", "共同执行位置的结构变更"),
+    "static_kept": ("reserved preview choice", "保留静态候选"),
     "matched_literal": ("literal from the changed test", "命中变更测试中的常量"),
     "observed_output": ("observed output producer", "实测断言值来源"),
     "traced": ("observed call", "实测调用"),
@@ -99,6 +107,19 @@ def lines(d: Fact) -> list[str]:
                         "覆盖差异仅用于定位，不能据此确认保护损失。",
                     )
                 )
+    if retention := a.get("static_retention"):
+        result.append(
+            t("Static slots / eligible / kept", "静态预留 / 可用 / 保留")
+            + "  "
+            + " / ".join(str(retention[n]) for n in ("requested", "eligible", "kept"))
+        )
+    if (a.get("trace") or {}).get("effect_limit"):
+        result.append(
+            t(
+                "Operation profiling reached its cap and was discarded.",
+                "操作采样触及上限，本轮已弃用。",
+            )
+        )
     if (a.get("trace") or {}).get("filtered_pairs"):
         n = a["trace"]["filtered_pairs"]
         result.append(
@@ -199,6 +220,8 @@ def lines(d: Fact) -> list[str]:
             )
     for i, row in enumerate(a["selected"], 1):
         reasons = ", ".join(t(*WHY.get(k, (k, k))) for k in row["reasons"])
+        if row.get("preview_rank"):
+            reasons += t(" · preview #", " · 静态第 ") + str(row["preview_rank"])
         if chain := row.get("chain"):
             reasons += " · " + " → ".join(chain)
         if vals := row.get("return_values"):
@@ -367,6 +390,8 @@ def render(d: Fact) -> str:
         if pair := row.get("return_values"):
             edit += " · " + " → ".join(map(str, pair))
         reasons = escape(" · ".join(t(*WHY.get(k, (k, k))) for k in row["reasons"]))
+        if row.get("preview_rank"):
+            reasons += t(" · preview #", " · 静态第 ") + escape(str(row["preview_rank"]))
         if chain := row.get("chain"):
             reasons += " · " + escape(" → ".join(chain))
         cards.append(

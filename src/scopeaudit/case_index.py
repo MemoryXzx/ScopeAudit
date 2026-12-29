@@ -128,18 +128,26 @@ class CaseIndex:
             return True
         return False
 
-    def note(self, case: str, path: str, line: int) -> None:
+    def note(self, case: str, path: str, line: int) -> bool:
+        """Return True on a repeat. Save shared setup evidence even for repeats."""
         if self.reason or line <= 0:
-            return
+            return False
         if self.shared_depth:
             self.shared.setdefault(path, set()).add(line)
-        used = self.hits.setdefault(path, {}).setdefault(case, set())
-        if line not in used:
-            if self.visits >= MAX_VISITS:
-                self.reason = "case_index_limit"
-                return
-            self.visits += 1
-            used.add(line)
+        cases = self.hits.get(path)
+        if cases is None:
+            cases = self.hits[path] = {}
+        used = cases.get(case)
+        if used is None:
+            used = cases[case] = set()
+        if line in used:
+            return True
+        if self.visits >= MAX_VISITS:
+            self.reason = "case_index_limit"
+            return False
+        self.visits += 1
+        used.add(line)
+        return False
 
     def seal(self, path: str, body: bytes) -> None:
         if self.reason or path not in self.hits or test_path(path):
@@ -257,8 +265,24 @@ def prioritize(
     keep = set(scores) | suspects.difference(observed)
     if fallback:
         keep.update(suspects.intersection(impact(old, fallback)))
+    queue = sorted(keep, key=lambda k: (-scores[k], -affinity[k], k))
+    # A handoff can move the only relevant line to a different thread.
+    # Interleave one such file candidate per four, preserving all suspects.
+    handoffs = index.get("thread_handoffs", [])
+    if not isinstance(handoffs, list) or not all(isinstance(t, str) for t in handoffs):
+        return result
+    indirect = set(handoffs).intersection(keep) - set(scores)
+    if indirect:
+        regular = [k for k in queue if k not in indirect]
+        workers = [k for k in queue if k in indirect]
+        queue = []
+        for i, k in enumerate(workers):
+            queue.extend(regular[3 * i : 3 * i + 3])
+            queue.append(k)
+        queue.extend(regular[3 * len(workers) :])
+        result["untraced_workers"] = workers
     result.update(
-        candidates=sorted(keep, key=lambda k: (-scores[k], -affinity[k], k)),
+        candidates=queue,
         name_matches={k: n for k, n in affinity.items() if n},
         deferred=sorted(suspects - keep),
         hit_lines=detail,
@@ -281,6 +305,7 @@ class LineMonitor:
         self.get_ident = threading.get_ident
         self.tool: int | None = None
         self.active: dict[int, tuple[Any, str]] = {}
+        self.disabled: dict[int, Any] = {}
 
     def begin(self) -> bool:
         mon = self.monitor
@@ -323,10 +348,32 @@ class LineMonitor:
                 mon.set_local_events(self.tool, code, mon.events.LINE)
         return mon.DISABLE
 
-    def line(self, code: Any, line: int) -> None:
+    def line(self, code: Any, line: int) -> Any:
         case = self.inputs.running
-        if case and self.get_ident() == self.owner and case in self.inputs.cases:
-            self.index.note(case, self.active[id(code)][1], line)
+        if (
+            case
+            and self.get_ident() == self.owner
+            and case in self.inputs.cases
+            and self.index.note(case, self.active[id(code)][1], line)
+        ):
+            # Stop just this bytecode location for the current case. Keep
+            # watching unvisited branches and avoid rearming cold functions.
+            self.disabled[id(code)] = code
+            return self.monitor.DISABLE
+        return None
+
+    def rearm(self) -> None:
+        """Re-enable only our own hot code objects. Leave other tools alone."""
+        if not self.disabled:
+            return
+        mon, tool = self.monitor, self.tool
+        if tool is None or mon.get_tool(tool) != "scopeaudit-cases":
+            self.index.reason = "tracer_changed"
+            return
+        for code in self.disabled.values():
+            mon.set_local_events(tool, code, 0)
+            mon.set_local_events(tool, code, mon.events.LINE)
+        self.disabled.clear()
 
     def close(self) -> None:
         mon, tool = self.monitor, self.tool
@@ -343,3 +390,4 @@ class LineMonitor:
         mon.free_tool_id(tool)
         self.tool = None
         self.active.clear()
+        self.disabled.clear()

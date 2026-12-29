@@ -329,6 +329,11 @@ def parser() -> argparse.ArgumentParser:
             help="compare earlier and later paths, including removed checks (requires --trust to execute)",
         )
         command.add_argument(
+            "--static-slots",
+            type=int,
+            help="reserve eligible preview choices in the traced budget (default one of four, 0 to disable)",
+        )
+        command.add_argument(
             "--parallel",
             action="store_true",
             help="run pairs of isolated tests concurrently (independent suites only)",
@@ -390,6 +395,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             opts = Options(
                 stop_on_loss=args.stop_on_loss,
                 trace=args.trace,
+                static_slots=args.static_slots,
                 parallel=args.parallel,
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
@@ -410,6 +416,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             args.trust
             or args.stop_on_loss
             or args.trace
+            or args.static_slots is not None
             or args.parallel
             or args.expect_plan is not None
             or args.compensate
@@ -542,6 +549,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             opts = Options(
                 stop_on_loss=args.stop_on_loss,
                 trace=args.trace,
+                static_slots=args.static_slots,
                 parallel=args.parallel,
                 python_only=args.python_only,
                 fixtures=tuple(args.fixture_root),
@@ -582,6 +590,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.auto_depth is not None
             or args.stop_on_loss
             or args.trace
+            or args.static_slots is not None
             or args.parallel
         ):
             raise InputError(

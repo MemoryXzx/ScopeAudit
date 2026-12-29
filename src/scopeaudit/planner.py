@@ -12,6 +12,7 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 
 from . import contrasts, delta, edits, site_faults
+from .contrastive import Contrast
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
@@ -85,6 +86,40 @@ def unit(content: bytes, path: str) -> Unit | None:
     )
 
 
+def traced_function(unit: Unit, qualname: str, lines: set[int]) -> Function | None:
+    """Resolve a nested runtime symbol only when one lexical definition fits."""
+    if qualname in unit.definitions:
+        return unit.definitions[qualname]
+    if "." not in qualname:
+        return None
+    # Walk immediate lexical owners. A generated or ambiguous qualname
+    # never justifies binding an unrelated definition by its last name.
+    scope: ast.Module | ast.ClassDef | Function = unit.tree
+    names = qualname.split(".")
+    while names:
+        if isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef)) and (
+            names.pop(0) != "<locals>" or not names
+        ):
+            return None
+        name = names.pop(0)
+        if not name.isidentifier():
+            return None
+        matches = [
+            s
+            for s in scope.body
+            if isinstance(s, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+            and s.name == name
+        ]
+        if len(matches) != 1:
+            return None
+        scope = matches[0]
+    if isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef)) and all(
+        scope.lineno <= n <= (scope.end_lineno or scope.lineno) for n in lines
+    ):
+        return scope
+    return None
+
+
 def _calls(fn: Function) -> list[ast.Call]:
     """Exclude the decorator, type annotations, and nested function bodies."""
     pending: list[ast.AST] = list(reversed(fn.body))
@@ -121,10 +156,17 @@ class Choice:
     evidence: set[str] = field(default_factory=set)
     chain: tuple[str, ...] = ()
 
+    preview_rank: int | None = None
+
+    def identity(self) -> tuple[str, int, int, bytes, tuple[str, ...]]:
+        m = self.mutation
+        return self.target, m.start, m.end, m.replacement, tuple(sorted(self.selectors))
+
     def summary(self) -> Fact:
         return {
             "target": self.target,
             "function": self.function,
+            **({"preview_rank": self.preview_rank} if self.preview_rank is not None else {}),
             "depth": self.depth,
             "index": self.index if self.edit is None else None,
             **(
@@ -159,6 +201,10 @@ class Planner:
         self.targeted = False
         self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
+        self.enhanced = True
+        self.contrasts: dict[tuple[tuple[str, str], Location], Contrast] = {}
+        self.static_slots: int | None = None
+        self.retention: Fact = {}
         self.trace_outputs: set[tuple[tuple[str, str], Location]] = set()
         self.one_sided: set[tuple[tuple[str, str], Location]] = set()
         self.deltas: dict[tuple[tuple[str, str], Location], delta.Delta] = {}
@@ -604,7 +650,12 @@ class Planner:
         if self.targeted:
             for unit, focus in ((a, left), (b, right)):
                 if test in unit.tests:
-                    self.hints.update(unit.tests[test], focus, self.removed)
+                    self.hints.update(
+                        unit.tests[test],
+                        focus,
+                        self.removed,
+                        semantic=self.enhanced and bool(self.traces),
+                    )
         checks = (left.check, right.check)
         scored: set[
             tuple[Location, int, frozenset[int | float], bool, bool, tuple[str, ...]]
@@ -719,9 +770,11 @@ class Planner:
         if self.targeted and trace_key in self.traces:
             for (where, name), hits in sorted(self.traces[trace_key].items()):
                 mod = self.module(where)
-                if not mod or name not in mod.definitions:
+                if not mod:
                     continue
-                target = mod.definitions[name]
+                target = traced_function(mod, name, hits)
+                if not target:
+                    continue
                 route = self.trace_routes.get((trace_key, (where, name)), ((where, name),))
                 path_nodes = (path + "::" + test, *(p + "::" + symbol for p, symbol in route))
                 via = ("traced", "nested_call") if len(route) > 1 else ("traced",)
@@ -748,7 +801,17 @@ class Planner:
                         delta.faults(target, where, data, proof, self.hints),
                         key=lambda r: -(r[1] + proof.bonus(r[0]["site"])[0]),
                     )
-                    for edit, score in suggestions[:12]:
+                    extra_edits: list[tuple[Fact, int]] = []
+                    profile = self.contrasts.get((trace_key, (where, name)))
+                    if self.enhanced and profile:
+                        from .contrastive import faults
+
+                        extra_edits = sorted(
+                            faults(target, where, data, proof, profile, self.hints),
+                            key=lambda x: (-x[1], x[0]["site"]),
+                        )[:8]
+                    for pos, (edit, score) in enumerate(suggestions[:12] + extra_edits):
+                        paired = pos >= min(len(suggestions), 12)
                         if len(self.choices) >= MAX_CHOICES:
                             self.truncated = True
                             break
@@ -756,6 +819,10 @@ class Planner:
                             changed = edits.mutation(where, data, edit)
                         except InputError:
                             continue
+                        if paired:
+                            score = max(400, 535 + score - 11 * (len(route) - 1)) + (
+                                30 if proof.anchored else 0
+                            )
                         ident = (
                             where,
                             changed.line,
@@ -766,6 +833,13 @@ class Planner:
                         code = self.return_ids.setdefault(ident, -1 - len(self.return_ids))
                         k = (where, code, sel)
                         if k not in self.choices:
+                            evidence_kind = (
+                                "profile_effect"
+                                if changed.operator.startswith(("input-", "output-"))
+                                else "branch_effect"
+                                if changed.operator == "pin-branch"
+                                else "structural_edit"
+                            )
                             self.choices[k] = Choice(
                                 where,
                                 code,
@@ -773,7 +847,11 @@ class Planner:
                                 name,
                                 len(route) - 1,
                                 score,
-                                [*via, "observed_expression"],
+                                [
+                                    *via,
+                                    "observed_expression",
+                                    *(["contrast_fault", evidence_kind] if paired else []),
+                                ],
                                 chain=path_nodes,
                                 edit=edit,
                             )
@@ -809,11 +887,22 @@ class Planner:
                         bonus += 116
                     if producer and "line_reached" in reasons:
                         c.reasons.append("observed_output")
-                    c.score += bonus + (280 if "observed_output" in c.reasons else 70)
+                    if "contrast_fault" in c.reasons:
+                        c.score += 36 if "observed_output" in c.reasons else 0
+                    else:
+                        c.score += bonus + (280 if "observed_output" in c.reasons else 70)
         if before_count == len(self.choices) and not any(
             signal["id"] in c.evidence for c in self.choices.values()
         ):
             skip("no_supported_target")
+
+    def _static_preview(self, signals: list[Fact], limit: int) -> list[Choice]:
+        """Recreate the actual preview order before adding any dynamic weight."""
+        baseline = Planner(self.pair, self.extra, self.operator, self.depth)
+        picks = baseline.select(signals, limit)
+        # A fresh index preserves the static module budget. Avoid copying
+        # choices or mutable trace state back into the dynamic plan.
+        return picks
 
     def select(self, signals: list[Fact], limit: int, order: str = "adaptive") -> list[Choice]:
         self.legacy_weights = order == "ranked"
@@ -837,6 +926,7 @@ class Planner:
         frequencies: Counter[tuple[str, str]] = Counter()
         selected: list[Choice] = []
         self.unreached = 0
+        self.retention = {}
         queue = []
         for c in self.choices.values():
             if self.traces:
@@ -853,9 +943,32 @@ class Planner:
                     self.unreached += 1
                     continue
             queue.append(c)
+        quota = (
+            self.static_slots
+            if self.static_slots is not None
+            else (max(1, limit // 4) if limit >= 2 else 0)
+        )
+        reserve: dict[tuple[str, int, int, bytes, tuple[str, ...]], int] = {}
+        if self.traces and self.targeted and quota:
+            preview = self._static_preview(signals, limit)
+            keys = {c.identity(): i for i, c in enumerate(preview, 1)}
+            for c in queue:
+                ident = c.identity()
+                # An earlier-only line cannot yield a strict paired result.
+                # Keep it in the ordinary queue for coverage diagnostics.
+                if ident in keys and "lost_line" not in c.reasons:
+                    reserve[ident] = keys[ident]
+                    c.preview_rank = keys[ident]
+            self.retention = {
+                "requested": quota,
+                "preview": len(keys),
+                "eligible": len(reserve),
+            }
+        covered_ranks: list[int] = []
+        rejected_edits = 0
         while queue and len(selected) < limit:
 
-            def priority(c: Choice) -> tuple[float, str, int]:
+            def priority(c: Choice) -> tuple[float, int, str, int]:
                 # Prefer unplanned findings and diverse functions, then
                 # amortize clean controls within one target + test pair.
                 gain = len(c.evidence - covered)
@@ -881,7 +994,8 @@ class Planner:
                     )
                 ):
                     value *= 0.72
-                return (-value if order != "path" else 0.0, c.target, c.index)
+                depth = c.depth if self.traces and order == "adaptive" else 0
+                return (-value if order != "path" else 0.0, depth, c.target, c.index)
 
             # An earlier-only line can explain a coverage change, yet the
             # strict replay requires both sides to reach the fault. Reserve
@@ -896,9 +1010,45 @@ class Planner:
                 alternatives = [c for c in queue if "shared_alternative" in c.reasons]
                 if alternatives:
                     best = min(alternatives, key=lambda c: (-c.score, priority(c)))
-                    best.reasons.append("paired_probe")
+                    if not reserve or len(covered_ranks) >= quota or best.identity() in reserve:
+                        best.reasons.append("paired_probe")
+            if (
+                reserve
+                and len(covered_ranks) < quota
+                and limit - len(selected) <= quota - len(covered_ranks)
+            ):
+                options = [c for c in queue if c.identity() in reserve]
+                if options:
+                    # Prefer a different function in the preview over another
+                    # copy of a path that the traced choices already cover.
+                    best = min(
+                        options,
+                        key=lambda c: (
+                            not bool(c.evidence - covered),
+                            frequencies[c.target, c.function],
+                            reserve[c.identity()],
+                        ),
+                    )
+                    best.reasons.append("static_kept")
+            if "contrast_fault" in best.reasons:
+                from .contrastive import valid
+
+                if not valid(best.mutation.apply(self.pair.new[best.target])):
+                    queue.remove(best)
+                    rejected_edits += 1
+                    if rejected_edits >= 16:
+                        self.truncated = True
+                        queue = [c for c in queue if "contrast_fault" not in c.reasons]
+                    continue
+            if reserve and best.identity() in reserve:
+                covered_ranks.append(reserve[best.identity()])
             selected.append(best)
             queue.remove(best)
+            if self.traces:
+                ident = best.identity()
+                queue = [c for c in queue if c.identity() != ident]
             covered.update(best.evidence)
             frequencies[best.target, best.function] += 1
+        if self.retention:
+            self.retention.update(kept_ranks=sorted(covered_ranks), kept=len(covered_ranks))
         return selected
