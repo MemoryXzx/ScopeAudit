@@ -44,8 +44,8 @@
 <small id="outcome"></small>
 </div></div>
 <h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
-<p>{{Use Python 3.11 or later and Git. Use the bundled RC4 wheel in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中安装随包的 RC4 wheel。请选择新的演示目录。}}</p>
-<pre data-copy>python -m pip install ./pytest_scopeaudit-@VERSION@-py3-none-any.whl
+<p>{{Use Python 3.11 or later and Git. Install from PyPI in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中从 PyPI 安装。请选择新的演示目录。}}</p>
+<pre data-copy>python -m pip install --upgrade pytest-scopeaudit==@VERSION@
 scopeaudit --version
 scopeaudit demo --out demo-pr@ZH@</pre>
 <p class="minor">{{Open <code>demo-pr/review.html</code>. The temporary example intentionally triggers two review items. The demo command exits successfully.|打开 <code>demo-pr/review.html</code>。演示使用临时仓库，刻意触发两条需要复核的提示。演示命令本身正常退出。}}</p>
@@ -58,7 +58,7 @@ scopeaudit selection explain@ZH@</pre>
 <pre data-copy>scopeaudit selection verify --include-deferred --limit 24@ZH@</pre>
 <p class="minor">{{This previews up to 24 candidates without running them.|这条命令最多预览 24 条候选，不执行补跑。}}</p></div>
 <div class="pair"><div class="panel"><h3>{{Review in place|本地审查}}</h3><p>{{Run <code>scopeaudit diff</code> in a Git root or <code>scopeaudit gate</code> to inspect staged changes under HEAD policy.|在 Git 根目录运行 <code>scopeaudit diff</code>。只看暂存的改动时，运行 <code>scopeaudit gate</code>，按 HEAD 中的策略检查。}}</p></div>
-<div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Use the local VSIX in the candidate package. Install from VSIX in the Extensions menu, open a trusted workspace and search for ScopeAudit in the command palette.|使用候选包内的 VSIX，通过扩展菜单安装。打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
+<div class="panel"><h3>{{Use VS Code|在 VS Code 中使用}}</h3><p>{{Download the VSIX from the release. Install from VSIX in the Extensions menu, open a trusted workspace and search for ScopeAudit in the command palette.|从正式版下载 VSIX，通过扩展菜单安装。打开可信工作区，在命令面板搜索 ScopeAudit。}}</p></div></div>
 </section>
 <section id="guard"><div class="kicker">02 / Guard</div>
 <h2>{{Review only the current task|只检查本次任务的变化}}</h2>
@@ -95,8 +95,8 @@ pre-commit run scopeaudit</pre></div>
 <pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4@ZH@</pre>
 <p>{{For a saved session use <code>scopeaudit guard prove --name cart</code>. <b>PLANNED</b> means zero tests ran. Look for unresolved calls and full-replay blockers before deciding what to execute.|工作区任务可以用 <code>scopeaudit guard prove --name cart</code>。<b>PLANNED</b> 表示尚未执行测试。先核对未解析的调用和完整复验的限制。}}</p>
 <div class="caution">{{Automatic dynamic verification is experimental. Adding <code>--trust</code> executes repository code with your account's permissions. Review both versions and use an isolated environment without credentials. Never enable this in incoming PR jobs.|自动化动态验证属于实验性功能。加入 <code>--trust</code> 将使用当前账户权限执行项目代码。必须先审查两侧版本，在隔离、无凭据的环境中执行，切勿在陌生 PR 上自动启用。}}</div>
-<p>{{RC4 follows a deleted check through the functions it called. The recorded graph and differences between two clean runs guide the search. Losing line coverage alone cannot confirm a loss.|RC4 沿已删除的检查点追踪函数调用，通过两次无故障运行比较覆盖行与执行路径。调用图辅助定位，单靠覆盖减少不能确认保护损失。}}</p>
-<p>{{A refund might lose its sign even when both suites reach the same calculation. RC4 compares the effects of fixed operations across the two runs. With four choices it normally reserves one slot for an eligible static proposal. Set <code>--static-slots 0</code> to disable the reservation.|当两套测试都执行到同一行，退款仍可能被错误处理成正数。RC4 会比较通用操作对两侧的影响。四个候选中默认给符合条件的静态候选预留一席，使用 <code>--static-slots 0</code> 可取消预留。}}</p>
+<p>{{ScopeAudit 1.3 follows a deleted check through the functions it called. The recorded graph and differences between two clean runs guide the search. Losing line coverage alone cannot confirm a loss.|ScopeAudit 1.3 沿已删除的检查点追踪函数调用，通过两次无故障运行比较覆盖行与执行路径。调用图辅助定位，单靠覆盖减少不能确认保护损失。}}</p>
+<p>{{A refund might lose its sign even when both suites reach the same calculation. ScopeAudit 1.3 compares the effects of fixed operations across the two runs. With four choices it normally reserves one slot for an eligible static proposal. Set <code>--static-slots 0</code> to disable the reservation.|当两套测试都执行到同一行，退款仍可能被错误处理成正数。ScopeAudit 1.3 会比较通用操作对两侧的影响。四个候选中默认给符合条件的静态候选预留一席，使用 <code>--static-slots 0</code> 可取消预留。}}</p>
 <details><summary>{{Trusted execution and budgets|可信执行与预算}}</summary>
 <pre data-copy>scopeaudit prove --auto --base HEAD~1 --head HEAD --trace --static-slots 1 --stop-on-loss --compensate --search-limit 2 --trust@ZH@</pre>
 <p>{{Tracing can run two additional clean suites and change the final selection. The experimental <code>--parallel</code> option can overlap two isolated processes. Leave it off for tests sharing a port, database or other mutable state.|追踪会额外执行两侧无故障测试，可能调整最终选择。<code>--parallel</code> 允许两侧子进程并发。若共用端口、数据库或其他可变状态，请保持关闭。}}</p>
@@ -142,14 +142,14 @@ expires = "2027-02-15"</pre></section>
 <div><small>{{Proposed|候选修复}}</small><code>tables.count("weather") == 1</code><b id="once"></b></div>
 <p id="insight"></p></div></div>
 <p class="minor">{{The controls simulate list predicates. In a separate SQLite replay, ScopeAudit followed a fixture and a factory to the tables property, duplicated an item and ran the historical test directory twice. The old tests caught the injected fault and all 59 new tests passed. This experiment does not show a live bug.|按钮只模拟列表条件。另一次真实 SQLite 复验沿着 fixture 和工厂函数定位到表名属性，临时重复一个元素，对历史版本完整测试目录做了两次对照。旧测试能发现这个注入的变化，新测试 59 条全部通过。这无法证明数据库实际会返回重复值。}}</p>
-<h2>{{Historical 1.2 planning study|1.2 历史定位实验}}</h2>
-<p>{{514 historical test edits from 121 previously unused repositories. One AI annotator labeled anonymized pairs before reading predictions. 153 edits remained uncertain.|121 个此前未参与评测的项目，514 条历史测试改动。由一位 AI 标注者在看到检测结果之前标注匿名断言对。153 条不确定。}}</p>
+<h2>{{1.3 evaluation on real Git history|1.3 真实 Git 历史评测}}</h2>
+<p>{{We simulated rolling back the tests in 41 reproducible cases from 30 previously unseen projects. RC3 and RC4 had four candidate faults per case.|在 30 个新项目中选出 41 个可复现案例，模拟测试回退。RC3 和 RC4 每例最多试四个候选故障。}}</p>
 <div class="stats">
-<div class="panel"><b>73 / 79</b><span>{{Widenings detected by both versions|两个版本检出的放宽}}</span></div>
-<div class="panel"><b>19 → 28</b><span>{{Positive changes with a tied proposal|正例中有关联计划的数量}}</span></div>
-<div class="panel"><b>24 / 79</b><span>{{1.2 tied proposals without known snapshot blockers|1.2 有计划且未发现快照障碍}}</span></div>
+<div class="panel"><b>3 → 16</b><span>{{Confirmed local protection losses|确认局部保护损失的案例}}</span></div>
+<div class="panel"><b>2 → 12</b><span>{{Also matched a historical failing test by assertion|同时因断言失败而匹配历史用例}}</span></div>
+<div class="panel"><b>13 → 13</b><span>{{Cases where a top-four candidate hit a reference line|前四候选命中历史改动行的案例}}</span></div>
 </div>
-<p>{{Both engines signaled three of 282 labeled negatives. These are target-level measurements. They do not establish project-wide loss, AI authorship or successful execution.|两版对 282 条明确非放宽改动均误报 3 条。这是特定检查位置的测量结果，无法证明全项目保护损失、AI 作者身份或动态验证成功。}}</p>
-<div class="note">{{In a separate controlled panel, optional parallel replay saved wall time but used more test processes than 1.1. Some mutations were never reached. See the bundled evaluation for methodology, counterexamples and limitations.|在独立的受控实验中，可选并行模式缩短了运行时间，但测试进程数比 1.1 多。部分候选未能命中目标行，具体方法、反例和局限见随附实验包。}}</div></section>
+<p>{{This selected sample cannot estimate overall PR accuracy. Other tests may still catch a fault.|所选样本无法估计一般 PR 的准确率。其他测试仍可能拦截同一故障。}}</p>
+<div class="note">{{Of 16 local losses, 7 remained after broadening both suites. Other tests caught the fault in one case. Eight lacked valid project controls. Dynamic verification remains experimental.|16 例局部损失中，扩大范围后 7 例仍成立，1 例被其他测试拦截，8 例没有合格的项目级对照。动态验证仍为实验性功能。}}</div></section>
 <footer>ScopeAudit · @VERSION@ · {{Local documentation, no tracking|离线文档，无访问追踪}} · MIT</footer>
 </main></div></body></html>

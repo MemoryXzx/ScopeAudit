@@ -4,7 +4,7 @@
 
 Use a guard when you already have unfinished edits and want to know whether the next task changed what your tests require. The snapshot belongs to this Git worktree. No commit, stash, service or AI API is required.
 
-For native hooks, staged review and a read-only MCP client see [the 1.2 guide](1.2.md).
+For native hooks and staged review, see the [setup guide](1.2.md). The [1.3 guide](1.3.md) covers test evidence policies and the read-only `scopeaudit_selection` MCP tool.
 
 ## A normal session
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · 2026-12-29
+
+Upgrade with `python -m pip install --upgrade pytest-scopeaudit` in a Python 3.11+ project environment. The CLI and pytest plugin ship together. Static review and the read-only GitHub Action do not run project tests.
+
+- Save a full passing run with `python -m pytest --scope-save=unit`. Detect changed inputs during and after testing with `--scope-check=unit` and `scopeaudit selection audit --baseline unit`.
+- Explain omitted tests using dependency paths and the lines each test previously executed. Keep file-level candidates when line evidence is missing. Use `--scope-no-case-index` at save time for file-only evidence.
+- Support opt-in local xdist aggregation, thread handoffs, pytest subtests, evidence-aware agent hooks and the read-only `scopeaudit_selection` MCP tool.
+- **Dynamic verification remains experimental.** Selection reruns and paired fault replay preview plans by default. Only use `--trust` for reviewed code and dependencies in an isolated, credential-free environment. A trusted trace can follow removed checks, compare both suites’ paths, and propose faults such as removing a conversion or losing the sign of a refund. `--static-slots` keeps eligible static proposals in the same budget.
+- Preserve line observations for later callers of one-line functions on Python 3.13+. Bound very long pytest IDs in saved evidence. Keep older baselines readable, and save a new one for current line-level evidence. Automated reruns still refuse redacted aliases.
+
+**中文说明**　1.3 可核对运行期间与结束后的输入变化，按历史执行行解释漏跑候选，并支持本地 xdist 和编程助手的证据检查。升级后建议用新名称重新保存一次完整通过的测试。**动态验证仍为实验性功能**，仅在可信隔离环境显式添加 `--trust`。局部反例需结合其他测试和项目完整运行判断。
+
+[English guide](docs/1.3.md) · [中文使用指南](docs/1.3-使用指南.md) · [Evaluation](docs/validation-1.3-rc4.md) · [评测结果](docs/validation-1.3-rc4-zh.md) · [Compare 1.2.0 to 1.3.0](https://github.com/MemoryXzx/ScopeAudit/compare/v1.2.0...v1.3.0)
+
 ## 1.3.0rc4 · local candidate
 
 - During trusted discovery, compare which fixed operations would affect earlier and later observations. New edits target, for example, sign handling, type conversions, defaults, string transformations and ordering. Reports omit runtime values.

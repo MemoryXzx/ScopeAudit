@@ -8,7 +8,7 @@
 
 - 在 ScopeAudit 源码仓库自身使用 [内置工作流](../.github/workflows/scopeaudit.yml)。该工作流从目标提交检出 `control`，从待审提交检出带完整历史的 `source`。两个路径分开。
 - 在你自己的另一个仓库预演时，把本仓库中的 `action.yml`、`tools/ci_review.py` 和 `src/scopeaudit/` 原样放入 `tools/scopeaudit/`，保留相互路径。把[工作流示例](工作流示例.yml)复制到目标仓库的 `.github/workflows/scopeaudit.yml`。示例使用 `./control/tools/scopeaudit`。用已审核的独立提交将它们和配置放进目标分支，再用后续 PR 验证。复制时请保留 [MIT 版权与许可声明](../LICENSE)。
-- [远程 Action 示例](actions.md#install-the-action-in-another-repository)使用 [v1.2.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0)，可直接复制到 `.github/workflows/test-review.yml`。示例已固定到[正式版的完整提交](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa)，升级前请审核新的提交。维护者还应保护工作流、分析器、基线和配置文件本身。
+- [远程 Action 示例](actions.md#install-the-action-in-another-repository)使用 [v1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)，可直接复制到 `.github/workflows/test-review.yml`。示例已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0)，升级前请审核新的提交。维护者还应保护工作流、分析器、基线和配置文件本身。
 
 ## 读取报告
 
@@ -30,7 +30,7 @@
 
 新增输出 `blocking` 表示触发当前策略或扫描不完整的条目数，`directional` 表示优先复核的条数，`omitted` 表示超出行内提示预算的条数。最终状态以 `gate` 为准。JSON 的 `triage.review_first` 给出优先查看的前十个问题编号。
 
-**自动化动态验证为实验性功能。** 对支持的已提交改动，摘要会给出固定提交的本地静态复验计划命令。先获取两个提交，安装已审核的 1.2 版本。手动指定附加测试目录时，请同时传入 `--test-root`。此命令不会执行测试。切勿在审查陌生 PR 的任务里加入 `--trust`。
+**自动化动态验证为实验性功能。** 对支持的已提交改动，摘要会给出固定提交的本地静态复验计划命令。先获取两个提交，安装已审核的 1.3 版本。手动指定附加测试目录时，请同时传入 `--test-root`。此命令不会执行测试。切勿在审查陌生 PR 的任务里加入 `--trust`。
 
 ## 首次上线验收
 

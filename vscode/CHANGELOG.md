@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.3.0
+
+The release bundles the 1.3.0 static analyzer. Use the CLI for case-level line evidence, worker-aware test selection and optional paired replay. Dynamic verification remains experimental and requires explicit trust.
+
 ## 1.2.904 · preview
 
 Bundles ScopeAudit 1.3.0rc4. The CLI can now reserve static choices in a trusted trace. The extension keeps preview and execution separate. The pytest plugin handles worker handoffs and successful child subtest reports.

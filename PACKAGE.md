@@ -1,12 +1,10 @@
 # ScopeAudit
 
-**1.3.0rc4 · local release candidate.** Removing a refund check can leave coverage unchanged while negative amounts start turning positive. The experimental verifier now tries changes such as taking the absolute value and reserves room for a static candidate. For skipped tests, the pytest plugin ranks cases by the lines they previously ran. Dynamic execution is experimental and requires explicit trust.
+**Which checks got weaker, and which tests never ran?**
 
-**Your Python tests still pass. What did they stop checking?**
+ScopeAudit reviews changes to Python tests and audits pytest runs. If a helper changes from `cost <= 80` to `cost <= 120`, a test that still says `assert in_budget(total)` may accept 81. ScopeAudit can show the changed helper, the caller and the example value. Static review runs locally, without importing the project, executing its tests or contacting a model.
 
-ScopeAudit compares tests across Git revisions or a saved editing session. It highlights removed checks, relaxed assertions and changes in how CI handles failures. Static review reads local files and Git objects. It does not run your application, execute its tests or contact a language model.
-
-[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/README.zh-CN.md) · [Release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0)
+[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.zh-CN.md) · [1.3.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)
 
 ## Install and try it
 
@@ -18,29 +16,41 @@ scopeaudit --version
 scopeaudit demo --out demo-pr
 ```
 
-Open `demo-pr/review.html`. An unchanged test calls a helper whose upper bound moved from 80 to 120. The report links both locations and shows that **81 fails the old check and passes the new one**. Use a fresh report directory for each run.
+Open `demo-pr/review.html`. The demo creates a temporary Git repository and includes two deliberate findings. Use a fresh output directory each time.
 
-## Review your own project
+## Review a change
 
-| When | Command |
+| Task | Command |
 | --- | --- |
-| Before committing | `scopeaudit gate` |
-| Compare saved changes with HEAD | `scopeaudit diff` |
-| Review committed changes against a target branch | `scopeaudit pr --base origin/main --out review-pr` |
-| Preview a coding assistant hook | `scopeaudit agent config --client codex` |
+| Check staged tests before committing | `scopeaudit gate` |
+| Compare saved edits with HEAD | `scopeaudit diff` |
+| Review a branch using its target's policy | `scopeaudit pr --base origin/main --out review-pr` |
+| Inspect a coding assistant configuration without installing hooks | `scopeaudit agent config --client codex` |
 
-For an editing session, run `scopeaudit guard start` before editing and `scopeaudit guard check --out review-task` after saving. Optionally add `--fixture-root tests/data` when starting. The local Git directory holds unencrypted tests, settings and selected data. Exclude sensitive fixtures and remove the snapshot with `scopeaudit guard clear` when finished.
+To protect an editing session, run `scopeaudit guard start` before the edits, then `scopeaudit guard check --out review-task` after saving them. Keep secrets out of the local, unencrypted snapshot. Remove it with `scopeaudit guard clear` when done.
 
-Version 1.2 includes a [pre-commit hook, Codex, Claude Code and Cursor adapters, and five read-only MCP tools](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/1.2.md). No hooks are installed automatically. The [GitHub Action](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/actions.md) uses the target branch policy and only runs static checks.
+## Audit an incremental pytest run in 1.3
 
-## Dynamic verification is experimental
+In a trusted project with its test dependencies installed, save a full passing run under a new name. After editing the implementation, use the same environment for the next invocation. If you normally use a selector such as `-k` or pytest-testmon, apply it to the check step.
 
-`scopeaudit guard prove` and `scopeaudit prove --auto --base HEAD~1` preview a fault and test plan without running project tests. Inspect the selectors, target lines, skipped findings and data dependencies. A plan alone does not demonstrate a loss of protection.
+```bash
+python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html
+scopeaudit selection explain --baseline unit
+```
 
-**Use `--trust` only after reviewing the code and dependencies in an isolated environment without credentials.** This runs code with your account permissions. Optional `--trace` adds discovery runs and can change which functions are selected. Only use `--parallel` for independent tests. A repeated loss applies to the injected fault and selected tests. A clean sample cannot prove that a change is safe.
+The report lists omitted tests, observed inputs that changed, and which tests covered the changed lines in the saved run. A partial run cannot establish a full pass. The plugin preserves pytest's exit status. A separate static finding baseline controls which review warnings to acknowledge.
+
+[Selection and migration guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/1.3.md) · [GitHub Actions](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/actions.md) · [Agent hooks and MCP](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/guard.md)
+
+## Dynamic verification remains experimental
+
+`scopeaudit selection verify --baseline unit` previews a bounded rerun. `scopeaudit prove --auto --trace --base HEAD~1 --head HEAD` previews a fault plan. Both commands leave project tests unexecuted unless you explicitly add `--trust`.
+
+**Use `--trust` only with reviewed code and dependencies in an isolated environment without credentials.** A trusted replay can execute both revisions and additional tests. A confirmed `LOSS` applies to the selected tests and fault. Another module might still catch it. A small sample with no counterexample cannot establish safety. The GitHub Action always stays static.
 
 ## 中文快速开始
 
-ScopeAudit 帮你复核 Python 测试在提交或 AI 编辑后放过了哪些错误。安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。在自己的仓库中用 `scopeaudit gate --lang zh` 检查暂存的改动。**动态验证仍为实验性功能**，请仅在可信、隔离且无凭据的环境中显式启用。
+安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。提交前用 `scopeaudit gate --lang zh` 检查暂存区。1.3 还能对照完整测试基线，解释哪些漏跑用例曾经执行过变更行。**动态验证仍为实验性功能。** 只有在已审查代码和依赖、无凭据且隔离的环境中，才应为复验命令添加 `--trust`。
 
-[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.2.0/docs/validation-1.2.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)
+[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/validation-1.3-rc4.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)

@@ -24,7 +24,7 @@ python tools/check_release.py --dist dist
 
 Run actionlint on both workflow files. Use the Python and pytest combinations in [the test matrix](.github/workflows/tests.yml) for compatibility checks. The demo requires a fresh output directory. The [Action runner](tools/check_action.py) exercises the actual shell step and requires PyYAML and a POSIX shell.
 
-For a local extension build, install `@vscode/vsce` in a separate tool directory, then run `python tools/package_editor.py --vsce /path/to/node_modules/@vscode/vsce/vsce --out dist/ScopeAudit-1.2.0.vsix`. Only run `tools/editor_checks.py` with your own reviewed package. It uses an isolated VS Code profile, creates a temporary trusted repository and executes a test fixture.
+For a local extension build, install `@vscode/vsce` in a separate tool directory, then run `python tools/package_editor.py --vsce /path/to/node_modules/@vscode/vsce/vsce --out dist/ScopeAudit-1.3.0.vsix`. Only run `tools/editor_checks.py` with your own reviewed package. It uses an isolated VS Code profile, creates a temporary trusted repository and executes a test fixture.
 
 ## Changes to rules or reports
 

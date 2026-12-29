@@ -1,5 +1,13 @@
 # Reproducing the release evidence
 
+## 1.3.0
+
+Extract [ScopeAudit-1.3.0-validation.zip](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-validation.zip) into a fresh directory. From that directory run `python -I -B verify.py` with Python 3.11 or later. The standard-library verifier checks file hashes and recounts the recorded cases and comparison arms offline. It does not fetch or run the upstream projects. The selection study uses a separate 12-test rerun budget.
+
+The [English report](validation-1.3-rc4.md) and [中文报告](validation-1.3-rc4-zh.md) document how 41 new cases were selected, why they are distinct from the 24 development cases, and how verification changed after the primary comparison. The RC3 and RC4 measurements retain their original version labels. They describe simulated test rollbacks in real Git histories and do not estimate accuracy for arbitrary pull requests.
+
+[Example reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-reports.zip) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-docs.zip)
+
 ## 1.2.0
 
 Extract [ScopeAudit-1.2.0-validation.zip](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-validation.zip) and run `python -I -B verify.py` at its root. It preserves the original 1.2.0rc1 measurements and labels. The [evaluation](validation-1.2.md) separates static decisions, planning and repeated execution. [Sample reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-reports.zip) and the [offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-docs.zip) can be opened without installing the package.

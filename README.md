@@ -5,13 +5,11 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-**1.3.0rc4 · local release candidate.** Removing a refund check can leave coverage unchanged while negative amounts start turning positive. The experimental verifier now tries changes such as taking the absolute value and reserves room for a static candidate. For skipped tests, the pytest plugin ranks cases by the lines they previously ran. [Try the bundled wheel](docs/1.3.md) · [Evidence and limits](docs/validation-1.3-rc4.md). The quick start below uses the published release.
-
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
 **Your tests still pass. What did they stop checking?**
 
-ScopeAudit reviews Python test changes before you accept an AI edit or merge a pull request. It highlights checks that disappeared or became less strict and gives you an example of what could now pass. Static review runs locally without importing your project, running tests or calling an AI service.
+ScopeAudit spots removed or weaker Python checks before you commit, accept an AI edit or merge a PR. Its pytest plugin also shows which tests were omitted and whether observed inputs changed. Static review runs locally without importing your project, running tests or contacting a model.
 
 ```diff
  def in_budget(cost):
@@ -23,7 +21,7 @@ The test still says `assert in_budget(total)`. ScopeAudit points to the helper a
 
 ## Install and try it
 
-Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.2.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
+Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.3.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -33,16 +31,31 @@ scopeaudit demo --out demo-pr
 
 Open **`demo-pr/review.html`** to inspect the changed helper, its caller and an assertion that now misses duplicates. The demo uses a temporary Git repository. Its deliberate warnings are expected. Choose a new output directory each time.
 
-[1.2.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0.vsix) · [Study and limits](docs/validation-1.2.md)
+[1.3.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0.vsix) · [Study and limits](docs/validation-1.3-rc4.md)
 
-## What's new in 1.2
+## What changed in 1.3?
 
-- **Before a commit**, run `scopeaudit gate` or use the [pre-commit hook](docs/1.2.md#pre-commit). The gate checks the proposed index under the committed policy.
-- **Before an agent finishes**, [Codex, Claude Code and Cursor hooks](docs/1.2.md#coding-agents) can ask it to revisit a weakened test. A local MCP server exposes five read-only tools. Run `scopeaudit agent config --client codex` to preview a configuration.
-- **During PR review**, check changed snapshots, CI failure overrides and selected implementation changes. [Accept a precise finding](docs/config.md) with a reason and an expiry. An optional bot can update one comment.
-- **Experimental dynamic verification** follows fixtures, properties and calls to propose a fault that distinguishes two checks. Running tests always requires explicit trust.
+A green run can leave two questions open. Did the tests run against the files you are reviewing? Did the selector skip a test that covered the changed line?
 
-**A real example.** A [dataset test](https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b) switched from list equality to checking membership. When a duplicate table name was injected, one old test failed and all 59 new tests passed. The [replay](docs/validation-1.2.md#two-actual-git-histories) demonstrates what the test missed under SQLite. It does not establish a production defect.
+In a **trusted project** with its test dependencies installed, save a full passing run under a new name. After editing the implementation, check the next run in the same environment.
+
+```bash
+python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html
+scopeaudit selection explain --baseline unit
+```
+
+Use your usual selection flags on the second command. The plugin keeps pytest’s exit code. Open the HTML report under `.scopeaudit/reports/` to see the evidence.
+
+| If you see… | What to do |
+| --- | --- |
+| `DRIFT` or `STALE` | An observed input changed during or after the run. Rerun on the current files. |
+| `PARTIAL` or `REVIEW` | Inspect missing tests and the lines they previously ran. Preview the queue with `scopeaudit selection verify --baseline unit`. |
+| `CURRENT` | The observed evidence is current. Review the test assertions separately. |
+
+The [1.3 guide](docs/1.3.md) covers local xdist workers, data files, line-level ranking, evidence-aware agent hooks and the read-only `scopeaudit_selection` MCP tool. Save a new full baseline when upgrading to capture current line evidence. A test run baseline is separate from the list of accepted static findings.
+
+**Dynamic verification remains experimental.** In a refund test, taking the absolute value of a result can turn −5 into 5 even when both suites cover the same line. A trusted replay can try that change and check whether the earlier suite catches it twice while the later suite passes. [See the example](docs/1.3.md#paired-fault-planning) or [download the offline reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-reports.zip).
 
 ## Protect a coding task
 
@@ -96,7 +109,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Use the [1.2.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [release commit](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
+Use the [1.3.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.3.0 Action source commit](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
@@ -122,16 +135,16 @@ See [configuration and baselines](docs/config.md) for custom paths, rule filters
 
 ## Automatic dynamic verification (experimental)
 
-> **Experimental in 1.2.** Use static review for routine PR checks. A sample can miss a relevant fault. The GitHub Action never executes project tests.
+> **Dynamic verification remains experimental.** Both selection reruns and paired fault replay require explicit trust. The GitHub Action performs static review only.
 
 Preview a plan with **one** of the following commands. The first uses a saved guard. The second compares two commits.
 
 ```bash
 scopeaudit guard prove
-scopeaudit prove --auto --base HEAD~1 --head HEAD
+scopeaudit prove --auto --trace --base HEAD~1 --head HEAD
 ```
 
-The [1.2 guide](docs/1.2.md) explains data fixtures, the optional `--trace` and `--parallel` modes and how to read replay blockers. All dynamic features require explicit trust.
+The [1.3 guide](docs/1.3.md) covers test data, call graphs, differences in coverage and reserving static candidates. A trusted trace may select different targets from the initial preview.
 
 `PLANNED` means targets and tests were selected. Zero tests have run. Check the candidate faults, selectors and unresolved findings before deciding whether to replay them.
 
@@ -141,7 +154,7 @@ The [1.2 guide](docs/1.2.md) explains data fixtures, the optional `--trace` and 
 Adding `--trust` runs project code and dependencies with your account's permissions. Review both revisions and use an isolated environment. Never enable trusted replay on unreviewed PRs. Read the [security policy](SECURITY.md) first.
 
 ```bash
-scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust
+scopeaudit prove --auto --trace --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust
 ```
 
 `LOSS` means a selected fault twice failed the old tests and passed the new ones under the same implementation. Another test may still catch it. `--stop-on-loss` ends the search for other faults after the first confirmed loss. Compensation can launch other test modules.
@@ -181,7 +194,9 @@ Compensation search can run tests outside the initial scope. A confirmed local `
 
 ## Evidence and development
 
-On 514 held-out changes in 121 repositories, 1.1 and 1.2 each flagged 73 of 79 labeled widenings and 3 of 282 labeled negatives. One AI annotator left 153 uncertain. At the same four-pair budget, the number of changes with a plan tied to the edited check rose from 127 to 178. Execution is a separate measurement. See the [1.2 evaluation](docs/validation-1.2.md) and [reproduction instructions](docs/evidence.md).
+In 41 reproducible historical cases from 30 previously unseen projects, RC3 and RC4 confirmed 3 and 16 local losses respectively with up to four faults per case. Requiring an assertion failure that matched a historical failing test gave 2 and 12. This internal comparison simulated test rollbacks and cannot estimate accuracy on typical PRs. Of the 16 RC4 cases, 7 still showed a loss under broader testing, other tests caught the fault in 1, and 8 lacked usable project-wide controls.
+
+[Study design and results](docs/validation-1.3-rc4.md) · [Recount the evidence](docs/evidence.md)
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
 

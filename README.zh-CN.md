@@ -5,13 +5,11 @@
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
 
-**1.3.0rc4 本地发布候选版。** 退款断言被删后，行覆盖率可能一点没变。RC4 会尝试“错误取绝对值”等故障，检查剩余测试还能否拦截，同时为原有静态候选留出预算。增量测试漏跑时，也能按历史执行行优先安排复跑。动态验证仍为实验性功能。[使用随包的 wheel](docs/1.3-使用指南.md) · [实测结果与限制](docs/validation-1.3-rc4-zh.md)。下方快速开始使用已发布的稳定版。
-
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
-**测试依然全绿，这次改动却放过了哪些错误？**
+**测试还在通过，哪些错误却已经拦不住了？**
 
-ScopeAudit 审查 Python 测试的变化，标出被删除、放宽或没有真正生效的检查，并尽可能给出具体反例。接受 AI 修改或合并 PR 前，你可以先看一眼哪些错误现在能通过测试。静态审查在本地完成，无需导入项目、执行测试或调用大模型。
+ScopeAudit 在提交代码、接受 AI 修改或合并 PR 前，找出 Python 测试中被删除、放宽或没有生效的检查。随包的 pytest 插件还可以核对哪些测试没跑、哪些输入已改变。静态审查在本地完成，无需导入项目、运行测试或调用大模型。
 
 ```diff
  def in_budget(cost):
@@ -23,7 +21,7 @@ ScopeAudit 审查 Python 测试的变化，标出被删除、放宽或没有真�
 
 ## 从 PyPI 安装并体验
 
-准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.2.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
+准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.3.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -33,16 +31,31 @@ scopeaudit demo --lang zh --out demo-pr
 
 打开 **`demo-pr/review.html`**，查看辅助函数、调用位置和一条漏掉重复元素的断言。演示使用临时 Git 仓库，刻意触发两条提示。每次运行请选择新的输出目录。
 
-[1.2.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.2.0) · [离线文档站](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.2.0/ScopeAudit-1.2.0.vsix) · [实测结果与局限](docs/validation-1.2.md)
+[1.3.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · [离线文档](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0.vsix) · [评测与限制](docs/validation-1.3-rc4-zh.md)
 
-## 1.2 新增了什么？
+## 1.3 新增了什么？
 
-- **代码提交前**，用 `scopeaudit gate --lang zh` 或 [pre-commit 钩子](docs/1.2-使用指南.md)检查即将提交的内容。修改暂存区里的配置不能为本次提交免审。
-- **编程助手结束任务前**，可用 [Codex、Claude Code 和 Cursor 钩子](docs/1.2-使用指南.md)提示助手复核被放宽的测试。还提供 5 个只读 MCP 工具。用 `scopeaudit agent config --client codex` 预览配置。
-- **审查 PR 时**，检查快照更新、CI 屏蔽失败及部分生产代码变化。可以为[一条明确接受的改动](docs/项目设置.md)记录理由和截止日期，也可以选择启用单条机器人评论。
-- **动态验证仍为实验性功能**。规划器沿着 fixture、属性和调用关系定位目标，提出能区分新旧检查的故障。执行测试前需要显式确认信任。
+一次测试全绿之后，还可以追问两件事。运行时读到的代码与现在磁盘上的版本一致吗？增量选测跳过的用例里，有没有曾经执行到这次改动的那一行？
 
-**真实案例。** [dataset 的一条测试](https://github.com/pudo/dataset/commit/9d7df2b6d2f225ad4635201722727f9c5e99858b)把列表相等改成了只检查表名存在。临时注入重复表名后，旧版有 1 条测试失败，新版 59 条全部通过。[SQLite 复验](docs/validation-1.2.md#two-actual-git-histories)说明测试会漏过这个故障，不能据此认定产品实际存在缺陷。
+在**可信项目**中安装好测试依赖。先用新名称保存一次完整通过的测试，再修改实现，在同一环境里核对下一次运行。
+
+```bash
+python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html --scope-lang zh
+scopeaudit selection explain --baseline unit --lang zh
+```
+
+第二条命令可以加上平时使用的选测参数。插件保留 pytest 的退出码，HTML 报告保存在 `.scopeaudit/reports/`。
+
+| 看到的状态 | 下一步 |
+| --- | --- |
+| `DRIFT` 或 `STALE` | 观测到的输入在测试期间或结束后发生了变化。用当前文件重跑。 |
+| `PARTIAL` 或 `REVIEW` | 查看漏跑的测试和它们曾执行过的行。用 `scopeaudit selection verify --baseline unit --lang zh` 预览补跑队列。 |
+| `CURRENT` | 已观测的证据仍然有效。还需要单独复核断言本身。 |
+
+[1.3 使用指南](docs/1.3-使用指南.md)介绍了行级排序、本地 xdist、数据文件、编程助手的证据检查和只读 MCP 工具 `scopeaudit_selection`。升级后建议另存一次完整基线以记录行级证据。这里的运行基线和用于接受已知静态告警的基线分别管理。
+
+**动态验证仍为实验性功能。** 例如，退款结果本应为 −5，误取绝对值就会变成 5。删除退款断言后，即使新旧测试都执行了同一行，也可能只有旧测试能拦住这个错误。可信复验可以注入这一故障，重复检查结果。[查看使用示例](docs/1.3-使用指南.md)或[下载离线报告](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-reports.zip)。
 
 ## 在 AI 改代码前保护现有测试
 
@@ -96,7 +109,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[正式版提交](https://github.com/MemoryXzx/ScopeAudit/commit/5cf7cac9e86a51994abf25658ea32e7540e474aa)的 [1.2.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
+按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/tree/v1.3.0)的 [1.3.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |
@@ -122,16 +135,16 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 自动化动态验证（实验性功能）
 
-> **1.2 实验性功能。** 日常 PR 建议使用静态审查。自动选测可能遗漏目标，有限抽样也不能证明改动安全。GitHub Action 不会执行项目测试。
+> **动态验证仍为实验性功能。** 日常 PR 审查建议使用静态模式。选测补跑和成对故障复验均需显式信任。GitHub Action 不会运行项目测试。
 
 根据场景任选一条命令预览计划。第一条使用任务开始时保存的快照，第二条比较两个提交。
 
 ```bash
 scopeaudit guard prove --lang zh
-scopeaudit prove --auto --base HEAD~1 --head HEAD --lang zh
+scopeaudit prove --auto --trace --base HEAD~1 --head HEAD --lang zh
 ```
 
-[1.2 指南](docs/1.2-使用指南.md)说明了测试数据、可选的 `--trace` 和 `--parallel` 模式，以及怎样识别复验障碍。动态执行始终需要显式信任。
+[1.3 指南](docs/1.3-使用指南.md)介绍了测试数据、调用图、两侧覆盖差异和静态候选预留。预览不会运行项目测试。可信执行时，实际调用路径可能改变候选清单。
 
 看到 `PLANNED` 表示已选出候选故障和测试，实际执行次数仍为零。请先查看目标、测试范围和未覆盖的提示。
 
@@ -141,7 +154,7 @@ scopeaudit prove --auto --base HEAD~1 --head HEAD --lang zh
 加入 `--trust` 会以当前账户权限执行项目代码。请先审查两侧测试、实现和依赖，再在隔离环境中操作。切勿为陌生 PR 自动启用。请阅读[安全说明](SECURITY.md)。
 
 ```bash
-scopeaudit prove --auto --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust --lang zh
+scopeaudit prove --auto --trace --base HEAD~1 --head HEAD --max-mutants 4 --stop-on-loss --compensate --search-limit 2 --trust --lang zh
 ```
 
 `LOSS` 表示在同一份实现上，所选故障连续两次被旧测试拦截、新测试放过。仍可能有其他用例提供保护。加上 `--stop-on-loss` 后，确认首条损失就停止寻找其他故障。补偿搜索可能执行额外测试模块。
@@ -181,8 +194,10 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 评测与开发
 
-在 121 个新仓库的 514 条改动中，1.1 和 1.2 均发现 79 条已标注放宽中的 73 条，对 282 条明确非放宽的改动误报 3 条。单个 AI 标注者另有 153 条无法确定。在相同的四组故障与测试组合预算下，能关联到指定检查的计划从 127 条增加至 178 条。执行结果单独统计，见 [1.2 评测](docs/validation-1.2.md)与[复现说明](docs/evidence.md)。
+在 30 个新项目的 41 个可复现历史案例里，每例最多尝试四个故障。RC3 和 RC4 分别确认 3 例和 16 例局部保护损失。再要求失败来自断言且与历史失败用例匹配，分别有 2 例和 12 例。这项内部对照模拟测试回退，比例不能当作普通 PR 的准确率。扩大复验范围后，RC4 的 16 例中有 7 例仍成立，1 例被其他测试拦截，8 例缺少可用的项目级对照。
 
-在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控动态复验。
+[实验设计与完整结果](docs/validation-1.3-rc4-zh.md) · [案例复盘](docs/rc4-cases-zh.md) · [复算方法](docs/evidence.md)
+
+在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控的实验性动态复验。
 
 [PyPI](https://pypi.org/project/pytest-scopeaudit/) · [GitHub Releases](https://github.com/MemoryXzx/ScopeAudit/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)
