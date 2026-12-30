@@ -43,6 +43,7 @@ class Options:
     cache_dir: Path | None = None
     cache_tag: str = ""
     static_slots: int | None = None
+    project_limit: int = 0
 
 
 def _history(root: Path, options: Options) -> History | None:
@@ -93,6 +94,7 @@ def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> l
             indices=tuple(indices),
             stop_on_loss=options.stop_on_loss,
             parallel=options.parallel,
+            project_limit=options.project_limit,
             search_limit=options.search_limit,
             search_roots=options.search_roots,
             search_order=options.search_order,
@@ -171,6 +173,8 @@ def check_options(options: Options) -> None:
         not 1 <= options.limit <= 32
         or not 0.1 <= options.timeout <= 3600
         or not 0 <= options.search_limit <= 24
+        or type(options.project_limit) is not int
+        or not 0 <= options.project_limit <= 8
     ):
         raise InputError("Invalid mutation, search or timeout budget")
     if options.static_slots is not None and (
@@ -264,6 +268,7 @@ def guard_prove(
             options.depth,
             options.order,
             options.search_limit,
+            options.project_limit,
             options.stop_on_loss,
             options.trace,
             options.static_slots,
@@ -343,6 +348,7 @@ def verify_pair(
         "trace": trace if options.trace else None,
         "static_retention": planner.retention or None,
         "search_budget": options.search_limit,
+        "project_budget": options.project_limit,
         "stop_on_loss": options.stop_on_loss,
         "candidate_count": len(planner.choices),
         "modules_read": len(planner.units),
@@ -385,10 +391,12 @@ def verify_pair(
         raise InputError("A static preview is not an executable snapshot")
     history = _history(root, options)
     remaining = options.search_limit
+    expansion = options.project_limit
+    expanded: Counter[str] = Counter()
     counts: Counter[str] = Counter()
     report["skipped_after_loss"] = 0
     for group_index, plan in enumerate(plans):
-        plan = replace(plan, search_limit=remaining)
+        plan = replace(plan, search_limit=remaining, project_limit=expansion)
         d = compare_mutants(
             pair.old,
             pair.new,
@@ -409,6 +417,10 @@ def verify_pair(
         counts.update(d["counts"])
         search = d.get("search", {})
         audit = d.get("audit", {})
+        expansion -= d.get("project", {}).get("attempted", 0)
+        expanded.update(d.get("project", {}).get("counts", {}))
+        if not plan.project_limit and options.project_limit:
+            expanded["NOT_RUN"] += d["counts"].get("loss", 0)
         remaining -= search.get("attempted", 0)
         report["compensated"] += search.get("confirmed", 0)
         report["tested"] += d["tested"]
@@ -437,5 +449,6 @@ def verify_pair(
         counts=dict(counts),
         elapsed_s=round(time.perf_counter() - start, 5),
         search_attempts=options.search_limit - remaining,
+        project_counts=dict(expanded),
     )
     return report

@@ -272,6 +272,8 @@ def summary(d: Fact, policy: str, server: str = "", repo: str = "") -> str:
                 if note
                 else ""
             ) + md(s["message"], 400)
+            if tip := s.get("repair"):
+                message += "<br>" + md(tip["advice"], 220)
             decision = triage.badge(s, d.get("lang", "en")) + " · " + s["severity"]
             if s.get("origin_view"):
                 decision += " · " + t("Snapshot", "快照")

@@ -109,6 +109,7 @@ class CaseIndex:
         self.thread_start = getattr(Thread.start, "__code__", None)
         self.submit = getattr(ThreadPoolExecutor.submit, "__code__", None)
         self.handoffs: set[str] = set()
+        self.seconds: dict[str, float] = {}
         self.hits: dict[str, dict[str, set[int]]] = {}
         self.observed: set[str] = set()
         self.tokens: dict[str, str] = {}
@@ -165,6 +166,10 @@ class CaseIndex:
             "state": "recorded",
             "observed": sorted(self.observed - self.handoffs),
             "thread_handoffs": sorted(self.handoffs),
+            "cost_ms": {
+                test: max(1, min(3600000, round(seconds * 1000)))
+                for test, seconds in self.seconds.items()
+            },
             "shared": {k: sorted(v) for k, v in self.shared.items() if k in paths},
             "visits": {p: {k: sorted(v) for k, v in self.hits[p].items()} for p in paths},
         }
@@ -178,6 +183,9 @@ class CaseIndex:
             return
         self.observed.update(record["observed"])
         self.handoffs.update(record.get("thread_handoffs", ()))
+        for case, cost in record.get("cost_ms", {}).items():
+            if type(cost) is int and 0 < cost <= 3600000:
+                self.seconds[case] = cost / 1000
         for path, lines in record.get("shared", {}).items():
             self.shared.setdefault(path, set()).update(lines)
         for path, cases in record["visits"].items():
@@ -218,6 +226,7 @@ def prioritize(
     scores: Counter[str] = Counter()
     detail: dict[str, dict[str, list[int]]] = {}
     fallback = set(changes)
+    new_positions: dict[str, set[int]] = {}
     for path in sorted(changes):
         if path not in index["lines"] or not valid(path) or not watched.get(path):
             continue
@@ -233,6 +242,7 @@ def prioritize(
         visits = index["visits"].get(path)
         if not isinstance(visits, dict):
             continue
+        new_positions[path] = new_lines
         found = False
         symbols = changed_names(body, new_lines) if len(suspects) > 1 else set()
         for case, visited in visits.items():
@@ -288,6 +298,20 @@ def prioritize(
         hit_lines=detail,
         ranking="case_lines",
     )
+    if index.get("cost_ms"):
+        from .scheduling import rank, signals
+
+        features = signals(root, watched, result, index, new_positions)
+        if features:
+            result["legacy_order"] = queue
+            result["schedule"] = features
+            result["candidates"] = rank(
+                queue,
+                detail,
+                result["name_matches"],
+                features,
+                result.get("untraced_workers", []),
+            )
     return result
 
 

@@ -264,4 +264,8 @@ def compare_contents(
             _, entry["title"], entry["advice"] = rule_text(entry["rule"], lang)
     result["signals"] = signals(result)
     issues.identify(result, old, new)
+    if left_name != "SNAPSHOT":
+        from .repair import advice
+
+        advice(result["signals"], before, after, lang)
     return result

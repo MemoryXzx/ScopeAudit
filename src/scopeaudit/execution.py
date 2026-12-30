@@ -75,6 +75,18 @@ class Execution:
 
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
         if not self.controller:
+            index = self.inputs.index
+            if (
+                index
+                and not index.reason
+                and type(report).__name__ not in ("SubtestReport", "SubTestReport")
+            ):
+                import math
+
+                duration = report.duration
+                if math.isfinite(duration) and 0 <= duration <= 3600:
+                    key = safe_id(report.nodeid)
+                    index.seconds[key] = index.seconds.get(key, 0.0) + duration
             return
         item = safe_id(report.nodeid)
         worker = getattr(report, "worker_id", None)

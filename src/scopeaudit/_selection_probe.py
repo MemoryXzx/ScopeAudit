@@ -42,10 +42,20 @@ class Probe:
 
 
 if __name__ == "__main__":
-    sys.path[0] = str(Path.cwd())
+    sys.path[:1] = [str(Path.cwd() / "src"), str(Path.cwd())]
     listener = Probe()
     exit_code = pytest.main(
-        ["-p", "no:cacheprovider", "-o", "addopts=", "-q", "--tb=no", "--", *sys.argv[2:]],
+        [
+            "-p",
+            "no:cacheprovider",
+            "--rootdir=.",
+            "-o",
+            "addopts=",
+            "-q",
+            "--tb=no",
+            "--",
+            *sys.argv[2:],
+        ],
         plugins=[listener],
     )
     Path(sys.argv[1]).write_text(json.dumps(vars(listener)), encoding="utf-8")

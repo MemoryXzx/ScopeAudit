@@ -265,6 +265,15 @@ def lines(d: Fact) -> list[str]:
             )
             for test in m.get("old_witnesses", [])[:3]:
                 result.append("    " + t("Old failure: ", "旧测试失败　") + test)
+            if expansion := m.get("project"):
+                result.append(
+                    "    "
+                    + t("Expanded scope", "扩大范围")
+                    + " · "
+                    + expansion["status"]
+                    + " · "
+                    + expansion["attempts"][-1]["reason"]
+                )
             if comp := m.get("compensation"):
                 result.append("    " + comp["status"] + " · " + str(comp.get("witness") or "—"))
         if group.get("audit"):
@@ -369,6 +378,16 @@ def render(d: Fact) -> str:
                     + "<code>"
                     + witness
                     + "</code></p>"
+                )
+            if expansion := m.get("project"):
+                section.append(
+                    "<p>"
+                    + t("Expanded scope", "扩大范围")
+                    + " · "
+                    + escape(expansion["status"])
+                    + " · "
+                    + escape(expansion["attempts"][-1]["reason"])
+                    + "</p>"
                 )
             if c := m.get("compensation"):
                 section.append(

@@ -53,7 +53,23 @@ OPS = (
     Operation("drop-zero-prefix", "($).lstrip('0')", 52),
     Operation("drop-suffix", "($).rstrip('/')", 71),
     Operation("strip-quotes", r"""($).strip("'\"")""", 63),
+    # Fixed transformations only, with no predicates derived from test inputs.
+    Operation("drop-query", r"($).partition('?')[0]", 80),
+    Operation("drop-fragment", r"($).partition('#')[0]", 77),
+    Operation("first-field", r"($).partition(',')[0]", 62),
+    Operation("drop-extension", r"($).split('.', 1)[0]", 51),
+    Operation("path-separator", r"($).replace('\\', '/')", 76),
+    Operation("drop-time", r"($).partition('T')[0]", 48),
+    Operation("hyphen", r"($).replace('-', '_')", 58),
+    Operation("collapse-slash", r"($).replace('//', '/')", 78),
+    Operation("whole-seconds", "round($, 3)", 72),
+    Operation("truncate-byte", "(($) % 256)", 48),
+    Operation("first-element", "($)[:1]", 74),
+    Operation("unique-pairs", "tuple(dict.fromkeys($))", 73),
+    Operation("omit-null", "{_k:_e for _k,_e in ($).items() if _e is not None}", 88),
+    Operation("bytes-strip", "($).strip()", 80),
 )
+LEGACY_MASK = (1 << next(i for i, op in enumerate(OPS) if op.name == "drop-query")) - 1
 BITS = {op.name: 1 << idx for idx, op in enumerate(OPS)}
 
 
@@ -61,10 +77,21 @@ def _mask(*names: str) -> int:
     return sum(BITS[k] for k in names)
 
 
-INT = _mask("absolute", "float-roundtrip", "zero-fallback")
-REAL = _mask("absolute", "truncate", "zero-fallback")
+INT = _mask("truncate-byte", "absolute", "float-roundtrip", "zero-fallback")
+REAL = _mask("whole-seconds", "absolute", "truncate", "zero-fallback")
 BOOL = _mask("always-true", "always-false")
+TEXT_DELIMS = (
+    ("?", "drop-query"),
+    ("#", "drop-fragment"),
+    (",", "first-field"),
+    (".", "drop-extension"),
+    ("\\", "path-separator"),
+    ("T", "drop-time"),
+    ("-", "hyphen"),
+    ("//", "collapse-slash"),
+)
 STRING = _mask(
+    *(name for _, name in TEXT_DELIMS),
     "strip",
     "collapse-spaces",
     "drop-escapes",
@@ -125,6 +152,9 @@ def _text_bits(s: str) -> int:
         changed |= BITS["drop-suffix"]
     if s and (s[0] in "'\"" or s[-1] in "'\""):
         changed |= BITS["strip-quotes"]
+    for delimiter, op in TEXT_DELIMS:
+        if delimiter in s:
+            changed |= BITS[op]
     return changed or (0 if s else BITS["empty-as-none"])
 
 
@@ -143,6 +173,8 @@ def effects(v: Any) -> tuple[int, int]:
         changed = BITS["absolute"] if v < 0 else BITS["zero-fallback"] if not v else 0
         if v.bit_length() > 53 and int(float(v)) != v:
             changed |= BITS["float-roundtrip"]
+        if v < 0 or v > 255:
+            changed |= BITS["truncate-byte"]
         return INT, changed
     if cls is float:
         import math
@@ -152,6 +184,8 @@ def effects(v: Any) -> tuple[int, int]:
         changed = BITS["absolute"] if v < 0 else BITS["zero-fallback"] if not v else 0
         if not v.is_integer():
             changed |= BITS["truncate"]
+        if round(v, 3) != v:
+            changed |= BITS["whole-seconds"]
         return REAL, changed
     if cls is str and len(v) <= MAX_TEXT:
         return STRING, _text_bits(v)
@@ -160,6 +194,18 @@ def effects(v: Any) -> tuple[int, int]:
         ok, changed = empty, 0 if v else empty
         if len(v) > MAX_ELEMENTS:
             return ok, changed
+        if cls is tuple or cls is list or cls is bytes:
+            ok |= BITS["first-element"]
+            if len(v) > 1:
+                changed |= BITS["first-element"]
+        if cls is tuple and all(type(i) is str and len(i) <= 128 for i in v):
+            ok |= BITS["unique-pairs"]
+            if len(set(v)) != len(v):
+                changed |= BITS["unique-pairs"]
+        if cls is bytes:
+            ok |= BITS["bytes-strip"]
+            if v.strip() != v:
+                changed |= BITS["bytes-strip"]
         if cls is list and all(_plain(i) for i in v):
             ok |= BITS["omit-empty"]
             if not all(v):
@@ -173,7 +219,9 @@ def effects(v: Any) -> tuple[int, int]:
                 if any(a > b for a, b in zip(v, v[1:], strict=False)):
                     changed |= BITS["sort"]
         if cls is dict and all(type(k) is str and _plain(i) for k, i in v.items()):
-            ok |= BITS["omit-empty-fields"]
+            ok |= BITS["omit-null"] | BITS["omit-empty-fields"]
+            if any(i is None for i in v.values()):
+                changed |= BITS["omit-null"]
             if not all(v.values()):
                 changed |= BITS["omit-empty-fields"]
         return ok, changed

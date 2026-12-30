@@ -44,6 +44,7 @@ class Plan:
         int, ...
     ] = ()  # zero-based positions in the deterministic mutation catalogue
     trace_cases: tuple[str, ...] = ()
+    project_limit: int = 0
 
 
 def validate(plan: Plan) -> None:
@@ -53,6 +54,12 @@ def validate(plan: Plan) -> None:
         or plan.search_order not in ("ranked", "path")
     ):
         raise InputError("Invalid compensation budget or order")
+    if (
+        type(plan.project_limit) is not int
+        or not 0 <= plan.project_limit <= 8
+        or (plan.project_limit and not plan.tests)
+    ):
+        raise InputError("Project expansion needs a local --select scope and at most 8 faults")
     if plan.search_limit and not plan.tests:
         raise InputError("Compensation search requires explicit local --select scope")
     for folder in plan.search_roots:
@@ -664,7 +671,7 @@ def compare_mutants(
         },
     )
     if audit:
-        ref = compare_mutants(old, new, replace(plan, search_limit=0))
+        ref = compare_mutants(old, new, replace(plan, search_limit=0, project_limit=0))
         report = agreement(d, ref)
         d["audit"] = report
         if report["state"] != "MATCH":
@@ -673,6 +680,13 @@ def compare_mutants(
                     history.write(key, {}, None)
                 d["strategy"]["cache"] = dict(history.stats)
             d.update(status="INCONCLUSIVE", reason="audit_disagreed_or_incomplete")
+    if plan.project_limit:
+        from .project_check import investigate as expand
+
+        expand(trial, d, mutants[: len(d["results"])])
+        if audit:
+            d["audit"]["combined_runs"] = d["runs"] + d["audit"]["full_runs"]
+        d["elapsed_s"] = round(time.perf_counter() - start, 4)
     if plan.search_limit:
         from .compensation import investigate
 

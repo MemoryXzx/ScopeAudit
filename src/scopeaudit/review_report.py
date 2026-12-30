@@ -221,6 +221,18 @@ def strategy_text(d: Fact) -> list[str]:
             f"候选策略 · {d['runs']} 进程 · {d['case_reports']} 条用例记录 · {d['elapsed_s']:.2f} 秒",
         )
     ]
+    if project := d.get("project"):
+        lines.append(t("Expanded scope", "扩大范围") + " · " + str(project["counts"]))
+        for item in d.get("results", []):
+            if detail := item.get("project"):
+                lines.append(
+                    "  "
+                    + item["id"]
+                    + " · "
+                    + detail["status"]
+                    + " · "
+                    + detail["attempts"][-1]["reason"]
+                )
     if sr := d.get("search"):
         lines.append(
             t(

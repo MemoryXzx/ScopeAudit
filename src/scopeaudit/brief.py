@@ -115,6 +115,10 @@ def terminal(d: Fact) -> str:
                 + x["message"],
             ]
         )
+        if tip := x.get("repair"):
+            lines.append(
+                "  " + ("修复建议" if zh else "Suggested review") + " · " + tip["advice"]
+            )
     if plan := d.get("triage", {}).get("plan"):
         lines.extend(
             [

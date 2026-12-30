@@ -35,7 +35,7 @@ def main():
     version = manifest.get("scopeauditEngine", manifest["version"])
     if "rc" not in version and manifest["version"] != version:
         raise ValueError("extension version must match the stable engine")
-    if "rc" in version and manifest["version"] != "1.2.90" + version.rsplit("rc", 1)[1]:
+    if "rc" in version and manifest["version"] != "1.3.90" + version.rsplit("rc", 1)[1]:
         raise ValueError("unexpected editor preview version")
     if f'__version__ = "{version}"' not in (ROOT / "src/scopeaudit/__init__.py").read_text(
         encoding="utf8"

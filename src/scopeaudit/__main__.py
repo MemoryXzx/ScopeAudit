@@ -194,6 +194,12 @@ def parser() -> argparse.ArgumentParser:
         help="load a specific trusted pytest plugin module; autoload is off",
     )
     proof.add_argument(
+        "--project-limit",
+        type=int,
+        choices=range(1, 9),
+        help="Experimental. Recheck this many local losses using snapshot-wide pytest discovery, then a labeled subset if unavailable.",
+    )
+    proof.add_argument(
         "--compensate",
         action="store_true",
         help="look for a repeatable independent witness outside --select after a confirmed loss",
@@ -357,6 +363,12 @@ def parser() -> argparse.ArgumentParser:
     guard.add_argument("--max-mutants", type=int, help="guard prove global budget (1..32)")
     guard.add_argument("--timeout", type=float, help="guard prove per-process timeout")
     guard.add_argument(
+        "--project-limit",
+        type=int,
+        choices=range(1, 9),
+        help="Experimental. Recheck this many local losses using snapshot-wide pytest discovery, then a labeled subset if unavailable.",
+    )
+    guard.add_argument(
         "--compensate",
         action="store_true",
         help="search for other tests during trusted guard replay",
@@ -399,6 +411,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 parallel=args.parallel,
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
+                project_limit=args.project_limit or 0,
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
             )
             result = guard_prove(
@@ -419,6 +432,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.static_slots is not None
             or args.parallel
             or args.expect_plan is not None
+            or args.project_limit
             or args.compensate
             or args.search_limit is not None
             or args.max_mutants is not None
@@ -558,6 +572,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 operator=args.operator,
                 plugins=tuple(args.plugin),
                 extra=extra,
+                project_limit=args.project_limit or 0,
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
                 search_roots=tuple(relative(f.rstrip("/")) for f in args.search_root or []),
                 search_order=args.search_order or "ranked",
@@ -610,6 +625,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             if args.sites is not None
             else (),
             edit=read_edit(args.edit) if args.edit else None,
+            project_limit=args.project_limit or 0,
             search_limit=(args.search_limit or 3) if args.compensate else 0,
             search_roots=tuple(relative(f.rstrip("/")) for f in (args.search_root or [])),
             search_order=args.search_order or "ranked",

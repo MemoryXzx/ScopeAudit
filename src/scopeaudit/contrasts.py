@@ -134,6 +134,8 @@ def faults(
     signal: Fact,
     old: ast.stmt | None,
     new: ast.stmt | None,
+    *,
+    semantic: bool = False,
 ) -> Iterator[Fact]:
     a = _assertion(old)
     is_len = (
@@ -141,9 +143,14 @@ def faults(
         and isinstance(a.left, ast.Call)
         and dotted(a.left.func) == "len"
     )
+    from .directed import drift
+
+    template = drift(old, new) if semantic else None
     if signal.get("bounds") and not is_len:
-        yield from return_sites(fn, path, content, signal["bounds"])
-        return
+        native = list(return_sites(fn, path, content, signal["bounds"]))
+        if native:
+            yield from native
+            return
     nodes = list(body_nodes(fn))
     if any(isinstance(n, (ast.Yield, ast.YieldFrom)) for n in nodes):
         return
@@ -198,7 +205,7 @@ def faults(
                     "after": change,
                 }
         return
-    template = transform(signal, old, new)
+    template = template or transform(signal, old, new)
     if not template:
         return
     op, expr_code = template

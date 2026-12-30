@@ -121,6 +121,8 @@ def _legacy_ids(base: Baseline) -> Baseline:
         inputs["cases"] = keys(inputs["cases"])
     index = data.get("case_lines_v1")
     if isinstance(index, dict):
+        if "cost_ms" in index:
+            index["cost_ms"] = keys(index["cost_ms"])
         for field in ("observed", "thread_handoffs"):
             if field in index:
                 if not isinstance(index[field], list):

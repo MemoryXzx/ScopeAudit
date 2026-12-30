@@ -80,6 +80,19 @@ def add(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     cmd.add_argument(
         "--trust", action="store_true", help="allow local execution of trusted tests for verify"
     )
+    from .scheduling import STRATEGIES
+
+    cmd.add_argument(
+        "--strategy",
+        choices=STRATEGIES,
+        default="adaptive",
+        help="Omission ranking for verify, including ablation controls",
+    )
+    cmd.add_argument(
+        "--budget-ms",
+        type=int,
+        help="Estimated case time for both passes, excluding startup and collection. Requires a timed baseline.",
+    )
     cmd.add_argument("--limit", type=int, default=12)
     cmd.add_argument("--timeout", type=int, default=60)
     cmd.add_argument("--json", action="store_true")
@@ -208,10 +221,13 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
     }
     env.update(PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
     observations: list[Fact] = []
+    reason = "runner_error"
+    runs = 0
     with tempfile.TemporaryDirectory(prefix="scope-review-") as tmp:
         for i in range(2):
             output = Path(tmp) / f"r{i}.json"
             try:
+                runs += 1
                 p = subprocess.run(
                     [
                         sys.executable,
@@ -233,6 +249,7 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
                     or output.stat().st_size > 1 << 20
                 ):
                     break
+                reason = "invalid_probe"
                 sample = json.loads(output.read_bytes())
                 if (
                     sorted(sample["selected"]) != sorted(targets)
@@ -243,9 +260,13 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
                 ):
                     break
                 observations.append(sample["calls"])
+                reason = "evidence_changed"
                 if review(root, result["baseline"], result["run_id"])["status"] != "REVIEW":
                     break
-            except (OSError, subprocess.TimeoutExpired, ValueError, TypeError, KeyError):
+            except subprocess.TimeoutExpired:
+                reason = "timeout"
+                break
+            except (OSError, ValueError, TypeError, KeyError):
                 break
     stable = (
         len(observations) == 2
@@ -258,6 +279,14 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
         if failed
         else ("NO_FAILURE_OBSERVED" if stable else "INCONCLUSIVE"),
         "replayed": targets,
+        "executed": runs,
+        "reason": ("repeatable_assertion" if failed else "clean_sample")
+        if stable
+        else (
+            "unstable_outcomes"
+            if len(observations) == 2 and observations[0] != observations[1]
+            else reason
+        ),
         "confirmed": failed,
         "observations": observations,
         "remaining": sorted(set(result["missing"]) - set(targets)),
@@ -272,11 +301,29 @@ def main(args: argparse.Namespace) -> int:
         if not 1 <= args.limit <= 100 or not 1 <= args.timeout <= 3600:
             raise InputError("Limit must be 1..100 and timeout 1..3600 seconds")
         root = args.repo.resolve()
+        if args.action != "verify" and (
+            args.budget_ms is not None or args.strategy != "adaptive"
+        ):
+            raise InputError("Selection planning options require verify")
+        if args.test and args.budget_ms is not None:
+            raise InputError("Choose a budget or an explicit test")
         result = review(root, args.baseline, args.run_id)
         ranked = list(result["candidates"])
         if args.include_deferred:
             ranked.extend(result["deferred"])
         targets = ranked[: args.limit]
+        if args.action == "verify" and not args.test:
+            from .scheduling import plan
+
+            if args.budget_ms is not None and (
+                args.budget_ms <= 0 or not result.get("schedule", {}).get("cost_ms")
+            ):
+                raise InputError("Set a positive budget and save a timed baseline")
+            schedule = plan(
+                result, args.strategy, args.limit, args.budget_ms, args.include_deferred
+            )
+            result.update(schedule)
+            targets = schedule["planned"]
         if args.test:
             if args.action == "verify" and args.test not in result["file_candidates"]:
                 raise InputError("Test is not a suspected omission")
@@ -286,7 +333,9 @@ def main(args: argparse.Namespace) -> int:
                 ].get(args.test)
             targets = [args.test]
         if args.action == "verify":
-            if not args.trust:
+            if args.budget_ms is not None and not targets and result["status"] == "REVIEW":
+                result.update(status="INCONCLUSIVE", executed=0, reason="budget_exhausted")
+            elif not args.trust:
                 result.update(planned=targets, executed=0, requires_trust=True)
             else:
                 result.update(verify(root, result, targets, args.timeout))
@@ -352,6 +401,26 @@ def main(args: argparse.Namespace) -> int:
                         print("   ", "同名标识符数" if zh else "Symbol overlap", n)
                     for path, lines in result.get("hit_lines", {}).get(case, {}).items():
                         print("   ", path, lines)
+            if result.get("strategy"):
+                print(
+                    "排队策略" if zh else "Ordering",
+                    result["strategy"],
+                    " / ",
+                    len(result["planned"]),
+                    "条" if zh else "tests",
+                )
+                if result.get("estimated_case_ms") is not None:
+                    print(
+                        "预估两次用例时间，不含启动和收集"
+                        if zh
+                        else "Estimated case time for two runs, excluding startup and collection",
+                        result["estimated_case_ms"],
+                        "ms",
+                    )
+                for pos, node in enumerate(result["planned"], 1):
+                    print(f"  {pos}. {node}")
+            if result.get("reason"):
+                print("原因" if zh else "Reason", result["reason"])
             if result.get("requires_trust"):
                 print(
                     "预览未运行测试。仅在可信环境添加 --trust。"

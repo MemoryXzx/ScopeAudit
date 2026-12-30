@@ -52,6 +52,7 @@ class Recorder:
         self.node_paths: dict[str, str] = {}
         self.external = False
         self.subfail: set[str] = set()
+        self.assertions: set[str] = set()
         self.subset = set(subset)
         self.watch = set(watch)
         self.active: str | None = None
@@ -217,6 +218,10 @@ class Recorder:
                 resolved[path] = actual.relative_to(root).as_posix()
             self.node_paths[item.nodeid] = resolved[path]
 
+    def pytest_exception_interact(self, node: Any, call: Any, report: Any) -> None:
+        if call.when == "call" and isinstance(call.excinfo.value, AssertionError):
+            self.assertions.add(report.nodeid)
+
     def pytest_collectreport(self, report: Any) -> None:
         if report.failed:
             self.collection_error = True
@@ -272,6 +277,7 @@ class Recorder:
             "hit": self.hit,
             "passed": sorted(passed),
             "failed": sorted(failed),
+            "assertions": sorted(self.assertions),
             "skipped": sorted(skipped),
             "selected_order": self.selected,
             "node_paths": self.node_paths,

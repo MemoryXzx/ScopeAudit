@@ -202,6 +202,8 @@ class Planner:
         self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
         self.enhanced = True
+        self.semantic = True
+        self.allocate = True
         self.contrasts: dict[tuple[tuple[str, str], Location], Contrast] = {}
         self.static_slots: int | None = None
         self.retention: Fact = {}
@@ -421,7 +423,9 @@ class Planner:
         if test_path(path, self.extra) or path not in self.pair.new:
             return
         data = self.pair.new[path]
-        for rank, item in enumerate(contrasts.faults(fn, path, data, signal, *checks)):
+        for rank, item in enumerate(
+            contrasts.faults(fn, path, data, signal, *checks, semantic=self.semantic)
+        ):
             if len(self.choices) >= MAX_CHOICES or rank >= 8:
                 self.truncated = True
                 break
@@ -436,7 +440,9 @@ class Planner:
                 types = [
                     "transitive_call" if hops else "direct_call",
                     "changed_assertion",
-                    "integer_contrast"
+                    "semantic_boundary"
+                    if item["operator"] in ("extend-length", "reduce-length", "bound-offset")
+                    else "integer_contrast"
                     if item["operator"] == "integer-return"
                     else "predicate_contrast",
                     *via,
@@ -806,6 +812,11 @@ class Planner:
                     if self.enhanced and profile:
                         from .contrastive import faults
 
+                        if not self.semantic:
+                            from .directed import legacy
+
+                            profile = legacy(profile)
+
                         extra_edits = sorted(
                             faults(target, where, data, proof, profile, self.hints),
                             key=lambda x: (-x[1], x[0]["site"]),
@@ -899,6 +910,8 @@ class Planner:
     def _static_preview(self, signals: list[Fact], limit: int) -> list[Choice]:
         """Recreate the actual preview order before adding any dynamic weight."""
         baseline = Planner(self.pair, self.extra, self.operator, self.depth)
+        baseline.semantic = self.semantic
+        baseline.allocate = self.allocate
         picks = baseline.select(signals, limit)
         # A fresh index preserves the static module budget. Avoid copying
         # choices or mutable trace state back into the dynamic plan.
@@ -994,6 +1007,22 @@ class Planner:
                     )
                 ):
                     value *= 0.72
+                if self.allocate and self.traces and order == "adaptive":
+                    # A strict pair requires both suites to exercise the edit.
+                    # Avoid variants with identical evidence from one transform.
+                    if "lost_line" in c.reasons:
+                        value *= 0.22
+                    if "semantic_boundary" in c.reasons:
+                        value *= 1.25
+                    if "contrast_fault" in c.reasons:
+                        value *= 1.28
+                    if not gain and any(
+                        x.target == c.target
+                        and x.mutation.operator == c.mutation.operator
+                        and x.function == c.function
+                        for x in selected
+                    ):
+                        value *= 0.72
                 depth = c.depth if self.traces and order == "adaptive" else 0
                 return (-value if order != "path" else 0.0, depth, c.target, c.index)
 
