@@ -203,9 +203,11 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 引用 ScopeAudit
 
-如果在研究中使用了 ScopeAudit 1.3.0，请引用对应的软件版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
+如果在研究中使用了 ScopeAudit，请引用所用版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
 
+<!-- scopeaudit-citation:start -->
 Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+<!-- scopeaudit-citation:end -->
 
 如果引用整个项目，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25783891)，它会指向最新归档版本。
 

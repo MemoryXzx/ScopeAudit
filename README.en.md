@@ -50,9 +50,11 @@ The report links omitted tests to previously executed lines and flags changes in
 
 ## Cite ScopeAudit
 
-If you use ScopeAudit 1.3.0 in your research, cite this version. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
+If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
+<!-- scopeaudit-citation:start -->
 Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+<!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.
 

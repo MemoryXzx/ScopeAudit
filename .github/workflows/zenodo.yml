@@ -1,0 +1,97 @@
+name: Archive release on Zenodo
+
+# A published GitHub release requests publish.yml. Listen on main rather than
+# executing a tag's workflow with a long-lived credential. PyPI may finish later.
+on:
+  workflow_run:
+    workflows: ["Publish to PyPI"]
+    types: [requested]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published tag to check or repair (e.g. v1.3.0)"
+        required: true
+        type: string
+      apply:
+        description: "Archive if missing and update citation files on main"
+        default: false
+        type: boolean
+      resume_draft:
+        description: "Optional matching Zenodo draft ID after an interrupted upload"
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: scopeaudit-zenodo
+  queue: max
+
+jobs:
+  archive:
+    if: >-
+      github.repository == 'MemoryXzx/ScopeAudit' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'release' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.path == '.github/workflows/publish.yml'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    environment: zenodo
+    outputs:
+      doi: ${{ steps.deposit.outputs.doi }}
+      sha: ${{ steps.deposit.outputs.sha }}
+      tag: ${{ steps.deposit.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify release and synchronize the existing DOI series
+        id: deposit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          RELEASE_TAG: ${{ github.event.workflow_run.head_branch || inputs.tag }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_EVENT: ${{ github.event_name }}
+          SOURCE_WORKFLOW: ${{ github.event.workflow_run.path }}
+          ORIGIN_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          APPLY: ${{ github.event_name == 'workflow_run' || inputs.apply }}
+          RESUME_DRAFT: ${{ inputs.resume_draft }}
+        run: python3 -I -S -B tools/zenodo_release.py archive
+
+  citation:
+    needs: archive
+    if: needs.archive.outputs.doi != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify the public archive and update the four citation files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.archive.outputs.tag }}
+          RELEASE_SHA: ${{ needs.archive.outputs.sha }}
+          VERSION_DOI: ${{ needs.archive.outputs.doi }}
+        run: python3 -I -S -B tools/zenodo_release.py update
+      - name: Commit to main without moving the release tag
+        env:
+          RELEASE_TAG: ${{ needs.archive.outputs.tag }}
+        run: |
+          set -eu
+          git add -- CITATION.cff README.md README.en.md README.zh-CN.md
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update Zenodo citations for $RELEASE_TAG"
+          git push origin HEAD:refs/heads/main

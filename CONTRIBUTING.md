@@ -32,3 +32,7 @@ For a local extension build, install `@vscode/vsce` in a separate tool directory
 - Verify that accepted findings still consume only the recorded counts and that a changed check reopens review. Do not hide errors through configuration.
 - For runtime changes compare cached and uncached results, clean inventories and failure IDs. A budget-limited search cannot prove no compensating test exists.
 - Keep frozen predictions, labels and post-fix replays separate. See [evidence](docs/evidence.md). Do not add upstream clones or historical dependency trees to the product repository.
+
+## Release citations
+
+See the [Zenodo release workflow](docs/zenodo.md) for automatic archiving, read-only checks, credential handling and recovery.
