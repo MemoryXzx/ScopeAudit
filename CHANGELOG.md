@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0rc1 · local preview
+
+- Rank omitted tests using measured case times, changed lines, local context and execution diversity. Inspect two-pass estimates with `selection verify --budget-ms`. Legacy ordering remains available.
+- Generate boundary offsets and 14 new value transformations. Show bilingual review suggestions without editing files.
+- Opt in with `--project-limit 1` to check a local fault using default discovery and, when needed, a clearly labeled partial fallback. The local outcome and exit code remain independent.
+- [Dynamic verification](docs/rc14.md) remains experimental and requires explicit trust to execute. Public distribution and the DOI stay at the previous stable release.
+
 ## [1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · 2026-12-29
 
 Upgrade with `python -m pip install --upgrade pytest-scopeaudit` in a Python 3.11+ project environment. The CLI and pytest plugin ship together. Static review and the read-only GitHub Action do not run project tests.

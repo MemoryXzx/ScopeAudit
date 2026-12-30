@@ -10,6 +10,8 @@
 
 **Your tests still pass. What did they stop checking?**
 
+> **Local preview 1.4.0rc1** adds timed selection, directed faults and experimental project-wide checks. Install the included wheel. Public release links still refer to the stable build. [Try RC1](docs/rc14.md)
+
 ScopeAudit spots removed or weaker Python checks before you commit, accept an AI edit or merge a PR. Its pytest plugin also shows which tests were omitted and whether observed inputs changed. Static review runs locally without importing your project, running tests or contacting a model.
 
 ```diff

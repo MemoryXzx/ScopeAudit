@@ -2,6 +2,8 @@
 
 **Which checks got weaker, and which tests never ran?**
 
+> **Local preview 1.4.0rc1** adds timed selection, directed faults and experimental project-wide checks. Install the included wheel. Public release links still refer to the stable build.
+
 ScopeAudit reviews changes to Python tests and audits pytest runs. If a helper changes from `cost <= 80` to `cost <= 120`, a test that still says `assert in_budget(total)` may accept 81. ScopeAudit can show the changed helper, the caller and the example value. Static review runs locally, without importing the project, executing its tests or contacting a model.
 
 [English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.zh-CN.md) · [1.3.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)
