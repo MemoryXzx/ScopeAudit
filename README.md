@@ -4,6 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783892.svg)](https://doi.org/10.5281/zenodo.25783892)
 
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -199,5 +200,13 @@ In 41 reproducible historical cases from 30 previously unseen projects, RC3 and 
 [Study design and results](docs/validation-1.3-rc4.md) · [Recount the evidence](docs/evidence.md)
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
+
+## Cite ScopeAudit
+
+If you use ScopeAudit 1.3.0 in your research, cite this version. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
+
+Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+
+To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.
 
 [PyPI](https://pypi.org/project/pytest-scopeaudit/) · [Releases](https://github.com/MemoryXzx/ScopeAudit/releases) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

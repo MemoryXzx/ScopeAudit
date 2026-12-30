@@ -4,6 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783892.svg)](https://doi.org/10.5281/zenodo.25783892)
 
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
@@ -199,5 +200,13 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 [实验设计与完整结果](docs/validation-1.3-rc4-zh.md) · [案例复盘](docs/rc4-cases-zh.md) · [复算方法](docs/evidence.md)
 
 在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控的实验性动态复验。
+
+## 引用 ScopeAudit
+
+如果在研究中使用了 ScopeAudit 1.3.0，请引用对应的软件版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
+
+Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+
+如果引用整个项目，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25783891)，它会指向最新归档版本。
 
 [PyPI](https://pypi.org/project/pytest-scopeaudit/) · [GitHub Releases](https://github.com/MemoryXzx/ScopeAudit/releases) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)

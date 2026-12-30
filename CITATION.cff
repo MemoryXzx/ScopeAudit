@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use ScopeAudit in your research, please cite the software version you used."
+type: software
+title: ScopeAudit
+authors:
+  - family-names: Xu
+    given-names: Zixuan
+    affiliation: Soochow University
+version: "1.3.0"
+date-released: "2026-12-29"
+commit: f7d77166197bb3a16cd5317d049992cd9f8249cd
+doi: "10.5281/zenodo.25783892"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25783891"
+    description: "DOI for ScopeAudit across all versions on Zenodo."
+license: MIT
+repository-code: "https://github.com/MemoryXzx/ScopeAudit"
+repository-artifact: "https://pypi.org/project/pytest-scopeaudit/1.3.0/"
+url: "https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0"
+abstract: >-
+  ScopeAudit reviews changes to Python tests, flags weakened assertions, and
+  audits pytest runs for omitted tests and changes to observed inputs. It
+  ranks missed tests using dependency paths and previously executed lines.
+  Optional dynamic verification is experimental and requires explicit trust.
+keywords:
+  - Python
+  - pytest
+  - regression testing
+  - test selection
+  - mutation testing
+  - software testing

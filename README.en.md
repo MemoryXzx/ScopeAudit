@@ -4,6 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783892.svg)](https://doi.org/10.5281/zenodo.25783892)
 
 [Full guide](README.md) · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -46,5 +47,13 @@ scopeaudit selection explain --baseline unit
 The report links omitted tests to previously executed lines and flags changes in observed inputs. Use `scopeaudit gate` to review staged test edits and `scopeaudit pr --base origin/main --out review-pr` for committed changes.
 
 **Dynamic verification remains experimental.** `scopeaudit selection verify --baseline unit` and `scopeaudit prove --auto --trace --base HEAD~1` only preview a plan by default. Add `--trust` only after reviewing all code and dependencies in an isolated environment without credentials. A counterexample is specific to the tested scope.
+
+## Cite ScopeAudit
+
+If you use ScopeAudit 1.3.0 in your research, cite this version. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
+
+Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+
+To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.
 
 [Selection and replay](docs/1.3.md) · [Full English guide](README.md) · [中文指南](README.zh-CN.md)
