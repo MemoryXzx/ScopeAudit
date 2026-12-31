@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0rc2 · local preview
+
+- Trace checked attributes, keys and tuple positions through local definitions and observed call sites. Compare short-circuit decisions and optional input effects.
+- Adjust scheduling for large parameter groups. Keep the time budget independent of the five-millisecond scoring floor. Compare `--strategy no-family` and `--strategy rc1`.
+- Reuse a clean pytest supervisor for sequential Linux proofs. Each trial gets its own child process and temporary working tree. Use `--launcher fresh` for an independent interpreter. Dynamic verification remains experimental and requires explicit trust.
+- Keep constant returns and the predicates controlling them at equal slice priority. [RC2 guide](docs/rc14-2.md)
+
 ## 1.4.0rc1 · local preview
 
 - Rank omitted tests using measured case times, changed lines, local context and execution diversity. Inspect two-pass estimates with `selection verify --budget-ms`. Legacy ordering remains available.

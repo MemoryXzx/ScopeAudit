@@ -273,3 +273,15 @@ def test_isolation_failure_and_shutdown():
     finally:
         active.reset(token)
         s.close()
+
+
+def test_constant_result_does_not_outrank_its_controller():
+    footprint = slicing.trace(
+        fn("def allowed(x):\n    if x > 8: return False\n    return True"),
+        frozenset(),
+        frozenset(),
+    )
+    control = footprint.score(2, 9)
+    returned = footprint.score(2, 22)
+    assert control[1] == "slice_guard" and returned[1] == "return_expression"
+    assert control[0] >= returned[0] > 0

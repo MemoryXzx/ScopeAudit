@@ -204,7 +204,12 @@ def trace(fn: Function, attributes: frozenset[str], slots: frozenset[int]) -> Fo
         visited[expr] = weight
         out.mark(expr, weight, reason)
         for guard in guarded.get(owner, ()):
-            focus.append((guard, guard, max(22, weight - 12), "slice_guard"))
+            # A constant return does not account for why the caller gets
+            # this value. Its controlling predicate belongs to the same slice.
+            literal = isinstance(expr, ast.Constant) and isinstance(owner, ast.Return)
+            focus.append(
+                (guard, guard, weight if literal else max(22, weight - 12), "slice_guard")
+            )
         for part in ast.walk(expr):
             budget -= 1
             if budget < 0:

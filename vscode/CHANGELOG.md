@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.3.902 · local preview
+
+Includes the ScopeAudit 1.4.0rc2 engine. Use the CLI for parameter-family controls and optional trusted replay.
+
 ## 1.3.901 · local preview
 
 Bundles ScopeAudit 1.4.0rc1 for static reviews. Use the separate Python CLI for timed selection and experimental trusted project replay.
