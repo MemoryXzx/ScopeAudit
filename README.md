@@ -26,6 +26,8 @@ The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison o
 
 **Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
 
+> **Local candidate 1.4.1rc1** fixes stale bytecode during trusted selection replay. From this checkout install with `python -m pip install .` for the static CLI or `python -m pip install ".[pytest]"` for pytest integration and execution. PyPI links below refer to 1.4.0. [1.4 guide](docs/1.4.md)
+
 ## Install and try it
 
 Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
@@ -210,6 +212,8 @@ We compared 1.4 RC4 and RC5 on complete test files. On 49 additional refactors f
 [Method, cases and limitations](docs/validation-1.4.md) · [Recount the observations](docs/evidence.md)
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
+
+Found a false alarm or a missed change? [Share a minimal reproducer](https://github.com/MemoryXzx/ScopeAudit/issues/new?template=incorrect-result.md) with sanitized before and after tests and the command you ran.
 
 ## Cite ScopeAudit
 

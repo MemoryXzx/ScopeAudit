@@ -11,7 +11,7 @@ Include your operating system, Python, pytest, Git and ScopeAudit versions. Prov
 Use a fresh virtual environment and Git. On a Python 3.14 development machine the following commands match the current quality checks.
 
 ```bash
-python -m pip install -e . pytest==9.2.0 pytest-xdist pytest-rerunfailures ruff==0.17.8 mypy==2.5.0 build
+python -m pip install -e ".[pytest]" pytest==9.2.0 pytest-xdist pytest-rerunfailures ruff==0.17.8 mypy==2.5.0 build
 python -m pytest -q
 python -m ruff check .
 python -m ruff format --check .
@@ -24,7 +24,7 @@ python tools/check_release.py --dist dist
 
 Run actionlint on both workflow files. Use the Python and pytest combinations in [the test matrix](.github/workflows/tests.yml) for compatibility checks. The demo requires a fresh output directory. The [Action runner](tools/check_action.py) exercises the actual shell step and requires PyYAML and a POSIX shell.
 
-For a local extension build, install `@vscode/vsce` in a separate tool directory, then run `python tools/package_editor.py --vsce /path/to/node_modules/@vscode/vsce/vsce --out dist/ScopeAudit-1.4.0.vsix`. Only run `tools/editor_checks.py` with your own reviewed package. It uses an isolated VS Code profile, creates a temporary trusted repository and executes a test fixture.
+For a local extension build, install `@vscode/vsce` in a separate tool directory, then run `python tools/package_editor.py --vsce /path/to/node_modules/@vscode/vsce/vsce --out dist/ScopeAudit-1.4.1rc1.vsix`. Only run `tools/editor_checks.py` with your own reviewed package. It uses an isolated VS Code profile, creates a temporary trusted repository and executes a test fixture.
 
 ## Changes to rules or reports
 

@@ -24,7 +24,7 @@
 <a href="#study"><i>07</i>{{Evidence|评测与局限}}</a>
 </nav>
 <div class="kicker second">{{Resources|项目资源}}</div>
-<a class="mini" href="https://github.com/MemoryXzx/ScopeAudit/releases/tag/v@VERSION@">{{Release @VERSION@|正式版 @VERSION@}}</a>
+<a class="mini" href="https://github.com/MemoryXzx/ScopeAudit/releases/latest">{{Stable release|最新正式版}}</a>
 <a class="mini" href="https://pypi.org/project/pytest-scopeaudit/">PyPI</a>
 <a class="mini" href="https://github.com/MemoryXzx/ScopeAudit/issues">{{Report an issue|反馈问题}}</a>
 <footer>{{Offline guide|离线指南}}<br>Python 3.11+ · Git · MIT</footer></aside>
@@ -44,13 +44,14 @@
 <small id="outcome"></small>
 </div></div>
 <h2 id="install">{{Try it in a minute|一分钟试用}}</h2>
-<p>{{Use Python 3.11 or later and Git. Install from PyPI in a fresh environment. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，在独立环境中从 PyPI 安装。请选择新的演示目录。}}</p>
-<pre data-copy>python -m pip install --upgrade pytest-scopeaudit==@VERSION@
+<p>{{Use Python 3.11 or later and Git. Use a fresh environment. For a preview, run the command beside the downloaded wheel. Choose a new directory for the demo.|准备好 Python 3.11 或更高版本和 Git，请在独立环境中安装。候选版请在下载的 wheel 所在目录运行。请选择新的演示目录。}}</p>
+<pre data-copy>python -m pip install @INSTALL@
 scopeaudit --version
 scopeaudit demo --out demo-pr@ZH@</pre>
 <p class="minor">{{Open <code>demo-pr/review.html</code>. The temporary example intentionally triggers two review items. The demo command exits successfully.|打开 <code>demo-pr/review.html</code>。演示使用临时仓库，刻意触发两条需要复核的提示。演示命令本身正常退出。}}</p>
 <div class="panel"><h3>{{Check the files behind a passing run|检查通过记录对应的文件}}</h3>
 <p>{{Run the first command once on a complete passing suite. Subsequent audits show edited inputs and tests to consider rerunning.|先在完整通过的测试套件上执行第一条命令。之后可以查看哪些输入发生了变化，哪些测试值得补跑。}}</p>
+<p>{{Use the pytest extra for a new environment. From a source checkout run <code>python -m pip install ".[pytest]"</code>.|新环境需要 pytest 支持时，请在源码根目录运行 <code>python -m pip install ".[pytest]"</code>。}}</p>
 <pre data-copy>python -m pytest --scope-save=unit
 python -m pytest --scope-check=unit --scope-html
 scopeaudit selection explain@ZH@</pre>
@@ -82,7 +83,7 @@ scopeaudit guard start --name cart@ZH@</pre>
 <div data-content="pre" hidden><p>{{Merge these entries into <code>.pre-commit-config.yaml</code>. Install pre-commit with Python 3.11 or later. The hook reviews staged changes against the committed policy.|把以下内容合并到 <code>.pre-commit-config.yaml</code>。用 Python 3.11 或更高版本安装 pre-commit。提交钩子按已提交的策略复核暂存改动。}}</p>
 <pre data-copy>repos:
   - repo: https://github.com/MemoryXzx/ScopeAudit
-    rev: v@VERSION@
+    rev: v@STABLE@
     hooks:
       - id: scopeaudit</pre>
 <pre data-copy>pre-commit install

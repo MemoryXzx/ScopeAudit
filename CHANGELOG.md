@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.1rc1 · local candidate
+
+- Each trusted omission replay reads source using its own temporary bytecode prefix. Equal file size and modification time can no longer cause it to reuse an old timestamp cache from the working tree or a shared prefix. Ordinary pytest runs keep their normal caching behavior.
+- Follow supported local renames around comprehensions and simple extracted helpers with literal defaults. Show integer examples in both directions for supported two-variable inequalities. A narrowly matched code and test deletion retains a review finding.
+- Experimental replay can use the changed numeric boundary when proposing a fault on a returned field. It still requires explicit trust.
+- **Installation change**. The distribution name remains `pytest-scopeaudit`. Install the `[pytest]` extra to add the runner and plugin dependencies to a fresh environment. Existing installations of pytest are unaffected.
+- [Unified 1.4 guide](docs/1.4.md) · [中文说明](docs/1.4.md#中文)
+
+
 ## 1.4.0 · 2026-12-31
 
 **Static test weakening detection and AI coding guard are the core features.** Dynamic verification remains experimental and requires explicit trust to execute.
@@ -27,28 +36,28 @@
 - Share one deadline across all stages of trusted mutation replay. The default is 300 seconds. A timed-out comparison stays incomplete. Confirmed local evidence is retained.
 - Avoid replacing a mutating receiver with a copy. Limit abnormal injected runs relative to their own clean controls and keep unrelated candidates available.
 - Diagnose suspected missing dependencies, configuration conflicts, plugin requirements and nested import paths with `scopeaudit doctor --replay`.
-- [RC4 guide](docs/rc14-4.md). Dynamic verification remains experimental. Continue running normal CI gates independently.
+- [RC4 guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/rc14-4.md). Dynamic verification remains experimental. Continue running normal CI gates independently.
 
 ## 1.4.0rc3 · local preview
 
 - Rank distinct failure mechanisms using observed branch and value differences. Position-aware local variable edits require matching bytecode and AST coordinates.
 - Inspect the effective pytest profile, omitted reporting flags and missing imports. Use `--replay-profile native` to retain project options or `--import-root` for an explicit snapshot-relative import directory.
 - Allocate `--project-limit` across confirmed local losses. The new adaptive policy can try a different mechanism after compensation and stop when the same question is resolved. `--project-order ranked` provides the fixed order.
-- [Dynamic verification](docs/rc14-3.md) remains experimental. Execution requires explicit trust. Keep your normal CI gates enabled.
+- [Dynamic verification](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/rc14-3.md) remains experimental. Execution requires explicit trust. Keep your normal CI gates enabled.
 
 ## 1.4.0rc2 · local preview
 
 - Trace checked attributes, keys and tuple positions through local definitions and observed call sites. Compare short-circuit decisions and optional input effects.
 - Adjust scheduling for large parameter groups. Keep the time budget independent of the five-millisecond scoring floor. Compare `--strategy no-family` and `--strategy rc1`.
 - Reuse a clean pytest supervisor for sequential Linux proofs. Each trial gets its own child process and temporary working tree. Use `--launcher fresh` for an independent interpreter. Dynamic verification remains experimental and requires explicit trust.
-- Keep constant returns and the predicates controlling them at equal slice priority. [RC2 guide](docs/rc14-2.md)
+- Keep constant returns and the predicates controlling them at equal slice priority. [RC2 guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/rc14-2.md)
 
 ## 1.4.0rc1 · local preview
 
 - Rank omitted tests using measured case times, changed lines, local context and execution diversity. Inspect two-pass estimates with `selection verify --budget-ms`. Legacy ordering remains available.
 - Generate boundary offsets and 14 new value transformations. Show bilingual review suggestions without editing files.
 - Opt in with `--project-limit 1` to check a local fault using default discovery and, when needed, a clearly labeled partial fallback. The local outcome and exit code remain independent.
-- [Dynamic verification](docs/rc14.md) remains experimental and requires explicit trust to execute. Public distribution and the DOI stay at the previous stable release.
+- [Dynamic verification](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/rc14.md) remains experimental and requires explicit trust to execute. Public distribution and the DOI stay at the previous stable release.
 
 ## [1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · 2026-12-29
 

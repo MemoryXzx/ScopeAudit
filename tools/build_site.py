@@ -63,6 +63,10 @@ def page(lang: str) -> str:
         "@LANG@": t("en", "zh-CN"),
         "@OTHER@": t("index.html", "en.html"),
         "@VERSION@": __version__,
+        "@STABLE@": "1.4.0" if "rc" in __version__ else __version__,
+        "@INSTALL@": f"./pytest_scopeaudit-{__version__}-py3-none-any.whl"
+        if "rc" in __version__
+        else f"--upgrade pytest-scopeaudit=={__version__}",
         "@ZH@": t("", " --lang zh"),
     }
     for key, value in replacements.items():

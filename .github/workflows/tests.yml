@@ -26,8 +26,10 @@ jobs:
       - run: python -m pip install build
       - run: python -m build
       - run: python tools/check_release.py --dist dist
+      - run: python -m pip install --no-index --find-links dist "pytest-scopeaudit==1.4.1rc1"
+      - run: scopeaudit demo --out static-demo
+      - run: python -c "from importlib.metadata import requires; assert all('extra ==' in dep for dep in requires('pytest-scopeaudit') or [])"
       - run: python -m pip install "pytest==${{ matrix.target.pytest }}" "pytest-xdist==3.9.0" "pytest-rerunfailures==${{ matrix.target.reruns }}"
-      - run: python -m pip install --no-index --no-deps --find-links dist "pytest-scopeaudit==1.4.0"
       - run: python -m pytest -q
       - run: python -I -S tools/try_pr.py --out demo-pr
       - run: python examples/demo.py

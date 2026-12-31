@@ -151,7 +151,7 @@ def _execute(
     """Directory isolation is NOT a security boundary. Execute only trusted snapshots."""
     if runtime.expired():
         return runtime.stopped("total_timeout", line, skipped=True)
-    import pytest
+    deps = runtime.pytest_root()
 
     with _workspace() as tmp:
         top = Path(tmp).resolve()
@@ -208,7 +208,7 @@ def _execute(
             "result": str(output),
             "tests": plan.tests,
             "plugins": plan.plugins,
-            "deps": str(Path(pytest.__file__).resolve().parents[1]),
+            "deps": deps,
             "watch": watch,
             "subset": subset,
             "graph": plan.observe_graph,

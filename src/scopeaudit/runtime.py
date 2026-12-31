@@ -8,6 +8,7 @@ import threading
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 
 from .facts import Fact
 from .gitio import InputError
@@ -21,6 +22,20 @@ _phase: contextvars.ContextVar[str] = contextvars.ContextVar("replay_phase", def
 _operator: contextvars.ContextVar[tuple[str, float] | None] = contextvars.ContextVar(
     "replay_mutation", default=None
 )
+
+
+class MissingPytest(InputError):
+    """The optional test runner is unavailable."""
+
+
+def pytest_root() -> str:
+    try:
+        import pytest
+    except ImportError as exc:
+        raise MissingPytest(
+            'Trusted execution needs pytest. Install with python -m pip install "pytest-scopeaudit[pytest]" in the project environment.'
+        ) from exc
+    return str(Path(pytest.__file__).resolve().parents[1])
 
 
 def validate(total: float, guard: str) -> None:

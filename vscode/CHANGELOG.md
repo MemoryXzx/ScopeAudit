@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.4.901 · local preview
+
+Bundles the 1.4.1rc1 engine. Review supported local renames, helper defaults and co-deletions, and inspect paired integer witnesses. Dynamic verification stays experimental.
+
 ## 1.4.0
 
 Review saved AI edits, staged changes and Git revisions with the 1.4.0 static engine. It follows supported local renames, equivalent assertions and same-file helper refactors. A real deletion or relaxed condition can still warrant a review. The editor does not run project tests. Dynamic verification in the CLI remains experimental.

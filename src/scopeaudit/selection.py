@@ -12,6 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from . import runtime
 from .compare import ERRORS, final_outcome
 from .evidence import Fact, current, impact, valid
 from .gitio import InputError
@@ -209,11 +210,10 @@ def check_targets(root: Path, targets: list[str]) -> None:
 
 def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
     """Two fresh interpreters. A collection/setup failure cannot confirm a missed assertion."""
-    from . import _selection_probe
-
     if result["status"] != "REVIEW" or not targets:
         raise InputError("No current candidate selection. Inspect the audit or rerun pytest.")
     check_targets(root, targets)
+    runtime.pytest_root()
     env = {
         k: v
         for k, v in os.environ.items()
@@ -235,7 +235,7 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
                     [
                         sys.executable,
                         "-B",
-                        str(_selection_probe.__file__),
+                        str(Path(__file__).with_name("_selection_probe.py")),
                         str(output),
                         *targets,
                     ],
@@ -351,6 +351,9 @@ def main(args: argparse.Namespace) -> int:
                 else 2
             )
         )
+    except runtime.MissingPytest as exc:
+        result = {"status": "UNKNOWN", "error": str(exc), "executed": 0}
+        rc = 2
     except (
         OSError,
         InputError,
@@ -372,7 +375,10 @@ def main(args: argparse.Namespace) -> int:
         zh = args.lang == "zh"
         print("ScopeAudit", result["status"], result.get("run_id", ""))
         if "error" in result:
-            print("请检查基线、运行报告和参数。" if zh else result["error"])
+            if zh and result.get("executed") == 0:
+                print('执行复验需要 pytest，请安装 "pytest-scopeaudit[pytest]"。')
+            else:
+                print("请检查基线、运行报告和参数。" if zh else result["error"])
         else:
             print(
                 ("失败 / 缺失 / 建议复跑" if zh else "Failed / missing / candidates"),

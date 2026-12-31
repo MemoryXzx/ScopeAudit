@@ -377,12 +377,7 @@ def _verify_pair(
     planner.static_slots = options.static_slots
     trace: Fact = {"runs": 0, "case_reports": 0, "state": "requires_trust"}
     if trust:
-        try:
-            import pytest  # noqa: F401
-        except ImportError as exc:
-            raise InputError(
-                "Install pytest and the project's dependencies before --trust"
-            ) from exc
+        runtime.pytest_root()
     if options.trace and trust and isinstance(pair, ReplayPair):
         from .discovery import discover
 

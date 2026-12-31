@@ -26,6 +26,8 @@ ScopeAudit 对比修改前后的 Python 测试，找出被删除、放宽或失�
 
 **动态验证仍为实验性功能。** 静态报告提供复核线索。需求变更或其他测试的补偿，都可能影响最终判断。
 
+> **1.4.1rc1 本地候选版**修复了选测复验可能读取旧字节码的问题。源码安装用 `python -m pip install .`，需要 pytest 插件或可信执行时用 `python -m pip install ".[pytest]"`。下方 PyPI 链接仍指向已发布的 1.4.0。[1.4 统一指南](docs/1.4.md#中文)
+
 ## 从 PyPI 安装并体验
 
 准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.4.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
@@ -210,6 +212,8 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 [方法、样本与局限](docs/validation-1.4-zh.md) · [离线复算](docs/evidence.md)
 
 在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控的实验性动态复验。
+
+遇到误报或漏报？[提交最小复现](https://github.com/MemoryXzx/ScopeAudit/issues/new?template=incorrect-result.md)，请只提供脱敏后的前后测试和命令。
 
 ## 引用 ScopeAudit
 

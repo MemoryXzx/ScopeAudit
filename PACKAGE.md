@@ -20,6 +20,8 @@ The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison o
 
 [English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.zh-CN.md) · [1.4.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0)
 
+> **Local candidate 1.4.1rc1** fixes stale bytecode during trusted selection replay. From this checkout install with `python -m pip install .` for the static CLI or `python -m pip install ".[pytest]"` for pytest integration and execution. PyPI links below refer to 1.4.0.
+
 ## Install and try it
 
 Use Python 3.11 or later and Git in a fresh virtual environment.
