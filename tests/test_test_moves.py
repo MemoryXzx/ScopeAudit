@@ -1,0 +1,255 @@
+"""Static tests for conservative helper and test matching."""
+
+import ast
+
+import pytest
+
+from scopeaudit import test_moves
+from scopeaudit.facts import parse
+from scopeaudit.static import compare_sources
+from scopeaudit.test_moves import aligned_modules, equivalent_tests
+
+LEFT = """def test_order(order):
+    assert order.total == 5
+    assert len(order.lines) == 2
+"""
+RIGHT = """def check_order(item):
+    assert item.total == 5
+    assert len(item.lines) == 2
+
+def test_order(order):
+    check_order(order)
+"""
+
+
+def changed(old, new):
+    a, b = aligned_modules(ast.parse(old), ast.parse(new))
+    path = "test_order.py"
+    return compare_sources(
+        {path: parse(path, old.encode(), module=a)}, {path: parse(path, new.encode(), module=b)}
+    )
+
+
+def test_symmetric_extraction_and_inline():
+    tree_a = ast.parse(LEFT)
+    tree_b = ast.parse(RIGHT)
+    before = ast.dump(tree_b, include_attributes=True)
+    assert (
+        equivalent_tests(tree_a, tree_b)
+        == equivalent_tests(tree_b, tree_a)
+        == {"test_order": "test_order"}
+    )
+    a, b = aligned_modules(tree_a, tree_b)
+    assert a is tree_a and b is not tree_b
+    checks = b.body[-1].body
+    assert len(checks) == 2 and all(isinstance(x, ast.Assert) for x in checks)
+    assert {x.lineno for x in ast.walk(b.body[-1]) if isinstance(x, ast.expr)} == {6}
+    assert ast.dump(tree_b, include_attributes=True) == before
+    assert not changed(LEFT, RIGHT)["findings"]
+    assert not changed(RIGHT, LEFT)["findings"]
+
+
+@pytest.mark.parametrize(
+    "src,extracted",
+    [
+        ("def test_x(x): assert x>0", "def pos(v):return v>0\ndef test_x(x):assert pos(x)"),
+        (
+            "def test_x(x): assert x>0, 'msg'",
+            "def pos(v):return v>0\ndef test_x(x):assert pos(x), 'msg'",
+        ),
+        (
+            "def test_x(x): assert x>0",
+            "def check(v:int)->None:assert v>0\ndef test_x(x): check(x)",
+        ),
+        ("def test_x(x): assert x>0", "def check(v,n):assert v>n\ndef test_x(x): check(x,0)"),
+        (
+            "def test_x(): assert price()==0",
+            "def check(v):assert v==0\ndef test_x(): check(price())",
+        ),
+        (
+            "async def test_x():\n x=await price()\n assert x==0",
+            "def check(v):assert v==0\nasync def test_x():\n x=await price()\n check(x)",
+        ),
+        (
+            "def test_x(x): assert x['a']==0",
+            "def check(v):assert v==0\ndef test_x(x): check(x['a'])",
+        ),
+    ],
+)
+def test_valid_extraction(src, extracted):
+    a, b = map(ast.parse, (src, extracted))
+    assert equivalent_tests(a, b) == {"test_x": "test_x"}
+    assert not changed(src, extracted)["findings"]
+
+
+@pytest.mark.parametrize(
+    "replacement,rule",
+    [
+        (RIGHT.replace("    assert len(item.lines) == 2\n", ""), "assertion_removed"),
+        (RIGHT.replace("item.total == 5", "item.total >= 5"), "constraint_relaxed"),
+        (RIGHT.replace(" == 2", " == 3"), "expectation_changed"),
+    ],
+)
+def test_partial_rewrite_preserves_real_changes(replacement, rule):
+    assert not equivalent_tests(ast.parse(LEFT), ast.parse(replacement))
+    result = changed(LEFT, replacement)
+    assert [r["rule"] for r in result["findings"]] == [rule]
+    assert result["findings"][0]["line"] in (None, len(replacement.splitlines()))
+
+
+def test_repeated_check_preserved():
+    old = "def test_x(x):\n assert x==1\n assert x==1"
+    new = "def check(y): assert y==1\ndef test_x(x):check(x)"
+    assert not equivalent_tests(ast.parse(old), ast.parse(new))
+    assert [r["rule"] for r in changed(old, new)["findings"]] == ["redundant_removed"]
+
+
+def test_pair_scope_does_not_skip_adjacent_test():
+    old = LEFT + "\ndef test_peer(other): assert other==9"
+    new = RIGHT + "\ndef test_peer(other): pass"
+    assert equivalent_tests(ast.parse(old), ast.parse(new)) == {"test_order": "test_order"}
+    assert [(f["test"], f["rule"]) for f in changed(old, new)["findings"]] == [
+        ("test_peer", "assertion_removed")
+    ]
+
+
+def test_bound_method_test_can_call_pure_module_helper():
+    a = "class TestCart:\n    def test_count(self,cart): assert cart.count==8\n"
+    b = "def check(v):assert v.count==8\nclass TestCart:\n    def test_count(self,cart): check(cart)"
+    assert equivalent_tests(ast.parse(a), ast.parse(b)) == {
+        "TestCart::test_count": "TestCart::test_count"
+    }
+
+
+def test_test_renaming_and_order():
+    a = ast.parse(LEFT + "\ndef test_other(): pass")
+    b = ast.parse("def test_other(): pass\n" + LEFT.replace("test_order", "test_total"))
+    assert equivalent_tests(a, b) == {"test_order": "test_total"}
+    assert not equivalent_tests(a, ast.parse("def test_other(): pass\n" + LEFT))
+    assert not equivalent_tests(
+        a,
+        ast.parse(
+            LEFT.replace("test_order", "test_total") + LEFT.replace("test_order", "test_amount")
+        ),
+    )
+    both = RIGHT.replace("test_order", "test_cart")
+    assert equivalent_tests(ast.parse(LEFT), ast.parse(both)) == {"test_order": "test_cart"}
+    assert [i["rule"] for i in changed(LEFT, both)["findings"]] == ["test_moved"]
+
+
+@pytest.mark.parametrize(
+    "replacement",
+    [
+        RIGHT.replace("def test_order", "@pytest.mark.skip\ndef test_order"),
+        RIGHT.replace("def test_order", "@pytest.mark.xfail\ndef test_order"),
+        RIGHT.replace(
+            "def test_order", "@pytest.mark.parametrize('order',[1])\ndef test_order"
+        ),
+        RIGHT.replace("def test_order", "@pytest.fixture\ndef test_order"),
+        RIGHT.replace("check_order(order)", "if ok: check_order(order)"),
+        RIGHT.replace("check_order(order)", "return\n    check_order(order)"),
+        RIGHT.replace(
+            "check_order(order)", "try: check_order(order)\n    except AssertionError: pass"
+        ),
+        RIGHT.replace("check_order(order)", "for x in []: check_order(x)"),
+        RIGHT.replace("check_order(order)", "assert check_order(order)"),
+        RIGHT.replace("check_order(order)", "check_order(order.values)"),
+        RIGHT.replace("check_order(order)", "check_order(load())"),
+        RIGHT.replace("check_order(order)", "check_order(*data)"),
+        RIGHT.replace("check_order(order)", "obj.check_order(order)"),
+        RIGHT.replace("def check_order", "async def check_order"),
+        RIGHT.replace("def check_order", "@muted\ndef check_order"),
+        RIGHT.replace("def check_order", "@pytest.fixture\ndef check_order"),
+        RIGHT.replace("    assert item.total", "    return\n    assert item.total"),
+        RIGHT.replace("    assert item.total", "    if item: assert item.total"),
+        RIGHT.replace("item.total", "external"),
+        RIGHT.replace("item.total", "item.side_effect()"),
+        RIGHT.replace("    assert item.total", "    do_something()\n    assert item.total"),
+        RIGHT.replace("check_order(order)", "check_order = noop\n    check_order(order)"),
+        RIGHT.replace("item):", "item=0):"),
+        RIGHT + "\ncheck_order=noop",
+        RIGHT + "\nfrom lib import *",
+        RIGHT + "\npytestmark = pytest.mark.skip",
+        RIGHT + "\ndef test_order(order): pass",
+        RIGHT.replace("def test_order", "def check_order(item): pass\ndef test_order"),
+        RIGHT.replace(
+            "check_order(order)", "globals()['check_order']=noop\n    check_order(order)"
+        ),
+        RIGHT.replace(
+            "check_order(order)",
+            "monkeypatch.setattr(mod,'check_order',noop)\n    check_order(order)",
+        ),
+        RIGHT.replace("check_order(order)", "check_order(order)\n    yield 4"),
+        RIGHT.replace("check_order(order)", "check_order(order)\n    order = changed"),
+        RIGHT.replace("check_order(order)", "check_order(order)\n    def nested():pass"),
+    ],
+)
+def test_unsafe_extraction_never_hides_deletions(replacement):
+    a, b = map(ast.parse, (LEFT, replacement))
+    assert equivalent_tests(a, b) == {}
+    assert aligned_modules(a, b) == (a, b)
+
+
+def test_bare_predicate_is_not_a_check():
+    a = ast.parse("def test_x(x): assert x==1")
+    b = ast.parse("def check(y): return y==1\ndef test_x(x):check(x)")
+    assert aligned_modules(a, b) == (a, b)
+    assert not equivalent_tests(a, b)
+
+
+def test_identical_helper_name_edited_is_not_a_move():
+    a = ast.parse(RIGHT)
+    b = ast.parse(RIGHT.replace(" == 5", " >= 5"))
+    assert aligned_modules(a, b) == (a, b)
+    assert equivalent_tests(a, b) == {}
+
+
+@pytest.mark.parametrize(
+    "new",
+    [
+        "class TestX:\n def test_b(self, f):assert f > 1",
+        "class TestY:\n def test_b(self, f):assert f == 1",
+        "@pytest.mark.skip\nclass TestX:\n def test_b(self,f): assert f==1",
+        "class TestX:\n @pytest.mark.skip\n def test_b(self,f): assert f==1",
+        "class TestX:\n def test_b(self,other):assert other==1",
+        "class TestX:\n def test_b(self,f):assert f==1\n def test_b(self,f):pass",
+    ],
+)
+def test_rename_with_changed_collection_context(new):
+    old = ast.parse("class TestX:\n def test_a(self,f):assert f==1")
+    assert not equivalent_tests(old, ast.parse(new))
+
+
+def test_no_name_dependent_test_rename():
+    old = "def test_a(request):assert request.node.name"
+    assert not equivalent_tests(ast.parse(old), ast.parse(old.replace("test_a", "test_b")))
+
+
+@pytest.mark.parametrize("limit", ["_MAX_NODES", "_MAX_EXPANSIONS"])
+def test_caps_degrade_to_original_view(monkeypatch, limit):
+    monkeypatch.setattr(test_moves, limit, 1)
+    a, b = map(ast.parse, (LEFT, RIGHT))
+    assert aligned_modules(a, b) == (a, b)
+    assert equivalent_tests(a, b) == {}
+
+
+def test_common_edit_skips_heavy_analysis(monkeypatch):
+    def forbidden(*args):
+        pytest.fail("inspected a test body on the helper fast path")
+
+    monkeypatch.setattr(test_moves, "_compare", forbidden)
+    for old, new in (
+        (LEFT, LEFT.replace(" == ", " >= ")),
+        (RIGHT, RIGHT.replace(" == ", " >= ")),
+        (LEFT, LEFT.replace("test_order", "test_renamed")),
+    ):
+        a, b = map(ast.parse, (old, new))
+        assert aligned_modules(a, b) == (a, b)
+
+
+def test_fixture_named_like_a_test_remains_part_of_context():
+    old = "@pytest.fixture(name='order')\ndef test_data():return 1\n" + LEFT
+    new = "@pytest.fixture(name='order')\ndef test_data():return 2\n" + RIGHT
+    a, b = map(ast.parse, (old, new))
+    assert aligned_modules(a, b) == (a, b)
+    assert not equivalent_tests(a, b)

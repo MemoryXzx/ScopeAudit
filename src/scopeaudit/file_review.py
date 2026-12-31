@@ -6,11 +6,13 @@ import ast
 import hashlib
 import json
 from collections import OrderedDict
+from contextlib import suppress
 
 from . import oracle
 from .facts import Fact, parse
 from .local import local_search
 from .meaning import bindings
+from .refactor import align
 from .witness import Changes, Unsupported, search
 
 
@@ -36,9 +38,16 @@ def analyze_file(path: str, a: bytes | None, b: bytes | None, witness: bool) -> 
                 "tests": {},
             }
             continue
-        names = bindings(tree)
         trees[key] = tree
+    if len(trees) == 2:
+        # Keep the original parse/analysis-limit diagnostics for pathological inputs.
+        with suppress(ValueError, RecursionError, OverflowError):
+            trees["old"], trees["new"] = align(trees["old"], trees["new"])
+    for key, tree in trees.items():
+        names = bindings(tree)
         bound = bound | names
+        content = a if key == "old" else b
+        assert content is not None
         result[key] = parse(path, content, module=tree, bound=names)
     if (
         len(trees) != 2

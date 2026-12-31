@@ -1,0 +1,169 @@
+"""End-to-end checks through the same paired file reader as PRs and guard."""
+
+import ast
+import shutil
+
+import pytest
+
+from scopeaudit.ci import gate
+from scopeaudit.file_review import FileCache
+from scopeaudit.gitdiff import compare_contents
+from scopeaudit.guard import session
+from scopeaudit.refactor import align
+
+from .test_git_review import git
+
+ORDER = """def test_order():
+    before = fetch()
+    assert before["total"] == 3
+    assert before["currency"] == "USD"
+    assert before["paid"] is True
+"""
+AFTER = ORDER.replace("before", "after")
+
+
+def compare(a, b, witness=True, cache=None):
+    return compare_contents(
+        {"test_order.py": a.encode()},
+        {"test_order.py": b.encode()},
+        "a",
+        "b",
+        witness=witness,
+        cache=cache,
+    )
+
+
+@pytest.mark.parametrize("witness", [True, False])
+def test_alpha_and_partial_changes(witness):
+    d = compare(ORDER, AFTER, witness)
+    assert d["status"] == "NO_SIGNAL" and not d["findings"]
+    for edit, rule in [
+        (AFTER.replace("== 3", ">= 3"), "constraint_relaxed"),
+        (AFTER.replace('    assert after["total"] == 3\n', ""), "assertion_removed"),
+        (AFTER.replace("== 3", "== 5"), "expectation_changed"),
+    ]:
+        d = compare(ORDER, edit, witness)
+        assert [(x["rule"], x["previous_line"]) for x in d["findings"]] == [(rule, 3)]
+        assert gate(d, "review") == 1
+        if rule != "expectation_changed":
+            assert gate(d, "directional") == 1
+
+
+@pytest.mark.parametrize(
+    "setup",
+    [
+        "x,y = get_pair()",
+        "x = fetch(); y = parse(x)",
+        "x: int = read(); y: int = read()",
+        "x = y = read()",
+    ],
+)
+def test_simultaneous_rename_and_relaxation(setup):
+    old = f"def test_sum():\n    {setup}\n    assert x+y == 3\n    assert x == 1\n"
+    new = old.replace("x", "left").replace("y", "right")
+    assert not compare(old, new)["findings"]
+    assert gate(compare(old, new.replace("== 3", ">= 3")), "directional") == 1
+
+
+@pytest.mark.parametrize(
+    "setup",
+    [
+        "x = api(); x = read()",
+        "x = api(); observe(locals())",
+        "x = api(); observe(lambda: x)",
+        "x = api(); observe([x for x in data])",
+        "global x; x = api()",
+        "x = api(); x.append(2)",
+        "x = api(); observe(y)",
+        "x = api(); observe(inspect.currentframe())",
+        "x = api(); observe(eval('x'))",
+    ],
+)
+def test_fail_closed_on_aliases_and_name_observers(setup):
+    old = f"def test_guard():\n    {setup}\n    assert x == 3\n"
+    first, last = ast.parse(old), ast.parse(old.replace("x", "y"))
+    initial = ast.dump(first)
+    assert ast.dump(align(first, last)[0]) == initial
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        AFTER.replace("fetch()", "fetch(1)"),
+        AFTER.replace("fetch()", "replacement"),
+        AFTER.replace('    assert after["paid"]', '    if enabled: assert after["paid"]'),
+    ],
+)
+def test_different_producer_or_control_flow_is_not_renamed(edit):
+    assert gate(compare(ORDER, edit), "review") == 1
+
+
+def test_mixed_conversion_and_removed_check():
+    a = """import unittest
+class TestOrder(unittest.TestCase):
+    def test_one(self):
+        item = fetch()
+        self.assertEqual(item["price"], 2)
+        self.assertIsNone(item["receipt"])
+        self.assertIn("address", item)
+"""
+    b = (
+        a[: a.index("        item =")]
+        + """        result = fetch()
+        assert result["price"] == 2
+        assert result["receipt"] is None
+        assert "address" in result
+"""
+    )
+    assert not compare(a, b)["findings"]
+    d = compare(a, b.rsplit("        assert", 1)[0])
+    assert [x["rule"] for x in d["findings"]] == ["assertion_removed"]
+    assert d["findings"][0]["previous_line"] == 7
+
+
+def test_mixed_extraction_partial_removal_relaxation_and_cache():
+    a = 'def test_x(x):\n    assert x["a"]==1\n    assert x["b"]==2\n'
+    b = 'def check(x):\n    assert x["a"]==1\n    assert x["b"]==2\n\ndef test_x(x):\n    check(x)'
+    cache = FileCache()
+    for _ in range(2):
+        assert compare(a, b, cache=cache)["status"] == "NO_SIGNAL"
+        d = compare(a, b.replace("==2", ">=2"), cache=cache)
+        assert [(x["rule"], x["line"]) for x in d["findings"]] == [("constraint_relaxed", 6)]
+        d = compare(a, b.replace('    assert x["a"]==1\n', ""), cache=cache)
+        assert [x["rule"] for x in d["findings"]] == ["assertion_removed"]
+    assert cache.hits == 3
+
+
+def test_rename_does_not_consume_skip_or_param_loss():
+    old = '@pytest.mark.parametrize("arg",[1,2])\n' + ORDER.replace(
+        "test_order()", "test_order(arg)"
+    )
+    new = "@pytest.mark.skip\n" + old.replace("before", "after").replace("[1,2]", "[1]")
+    d = compare(old, new)
+    assert {x["rule"] for x in d["findings"]} == {"parameter_removed", "skip_added"}
+
+
+@pytest.mark.parametrize(
+    ("a", "b"), [("x is True", "x"), ("x == True", "x"), ("x == 3", "x >= 3")]
+)
+def test_no_boolean_collapse(a, b):
+    assert (
+        gate(compare(f"def test_x(x): assert {a}", f"def test_x(x): assert {b}"), "directional")
+        == 1
+    )
+
+
+@pytest.mark.skipif(not shutil.which("git"), reason="git required")
+def test_guard_session_idempotent(tmp_path):
+    git(tmp_path, "init", "-q")
+    path = tmp_path / "test_order.py"
+    path.write_text(ORDER)
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "start")
+    session(tmp_path, "start")
+    path.write_text(AFTER)
+    assert session(tmp_path, "check")[1] == 0
+    path.write_text(AFTER.replace("== 3", ">= 3"))
+    d, rc = session(tmp_path, "check")
+    assert rc == 1 and d["directional_priority"]
+    assert path.read_text() == AFTER.replace("== 3", ">= 3")
