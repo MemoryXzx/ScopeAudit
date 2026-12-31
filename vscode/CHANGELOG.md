@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.4.0
+
+Review saved AI edits, staged changes and Git revisions with the 1.4.0 static engine. It follows supported local renames, equivalent assertions and same-file helper refactors. A real deletion or relaxed condition can still warrant a review. The editor does not run project tests. Dynamic verification in the CLI remains experimental.
+
 ## 1.3.905 · local preview
 
 Bundles ScopeAudit 1.4.0rc5 with fewer false alarms on local renames, assertion migrations and same-file helper refactors.

@@ -1,6 +1,6 @@
 # ScopeAudit for VS Code
 
-Review saved, staged or committed Python test changes without executing project code. Install the [1.3.0 VSIX](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0.vsix) and open ScopeAudit in Explorer or the command palette. It bundles ScopeAudit 1.3.0. For case-level pytest evidence, use the matching CLI. **Dynamic verification remains experimental.**
+Review saved, staged or committed Python test changes without executing project code. Install the [1.4.0 VSIX](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0.vsix) and open ScopeAudit in Explorer or the command palette. It bundles ScopeAudit 1.4.0. For case-level pytest evidence, use the matching CLI. **Dynamic verification remains experimental.**
 
 ## Setup
 
