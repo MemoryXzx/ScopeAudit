@@ -24,7 +24,6 @@ _UNSAFE = (
     ast.NamedExpr,
     ast.Nonlocal,
     ast.Global,
-    ast.Delete,
     ast.Match,
     ast.Import,
     ast.ImportFrom,
@@ -90,14 +89,16 @@ def _renamed(left: Function, right: Function, case: bool) -> list[ast.stmt] | No
     if not a or not b or a[0] == b[0] or len(a[0]) != len(b[0]):
         return None
     table = {x: y for x, y in zip(a[0], b[0], strict=True) if x != y}
+    # Repeated local writes or item mutation are safe only if a bijection
+    # explains the *entire* body, down to every use and deletion. Do not
+    # extrapolate a rename over a simultaneous edit to those observations.
+    if len(table) != len(set(table.values())) or any(
+        table.get(x, x) != y for x, y in zip(a[0], b[0], strict=True)
+    ):
+        return None
     ca, cb = bindings_in(left), bindings_in(right)
     if any(
-        ca[x] != 1
-        or cb[y] != 1
-        or x in b[1]
-        or y in a[1]
-        or x.startswith("__")
-        or y.startswith("__")
+        x in b[1] or y in a[1] or x.startswith("__") or y.startswith("__")
         for x, y in table.items()
     ):
         return None
@@ -109,6 +110,12 @@ def _renamed(left: Function, right: Function, case: bool) -> list[ast.stmt] | No
     for n in ast.walk(ast.Module(body=view.body, type_ignores=[])):
         if isinstance(n, ast.Name) and n.id in table:
             n.id = table[n.id]
+    if any(ca[x] != 1 or cb[y] != 1 for x, y in table.items()):
+        if ast.dump(ast.Module(body=view.body, type_ignores=[])) != ast.dump(
+            ast.Module(body=right.body, type_ignores=[])
+        ):
+            return None
+        return view.body
     if _setup(view, case) != _setup(right, case):
         return None
     return view.body
@@ -150,7 +157,9 @@ def _align(left: Function, right: Function, case: bool) -> None:
 
 def align(old: ast.Module, new: ast.Module) -> tuple[ast.Module, ast.Module]:
     """Single ephemeral comparison shared by the static, local and witness passes."""
-    first, last = aligned_modules(old, new)
+    first, last = aligned_modules(
+        old, new, same_setup=lambda a, b: _renamed(a, b, False) is not None
+    )
     a, b = functions(first), functions(last)
     ca, cb = unittest_methods(first), unittest_methods(last)
     for name in a.keys() & b.keys():

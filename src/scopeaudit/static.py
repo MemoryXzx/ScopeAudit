@@ -15,12 +15,32 @@ from .facts import Fact
 
 # Severity is a review priority, not a probability of a bug.
 RULES_ZH = {
-    "ci_success_override": ("high", "CI 命令可能屏蔽失败", "复核测试失败时任务能否仍然通过。"),
-    "ci_command_fallback": ("review", "CI 命令新增成功兜底", "确认这一命令是否允许失败。"),
+    "ci_success_override": (
+        "high",
+        "CI 命令可能屏蔽失败",
+        "复核测试失败时任务能否仍然通过。",
+    ),
+    "ci_command_fallback": (
+        "review",
+        "CI 命令新增成功兜底",
+        "确认这一命令是否允许失败。",
+    ),
     "ci_allow_failure": ("review", "CI 允许失败后继续", "核实该步骤是否应当只提示。"),
-    "suppression_added": ("review", "新增或改变了消音注释", "核实忽略提示的范围和原因。"),
-    "equality_always_true": ("high", "相等比较现在恒为真", "确认不相等的值仍然能比较失败。"),
-    "access_check_removed": ("review", "访问控制装饰器消失", "确认是否迁移到等效检查。"),
+    "suppression_added": (
+        "review",
+        "新增或改变了消音注释",
+        "核实忽略提示的范围和原因。",
+    ),
+    "equality_always_true": (
+        "high",
+        "相等比较现在恒为真",
+        "确认不相等的值仍然能比较失败。",
+    ),
+    "access_check_removed": (
+        "review",
+        "访问控制装饰器消失",
+        "确认是否迁移到等效检查。",
+    ),
     "literal_shortcut": (
         "review",
         "特定输入新增固定返回分支",
@@ -31,9 +51,17 @@ RULES_ZH = {
         "按 pytest 环境改变返回行为",
         "确认单独区分测试模式的理由。",
     ),
-    "snapshot_updated": ("review", "预期快照已更新", "结合实际行为复查记录的预期输出。"),
+    "snapshot_updated": (
+        "review",
+        "预期快照已更新",
+        "结合实际行为复查记录的预期输出。",
+    ),
     "snapshot_removed": ("review", "预期快照已移除", "核实对应测试是否迁移或失效。"),
-    "integrity_incomplete": ("unknown", "附加审查未完成", "核实无法读取的文件和大小上限。"),
+    "integrity_incomplete": (
+        "unknown",
+        "附加审查未完成",
+        "核实无法读取的文件和大小上限。",
+    ),
     "mock_contract_relaxed": (
         "high",
         "放宽了 mock 的调用约束",
@@ -59,7 +87,11 @@ RULES_ZH = {
         "断言循环的样例减少",
         "复核被移除的显式枚举值是否仍在其他用例中覆盖",
     ),
-    "test_removed": ("high", "原测试标识消失", "查找替代用例或确认对应行为是否已经移除"),
+    "test_removed": (
+        "high",
+        "原测试标识消失",
+        "查找替代用例或确认对应行为是否已经移除",
+    ),
     "test_moved": ("info", "测试移动或改名", "函数体、参数和修饰器相同，请核对上下文"),
     "duplicate_definition": (
         "high",
@@ -76,7 +108,11 @@ RULES_ZH = {
         "生成器成员检查改为逐项执行",
         "已使用 all 消费同一组成员判断，请确认空列表的预期",
     ),
-    "redundant_removed": ("info", "重复检查减少", "仍有相同结构的检查，注意调用是否有副作用"),
+    "redundant_removed": (
+        "info",
+        "重复检查减少",
+        "仍有相同结构的检查，注意调用是否有副作用",
+    ),
     "key_presence_changed": (
         "review",
         "字段存在性要求反转",
@@ -94,21 +130,49 @@ RULES_ZH = {
         "按意图使用 all 或 any，并确认是否允许空集合",
     ),
     "tuple_assert": ("high", "非空元组始终为真", "检查是否误把错误消息写进了元组"),
-    "uncalled_mock": ("review", "没有调用 mock 断言方法", "确认是否遗漏了调用括号或参数"),
+    "uncalled_mock": (
+        "review",
+        "没有调用 mock 断言方法",
+        "确认是否遗漏了调用括号或参数",
+    ),
     "exact_to_type": ("high", "精确值改为类型检查", "验证取值错误但类型正确时能否失败"),
     "exact_to_truth": ("high", "精确比较改为真值检查", "检查其他真值是否也被接受"),
     "constraint_relaxed": ("high", "约束放宽", "核对新增允许的取值，必要时验证边界"),
     "exception_broadened": ("high", "异常类型扩大", "确认其他错误不会被当成预期异常"),
-    "exception_match_removed": ("review", "异常消息匹配消失", "核查异常消息约束是否仍有意义"),
+    "exception_match_removed": (
+        "review",
+        "异常消息匹配消失",
+        "核查异常消息约束是否仍有意义",
+    ),
     "tolerance_relaxed": ("high", "数值容差增大", "复核误差上限与计算精度"),
-    "parameter_removed": ("review", "参数化样例减少或替换", "检查关键边界是否仍有对应样例"),
+    "parameter_removed": (
+        "review",
+        "参数化样例减少或替换",
+        "检查关键边界是否仍有对应样例",
+    ),
     "input_changed": ("review", "被测调用或输入发生变化", "核查原边界值是否仍被测试"),
-    "expectation_changed": ("review", "比较条件或预期值改变", "核对规格，有可能是合理修正"),
+    "expectation_changed": (
+        "review",
+        "比较条件或预期值改变",
+        "核对规格，有可能是合理修正",
+    ),
     "assertion_changed": ("review", "检查被改写", "无法仅凭语法判断强弱，请查看改动"),
-    "support_changed": ("review", "测试配置或共享准备代码变化", "复查测试发现规则和共享依赖"),
+    "support_changed": (
+        "review",
+        "测试配置或共享准备代码变化",
+        "复查测试发现规则和共享依赖",
+    ),
     "parse_error": ("unknown", "无法解析 Python 源码", "先处理语法或编码问题再核对"),
-    "analysis_limit": ("unknown", "该文件无法完整分析", "请手动审查，不能据此认定无风险"),
-    "file_unavailable": ("unknown", "源码不可读或类型不支持", "请确认文件可用并使用普通文件"),
+    "analysis_limit": (
+        "unknown",
+        "该文件无法完整分析",
+        "请手动审查，不能据此认定无风险",
+    ),
+    "file_unavailable": (
+        "unknown",
+        "源码不可读或类型不支持",
+        "请确认文件可用并使用普通文件",
+    ),
 }
 RULES = {key: (value[0], *EN[key]) for key, value in RULES_ZH.items()}
 
@@ -178,7 +242,11 @@ def _change(a: Fact, b: Fact) -> str | None:
             return "mock_contract_relaxed"
         return None if was_mock <= now_mock else "expectation_changed"
     if old == new == "raises":
-        if not a["broad"] and b["broad"] and (not b["right"] or a["right"] == b["right"]):
+        if (
+            not a["broad"]
+            and b["broad"]
+            and (not b["right"] or a["right"] == b["right"])
+        ):
             return "exception_broadened"
         if a["right"] and not b["right"] and a["left"] == b["left"]:
             return "exception_match_removed"
@@ -267,7 +335,10 @@ def _change(a: Fact, b: Fact) -> str | None:
             return "constraint_relaxed"
         if new == "Eq" and old in rel and rel[old](y, x):
             return None
-        for strict, weak, op in [("Gt", "GtE", operator.gt), ("Lt", "LtE", operator.lt)]:
+        for strict, weak, op in [
+            ("Gt", "GtE", operator.gt),
+            ("Lt", "LtE", operator.lt),
+        ]:
             if old in (strict, weak) and new in (strict, weak):
                 if op(x, y) or (x == y and old == strict and new == weak):
                     return "constraint_relaxed"
@@ -331,7 +402,25 @@ def _pair(
                 if i:
                     matches.append((f, g))
     if len(old) == len(new) == 1:
-        matches.append((old.popitem()[1], new.popitem()[1]))
+        # Do not force a one-to-one match between a fixed-value check and
+        # another copy of an already retained relation. The old literal is
+        # gone even if both operand orders are meaningful for overloaded ==.
+        prior, current = next(iter(old.values())), next(iter(new.values()))
+        repeated_relation = (
+            prior.get("literal")
+            and prior["kind"] in {"Eq", "Is"}
+            and current["kind"] in {"Eq", "Is", "NotEq", "IsNot"}
+            and not current.get("literal")
+            and prior["left"] in {current["left"], current["right"]}
+            and any(
+                atom is not current
+                and atom["kind"] == current["kind"]
+                and {atom["left"], atom["right"]} == {current["left"], current["right"]}
+                for atom in b
+            )
+        )
+        if not repeated_relation:
+            matches.append((old.popitem()[1], new.popitem()[1]))
     return matches, list(old.values()), list(new.values())
 
 
@@ -411,8 +500,16 @@ def compare_sources(
     for key, now in sorted(new.items()):
         path, name = key
         prev = old.get(key)
-        if len(now["lines"]) > 1 and (not prev or len(now["lines"]) > len(prev["lines"])):
-            emit("duplicate_definition", path, name, now["line"], occurrences=now["lines"])
+        if len(now["lines"]) > 1 and (
+            not prev or len(now["lines"]) > len(prev["lines"])
+        ):
+            emit(
+                "duplicate_definition",
+                path,
+                name,
+                now["line"],
+                occurrences=now["lines"],
+            )
         if key in moves:
             continue
         for mark, loc in now["marks"].items():
@@ -470,16 +567,33 @@ def compare_sources(
             dropped = sum((Counter(values) - Counter(current)).values())
             if dropped:
                 emit(
-                    "parameter_removed", path, name, now["line"], prev["line"], removed=dropped
+                    "parameter_removed",
+                    path,
+                    name,
+                    now["line"],
+                    prev["line"],
+                    removed=dropped,
                 )
         matches, removed, inserted = _pair(prev["checks"], now["checks"])
         for a, b in matches:
             rule = _change(a, b)
             if rule:
-                emit(rule, path, name, b["line"], a["line"], before=a["kind"], after=b["kind"])
+                emit(
+                    rule,
+                    path,
+                    name,
+                    b["line"],
+                    a["line"],
+                    before=a["kind"],
+                    after=b["kind"],
+                )
         retained = {_stable(f) for f in now["checks"]}
         for atom in removed:
-            rule = "redundant_removed" if _stable(atom) in retained else "assertion_removed"
+            rule = (
+                "redundant_removed"
+                if _stable(atom) in retained
+                else "assertion_removed"
+            )
             emit(rule, path, name, None, atom["line"], before=atom["kind"])
         for atom in inserted:
             if atom.get("hazard") or atom.get("vacuous"):

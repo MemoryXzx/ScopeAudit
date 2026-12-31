@@ -10,7 +10,7 @@
 
 **Your tests still pass. What did they stop checking?**
 
-> **Local preview 1.4.0rc4** adds a shared verification timeout, slow fault protection and read-only dependency diagnostics. Dynamic verification remains experimental. Install the included wheel. Public release links still refer to the stable build. [Try RC4](docs/rc14-4.md)
+> **Local preview 1.4.0rc5** follows local variable renames, equivalent assertions and selected helper refactors in paired reviews. A deleted or relaxed check can still trigger review. Dynamic verification remains experimental. Install the included wheel. Public links point to the stable release. [Examples and limits](docs/rc14-5.md)
 
 ScopeAudit spots removed or weaker Python checks before you commit, accept an AI edit or merge a PR. Its pytest plugin also shows which tests were omitted and whether observed inputs changed. Static review runs locally without importing your project, running tests or contacting a model.
 

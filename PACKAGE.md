@@ -2,7 +2,7 @@
 
 **Which checks got weaker, and which tests never ran?**
 
-> **Local preview 1.4.0rc4** adds a shared verification timeout, slow fault protection and read-only dependency diagnostics. Dynamic verification remains experimental. Install the included wheel. Public release links still refer to the stable build.
+> **Local preview 1.4.0rc5** follows local variable renames, equivalent assertions and selected helper refactors in paired reviews. A deleted or relaxed check can still trigger review. Dynamic verification remains experimental. Install the included wheel. Public links point to the stable release.
 
 ScopeAudit reviews changes to Python tests and audits pytest runs. If a helper changes from `cost <= 80` to `cost <= 120`, a test that still says `assert in_budget(total)` may accept 81. ScopeAudit can show the changed helper, the caller and the example value. Static review runs locally, without importing the project, executing its tests or contacting a model.
 

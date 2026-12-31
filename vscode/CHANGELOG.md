@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.3.905 · local preview
+
+Bundles ScopeAudit 1.4.0rc5 with fewer false alarms on local renames, assertion migrations and same-file helper refactors.
+
 ## 1.3.904 · local preview
 
 Bundles ScopeAudit 1.4.0rc4. Use the CLI for replay time limits and detailed dependency diagnostics.

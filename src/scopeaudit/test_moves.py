@@ -10,6 +10,7 @@ from __future__ import annotations
 import ast
 import copy
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .facts import dotted, sig
@@ -20,6 +21,7 @@ _FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 _MAX_NODES = 40000
 _MAX_EXPANSIONS = 256
 _MAX_CHECKS = 12
+_SameSetup = Callable[[Function, Function], bool]
 
 
 @dataclass(frozen=True)
@@ -314,7 +316,9 @@ def _symbols(tree: ast.Module) -> set[str] | None:
     return names
 
 
-def _same_boundary(left: Function, right: Function) -> bool:
+def _same_boundary(
+    left: Function, right: Function, same_setup: _SameSetup | None = None
+) -> bool:
     # Pay attention to disabling statements before a call as well as to
     # decorators. Never hoist a check from within a branch, loop or handler.
     if _shape(left) != _shape(right):
@@ -331,7 +335,6 @@ def _same_boundary(left: Function, right: Function) -> bool:
         and sig(left.args) == sig(right.args)
         and sig(ast.Tuple(elts=left.decorator_list, ctx=ast.Load()))
         == sig(ast.Tuple(elts=right.decorator_list, ctx=ast.Load()))
-        and _other_statements(left) == _other_statements(right)
         and all(
             isinstance(s, (ast.Assign, ast.AnnAssign, ast.Assert, ast.Pass))
             or isinstance(s, ast.Expr)
@@ -339,7 +342,29 @@ def _same_boundary(left: Function, right: Function) -> bool:
             for fn in (left, right)
             for s in fn.body
         )
+        and (
+            _other_statements(left) == _other_statements(right)
+            or same_setup is not None
+            and same_setup(left, right)
+        )
     )
+
+
+def _without_unused_references(fn: Function, helpers: dict[str, _Helper]) -> Function:
+    # A reference to a known helper does not execute the helper. Ignore it
+    # only for the setup comparison, never turn it into an assertion.
+    body = [
+        s
+        for s in fn.body
+        if not (
+            isinstance(s, ast.Expr) and isinstance(s.value, ast.Name) and s.value.id in helpers
+        )
+    ]
+    if len(body) == len(fn.body):
+        return fn
+    view = copy.copy(fn)
+    view.body = body
+    return view
 
 
 def _eligible_rename(fn: Function) -> bool:
@@ -352,12 +377,82 @@ def _eligible_rename(fn: Function) -> bool:
     )
 
 
-def _compare(old: ast.Module, new: ast.Module) -> tuple[dict[str, str], ast.Module, ast.Module]:
+def _renamed_oracle(
+    old: ast.Module, new: ast.Module, before: set[str], after: set[str]
+) -> ast.Module | None:
+    """Align a single closed helper rename, including non-trivial reference algorithms."""
+    gone = [n for n in old.body if isinstance(n, ast.FunctionDef) and n.name not in after]
+    added = [n for n in new.body if isinstance(n, ast.FunctionDef) and n.name not in before]
+    if len(gone) != 1 or len(added) != 1:
+        return None
+    source, target = gone[0], added[0]
+    if (
+        source.decorator_list
+        or any(
+            fn.name.startswith(("test", "__", "setup", "teardown", "pytest_"))
+            for fn in (source, target)
+        )
+        or _shape(source) != _shape(target)
+    ):
+        return None
+    for tree, name in ((old, source.name), (new, target.name)):
+        writes = bindings_in(tree)
+        if writes["*"] or writes[name] != 1:
+            return None
+
+    # Require direct calls in assertions. Aliasing or passing the function
+    # itself can make its identity or metadata observable to other code.
+    view = copy.deepcopy(old)
+    references = set()
+    calls: set[ast.Name] = set()
+    for n in ast.walk(view):
+        if isinstance(n, ast.FunctionDef) and n.name == source.name:
+            n.name = target.name
+        elif isinstance(n, ast.Name):
+            if n.id in {"dir", "getattr", "inspect", "_getframe", "currentframe"}:
+                return None
+            if n.id == source.name:
+                references.add(n)
+        elif isinstance(n, ast.Attribute) and n.attr in {
+            "__name__",
+            "__qualname__",
+            "__code__",
+            "co_name",
+            "currentframe",
+            "_getframe",
+        }:
+            return None
+        elif isinstance(n, ast.Assert):
+            calls.update(
+                expr.func
+                for expr in ast.walk(n.test)
+                if isinstance(expr, ast.Call)
+                and isinstance(expr.func, ast.Name)
+                and expr.func.id == source.name
+            )
+    if not calls or references != calls:
+        return None
+    for reference in references:
+        reference.id = target.name
+    # A single extra edit anywhere, even a marker or one argument, must
+    # leave the original comparator in charge.
+    return view if ast.dump(view) == ast.dump(new) else None
+
+
+def _compare(
+    old: ast.Module,
+    new: ast.Module,
+    same_setup: _SameSetup | None = None,
+    detached: frozenset[str] = frozenset(),
+) -> tuple[dict[str, str], ast.Module, ast.Module]:
     before, after = _symbols(old), _symbols(new)
     if before is None or after is None:
         return {}, old, new
-    a, b = _view(old, after), _view(new, before)
-    if a.shell != b.shell:
+    oracle = _renamed_oracle(old, new, before, after)
+    if oracle is not None:
+        return {}, oracle, new
+    a, b = _view(old, after - detached), _view(new, before - detached)
+    if a.shell != b.shell or not detached <= (a.helpers.keys() & b.helpers.keys()):
         return {}, old, new
     pairs = {}
     changes: dict[Function, Function] = {}
@@ -366,7 +461,17 @@ def _compare(old: ast.Module, new: ast.Module) -> tuple[dict[str, str], ast.Modu
     for view in (a, b):
         if not view.helpers:
             continue
-        for fn in view.tests.values():
+        for key, fn in view.tests.items():
+            if detached and (
+                key not in b.tests
+                or not any(
+                    isinstance(s, ast.Expr)
+                    and isinstance(s.value, ast.Name)
+                    and s.value.id in detached
+                    for s in b.tests[key].body
+                )
+            ):
+                continue
             value = _inline(fn, view.helpers)
             if value is not fn:
                 limit -= len(value.body)
@@ -378,7 +483,8 @@ def _compare(old: ast.Module, new: ast.Module) -> tuple[dict[str, str], ast.Modu
         if prev not in expanded and current not in expanded:
             continue
         first, last = expanded.get(prev, prev), expanded.get(current, current)
-        if not _same_boundary(first, last):
+        boundary = _without_unused_references(last, b.helpers) if prev in expanded else last
+        if not _same_boundary(first, boundary, same_setup):
             continue
         if prev in expanded:
             changes[prev] = first
@@ -421,26 +527,52 @@ def equivalent_tests(old: ast.Module, new: ast.Module) -> dict[str, str]:
         return {}
 
 
-def aligned_modules(old: ast.Module, new: ast.Module) -> tuple[ast.Module, ast.Module]:
+def aligned_modules(
+    old: ast.Module, new: ast.Module, *, same_setup: _SameSetup | None = None
+) -> tuple[ast.Module, ast.Module]:
     """Expose checks inside new/deleted helpers so partial changes remain comparable.
 
     The comparison views share unaffected nodes with the input trees. They are
     for static comparison only and must never be compiled or executed.
     """
 
-    # The equal-body rename path is handled separately by compare_sources.
-    # Avoid traversing test bodies on ordinary assertion edits.
-    def candidates(tree: ast.Module) -> set[str]:
+    # The equal-body test rename path is handled separately by compare_sources.
+    # Ordinary edits need no expression traversal. In files with helpers,
+    # inspect direct statements only for a suspicious unused function name.
+    def candidates(tree: ast.Module) -> dict[str, ast.FunctionDef]:
         return {
-            n.name
+            n.name: n
             for n in tree.body
             if isinstance(n, ast.FunctionDef) and not n.name.startswith(("test", "__"))
         }
 
-    if candidates(old) == candidates(new):
-        return old, new
+    def references(body: list[ast.stmt]) -> set[str]:
+        names: set[str] = set()
+        for node in body:
+            if isinstance(node, ast.ClassDef):
+                names.update(references(node.body))
+            elif isinstance(node, _FUNCTIONS) and node.name.startswith("test"):
+                names.update(
+                    s.value.id
+                    for s in node.body
+                    if isinstance(s, ast.Expr) and isinstance(s.value, ast.Name)
+                )
+        return names
+
     try:
-        _, first, last = _compare(old, new)
+        before, after = candidates(old), candidates(new)
+        detached: frozenset[str] = frozenset()
+        if before.keys() == after.keys():
+            if not before:
+                return old, new
+            detached = frozenset(
+                name
+                for name in references(new.body) & after.keys()
+                if sig(before[name]) == sig(after[name])
+            )
+            if not detached:
+                return old, new
+        _, first, last = _compare(old, new, same_setup, detached)
         return first, last
     except (RecursionError, ValueError, OverflowError):
         return old, new

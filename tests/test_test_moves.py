@@ -253,3 +253,80 @@ def test_fixture_named_like_a_test_remains_part_of_context():
     a, b = map(ast.parse, (old, new))
     assert aligned_modules(a, b) == (a, b)
     assert not equivalent_tests(a, b)
+
+
+def _review_rules(before, after):
+    from scopeaudit.gitdiff import compare_contents
+
+    path = "tests/test_orders.py"
+    report = compare_contents(
+        {path: before.encode()}, {path: after.encode()}, "base", "head", witness=True
+    )
+    return [f["rule"] for f in report["findings"]]
+
+
+@pytest.mark.parametrize("check,rules", [("total == 8", []), ("total", ["exact_to_truth"])])
+def test_inline_and_local_rename_preserve_checks(check, rules):
+    before = """def require_price(x):
+    assert x == 8
+
+def test_price():
+    cost = purchase()
+    require_price(cost)
+"""
+    after = f"def test_price():\n    total = purchase()\n    assert {check}"
+    assert _review_rules(before, after) == rules
+
+
+@pytest.mark.parametrize("name", ["check_order", "require_order"])
+def test_unused_helper_reference_does_not_call_it(name):
+    # Dropping a two-check helper must expose both lost checks.
+    after = RIGHT.replace("check_order(order)", name).replace("check_order", name)
+    assert _review_rules(RIGHT, after) == ["assertion_removed", "assertion_removed"]
+    left, right = map(ast.parse, (RIGHT, after))
+    first, last = aligned_modules(left, right)
+    assert first is not left and last is right
+    assert isinstance(last.body[-1].body[-1].value, ast.Name)
+
+
+ORACLE = """def reference(xs):
+    counts = {}
+    for x in xs:
+        counts[x] = counts.get(x, 0) + 1
+    return counts
+
+def test_count(xs):
+    assert count(xs) == reference(xs)
+    assert bool(count(xs)) == (reference(xs) != {})
+"""
+
+
+def test_direct_rename_of_reference_algorithm():
+    new = ORACLE.replace("reference", "count_slowly")
+    a, b = map(ast.parse, (ORACLE, new))
+    first, last = aligned_modules(a, b)
+    assert ast.dump(first) == ast.dump(last)
+    assert a.body[0].name == "reference"
+    assert _review_rules(ORACLE, new) == []
+
+
+@pytest.mark.parametrize(
+    "old,extra",
+    [
+        (ORACLE, ("+ 1", "+ 2")),
+        (ORACLE, ("==", "!=")),
+        (ORACLE, ("def test_count", "@pytest.mark.skip\ndef test_count")),
+        (ORACLE, ("count_slowly(xs) != {}", "count_slowly(xs)")),
+        ("@register\n" + ORACLE, None),
+        (ORACLE + "\nalias = reference\n", None),
+        (ORACLE + "\nprint(dir())\n", None),
+        (ORACLE + "\nfrom utils import *\n", None),
+        (ORACLE + "\nreference = other\n", None),
+    ],
+)
+def test_oracle_identity_requires_closed_rename(old, extra):
+    new = old.replace("reference", "count_slowly")
+    if extra:
+        new = new.replace(*extra)
+    a, b = map(ast.parse, (old, new))
+    assert aligned_modules(a, b) == (a, b)

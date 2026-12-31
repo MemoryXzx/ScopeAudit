@@ -68,12 +68,10 @@ def test_simultaneous_rename_and_relaxation(setup):
 @pytest.mark.parametrize(
     "setup",
     [
-        "x = api(); x = read()",
         "x = api(); observe(locals())",
         "x = api(); observe(lambda: x)",
         "x = api(); observe([x for x in data])",
         "global x; x = api()",
-        "x = api(); x.append(2)",
         "x = api(); observe(y)",
         "x = api(); observe(inspect.currentframe())",
         "x = api(); observe(eval('x'))",
@@ -91,7 +89,9 @@ def test_fail_closed_on_aliases_and_name_observers(setup):
     [
         AFTER.replace("fetch()", "fetch(1)"),
         AFTER.replace("fetch()", "replacement"),
-        AFTER.replace('    assert after["paid"]', '    if enabled: assert after["paid"]'),
+        AFTER.replace(
+            '    assert after["paid"]', '    if enabled: assert after["paid"]'
+        ),
     ],
 )
 def test_different_producer_or_control_flow_is_not_renamed(edit):
@@ -128,7 +128,9 @@ def test_mixed_extraction_partial_removal_relaxation_and_cache():
     for _ in range(2):
         assert compare(a, b, cache=cache)["status"] == "NO_SIGNAL"
         d = compare(a, b.replace("==2", ">=2"), cache=cache)
-        assert [(x["rule"], x["line"]) for x in d["findings"]] == [("constraint_relaxed", 6)]
+        assert [(x["rule"], x["line"]) for x in d["findings"]] == [
+            ("constraint_relaxed", 6)
+        ]
         d = compare(a, b.replace('    assert x["a"]==1\n', ""), cache=cache)
         assert [x["rule"] for x in d["findings"]] == ["assertion_removed"]
     assert cache.hits == 3
@@ -148,7 +150,10 @@ def test_rename_does_not_consume_skip_or_param_loss():
 )
 def test_no_boolean_collapse(a, b):
     assert (
-        gate(compare(f"def test_x(x): assert {a}", f"def test_x(x): assert {b}"), "directional")
+        gate(
+            compare(f"def test_x(x): assert {a}", f"def test_x(x): assert {b}"),
+            "directional",
+        )
         == 1
     )
 
@@ -167,3 +172,81 @@ def test_guard_session_idempotent(tmp_path):
     d, rc = session(tmp_path, "check")
     assert rc == 1 and d["directional_priority"]
     assert path.read_text() == AFTER.replace("== 3", ">= 3")
+
+
+@pytest.mark.parametrize(
+    "setup",
+    [
+        "x = api(); x = read()",
+        "x = api(); x.append(2)",
+        "x = {}; x['sku'] = read()",
+        "x = api(); del x; x = read()",
+        "x = api(); x += 1",
+    ],
+)
+def test_repeated_writes_require_complete_equivalence(setup):
+    older = (
+        f"def test_guard():\n    {setup}\n    assert x[0] == 3\n    assert x[1] == 4\n"
+    )
+    newer = older.replace("x", "y")
+    assert compare(older, newer)["status"] == "NO_SIGNAL"
+    edited = newer.replace("== 3", ">= 3")
+    first, last = ast.parse(older), ast.parse(edited)
+    original = ast.dump(first)
+    assert ast.dump(align(first, last)[0]) == original
+    assert gate(compare(older, edited), "directional") == 1
+
+
+def test_repeated_relations_do_not_replace_a_fixed_oracle():
+    old = """def test_sum():
+    a,b=read_pair()
+    assert a==b
+    assert a==10
+"""
+    new = """def test_sum():
+    base,total=read_pair()
+    assert base==total
+    assert total==base
+"""
+    d = compare(old, new)
+    assert gate(d, "high") == gate(d, "directional") == 1
+    assert [(z["rule"], z["previous_line"]) for z in d["findings"]] == [
+        ("assertion_removed", 4)
+    ]
+    assert gate(compare(old, new.replace("total==base", "base==10")), "review") == 0
+
+
+def test_helper_inlined_in_renamed_test_local_and_uninvoked():
+    old = """def check_status(response):
+    assert response == 204
+
+def test_api():
+    value = request_status()
+    check_status(value)
+"""
+    inline = """def test_api():
+    status = request_status()
+    assert status == 204
+"""
+    assert gate(compare(old, inline), "review") == 0
+    assert gate(compare(old, inline.replace(" == 204", "")), "review") == 1
+    missed = old.replace("check_status", "check_result").replace(
+        "check_result(value)", "check_result"
+    )
+    assert gate(compare(old, missed), "review") == 1
+
+
+def test_duplicate_rename_does_not_hide_split_binding():
+    original = """def test_x():
+    first=read()
+    assert first==1
+    first=read()
+    assert first==2
+"""
+    changed = """def test_x():
+    old=read()
+    assert old==1
+    new=read()
+    assert old==2
+"""
+    assert gate(compare(original, changed), "review") == 1
