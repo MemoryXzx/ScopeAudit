@@ -220,16 +220,27 @@ class Recorder:
             self.node_paths[item.nodeid] = resolved[path]
 
     def pytest_exception_interact(self, node: Any, call: Any, report: Any) -> None:
+        # Pytest may wrap an import failure in CollectError, including
+        # with --tb=no. Only expose validated top-level module identifiers.
         error = call.excinfo.value
-        if isinstance(error, ModuleNotFoundError):
-            name = error.name
-            if (
-                type(name) is str
-                and name.isascii()
-                and len(name) <= 120
-                and all(p.isidentifier() for p in name.split("."))
-            ):
-                self.missing.add(name.partition(".")[0])
+        for _ in range(6):
+            if not isinstance(error, BaseException):
+                break
+            if isinstance(error, ModuleNotFoundError):
+                name = vars(ImportError)["name"].__get__(error)
+                if (
+                    type(name) is str
+                    and name.isascii()
+                    and len(name) <= 120
+                    and all(p.isidentifier() for p in name.split("."))
+                ):
+                    self.missing.add(name.partition(".")[0])
+            cause = vars(BaseException)["__cause__"].__get__(error)
+            error = (
+                cause
+                if cause is not None
+                else vars(BaseException)["__context__"].__get__(error)
+            )
         if call.when == "call" and isinstance(call.excinfo.value, AssertionError):
             self.assertions.add(report.nodeid)
 

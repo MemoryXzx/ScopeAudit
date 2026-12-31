@@ -235,3 +235,28 @@ def test_preview_never_expands(tmp_path):
     )
     assert out["runs"] == 0 and out["auto"]["replay_profile"]["effective"] == "preview"
     assert "project" not in out
+
+
+@pytest.mark.parametrize(
+    "module,expected",
+    [
+        ("my_module.extra", {"my_module"}),
+        ("../private", set()),
+        ("secret@example", set()),
+        ("", set()),
+    ],
+)
+def test_only_safe_import_names_survive_wrapping(module, expected):
+    from types import SimpleNamespace
+
+    from scopeaudit._probe import Recorder
+
+    probe = Recorder.__new__(Recorder)
+    probe.missing = set()
+    inner = ModuleNotFoundError("unrelated non-public error", name=module)
+    outer = ValueError("wrapped")
+    outer.__cause__ = inner
+    inner.__context__ = outer
+    call = SimpleNamespace(when="collect", excinfo=SimpleNamespace(value=outer))
+    probe.pytest_exception_interact(None, call, None)
+    assert probe.missing == set(expected)
