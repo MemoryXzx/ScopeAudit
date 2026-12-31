@@ -283,3 +283,75 @@ def test_truth_wrapper_keeps_call_arguments():
     a = b"def test_a(self): self.assertEqual(get(2),'fail')"
     b = b"def test_a(self): self.assertTrue(get(3).endswith('fail'))"
     assert not direction(a, b)[1]
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_changed_linear_form_is_mixed(lang):
+    from scopeaudit.gitdiff import compare_contents
+
+    path = "test_cost.py"
+    old, new = source("a + b <= 10"), source("a + 2*b <= 15")
+    report = compare_contents({path: old}, {path: new}, "base", "head", witness=True, lang=lang)
+    assert report["status"] == "REVIEW" and not report["directional_priority"]
+    (row,) = report["predicate_changes"]
+    (item,) = report["signals"]
+    assert row["family"] == "linear" and row["relation"] == "mixed"
+    assert row["example"] == item["example"] and row["assumption"] == "independent_integers"
+    for key, expected in (("new_only", (False, True)), ("old_only", (True, False))):
+        a, b = (row["example"][key][k] for k in ("a", "b"))
+        assert (a + b <= 10, a + 2 * b <= 15) == expected
+        assert f"a={a}, b={b}" in item["message"]
+    assert ("独立" if lang == "zh" else "independent") in item["message"]
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("0 >= x+y", "0 >= 2*x+3*y"),
+        ("-2*x + y < 20", "2*x-y < 1"),
+        ("5*x+7*y > 500", "1+y*3 >= 8*x"),
+    ],
+)
+def test_linear_crossings_have_two_integer_witnesses(before, after):
+    (row,) = oracle.analyze(source(before), source(after))
+    assert row["relation"] == "mixed"
+    assert set(row["example"]) == {"type", "old_only", "new_only"}
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("x+y <= 2", "2*(x+y) <= 8"),
+        ("2*x+3*y <= 0", "4*x+6*y < 3"),
+        ("1 > x-y", "-x + y >= -3"),
+    ],
+)
+def test_parallel_integer_bounds_require_a_witness(before, after):
+    for a, b, expected, key in (
+        (before, after, "wider", "new_only"),
+        (after, before, "narrower", "old_only"),
+    ):
+        (row,) = oracle.analyze(source(a), source(b))
+        assert row["relation"] == expected
+        assert set(row["example"]) == {"type", key}
+
+
+@pytest.mark.parametrize(
+    "after",
+    [
+        "2*x+2*y <= 21",
+        "x*y<=20",
+        "x+2.5*y<=10",
+        "x+True*y<=10",
+        "x+f(y)<=10",
+        "x+2*z<=10",
+        "x+y+z<=10",
+        "x+2*y<=1000001",
+        "x+2*y==15",
+        "x+(y**2)<=15",
+        "x+0*y <= 10",
+        "x + y/2 <= 15",
+    ],
+)
+def test_linear_abstention(after):
+    assert not oracle.analyze(source("x+y<=10"), source(after))

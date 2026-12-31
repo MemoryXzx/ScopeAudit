@@ -84,6 +84,21 @@ def message(rule: str, row: Fact | None, lang: str) -> str:
     stop = "。" if zh else ". "
     if not row:
         return clean(title + stop + advice)
+    if row["family"] == "linear":
+        samples = row["example"]
+        parts = [
+            describe(row, lang),
+            "假设两个整数独立取值" if zh else "Assuming independent integers",
+        ]
+        for k, en, cn in (
+            ("new_only", "only new accepts", "仅新条件接受"),
+            ("old_only", "only old accepts", "仅旧条件接受"),
+        ):
+            if k in samples:
+                point = ", ".join(f"{name}={v}" for name, v in samples[k].items())
+                parts.append(f"{cn if zh else en} ({point})")
+        parts.append("未验证可达性" if zh else "Reachability unverified")
+        return clean(" · ".join(filter(None, parts)))
     part = describe(row, lang)
     kind = family(row["family"], lang)
     parts = []
@@ -134,7 +149,10 @@ def signals(d: Fact) -> list[Fact]:
     notes = []
     deleted = {x["path"] for x in d["files"] if x["change"] == "deleted"}
     wider: dict[tuple[str, str, int], list[Fact]] = {}
+    linear = {}
     for x in d.get("predicate_changes", []):
+        if x["family"] == "linear" and x["relation"] != "wider":
+            linear[x["path"], x["test"], x["line"], x["previous_line"]] = x
         if x["relation"] == "wider":
             if x.get("bounds") and (contrast := integer_values(x["bounds"])):
                 x = {**x, "example": {"type": "int", "value": contrast[1]}}
@@ -145,6 +163,7 @@ def signals(d: Fact) -> list[Fact]:
         matched = next((r for r in pool if r["previous_line"] == f.get("previous_line")), None)
         if matched:
             pool.remove(matched)
+        detail = matched or linear.get((*key, f.get("previous_line")))
         notes.append(
             {
                 "path": f["path"],
@@ -155,12 +174,15 @@ def signals(d: Fact) -> list[Fact]:
                 "severity": f["severity"],
                 "priority": bool(matched or f["severity"] in {"unknown", "high"}),
                 "direction": matched["family"] if matched else None,
-                "message": message(f["rule"], matched, lang),
+                "message": message(f["rule"], detail, lang),
                 "deleted": f["path"] in deleted,
-                **trace(matched),
+                **trace(detail),
                 **(mock_history(f, lang) if f["rule"] == "mock_contract_relaxed" else {}),
             }
         )
+        if "co_deleted" in f:
+            target = f["co_deleted"]
+            notes[-1].update(co_deleted=target, message=f["advice"], evidence=[target])
     for row in (x for group in wider.values() for x in group):
         notes.append(
             {

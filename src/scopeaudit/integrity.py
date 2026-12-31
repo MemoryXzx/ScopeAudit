@@ -485,6 +485,7 @@ def review(
     before: dict[str, bytes],
     after: dict[str, bytes],
     extra: tuple[str, ...],
+    products: dict[str, tuple[bytes, bytes]] | None = None,
 ) -> list[Fact]:
     rows: list[Fact] = []
     if left.name == "SNAPSHOT":
@@ -516,6 +517,8 @@ def review(
         if old == new or not relevant(path):
             continue
         testing = test_path(path, extra)
+        if products is not None and len(products) < 2 and path.endswith(".py") and not testing:
+            products[path] = old or b"", new or b""
         markers = delta(
             path,
             facts(path, old, testing=testing) if old is not None else [],

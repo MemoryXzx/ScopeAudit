@@ -8,6 +8,7 @@ from collections.abc import Callable
 from . import flow, oracle
 from .facts import Fact, dotted, sig
 from .links import Modules, imports, parse, qualify
+from .localinfo import bindings_in
 from .meaning import bindings
 from .witness import functions
 
@@ -126,3 +127,62 @@ def compare(
     except (RecursionError, OverflowError, ValueError):
         # The regular single-file pass still reports parse errors.
         return []
+
+
+Product = tuple[set[str], str, bytes, bytes]
+
+
+def retired(
+    test_path: str, test: str, before: bytes, after: bytes, product: Product
+) -> str | None:
+    """Require a sole direct check and a product diff exactly removing its definition."""
+    paths, path, old, new = product
+    if max(map(len, (before, after, old, new))) > 1 << 20:
+        return None
+    suite, current, left, right = map(parse, (before, after, old, new))
+    if not suite or not current or not left or not right or "::" in test:
+        return None
+    if "pytestmark" in bindings_in(suite) or len(left.body) != len(right.body) + 1:
+        return None
+    fn = functions(suite).get(test)
+    if not isinstance(fn, ast.FunctionDef) or fn.decorator_list or len(fn.body) != 1:
+        return None
+    stmt = fn.body[0]
+    if not isinstance(stmt, ast.Assert) or stmt.msg:
+        return None
+    if any(isinstance(n, ast.arg) for n in ast.walk(fn.args)):
+        return None
+    expr = stmt.test
+    if (
+        isinstance(expr, ast.Compare)
+        and len(expr.ops) == 1
+        and isinstance(expr.comparators[0], ast.Constant)
+    ):
+        expr = expr.left
+    if not isinstance(expr, ast.Call) or expr.keywords:
+        return None
+    if not all(isinstance(x, ast.Constant) for x in expr.args):
+        return None
+    local = dotted(expr.func)
+    root = local.partition(".")[0]
+    if sum(isinstance(n, ast.Name) and n.id == root for n in ast.walk(suite)) != 1:
+        return None
+    target = qualify(local, imports(suite, test_path))
+    resolved = Modules(paths).resolve(target) if target else None
+    if not target or not resolved or resolved[0] != path:
+        return None
+    name = resolved[1]
+    # Reject rebinding, remaining references, duplicate definitions and renames.
+    defs = [n for n in left.body if isinstance(n, ast.FunctionDef) and n.name == name]
+    writes = bindings_in(left)
+    if len(defs) != 1 or defs[0].decorator_list or writes[name] != 1 or writes["*"]:
+        return None
+    left.body.remove(defs[0])
+    for n in ast.walk(current):
+        if isinstance(n, ast.alias) and n.name in {name, "*", target.rpartition(".")[0]}:
+            return None
+        if isinstance(n, (ast.Name, ast.Attribute)) and dotted(n) in {root, name, local}:
+            return None
+    if any(isinstance(n, ast.Name) and n.id == name for n in ast.walk(right)):
+        return None
+    return path + "::" + name if ast.dump(left) == ast.dump(right) else None

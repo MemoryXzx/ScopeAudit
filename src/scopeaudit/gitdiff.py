@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import configparser
 import tomllib
+from collections.abc import Callable
+from contextlib import suppress
 from pathlib import Path, PurePosixPath
 
 from . import crossfile, integrity, issues, oracle
@@ -23,7 +25,7 @@ from .gitio import (
     test_path,
     tree,
 )
-from .notices import signals
+from .notices import clean, signals
 from .project import BASELINE, read_policy, settings
 from .static import compare_sources, rule_text
 from .witness import priority
@@ -158,6 +160,15 @@ def diff_trees(
         common = left.entries.keys() & right.entries.keys() - paths
         return read_tree(root, right, (p for p in common if p.endswith(".py") and relevant(p)))
 
+    products: dict[str, tuple[bytes, bytes]] = {}
+    extra_rows = integrity.review(root, left, right, before, after, extra, products)
+
+    def product() -> crossfile.Product | None:
+        if len(products) != 1 or left.special or right.special:
+            return None
+        path, (old, new) = next(iter(products.items()))
+        return left.entries.keys() | right.entries.keys(), path, old, new
+
     report = compare_contents(
         before,
         after,
@@ -165,12 +176,12 @@ def diff_trees(
         right.name,
         special=special,
         peers=peers,
+        product=product,
         witness=witness,
         cache=cache,
         lang=lang,
     )
 
-    extra_rows = integrity.review(root, left, right, before, after, extra)
     integrity.attach(report, extra_rows)
     return report
 
@@ -183,6 +194,7 @@ def compare_contents(
     *,
     special: set[str] | None = None,
     peers: crossfile.Peers | None = None,
+    product: Callable[[], crossfile.Product | None] | None = None,
     witness: bool = False,
     cache: FileCache | None = None,
     lang: str = "en",
@@ -240,6 +252,17 @@ def compare_contents(
     if updated:
         checks["predicate_changes"].extend(crossfile.compare(before, after, updated, peers))
     result = compare_sources(old, new, support=tuple(support))
+    removed = [f for f in result["findings"] if f["rule"] == "test_removed"]
+    if product and len(removed) == 1 and result["status"] == "REVIEW":
+        item = removed[0]
+        path = item["path"]
+        with suppress(InputError, OSError, ValueError, RecursionError, OverflowError):
+            context = product()
+            pair = before[path], after.get(path, b"")
+            if context and (target := crossfile.retired(path, item["test"], *pair, context)):
+                item.update(severity="review", co_deleted=target)
+                result["counts"]["high"] -= 1
+                result["counts"]["review"] += 1
     if cache:
         result["cache"] = {
             "hits": cache.hits - initial_hits,
@@ -262,6 +285,14 @@ def compare_contents(
     if lang == "zh":
         for entry in result["findings"]:
             _, entry["title"], entry["advice"] = rule_text(entry["rule"], lang)
+    for item in removed:
+        if "co_deleted" in item:
+            subject = clean(item["co_deleted"], 160)
+            item["advice"] = (
+                f"同步删除了 {subject}。请确认对应行为确已移除。"
+                if lang == "zh"
+                else f"Also removed {subject}. Verify the behavior was retired."
+            )
     result["signals"] = signals(result)
     issues.identify(result, old, new)
     if left_name != "SNAPSHOT":

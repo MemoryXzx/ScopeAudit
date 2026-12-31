@@ -330,3 +330,67 @@ def test_oracle_identity_requires_closed_rename(old, extra):
         new = new.replace(*extra)
     a, b = map(ast.parse, (old, new))
     assert aligned_modules(a, b) == (a, b)
+
+
+BOUNDS = "def test_amount(n): assert n >= 0; assert n <= 10"
+EXTRACTED = "def _check(value, hi=10): assert value >= 0; assert value <= hi\ndef test_amount(n): _check(n)"
+
+
+@pytest.mark.parametrize(
+    ("sig", "arg"),
+    [
+        ("hi=10", "n"),
+        ("hi=12", "n,10"),
+        ("hi=15", "n,hi=10"),
+        ("*,hi=10", "n"),
+        ("lo=0, *, hi=10", "n,hi=10"),
+    ],
+)
+def test_extracted_helper_binds_constant_defaults(sig, arg):
+    helper = EXTRACTED.replace("hi=10", sig).replace("_check(n)", f"_check({arg})")
+    if "lo=" in sig:
+        helper = helper.replace(">= 0", ">= lo")
+    assert _review_rules(BOUNDS, helper) == _review_rules(helper, BOUNDS) == []
+    assert equivalent_tests(ast.parse(BOUNDS), ast.parse(helper)) == {
+        "test_amount": "test_amount"
+    }
+
+
+@pytest.mark.parametrize(
+    "modified",
+    [
+        EXTRACTED.replace("hi=10", "hi=20"),
+        EXTRACTED.replace("_check(n)", "_check(n, hi=20)"),
+        EXTRACTED.replace("_check(n)", "_check(n, 20)"),
+    ],
+)
+def test_wider_default_or_override_keeps_single_relaxation(modified):
+    assert _review_rules(BOUNDS, modified) == ["constraint_relaxed"]
+
+
+@pytest.mark.parametrize(
+    "unsafe",
+    [
+        EXTRACTED.replace("hi=10", "hi=LIMIT"),
+        EXTRACTED.replace("hi=10", "hi=[]"),
+        EXTRACTED.replace("hi=10", "hi=read()"),
+        EXTRACTED.replace("hi=10", "*,hi"),
+        EXTRACTED.replace("_check(n)", "_check(n,hi=10,hi=11)"),
+        EXTRACTED.replace("_check(n)", "_check(n,10,hi=9)"),
+        EXTRACTED.replace("_check(n)", "_check(n,**kw)"),
+        EXTRACTED.replace("_check(n)", "_check(n, hi=read())"),
+        EXTRACTED.replace("_check(n)", "_check(load())"),
+        EXTRACTED.replace("_check(n)", "_check()"),
+    ],
+)
+def test_ambiguous_default_binding_never_expands(unsafe):
+    first, last = map(ast.parse, (BOUNDS, unsafe))
+    assert aligned_modules(first, last) == (first, last)
+    assert "assertion_removed" in _review_rules(BOUNDS, unsafe)
+
+
+def test_default_preserves_one_evaluation_and_predicate():
+    old = "def test_price(): assert read() <= 10"
+    new = "def capped(n,hi=10):return n<=hi\ndef test_price():assert capped(read())"
+    assert _review_rules(old, new) == []
+    assert _review_rules(old, new.replace("hi=10", "hi=20")) == ["constraint_relaxed"]

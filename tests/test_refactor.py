@@ -321,3 +321,50 @@ def test_api():
 def test_literal_self_comparison_is_conservative(expr, expected):
     d = compare("def test_result(x): assert x == 1", f"def test_result(x): assert {expr}")
     assert ("vacuous" in {z["rule"] for z in d["findings"]}) is expected
+
+
+@pytest.mark.parametrize(
+    "producer",
+    [
+        "[x * 2 for x in range(3)]",
+        "{x: factor*x for x in data if x < factor}",
+        "tuple(x * y for x, y in data if y != factor)",
+        "{y for x in data for y in x if y == factor}",
+        "[[y*factor for y in x] for x in data]",
+    ],
+)
+def test_comprehension_keeps_outer_reads_and_weakenings(producer):
+    old = f"""def test_items(data):
+    factor=read()
+    before={producer}
+    assert len(before) == 3
+    assert before
+"""
+    new = old.replace("before", "after").replace("factor", "multiplier")
+    assert compare(old, new)["status"] == "NO_SIGNAL"
+    d = compare(old, new.replace("== 3", ">= 3"))
+    assert [(x["rule"], x["previous_line"]) for x in d["findings"]] == [
+        ("constraint_relaxed", 4)
+    ]
+    assert gate(compare(old, new.replace("    assert after\n", "")), "directional") == 1
+
+
+@pytest.mark.parametrize(
+    "producer",
+    [
+        "[x for x in data]",
+        "[x for y, x in data]",
+        "[x for item in data if (seen := item)]",
+    ],
+)
+def test_comprehension_cannot_capture_outer_value(producer):
+    old = f"def test_read(data):\n    x=get()\n    result={producer}\n    assert x==3"
+    first, last = ast.parse(old), ast.parse(old.replace("x", "total"))
+    original = ast.dump(first)
+    assert ast.dump(align(first, last)[0]) == original
+
+
+def test_loop_binding_does_not_rename_a_global_read():
+    a = "def test_x(items): assert all(n > 0 for n in items); assert n == 3"
+    b = "def test_x(items): assert all(i > 0 for i in items); assert i == 3"
+    assert gate(compare(a, b), "review") == 1

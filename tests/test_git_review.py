@@ -151,3 +151,99 @@ def test_cannot_compare_broken_tests(repo):
     git(repo, "commit", "-qam", "failing test")
     data = prove(repo, "HEAD~1", "HEAD", Plan("grade.py", timeout=150), trust=True)
     assert data["status"] == "INCONCLUSIVE" and data["tested"] == 0
+
+
+def test_retired_api_remains_visible_but_no_longer_blocks_high(repo):
+    from scopeaudit.ci import gate
+    from scopeaudit.guard import session
+
+    session(repo, "start")
+    (repo / "grade.py").write_text("")
+    (repo / "tests/test_grade.py").unlink()
+    guard, rc = session(repo, "check", lang="zh")
+    assert rc == 1 and "同步删除" in guard["signals"][0]["message"]
+    diff = review(repo, "HEAD", None, witness=True)
+    assert review(repo, "HEAD", None, staged=True)["status"] == "NO_CHANGES"
+    git(repo, "add", "-A")
+    staged = review(repo, "HEAD", None, staged=True)
+    git(repo, "commit", "-qm", "retire")
+    committed = review(repo, "HEAD~1", "HEAD")
+    for result in (guard, diff, staged, committed):
+        assert result["status"] == "REVIEW"
+        assert gate(result, "review") == 1
+        assert gate(result, "directional") == gate(result, "high") == 0
+        assert result["counts"]["review"] == 1 and result["counts"]["high"] == 0
+        (item,) = result["signals"]
+        assert item["rule"] == "test_removed" and item["severity"] == "review"
+        assert item["co_deleted"] == "grade.py::passed" and not item["priority"]
+        assert "grade.py::passed" in item["message"]
+        assert "repair" not in item
+
+
+def test_guard_dirty_product_is_not_inferred_from_head(repo):
+    from scopeaudit.guard import session
+
+    (repo / "grade.py").write_text("def passed(score): return score > 61")
+    session(repo, "start")
+    (repo / "grade.py").unlink()
+    (repo / "tests/test_grade.py").unlink()
+    d, rc = session(repo, "check", fail_on="high")
+    assert rc == 1 and d["signals"][0]["severity"] == "high"
+
+
+@pytest.mark.parametrize("action", ["rename", "move", "unrelated", "shadow"])
+def test_product_deletion_does_not_explain_unrelated_changes(repo, action):
+    (repo / "tests/test_grade.py").unlink()
+    (repo / "grade.py").write_text("")
+    if action == "rename":
+        (repo / "grade.py").write_text("def new_name(score): return score >= 60")
+    elif action == "move":
+        (repo / "fresh.py").write_text("def passed(score): return score >= 60")
+    elif action == "shadow":
+        (repo / "src").mkdir()
+        (repo / "src/grade.py").write_text("def passed(x): return True")
+    else:
+        (repo / "grade.py").write_text("def unrelated(): return 3")
+    d = review(repo, "HEAD", None)
+    assert d["directional_priority"] and d["counts"]["high"] == 1
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "def test_one(fixt): assert legacy() == 1",
+        "@pytest.mark.xfail\ndef test_one(): assert legacy()",
+        "def test_one(): assert legacy() == other()",
+        "def test_one(): assert legacy() and other()",
+        "def test_one(): assert legacy(); assert other()",
+        "def test_one(): assert other()",
+        "def test_one(): assert legacy()\ndef test_two(): assert legacy()",
+        "def test_one(): assert legacy(fetch())",
+        "pytestmark = mark\ndef test_one(): assert legacy()",
+        "legacy=other\ndef test_one(): assert legacy()",
+        "def test_one(): assert legacy()\ndef test_one(): assert legacy()",
+    ],
+)
+def test_retired_requires_one_unambiguous_assertion(body):
+    from scopeaudit.crossfile import retired
+
+    older = ("from app import legacy\n" + body).encode()
+    context = ({"app.py"}, "app.py", b"def legacy(): return 1", b"")
+    assert not retired("test_app.py", "test_one", older, b"", context)
+
+
+def test_co_deletion_needs_unique_resolution_and_no_dangling_import():
+    from scopeaudit.crossfile import retired
+
+    source = b"from app import legacy as removed\ndef test_one(): assert removed(1) == 1"
+    old = b"def live(): return 2\ndef legacy(n): return n"
+    new = b"def live(): return 2"
+
+    def target(files, after=b""):
+        return retired("test_x.py", "test_one", source, after, (files, "app.py", old, new))
+
+    assert target({"app.py"}) == "app.py::legacy"
+    assert not target({"app.py", "src/app.py"})
+    assert not target({"other.py"})
+    assert not target({"app.py"}, b"from app import legacy")
+    assert not target({"app.py"}, b"unknown invalid python")

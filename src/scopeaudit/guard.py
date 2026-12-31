@@ -12,7 +12,7 @@ import warnings
 from pathlib import Path
 from uuid import uuid4
 
-from . import __version__, integrity, issues
+from . import __version__, crossfile, integrity, issues
 from .catalog import language
 from .facts import Fact
 from .gitdiff import compare_contents
@@ -24,6 +24,7 @@ from .gitio import (
     InputError,
     git,
     read_disk,
+    read_tree,
     relative,
     root_path,
     tree,
@@ -327,6 +328,22 @@ def review_session(
         view.pop(CONFIG, None)
         for data_path in [p for p in view if fixture_file(p, roots)]:
             view.pop(data_path)
+    delta = _delta(record["products"], products)
+
+    def product() -> crossfile.Product | None:
+        # Guard keeps hashes only. Don't infer a deletion from a dirty initial file.
+        if len(delta) != 1 or delta[0] not in record["products"]:
+            return None
+        path = delta[0]
+        start = tree(root, record["head"], pinned=True, include=lambda key: key == path)
+        old = read_tree(root, start, start.entries).get(path)
+        if old is None or _hex(old) != record["products"][path]:
+            return None
+        new = read_disk(root, path) if path in products else b""
+        if path in products and _hex(new) != products[path]:
+            return None
+        return record["products"].keys() | products.keys(), path, old, new
+
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         d = compare_contents(
@@ -335,6 +352,7 @@ def review_session(
             "GUARD/" + name,
             "WORKTREE",
             witness=True,
+            product=product,
             lang=language(lang or cfg.lang),
         )
     if "integrity" in record:
@@ -358,7 +376,6 @@ def review_session(
         integrity.attach(d, additional)
     # A guard never accepts a new finding based on a post-edit baseline.
     issues.apply(d, cfg, None, True)
-    delta = _delta(record["products"], products)
     changed = _delta(record["policy"], hashes)
     d["policy_files_changed"] = changed
     d["guard"] = {

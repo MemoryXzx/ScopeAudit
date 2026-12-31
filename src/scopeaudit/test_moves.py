@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from .facts import dotted, sig
+from .facts import dotted, number, sig
 from .flow import BUILTINS, Replace
 from .localinfo import Function, bindings_in
 
@@ -27,13 +27,18 @@ _SameSetup = Callable[[Function, Function], bool]
 @dataclass(frozen=True)
 class _Helper:
     args: tuple[str, ...]
+    positional: int
+    defaults: dict[str, ast.expr]
     checks: tuple[ast.Assert, ...]
     predicate: bool
 
 
 def _helper(fn: ast.FunctionDef, writes: Counter[str]) -> _Helper | None:
     args = fn.args
-    params = tuple(p.arg for p in [*args.posonlyargs, *args.args])
+    formals = [*args.posonlyargs, *args.args, *args.kwonlyargs]
+    params = tuple(p.arg for p in formals)
+    positional = len(params) - len(args.kwonlyargs)
+    required = positional - len(args.defaults)
     if (
         fn.name.startswith(("test", "__"))
         or fn.decorator_list
@@ -47,17 +52,24 @@ def _helper(fn: ast.FunctionDef, writes: Counter[str]) -> _Helper | None:
                 or isinstance(hint, ast.Constant)
                 and (hint.value is None or type(hint.value) is str)
             )
-            for hint in (fn.returns, *(a.annotation for a in [*args.posonlyargs, *args.args]))
+            for hint in (fn.returns, *(a.annotation for a in formals))
         )
-        or args.defaults
+        or required < 1
+        or required < len(args.posonlyargs)
         or args.vararg
         or args.kwarg
-        or args.kwonlyargs
         or not 1 <= len(params) <= 8
         or len(set(params)) != len(params)
         or writes[fn.name] != 1
     ):
         return None
+    # Omitted arguments must be literal values, never shared mutable
+    # objects, names or expressions evaluated when the helper was defined.
+    defaults: dict[str, ast.expr] = {}
+    for name, value in zip(params[required:], [*args.defaults, *args.kw_defaults], strict=True):
+        if value is None or (not isinstance(value, ast.Constant) and number(value) is None):
+            return None
+        defaults[name] = value
     items = fn.body[1:] if ast.get_docstring(fn, clean=False) is not None else fn.body
     if not 1 <= len(items) <= _MAX_CHECKS:
         return None
@@ -89,7 +101,7 @@ def _helper(fn: ast.FunctionDef, writes: Counter[str]) -> _Helper | None:
             return None
     if used != set(params):
         return None
-    return _Helper(params, checks, predicate)
+    return _Helper(params, positional, defaults, checks, predicate)
 
 
 def _scope(tree: ast.Module, helpers: dict[str, _Helper]) -> tuple[str, dict[str, Function]]:
@@ -132,11 +144,7 @@ def _scope(tree: ast.Module, helpers: dict[str, _Helper]) -> tuple[str, dict[str
 def _single_observation(info: _Helper, arg: ast.expr) -> bool:
     # A dynamic expression can be forwarded only when it appears at the start
     # of the sole check and is evaluated exactly once, even on failure.
-    if (
-        len(info.args) != 1
-        or len(info.checks) != 1
-        or not isinstance(arg, (ast.Call, ast.Attribute, ast.Subscript))
-    ):
+    if len(info.checks) != 1 or not isinstance(arg, (ast.Call, ast.Attribute, ast.Subscript)):
         return False
     check = info.checks[0]
     root = check.test
@@ -195,21 +203,26 @@ def _inline(fn: Function, helpers: dict[str, _Helper]) -> Function:
         info = helpers[expr.func.id]
         if (
             info.predicate != isinstance(stmt, ast.Assert)
-            or expr.keywords
-            or len(expr.args) != len(info.args)
+            or not len(info.args) - len(info.defaults) <= len(expr.args) <= info.positional
         ):
             return fn
         if len(output) + len(info.checks) > _MAX_EXPANSIONS:
             return fn
+        values = dict(zip(info.args, expr.args, strict=False))
+        for kw in expr.keywords:
+            if not kw.arg or kw.arg not in info.defaults or kw.arg in values:
+                return fn
+            values[kw.arg] = kw.value
         if not all(
             isinstance(x, ast.Constant)
             or isinstance(x, ast.Name)
             and x.id in bound
-            or _single_observation(info, x)
-            for x in expr.args
+            or len(values) == 1
+            and _single_observation(info, x)
+            for x in values.values()
         ):
             return fn
-        values = dict(zip(info.args, expr.args, strict=True))
+        values = info.defaults | values
         for check in info.checks:
             # Copy the substitutions too. Replacement references its input
             # values and every substituted node must point to the call site.
@@ -296,6 +309,8 @@ def _symbols(tree: ast.Module) -> set[str] | None:
             "delattr",
             "patch",
             "__dict__",
+            "__defaults__",
+            "__kwdefaults__",
         }:
             return None
         if isinstance(n, ast.Name):

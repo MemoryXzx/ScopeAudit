@@ -15,12 +15,10 @@ from .localinfo import Function, bindings_in
 from .test_moves import aligned_modules
 from .witness import functions
 
-# A comprehension has its own bindings, and runtime reflection can observe a
-# name change even when every syntactic reference was translated.
+# Runtime reflection can observe a name change despite syntactic alignment.
 _NESTED = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
 _UNSAFE = (
     *_NESTED,
-    ast.comprehension,
     ast.NamedExpr,
     ast.Nonlocal,
     ast.Global,
@@ -48,6 +46,7 @@ _MAX_NODES = 5000
 
 def _names(fn: Function) -> tuple[list[str], set[str]] | None:
     writes: list[str] = []
+    inner: set[str] = set()
     seen = set(bindings_in(fn))
     tree = ast.Module(body=fn.body, type_ignores=[])
     for i, node in enumerate(ast.walk(tree)):
@@ -55,13 +54,21 @@ def _names(fn: Function) -> tuple[list[str], set[str]] | None:
             return None
         if isinstance(node, ast.Attribute) and node.attr in _REFLECT:
             return None
+        if isinstance(node, ast.comprehension):
+            # Loop variables are not locals of the test. Exclude their names
+            # entirely, including any outer local shadowed by the same name.
+            inner.update(
+                n.id
+                for n in ast.walk(node.target)
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)
+            )
         if isinstance(node, ast.Name):
             if node.id in _REFLECT:
                 return None
             seen.add(node.id)
             if isinstance(node.ctx, ast.Store):
                 writes.append(node.id)
-    return writes, seen
+    return [name for name in writes if name not in inner], seen
 
 
 def _setup(fn: Function, case: bool) -> str:

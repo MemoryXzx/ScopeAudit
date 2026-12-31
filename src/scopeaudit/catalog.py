@@ -204,6 +204,7 @@ FAMILY = {
     "sequence_position": ("specific position changed to membership", "固定位置改为任意成员"),
     "mock_count": ("nonnegative mock call count", "非负调用计数"),
     "offset_equality": ("exact difference replaced by a bound", "精确差值改为单侧限制"),
+    "linear": ("two-variable integer bound", "双变量整数边界"),
     "offset": ("relative numeric bound", "动态数值边界"),
     "duration": ("duration bound", "时长边界"),
     "sequence_order": ("element order", "序列顺序"),
