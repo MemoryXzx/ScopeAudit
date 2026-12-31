@@ -51,7 +51,7 @@ scopeaudit demo --out demo-pr@ZH@</pre>
 <p class="minor">{{Open <code>demo-pr/review.html</code>. The temporary example intentionally triggers two review items. The demo command exits successfully.|打开 <code>demo-pr/review.html</code>。演示使用临时仓库，刻意触发两条需要复核的提示。演示命令本身正常退出。}}</p>
 <div class="panel"><h3>{{Check the files behind a passing run|检查通过记录对应的文件}}</h3>
 <p>{{Run the first command once on a complete passing suite. Subsequent audits show edited inputs and tests to consider rerunning.|先在完整通过的测试套件上执行第一条命令。之后可以查看哪些输入发生了变化，哪些测试值得补跑。}}</p>
-<p>{{Use the pytest extra for a new environment. From a source checkout run <code>python -m pip install ".[pytest]"</code>.|新环境需要 pytest 支持时，请在源码根目录运行 <code>python -m pip install ".[pytest]"</code>。}}</p>
+<p>{{Install pytest support with <code>python -m pip install "pytest-scopeaudit[pytest]"</code>.|需要 pytest 支持时，运行 <code>python -m pip install "pytest-scopeaudit[pytest]"</code>。}}</p>
 <pre data-copy>python -m pytest --scope-save=unit
 python -m pytest --scope-check=unit --scope-html
 scopeaudit selection explain@ZH@</pre>

@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25839189.svg)](https://doi.org/10.5281/zenodo.25839189)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
 
 [Full guide](README.md) · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -26,11 +26,13 @@ The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison o
 
 **Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
 
-> **Local candidate 1.4.1rc1** fixes stale bytecode during trusted selection replay. From this checkout install with `python -m pip install .` for the static CLI or `python -m pip install ".[pytest]"` for pytest integration and execution. PyPI links below refer to 1.4.0. [1.4 guide](docs/1.4.md)
+> **1.4.1 fixes stale bytecode in trusted selection replay.** Each observation uses a private cache prefix. Your existing caches and ordinary pytest runs are unchanged. [Upgrade guide](docs/1.4.md)
 
 ## Install and try it
 
-Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
+Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.1/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
+
+**Installation choice.** The static CLI and Guard have no third-party Python runtime dependencies. For the pytest plugin and trusted replay, use `python -m pip install --upgrade "pytest-scopeaudit[pytest]"`. If compatible pytest is already present, the plugin loads automatically.
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -40,7 +42,7 @@ scopeaudit demo --out demo-pr
 
 Open **`demo-pr/review.html`** to inspect the changed helper, its caller and an assertion that now misses duplicates. The demo uses a temporary Git repository. Its deliberate warnings are expected. Choose a new output directory each time.
 
-[1.4.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0.vsix) · [Study and limits](docs/validation-1.4.md)
+[1.4.1 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1.vsix) · [Study and limits](docs/validation-1.4.md)
 
 ## Protect an AI coding task
 
@@ -74,7 +76,7 @@ The report links omitted tests to previously executed lines and flags changes in
 
 ## Evaluation
 
-We compared 1.4 RC4 and RC5 on complete test files. On 49 additional refactors from 44 repositories selected for equivalent checks, the default review flagged 39 and 5 file pairs respectively. Both flagged all 124 previously studied test rollbacks. A warning can identify the wrong line. These selected samples cannot establish precision, recall or accuracy on ordinary pull requests.
+In 1.4.1, review still flagged 0 of 142 and 5 of 49 previously studied equivalent refactors. All 124 known test rollbacks still triggered review. These are regression checks. They cannot establish accuracy on ordinary PRs.
 
 [Method, cases and limitations](docs/validation-1.4.md) · [Recount the observations](docs/evidence.md)
 
@@ -85,7 +87,7 @@ Found a false alarm or a missed change? [Share a minimal reproducer](https://git
 If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
 <!-- scopeaudit-citation:start -->
-Xu, Z. (2026). *ScopeAudit* (Version 1.4.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25839189](https://doi.org/10.5281/zenodo.25839189)
+See [the citation on main](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff) for the DOI assigned after archiving.
 <!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.

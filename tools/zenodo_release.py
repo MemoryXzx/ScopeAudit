@@ -195,6 +195,9 @@ def citation_patch(rel, doi):
     }
     for field, value in fields.items():
         regex = f"^{field}: .+$"
+        if field in {"commit", "doi"}:
+            # A tagged release cannot know its own SHA or its new DOI.
+            regex += f"|^# {field}: zenodo-sync$"
         only(regex, cff, field)
         cff = re.sub(regex, f"{field}: {value}", cff, flags=re.MULTILINE)
     updates = {"CITATION.cff": cff}

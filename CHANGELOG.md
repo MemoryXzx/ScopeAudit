@@ -1,12 +1,17 @@
 # Changelog
 
-## 1.4.1rc1 · local candidate
+## 1.4.1 · 2026-12-31 (UTC)
 
 - Each trusted omission replay reads source using its own temporary bytecode prefix. Equal file size and modification time can no longer cause it to reuse an old timestamp cache from the working tree or a shared prefix. Ordinary pytest runs keep their normal caching behavior.
 - Follow supported local renames around comprehensions and simple extracted helpers with literal defaults. Show integer examples in both directions for supported two-variable inequalities. A narrowly matched code and test deletion retains a review finding.
 - Experimental replay can use the changed numeric boundary when proposing a fault on a returned field. It still requires explicit trust.
 - **Installation change**. The distribution name remains `pytest-scopeaudit`. Install the `[pytest]` extra to add the runner and plugin dependencies to a fresh environment. Existing installations of pytest are unaffected.
-- [Unified 1.4 guide](docs/1.4.md) · [中文说明](docs/1.4.md#中文)
+- Keep high-priority alerts for ambiguous re-exports and rebound tests. Avoid treating an escaped helper's defaults as immutable. Skip field offsets if the product shadows numeric builtins.
+- Leave unsupported pytest environments alone on plugin discovery. A missing or incompatible runner now gives an installation hint when execution is requested.
+
+**中文说明**　修复选测复验读取陈旧字节码的问题，改进重构识别、同删证据和双变量反例。静态 CLI 与 AI Guard 不再强制安装 pytest。需要测试集成时，请安装 `pytest-scopeaudit[pytest]`。动态验证仍为实验性功能。
+
+[Unified 1.4 guide](docs/1.4.md) · [中文说明](docs/1.4.md#中文) · [Changes since 1.4.0](https://github.com/MemoryXzx/ScopeAudit/compare/v1.4.0...v1.4.1)
 
 
 ## 1.4.0 · 2026-12-31

@@ -18,13 +18,15 @@ The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison o
 
 **Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
 
-[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.zh-CN.md) · [1.4.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0)
+[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/README.zh-CN.md) · [1.4.1 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1)
 
-> **Local candidate 1.4.1rc1** fixes stale bytecode during trusted selection replay. From this checkout install with `python -m pip install .` for the static CLI or `python -m pip install ".[pytest]"` for pytest integration and execution. PyPI links below refer to 1.4.0.
+> **1.4.1 fixes stale bytecode in trusted selection replay.** Each observation uses a private cache prefix. Your existing caches and ordinary pytest runs are unchanged. [Upgrade guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/1.4.md)
 
 ## Install and try it
 
 Use Python 3.11 or later and Git in a fresh virtual environment.
+
+**Installation choice.** The static CLI and Guard have no third-party Python runtime dependencies. For the pytest plugin and trusted replay, use `python -m pip install --upgrade "pytest-scopeaudit[pytest]"`. If compatible pytest is already present, the plugin loads automatically.
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -57,7 +59,7 @@ scopeaudit selection explain --baseline unit
 
 The report lists omitted tests, observed inputs that changed, and which tests covered the changed lines in the saved run. A partial run cannot establish a full pass. The plugin preserves pytest's exit status. A separate static finding baseline controls which review warnings to acknowledge.
 
-[Selection and migration guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/1.3.md) · [GitHub Actions](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/actions.md) · [Agent hooks and MCP](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/guard.md)
+[Selection and migration guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/1.3.md) · [GitHub Actions](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/actions.md) · [Agent hooks and MCP](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/guard.md)
 
 ## Dynamic verification remains experimental
 
@@ -71,6 +73,6 @@ Static review works on paired Python sources. It can miss indirect calls or flag
 
 ## 中文快速开始
 
-安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。提交前用 `scopeaudit gate --lang zh` 检查暂存区。静态测试弱化检测与 AI 编程保护是 1.4 的正式核心功能。在助手开始编辑前运行 `scopeaudit guard start`，保存修改后用 `scopeaudit guard check --lang zh` 复核。**动态验证仍为实验性功能。** 只有在已审查代码和依赖、无凭据且隔离的环境中，才应为复验命令添加 `--trust`。
+静态审查无需第三方 Python 运行依赖。要安装 pytest 支持，请运行 `python -m pip install --upgrade "pytest-scopeaudit[pytest]"`。安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。提交前用 `scopeaudit gate --lang zh` 检查暂存区。静态测试弱化检测与 AI 编程保护是 1.4 的正式核心功能。在助手开始编辑前运行 `scopeaudit guard start`，保存修改后用 `scopeaudit guard check --lang zh` 复核。**动态验证仍为实验性功能。** 只有在已审查代码和依赖、无凭据且隔离的环境中，才应为复验命令添加 `--trust`。
 
-[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/validation-1.4.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)
+[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/validation-1.4.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)

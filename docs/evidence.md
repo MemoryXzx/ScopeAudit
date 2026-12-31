@@ -1,5 +1,13 @@
 # Reproducing the release evidence
 
+## 1.4.1
+
+[Download the 1.4.1 validation archive](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1-validation.zip). Extract it into a new folder and run `python -I -B verify.py` from that directory. The standard-library script checks the manifest and recounts saved observations. It does not execute upstream projects.
+
+The 1.4.1 comparison reuses the 1.4.0 panels. On the two equivalent-refactor samples the review counts stayed at 0/142 and 5/49. On historical test rollbacks they stayed at 124/124. The cache reproducer is a separate controlled edit. Static alerts do not prove that an application can produce an example. Natural PR accuracy remains unmeasured.
+
+解压后运行 `python -I -B verify.py` 离线复算。1.4.1 复用既有样本，陈旧缓存另有独立构造的复现测试。本轮不能证明一般 PR 中的检出率，历史严格见证与扩大验证仍以原始记录为准。动态验证仍为实验性功能。
+
 ## 1.4.0
 
 Download the [1.4 review and replay records](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-validation.zip). Extract the archive into an empty folder. From the folder containing `verify.py` run `python -I -B verify.py` with Python 3.11 or later. This checks file hashes and recounts saved observations without network access, project imports or test execution.

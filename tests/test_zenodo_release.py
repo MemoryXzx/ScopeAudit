@@ -290,3 +290,13 @@ def test_no_credentials_in_redirects_or_errors(monkeypatch):
         sync.request("/records/123", auth=True)
     assert "dummy-example-only" not in str(error.value)
     assert sync.NoRedirect().redirect_request(None) is None
+
+
+@pytest.mark.parametrize("field", ["doi", "commit"])
+def test_citation_sync_rejects_duplicate_markers(released, tmp_path, field):
+    path = tmp_path / "CITATION.cff"
+    original = path.read_text(encoding="utf-8")
+    assert sync.CONCEPT in original
+    path.write_text(original + f"\n# {field}: zenodo-sync\n", encoding="utf-8")
+    with pytest.raises(sync.SyncError, match=field):
+        sync.citation_patch(released, DOI)

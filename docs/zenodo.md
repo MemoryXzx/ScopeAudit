@@ -12,7 +12,7 @@ Publish a **stable** GitHub Release using a tag such as `v1.4.0` on a commit fro
 4. Before publishing, the workflow checks the draft's identity and downloads its single uploaded file to compare bytes. Once published, it verifies the DOI, file list and contents against the release commit. An existing matching version is reused.
 5. A separate job without the Zenodo secret writes only `CITATION.cff`, `README.md`, `README.en.md` and `README.zh-CN.md` on `main`. It preserves the concept DOI and edits the badge and the bounded citation block. Keep the HTML markers around each reference. Other release-specific README instructions still belong in the normal release preparation.
 
-A new DOI becomes available after a release, so the files **inside the immutable tag** may still cite the preceding version. Use the updated `main` citation or the version DOI on Zenodo. The workflow never republishes the GitHub Release or PyPI package.
+Starting with 1.4.1 the tag carries the new version, release URL and concept DOI. Keep the two exact CFF comment markers for commit and DOI until the workflow replaces them. Earlier tags may still cite the preceding release. Use the updated `main` citation or the version DOI on Zenodo. The workflow never republishes the GitHub Release or PyPI package.
 
 ## Review and recovery
 
@@ -26,6 +26,6 @@ A new DOI becomes available after a release, so the files **inside the immutable
 
 按原流程在 GitHub 发布正式版即可。使用 `v主版本.次版本.修订号` 标签，例如 `v1.4.0`，标签对应的提交须属于 `main`，并与包版本一致。草稿、单独推送标签和标记为 Pre-release 的版本不会改写引用信息。工作流由发布事件启动的 PyPI 任务触发，两者分别完成。请保留原工作流的名称、路径和触发条件。
 
-新版本归入[原 Zenodo 项目](https://doi.org/10.5281/zenodo.25783891)。请保持 Zenodo 自带的 GitHub 同步开关关闭。工作流会核对上传文件和公开记录，然后把新版本 DOI、版本号、日期、提交号及引用示例写回主分支。原标签和已经分发的包保持不变。完整 Release 文案和首页非引用区的更新仍按原发布流程进行。
+新版本归入[原 Zenodo 项目](https://doi.org/10.5281/zenodo.25783891)。请保持 Zenodo 自带的 GitHub 同步开关关闭。工作流会核对上传文件和公开记录，然后把新版本 DOI、版本号、日期、提交号及引用示例写回主分支。原标签和已经分发的包保持不变。自 1.4.1 起，发布前的引用文件填写新版本和项目总 DOI，提交号和版本 DOI 处的两行 zenodo-sync 注释由归档任务替换。完整 Release 文案和首页非引用区的更新仍按原发布流程进行。
 
 如需复查，可在 [Actions 页面](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/zenodo.yml)选择 `Run workflow`，指定 `main` 和已发布标签。不勾选 `apply` 时只读核验。确认需补发或补写引用后勾选 `apply`。若任务中断，请先查看 Zenodo 是否已经发布或留下草稿。只有内容与版本、提交相符的草稿可以用 `resume_draft` 继续。流程不会帮你删除其他草稿。

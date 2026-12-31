@@ -6,18 +6,18 @@ authors:
   - family-names: Xu
     given-names: Zixuan
     affiliation: Soochow University
-version: "1.4.0"
+version: "1.4.1"
 date-released: "2026-12-31"
-commit: ad2c01351f29091863560a956682ed9ad032c05f
-doi: "10.5281/zenodo.25839189"
+# commit: zenodo-sync
+# doi: zenodo-sync
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25783891"
     description: "DOI for ScopeAudit across all versions on Zenodo."
 license: MIT
 repository-code: "https://github.com/MemoryXzx/ScopeAudit"
-repository-artifact: "https://pypi.org/project/pytest-scopeaudit/1.4.0/"
-url: "https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0"
+repository-artifact: "https://pypi.org/project/pytest-scopeaudit/1.4.1/"
+url: "https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1"
 abstract: >-
   ScopeAudit reviews changes to Python tests, flags weakened assertions, and
   audits pytest runs for omitted tests and changes to observed inputs. It
