@@ -199,6 +199,19 @@ def parser() -> argparse.ArgumentParser:
         help="Automatic verification. Linux uses isolated fork children by default for sequential pairs. Use fresh for a new interpreter each run.",
     )
     proof.add_argument(
+        "--replay-profile",
+        choices=("auto", "native"),
+        help="Auto isolates recognized reporting flags when plugins are off. Native keeps pytest addopts.",
+    )
+    proof.add_argument(
+        "--import-root", action="append", help="Repeatable snapshot-relative Python import path"
+    )
+    proof.add_argument(
+        "--project-order",
+        choices=("adaptive", "ranked"),
+        help="Expansion policy for --project-limit",
+    )
+    proof.add_argument(
         "--project-limit",
         type=int,
         choices=range(1, 9),
@@ -373,6 +386,19 @@ def parser() -> argparse.ArgumentParser:
         help="Automatic verification. Linux uses isolated fork children by default for sequential pairs. Use fresh for a new interpreter each run.",
     )
     guard.add_argument(
+        "--replay-profile",
+        choices=("auto", "native"),
+        help="Auto isolates recognized reporting flags when plugins are off. Native keeps pytest addopts.",
+    )
+    guard.add_argument(
+        "--import-root", action="append", help="Repeatable snapshot-relative Python import path"
+    )
+    guard.add_argument(
+        "--project-order",
+        choices=("adaptive", "ranked"),
+        help="Expansion policy for --project-limit",
+    )
+    guard.add_argument(
         "--project-limit",
         type=int,
         choices=range(1, 9),
@@ -412,6 +438,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
 
             if args.fail_on or extra:
                 raise InputError("Use --test-root at start and --fail-on at check")
+            if args.project_order and not args.project_limit:
+                raise InputError("--project-order requires --project-limit")
             if args.search_limit is not None and (not args.compensate or args.search_limit < 1):
                 raise InputError("--search-limit needs --compensate and a positive budget")
             opts = Options(
@@ -423,6 +451,9 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
                 project_limit=args.project_limit or 0,
+                project_order=args.project_order or "adaptive",
+                replay_profile=args.replay_profile or "auto",
+                import_roots=tuple(args.import_root or ()),
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
             )
             result = guard_prove(
@@ -444,6 +475,9 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.launcher
             or args.parallel
             or args.expect_plan is not None
+            or args.project_order
+            or args.import_root
+            or args.replay_profile
             or args.project_limit
             or args.compensate
             or args.search_limit is not None
@@ -561,6 +595,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
         from .edits import read_edit
         from .prove import Plan, prove
 
+        if args.project_order and not args.project_limit:
+            raise InputError("--project-order requires --project-limit")
         if not args.compensate and (
             args.search_limit is not None or args.search_root or args.search_order
         ):
@@ -586,6 +622,9 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 plugins=tuple(args.plugin),
                 extra=extra,
                 project_limit=args.project_limit or 0,
+                project_order=args.project_order or "adaptive",
+                replay_profile=args.replay_profile or "auto",
+                import_roots=tuple(args.import_root or ()),
                 search_limit=(args.search_limit or 3) if args.compensate else 0,
                 search_roots=tuple(relative(f.rstrip("/")) for f in args.search_root or []),
                 search_order=args.search_order or "ranked",
@@ -640,6 +679,9 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             else (),
             edit=read_edit(args.edit) if args.edit else None,
             project_limit=args.project_limit or 0,
+            project_order=args.project_order or "adaptive",
+            replay_profile=args.replay_profile or "auto",
+            import_roots=tuple(args.import_root or ()),
             search_limit=(args.search_limit or 3) if args.compensate else 0,
             search_roots=tuple(relative(f.rstrip("/")) for f in (args.search_root or [])),
             search_order=args.search_order or "ranked",

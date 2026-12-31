@@ -233,6 +233,9 @@ def register(
     from .differential import transitions
 
     jumps = transitions(left, right)
+    from .portfolio import changes
+
+    operands = changes(left, right)
     callers: dict[tuple[str, Location], set[tuple[Location, int]]] = defaultdict(set)
     for test, owner, site, callee in left.get("site_edges", ()):
         callers[test, (callee[0], callee[1])].add(((owner[0], owner[1]), site))
@@ -278,6 +281,11 @@ def register(
         key = req.replay, req.alert
         item = key, loc
         planner.traces.setdefault(key, {})[loc] = keep
+        planner.locals[item] = [
+            point
+            for point in operands.get((req.key, loc), ())
+            if point[0] in keep and point[0] not in uncovered
+        ]
         planner.call_sites[item] = callers.get((req.key, loc), set())
         planner.jumps[item] = keep.intersection(jumps.get((req.key, loc), set()))
         p, _ = loc
@@ -312,6 +320,8 @@ def register(
         effect_limit=bool(left.get("effects_limited") or right.get("effects_limited")),
         nested=len(planner.trace_routes),
         producers=len(planner.trace_outputs),
+        expression_contrasts=sum(len(points) for points in planner.locals.values()),
+        expression_limit=bool(left.get("local_limit") or right.get("local_limit")),
         changed_decisions=sum(len(u) for u in planner.jumps.values()),
         caller_sites=sum(len(u) for u in planner.call_sites.values()),
         branch_limit=bool(left.get("jump_limit") or right.get("jump_limit")),
@@ -384,6 +394,8 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
             discovery=True,
             trace_cases=tuple(out["selectors"]),
             plugins=options.plugins,
+            replay_profile=options.replay_profile,
+            import_roots=options.import_roots,
             timeout=options.timeout,
         )
         result = _execute(files, plan, 0)
@@ -392,6 +404,8 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
             len(result.get(k, [])) for k in ("passed", "failed", "skipped")
         )
         if not clean_ok(result) or result.get("trace_capped"):
+            out["problem"] = result.get("problem")
+            out["missing"] = result.get("missing", [])
             out["state"] = "trace_limit" if result.get("trace_capped") else "failed_control"
             return out
         if not recordings:

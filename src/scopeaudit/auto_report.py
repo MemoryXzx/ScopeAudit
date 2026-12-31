@@ -63,6 +63,49 @@ WHY = {
 }
 
 
+def replay_notes(d: Fact) -> list[str]:
+    t = translator(d["lang"])
+    a = d["auto"]
+    result = []
+    if (profile := a.get("replay_profile")) and profile["effective"] == "isolated":
+        result.append(
+            t(
+                "Isolated replay omits reporting options only for these trials",
+                "仅本次隔离回放忽略报告选项",
+            )
+            + " · "
+            + ", ".join(profile["removed"])
+        )
+    if trace := a.get("trace"):
+        if trace.get("problem"):
+            result.append(t("Discovery could not run", "追踪未完成") + " · " + trace["problem"])
+        if trace.get("missing"):
+            result.append(t("Missing import", "缺少模块") + " · " + ", ".join(trace["missing"]))
+    missing = set()
+    for group in d["groups"]:
+        for control in group.get("clean", {}).values():
+            missing.update(control.get("missing", []))
+    if missing:
+        result.append(
+            t("Unavailable imports in clean tests", "干净对照缺少模块")
+            + " · "
+            + ", ".join(sorted(missing)[:8])
+        )
+    if project := d.get("project"):
+        result.append(
+            t("Expansion", "扩大复验")
+            + " · "
+            + project["order"]
+            + f" · {project['attempted']}/{project['limit']}"
+        )
+        for step in project["steps"]:
+            result.append(
+                f"  #{step['rank']} {step['operator']} · {step['status']} · {step['runs']} "
+                + t("test processes", "个测试进程")
+            )
+    return result
+
+
 def lines(d: Fact) -> list[str]:
     t = translator(d["lang"])
     a = d["auto"]
@@ -72,6 +115,7 @@ def lines(d: Fact) -> list[str]:
     feature = t("Experimental automatic verification", "自动化动态验证（实验性功能）")
     result = [f"ScopeAudit {command} · {d['status']} · {start} → {d['head'][:12]}"]
     result.append(feature)
+    result.extend(replay_notes(d))
     if trace := a.get("trace"):
         result.append(
             t("Paired discovery runs ", "成对调用追踪进程 ")
@@ -425,7 +469,7 @@ def render(d: Fact) -> str:
         cards.append(
             f'<article><div class="top"><b>#{rank}　{edit}</b><span>{target}</span></div><h3>{escape(row["function"])}</h3><code>{escape(", ".join(row["selectors"]))}</code><p class="idea">{reasons}</p></article>'
         )
-    warnings = []
+    warnings = [escape(note) for note in replay_notes(d)]
     if blockers := a.get("replay_blockers"):
         warnings.append(t("Full replay blocked by ", "完整复验受限于 ") + ", ".join(blockers))
     if a.get("source_scope") == "python_and_selected_data" or d.get("guard", {}).get(

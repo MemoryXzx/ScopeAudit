@@ -44,6 +44,9 @@ class Options:
     cache_tag: str = ""
     static_slots: int | None = None
     project_limit: int = 0
+    replay_profile: str = "auto"
+    import_roots: tuple[str, ...] = ()
+    project_order: str = "adaptive"
     launcher: str = "auto"
 
 
@@ -96,6 +99,9 @@ def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> l
             stop_on_loss=options.stop_on_loss,
             parallel=options.parallel,
             project_limit=options.project_limit,
+            project_order=options.project_order,
+            replay_profile=options.replay_profile,
+            import_roots=options.import_roots,
             search_limit=options.search_limit,
             search_roots=options.search_roots,
             search_order=options.search_order,
@@ -171,6 +177,11 @@ def check_options(options: Options) -> None:
     from .launcher import Session
 
     Session(options.launcher, options.parallel)
+    from .replay_profile import validate as check_runner
+
+    check_runner(options.replay_profile, options.import_roots)
+    if options.project_order not in ("adaptive", "ranked"):
+        raise InputError("Invalid project verification order")
     if options.order not in ("adaptive", "ranked", "path") or not 0 <= options.depth <= 5:
         raise InputError("Use adaptive/ranked/path order and zero to five extra call hops")
     if (
@@ -273,6 +284,9 @@ def guard_prove(
             options.order,
             options.search_limit,
             options.project_limit,
+            options.project_order,
+            options.import_roots,
+            options.replay_profile,
             options.launcher,
             options.stop_on_loss,
             options.trace,
@@ -341,6 +355,15 @@ def _verify_pair(
         and s.get("category") != "integrity"
         and s["severity"] in ("high", "review")
     ]
+    from . import replay_profile
+
+    profile: Fact = {"requested": options.replay_profile, "effective": "preview", "removed": []}
+    if trust and isinstance(pair, ReplayPair):
+        profile = replay_profile.pair(
+            pair.old, pair.new, options.replay_profile, options.plugins
+        )
+        if profile["effective"] == "native":
+            options = replace(options, replay_profile="native")
     planner = Planner(pair, extra, options.operator, options.depth)
     planner.static_slots = options.static_slots
     trace: Fact = {"runs": 0, "case_reports": 0, "state": "requires_trust"}
@@ -378,6 +401,12 @@ def _verify_pair(
         "static_retention": planner.retention or None,
         "search_budget": options.search_limit,
         "project_budget": options.project_limit,
+        "fault_ranking": "evidence_diversity"
+        if planner.use_portfolio and planner.traces and options.order == "adaptive"
+        else options.order,
+        "project_order": options.project_order,
+        "replay_profile": replay_profile.public(profile),
+        "import_roots": list(options.import_roots),
         "stop_on_loss": options.stop_on_loss,
         "candidate_count": len(planner.choices),
         "modules_read": len(planner.units),
@@ -420,12 +449,15 @@ def _verify_pair(
         raise InputError("A static preview is not an executable snapshot")
     history = _history(root, options)
     remaining = options.search_limit
-    expansion = options.project_limit
-    expanded: Counter[str] = Counter()
+    from .expansion import Agenda
+
+    agenda = (
+        Agenda(options.project_limit, options.project_order) if options.project_limit else None
+    )
     counts: Counter[str] = Counter()
     report["skipped_after_loss"] = 0
     for group_index, plan in enumerate(plans):
-        plan = replace(plan, search_limit=remaining, project_limit=expansion)
+        plan = replace(plan, search_limit=remaining)
         d = compare_mutants(
             pair.old,
             pair.new,
@@ -433,6 +465,7 @@ def _verify_pair(
             history=history,
             impact=options.impact,
             audit=options.audit,
+            **({"agenda": agenda} if agenda else {}),
         )
         d.update(target=plan.target, selector=list(plan.tests), indices=list(plan.indices))
         if plan.batch:
@@ -446,10 +479,6 @@ def _verify_pair(
         counts.update(d["counts"])
         search = d.get("search", {})
         audit = d.get("audit", {})
-        expansion -= d.get("project", {}).get("attempted", 0)
-        expanded.update(d.get("project", {}).get("counts", {}))
-        if not plan.project_limit and options.project_limit:
-            expanded["NOT_RUN"] += d["counts"].get("loss", 0)
         remaining -= search.get("attempted", 0)
         report["compensated"] += search.get("confirmed", 0)
         report["tested"] += d["tested"]
@@ -464,6 +493,12 @@ def _verify_pair(
                 group.limit for group in plans[group_index + 1 :]
             )
             break
+    expanded: Fact = {}
+    if agenda is not None:
+        expanded = agenda.run()
+        report["project"] = expanded
+        report["runs"] += expanded["runs"]
+        report["case_reports"] += expanded["case_reports"]
     states = {g["status"] for g in report["groups"]}
     if "LOSS" in states:
         status, reason = "LOSS", "repeatable_counterexample"
@@ -478,6 +513,6 @@ def _verify_pair(
         counts=dict(counts),
         elapsed_s=round(time.perf_counter() - start, 5),
         search_attempts=options.search_limit - remaining,
-        project_counts=dict(expanded),
+        project_counts=expanded.get("counts", {}),
     )
     return report

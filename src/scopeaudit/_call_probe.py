@@ -13,6 +13,7 @@ from typing import Any
 
 from ._branches import Branches
 from ._effects import Spectrum
+from ._local_effects import LocalEffects
 
 Location = tuple[str, str]
 Route = tuple[Location, ...]
@@ -41,6 +42,7 @@ class CallProbe:
         self.skipped_depth = 0
         self.standalone = 0
         self.spectrum = Spectrum()
+        self.locals = LocalEffects()
         self.branches = Branches()
         self.sites: set[tuple[str, Location, int, Location]] = set()
         self.fixtures: dict[int, CodeType] = {}
@@ -129,6 +131,7 @@ class CallProbe:
         ordinary = not code.co_name.startswith("<") and not code.co_flags & 0x3A0
         if ordinary:
             self.spectrum.arguments(frame, location, focus)
+        indexes = self.locals.indices(code) if file != self.origin and ordinary else {}
         exceptional = False
 
         def record(live: FrameType, kind: str, value: Any) -> Any:
@@ -142,6 +145,8 @@ class CallProbe:
             elif kind == "line":
                 exceptional = False
                 line = live.f_lineno
+                if indexes and (slots := indexes.get(line)):
+                    self.locals.sample(live, location, line, slots, focus)
                 if (file, line) not in self.seen:
                     self.seen.add((file, line))
                     self.counts[file][line] += 1
@@ -174,6 +179,8 @@ class CallProbe:
             "jump_limit": self.branches.limited,
             "site_edges": sorted(self.sites) if len(self.sites) < MAX_PATHS else [],
             "effects": self.spectrum.export(),
+            "local_effects": self.locals.export(),
+            "local_limit": self.locals.limited,
             "effects_limited": self.spectrum.limited,
             "deep_paths": self.skipped_depth,
             "coverage": {p: sorted(counts.items()) for p, counts in self.counts.items()},

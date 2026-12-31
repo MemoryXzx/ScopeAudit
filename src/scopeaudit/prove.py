@@ -13,7 +13,9 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import replay_profile
 from .dependency import DependencyGraph
+from .expansion import Agenda
 from .facts import Fact
 from .gitio import CONFIGS, InputError, read_tree, relative, root_path, test_path, tree
 from .history import History, key_of
@@ -45,9 +47,15 @@ class Plan:
     ] = ()  # zero-based positions in the deterministic mutation catalogue
     trace_cases: tuple[str, ...] = ()
     project_limit: int = 0
+    replay_profile: str = "auto"
+    import_roots: tuple[str, ...] = ()
+    project_order: str = "adaptive"
 
 
 def validate(plan: Plan) -> None:
+    replay_profile.validate(plan.replay_profile, plan.import_roots)
+    if plan.project_order not in ("adaptive", "ranked"):
+        raise InputError("Invalid project verification order")
     if (
         type(plan.search_limit) is not int
         or not 0 <= plan.search_limit <= 24
@@ -147,6 +155,9 @@ def _execute(
             }
         )
         env.update(PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="", NO_COLOR="1")
+        profile = replay_profile.resolve(files, plan.replay_profile, plan.plugins)
+        if any(not (root / relative(folder)).is_dir() for folder in plan.import_roots):
+            return {"valid": False, "problem": "missing_import_root"}
         output = top / "probe.json"
         config = {
             "target": plan.target,
@@ -160,6 +171,8 @@ def _execute(
             "graph": plan.observe_graph,
             "discovery": plan.discovery,
             "trace_cases": plan.trace_cases,
+            "import_roots": plan.import_roots,
+            "addopts": profile.get("addopts"),
         }
         try:
             from .launcher import active
@@ -190,7 +203,15 @@ def _execute(
             return {"valid": False, "problem": "runner_error", "rc": rc}
         rec: Fact = json.loads(output.read_text(encoding="utf-8"))
         if not rec["valid"]:
-            rec["problem"] = "invalid_collection_or_run"
+            rec["problem"] = (
+                "missing_dependency"
+                if rec.get("missing")
+                else "pytest_usage_or_config"
+                if rec.get("rc") == 4
+                else "collection_error"
+                if rec.get("collection_error")
+                else "invalid_collection_or_run"
+            )
         elif not rec["loaded"]:
             rec.update(valid=False, problem="local_target_not_loaded")
         return rec
@@ -201,6 +222,7 @@ def summary(row: Fact) -> Fact:
         "rc": row.get("rc"),
         "valid": row["valid"],
         "problem": row.get("problem"),
+        **({"missing": row["missing"]} if row.get("missing") else {}),
         "passed": len(row.get("passed", [])),
         "skipped": len(row.get("skipped", [])),
         "failed": len(row.get("failed", [])),
@@ -341,6 +363,8 @@ class Trial:
                 self.plan.plugins,
                 self.plan.timeout,
                 self.plan.extra,
+                self.plan.import_roots,
+                self.plan.replay_profile,
             )
             self.sides = [
                 self.history.side(self.files[i], self.clean[i], options) for i in (0, 1)
@@ -536,6 +560,9 @@ class Trial:
         entry["outcome"] = outcome
         if outcome == "loss":
             self.old_failures[entry["id"]] = list(pair[0]["failed"])
+            entry["assertion_only"] = all(
+                set(x.get("assertions", ())) == set(x["failed"]) for x in (pair[0], repeat[0])
+            )
         for i, label in enumerate(("old", "new")):
             entry[label + "_witnesses"] = [safe_id(k) for k in pair[i].get("failed", [])[:10]]
             entry[label + "_witness_digest"] = key_of(pair[i].get("failed", []))
@@ -564,8 +591,12 @@ def compare_mutants(
     history: History | None = None,
     impact: str | bool = False,
     audit: bool = False,
+    agenda: Agenda | None = None,
 ) -> Fact:
     validate(plan)
+    profile = replay_profile.pair(old, new, plan.replay_profile, plan.plugins)
+    if profile["effective"] == "native":
+        plan = replace(plan, replay_profile="native")
     if impact == "direct" and not audit:
         raise InputError("Direct line selection requires --audit-full")
     if impact not in (False, True, "prefix", "direct", "graph", "graph-auto", "adaptive"):
@@ -618,6 +649,8 @@ def compare_mutants(
     d: Fact = {
         "status": "INCONCLUSIVE",
         "reason": "no_mutations",
+        "replay_profile": replay_profile.public(profile),
+        "import_roots": list(plan.import_roots),
         "available": len(mutants),
         "tested": 0,
         "results": [],
@@ -687,12 +720,11 @@ def compare_mutants(
                 d["strategy"]["cache"] = dict(history.stats)
             d.update(status="INCONCLUSIVE", reason="audit_disagreed_or_incomplete")
     if plan.project_limit:
-        from .project_check import investigate as expand
-
-        expand(trial, d, mutants[: len(d["results"])])
-        if audit:
-            d["audit"]["combined_runs"] = d["runs"] + d["audit"]["full_runs"]
-        d["elapsed_s"] = round(time.perf_counter() - start, 4)
+        queue = agenda if agenda is not None else Agenda(plan.project_limit, plan.project_order)
+        queue.add(trial, d, mutants[: len(d["results"])])
+        if agenda is None:
+            d["project"] = queue.run()
+            d["elapsed_s"] = round(time.perf_counter() - start, 4)
     if plan.search_limit:
         from .compensation import investigate
 

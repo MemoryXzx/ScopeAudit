@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import replace
 
 from .compensation import Index, contains, extend, inventory
@@ -98,26 +97,4 @@ def expand(trial: Trial, mutant: Mutation, failed: list[str]) -> Fact:
         "attempts": attempts,
         "runs": sum(a["runs"] for a in attempts),
         "case_reports": sum(a["case_reports"] for a in attempts),
-    }
-
-
-def investigate(trial: Trial, result: Fact, mutants: list[Mutation]) -> None:
-    used = 0
-    counts: Counter[str] = Counter()
-    for entry, m in zip(result["results"], mutants, strict=True):
-        if entry["outcome"] != "loss" or result["status"] != "LOSS":
-            continue
-        if used >= trial.plan.project_limit:
-            counts["NOT_RUN"] += 1
-            continue
-        detail = expand(trial, m, trial.old_failures[entry["id"]])
-        entry["project"] = detail
-        used += 1
-        counts[detail["status"]] += 1
-        for key in ("runs", "case_reports"):
-            result[key] += detail[key]
-    result["project"] = {
-        "counts": dict(counts),
-        "attempted": used,
-        "limit": trial.plan.project_limit,
     }

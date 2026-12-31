@@ -48,6 +48,7 @@ class Recorder:
 
         self.phases: dict[str, list[list[str]]] = {}
         self.collection_error = False
+        self.missing: set[str] = set()
         self.selected: list[str] = []
         self.node_paths: dict[str, str] = {}
         self.external = False
@@ -219,6 +220,16 @@ class Recorder:
             self.node_paths[item.nodeid] = resolved[path]
 
     def pytest_exception_interact(self, node: Any, call: Any, report: Any) -> None:
+        error = call.excinfo.value
+        if isinstance(error, ModuleNotFoundError):
+            name = error.name
+            if (
+                type(name) is str
+                and name.isascii()
+                and len(name) <= 120
+                and all(p.isidentifier() for p in name.split("."))
+            ):
+                self.missing.add(name.partition(".")[0])
         if call.when == "call" and isinstance(call.excinfo.value, AssertionError):
             self.assertions.add(report.nodeid)
 
@@ -278,6 +289,8 @@ class Recorder:
             "passed": sorted(passed),
             "failed": sorted(failed),
             "assertions": sorted(self.assertions),
+            "missing": sorted(self.missing)[:8],
+            "collection_error": self.collection_error,
             "skipped": sorted(skipped),
             "selected_order": self.selected,
             "node_paths": self.node_paths,
@@ -338,7 +351,11 @@ def probe(config: dict[str, Any]) -> None:
         from scopeaudit._call_probe import CallProbe
 
         inspector = CallProbe(str(root.resolve()), config.get("trace_cases", []))
-    sys.path[:0] = [str(root / "src"), str(root)]
+    sys.path[:0] = [
+        *(str(root / f) for f in config.get("import_roots", ())),
+        str(root / "src"),
+        str(root),
+    ]
     rec = Recorder(
         root / config["target"],
         config["line"],
@@ -351,6 +368,8 @@ def probe(config: dict[str, Any]) -> None:
     args = ["-p", "no:cacheprovider", "-q", "--no-header", "--tb=no", "--capture=fd"]
     for plugin in config["plugins"]:
         args.extend(["-p", plugin])
+    if config.get("addopts") is not None:
+        args.extend(["-o", "addopts=" + config["addopts"]])
     args.extend(config["tests"])
     rec.begin()
     try:

@@ -11,7 +11,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
-from . import contrasts, delta, differential, edits, site_faults, slicing
+from . import contrasts, delta, differential, edits, portfolio, site_faults, slicing
 from .contrastive import Contrast
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
@@ -204,6 +204,9 @@ class Planner:
         self.enhanced = True
         self.use_slice = True
         self.use_behavior = True
+        self.use_portfolio = True
+        self.use_local = True
+        self.locals: dict[tuple[tuple[str, str], Location], list[portfolio.Point]] = {}
         self.projection: tuple[frozenset[str], frozenset[int]] = (frozenset(), frozenset())
         self.flows: dict[
             tuple[Function, frozenset[str], frozenset[int]], slicing.Footprint
@@ -880,6 +883,12 @@ class Planner:
                             ),
                             key=lambda e: (-e[1], e[0]["site"]),
                         )[:6]
+                    if self.use_local and self.enhanced:
+                        points = self.locals.get((trace_key, (where, name)), [])
+                        extra_edits += sorted(
+                            portfolio.probes(target, where, data, points, footprint),
+                            key=lambda e: (-e[1], e[0]["site"]),
+                        )[:6]
                     for pos, (edit, score) in enumerate(suggestions[:12] + extra_edits):
                         paired = pos >= min(len(suggestions), 12)
                         if len(self.choices) >= MAX_CHOICES:
@@ -905,7 +914,7 @@ class Planner:
                         if k not in self.choices:
                             evidence_kind = (
                                 "profile_effect"
-                                if changed.operator.startswith(("input-", "output-"))
+                                if changed.operator.startswith(("input-", "output-", "local-"))
                                 else "branch_effect"
                                 if changed.operator == "pin-branch"
                                 else "structural_edit"
@@ -996,6 +1005,8 @@ class Planner:
         baseline = Planner(self.pair, self.extra, self.operator, self.depth)
         baseline.use_slice = self.use_slice
         baseline.use_behavior = self.use_behavior
+        baseline.use_portfolio = self.use_portfolio
+        baseline.use_local = self.use_local
         baseline.semantic = self.semantic
         baseline.allocate = self.allocate
         picks = baseline.select(signals, limit)
@@ -1124,6 +1135,8 @@ class Planner:
                         for x in selected
                     ):
                         value *= 0.72
+                    if self.use_portfolio:
+                        value *= portfolio.weight(c, selected, gain)
                 depth = c.depth if self.traces and order == "adaptive" else 0
                 return (-value if order != "path" else 0.0, depth, c.target, c.index)
 
