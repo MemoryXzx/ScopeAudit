@@ -11,7 +11,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, deque
 from dataclasses import dataclass, field
 
-from . import contrasts, delta, edits, site_faults
+from . import contrasts, delta, differential, edits, site_faults, slicing
 from .contrastive import Contrast
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
@@ -202,6 +202,14 @@ class Planner:
         self.unreached = 0
         self.traces: dict[tuple[str, str], dict[Location, set[int]]] = {}
         self.enhanced = True
+        self.use_slice = True
+        self.use_behavior = True
+        self.projection: tuple[frozenset[str], frozenset[int]] = (frozenset(), frozenset())
+        self.flows: dict[
+            tuple[Function, frozenset[str], frozenset[int]], slicing.Footprint
+        ] = {}
+        self.call_sites: dict[tuple[tuple[str, str], Location], set[tuple[Location, int]]] = {}
+        self.jumps: dict[tuple[tuple[str, str], Location], set[int]] = {}
         self.semantic = True
         self.allocate = True
         self.contrasts: dict[tuple[tuple[str, str], Location], Contrast] = {}
@@ -461,6 +469,18 @@ class Planner:
             self.choices[k].evidence.add(signal["id"])
             self.choices[k].selectors.add(sel)
 
+    def footprint(self, fn: Function) -> slicing.Footprint:
+        if not self.use_slice or not self.targeted:
+            return slicing.Footprint()
+        fields, slots = self.projection
+        key = fn, fields, slots
+        if key not in self.flows:
+            if len(self.flows) >= 256:
+                self.truncated = True
+                return slicing.Footprint(limited=True)
+            self.flows[key] = slicing.trace(fn, fields, slots)
+        return self.flows[key]
+
     def consider(
         self,
         location: Location,
@@ -545,6 +565,7 @@ class Planner:
             self._comparisons[fn] = {
                 n.lineno: literals(n) for n in ast.walk(fn) if isinstance(n, ast.Compare)
             }
+        footprint = self.footprint(fn) if near else slicing.Footprint()
         comparisons = self._comparisons.get(fn, {})
         lines = self._lines[path]
         for i in range(
@@ -588,6 +609,10 @@ class Planner:
                 bonus, reason = ranks[mut.line]
                 weight += bonus
                 reasons.append(reason)
+            credit, cause = footprint.score(mut.line, mut.column)
+            if credit:
+                weight += credit if credit > 90 else credit // 6
+                reasons.append(cause)
             weight = max(1, weight - 16 * depth)
             key = path, i, sel
             if key not in self.choices:
@@ -653,6 +678,11 @@ class Planner:
             right_line = None
         self.hints = site_faults.Hints()
         self.removed = signal["rule"] == "test_removed"
+        self.projection = (
+            slicing.observations(a.tests[test], left_line, self.removed)
+            if self.targeted and self.use_slice and test in a.tests
+            else (frozenset(), frozenset())
+        )
         if self.targeted:
             for unit, focus in ((a, left), (b, right)):
                 if test in unit.tests:
@@ -801,6 +831,28 @@ class Planner:
                     path_nodes,
                 )
                 proof = self.deltas.get((trace_key, (where, name)))
+                footprint = self.footprint(target)
+                branch_lines = (
+                    self.jumps.get((trace_key, (where, name)), set())
+                    if self.use_behavior
+                    else set()
+                )
+                # Require a real caller site inside a value or control slice.
+                bridge = False
+                if self.use_slice and len(route) > 1:
+                    parent = route[-2]
+                    parent_unit = self.module(parent[0])
+                    caller_lines = {
+                        n
+                        for loc2, n in self.call_sites.get((trace_key, (where, name)), ())
+                        if loc2 == parent
+                    }
+                    if parent_unit and caller_lines:
+                        parent_fn = traced_function(parent_unit, parent[1], caller_lines)
+                        bridge = bool(
+                            parent_fn
+                            and any(self.footprint(parent_fn).score(n)[0] for n in caller_lines)
+                        )
                 if proof and self.operator == "default":
                     data = self.pair.new[where]
                     suggestions = sorted(
@@ -821,6 +873,13 @@ class Planner:
                             faults(target, where, data, proof, profile, self.hints),
                             key=lambda x: (-x[1], x[0]["site"]),
                         )[:8]
+                    if self.use_behavior and self.enhanced:
+                        extra_edits += sorted(
+                            differential.faults(
+                                target, where, data, proof, branch_lines, footprint, profile
+                            ),
+                            key=lambda e: (-e[1], e[0]["site"]),
+                        )[:6]
                     for pos, (edit, score) in enumerate(suggestions[:12] + extra_edits):
                         paired = pos >= min(len(suggestions), 12)
                         if len(self.choices) >= MAX_CHOICES:
@@ -893,6 +952,31 @@ class Planner:
                         proof.bonus(c.mutation.line) if proof else (0, ["line_reached"])
                     )
                     c.reasons.extend(reasons)
+                    added, origin = footprint.score(c.mutation.line, c.mutation.column)
+                    if added and origin not in c.reasons:
+                        c.reasons.append(origin)
+                        c.score += min(added, 90) if added > 90 else added // 7
+                    if added and bridge:
+                        c.score += 28 if added > 90 or c.mutation.line in branch_lines else 4
+                        c.reasons.append("caller_expression")
+                    if self.use_behavior and c.mutation.operator == "pin-branch":
+                        # A shown edge difference is stronger evidence than
+                        # proximity to a return or an incidental helper call.
+                        c.score += 64
+                    if c.mutation.line in branch_lines:
+                        c.score += (
+                            144
+                            if c.mutation.operator
+                            in {
+                                "boundary",
+                                "equality",
+                                "boolean",
+                                "drop-alternative",
+                                "truth-instead-of-null",
+                            }
+                            else 64
+                        )
+                        c.reasons.append("decision_contrast")
                     if c.mutation.operator == "condition" and c.mutation.line in literal_lines:
                         c.reasons.append("matched_literal")
                         bonus += 116
@@ -910,6 +994,8 @@ class Planner:
     def _static_preview(self, signals: list[Fact], limit: int) -> list[Choice]:
         """Recreate the actual preview order before adding any dynamic weight."""
         baseline = Planner(self.pair, self.extra, self.operator, self.depth)
+        baseline.use_slice = self.use_slice
+        baseline.use_behavior = self.use_behavior
         baseline.semantic = self.semantic
         baseline.allocate = self.allocate
         picks = baseline.select(signals, limit)
@@ -1016,6 +1102,21 @@ class Planner:
                         value *= 1.25
                     if "contrast_fault" in c.reasons:
                         value *= 1.28
+                    if (
+                        not gain
+                        and "contrast_fault" in c.reasons
+                        and any(
+                            x.mutation.operator == c.mutation.operator
+                            and x.mutation.operator
+                            in {
+                                "drop-alternative",
+                                "unset-observed-field",
+                                "truth-instead-of-null",
+                            }
+                            for x in selected
+                        )
+                    ):
+                        value *= 0.41
                     if not gain and any(
                         x.target == c.target
                         and x.mutation.operator == c.mutation.operator

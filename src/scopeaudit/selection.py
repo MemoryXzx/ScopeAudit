@@ -417,6 +417,11 @@ def main(args: argparse.Namespace) -> int:
                         result["estimated_case_ms"],
                         "ms",
                     )
+                if groups := result.get("families"):
+                    print(
+                        "参数组已选/总数" if zh else "Selected per parameter family",
+                        ", ".join(f"{x['chosen']}/{x['members']}" for x in groups),
+                    )
                 for pos, node in enumerate(result["planned"], 1):
                     print(f"  {pos}. {node}")
             if result.get("reason"):

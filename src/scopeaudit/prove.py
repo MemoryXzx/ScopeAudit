@@ -162,26 +162,32 @@ def _execute(
             "trace_cases": plan.trace_cases,
         }
         try:
-            p = subprocess.run(
-                [
-                    sys.executable,
-                    "-I",
-                    "-B",
-                    "-X",
-                    "utf8",
-                    str(Path(__file__).with_name("_probe.py").resolve()),
-                ],
-                cwd=root,
-                env=env,
-                input=json.dumps(config).encode(),
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=plan.timeout,
-            )
+            from .launcher import active
+
+            runner = active.get()
+            rc = runner.run(root, env, config, plan.timeout) if runner is not None else None
+            if rc is None:
+                p = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        "-X",
+                        "utf8",
+                        str(Path(__file__).with_name("_probe.py").resolve()),
+                    ],
+                    cwd=root,
+                    env=env,
+                    input=json.dumps(config).encode(),
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=plan.timeout,
+                )
+                rc = p.returncode
         except subprocess.TimeoutExpired:
             return {"valid": False, "problem": "timeout"}
-        if p.returncode or not output.exists():
-            return {"valid": False, "problem": "runner_error", "rc": p.returncode}
+        if rc or not output.exists():
+            return {"valid": False, "problem": "runner_error", "rc": rc}
         rec: Fact = json.loads(output.read_text(encoding="utf-8"))
         if not rec["valid"]:
             rec["problem"] = "invalid_collection_or_run"

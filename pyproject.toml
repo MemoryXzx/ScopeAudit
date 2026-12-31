@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-scopeaudit"
-version = "1.4.0rc1"
+version = "1.4.0rc2"
 description = "Review changes to Python tests, agent edits and CI checks with optional paired replay"
 readme = "PACKAGE.md"
 license = "MIT"

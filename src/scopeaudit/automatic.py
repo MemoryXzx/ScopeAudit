@@ -44,6 +44,7 @@ class Options:
     cache_tag: str = ""
     static_slots: int | None = None
     project_limit: int = 0
+    launcher: str = "auto"
 
 
 def _history(root: Path, options: Options) -> History | None:
@@ -167,6 +168,9 @@ def auto_prove(
 
 
 def check_options(options: Options) -> None:
+    from .launcher import Session
+
+    Session(options.launcher, options.parallel)
     if options.order not in ("adaptive", "ranked", "path") or not 0 <= options.depth <= 5:
         raise InputError("Use adaptive/ranked/path order and zero to five extra call hops")
     if (
@@ -269,6 +273,7 @@ def guard_prove(
             options.order,
             options.search_limit,
             options.project_limit,
+            options.launcher,
             options.stop_on_loss,
             options.trace,
             options.static_slots,
@@ -295,6 +300,30 @@ def guard_prove(
 
 
 def verify_pair(
+    root: Path,
+    review: Fact,
+    pair: ReplayPair | Preview,
+    extra: tuple[str, ...],
+    options: Options,
+    trust: bool,
+    start: float,
+) -> Fact:
+    from .launcher import Session, active
+
+    if not trust:
+        return _verify_pair(root, review, pair, extra, options, trust, start)
+    session = Session(options.launcher, options.parallel)
+    token = active.set(session)
+    try:
+        result = _verify_pair(root, review, pair, extra, options, trust, start)
+        result["auto"]["launcher"] = session.report()
+        return result
+    finally:
+        active.reset(token)
+        session.close()
+
+
+def _verify_pair(
     root: Path,
     review: Fact,
     pair: ReplayPair | Preview,

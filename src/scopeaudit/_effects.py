@@ -73,6 +73,27 @@ LEGACY_MASK = (1 << next(i for i, op in enumerate(OPS) if op.name == "drop-query
 BITS = {op.name: 1 << idx for idx, op in enumerate(OPS)}
 
 
+DEFAULTS = ("None", "True", "False", "0", "''")
+DEFAULT_MASK = {name: 1 << (len(OPS) + i) for i, name in enumerate(DEFAULTS)}
+
+
+def default_bits(value: Any) -> tuple[int, int]:
+    """Only exact primitive defaults. Never compare against user objects."""
+    if not _plain(value):
+        return 0, 0
+    bit = 0
+    if value is None:
+        bit = DEFAULT_MASK["None"]
+    elif type(value) is bool:
+        bit = DEFAULT_MASK["True" if value else "False"]
+    elif type(value) is int and not value:
+        bit = DEFAULT_MASK["0"]
+    elif type(value) is str and not value:
+        bit = DEFAULT_MASK["''"]
+    mask = sum(DEFAULT_MASK.values())
+    return mask, mask ^ bit
+
+
 def _mask(*names: str) -> int:
     return sum(BITS[k] for k in names)
 
@@ -254,6 +275,10 @@ class Spectrum:
             return
         try:
             ok, change = effects(value)
+            if slot < 0 and (ok or value is None):
+                domain, delta = default_bits(value)
+                ok |= domain
+                change |= delta
         except (ValueError, OverflowError, RuntimeError, IndexError, KeyError, TypeError):
             ok, change = 0, 0
         if record is None:

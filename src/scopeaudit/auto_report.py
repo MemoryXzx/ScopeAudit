@@ -128,6 +128,15 @@ def lines(d: Fact) -> list[str]:
                 f"追踪时未命中的 {n} 个组合已排除，结论仅覆盖采样范围。",
             )
         )
+    if runner := a.get("launcher"):
+        result.append(
+            t("Launcher", "进程启动方式")
+            + " · "
+            + runner["mode"]
+            + " · "
+            + str(runner["forks"])
+            + t(" forks", " 个派生进程")
+        )
     if a.get("parallel"):
         result.append(t("Old and new tests may run concurrently.", "新旧测试可能并行执行。"))
     if blockers := a.get("replay_blockers"):

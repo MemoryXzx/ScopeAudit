@@ -194,6 +194,11 @@ def parser() -> argparse.ArgumentParser:
         help="load a specific trusted pytest plugin module; autoload is off",
     )
     proof.add_argument(
+        "--launcher",
+        choices=("auto", "fresh", "fork"),
+        help="Automatic verification. Linux uses isolated fork children by default for sequential pairs. Use fresh for a new interpreter each run.",
+    )
+    proof.add_argument(
         "--project-limit",
         type=int,
         choices=range(1, 9),
@@ -363,6 +368,11 @@ def parser() -> argparse.ArgumentParser:
     guard.add_argument("--max-mutants", type=int, help="guard prove global budget (1..32)")
     guard.add_argument("--timeout", type=float, help="guard prove per-process timeout")
     guard.add_argument(
+        "--launcher",
+        choices=("auto", "fresh", "fork"),
+        help="Automatic verification. Linux uses isolated fork children by default for sequential pairs. Use fresh for a new interpreter each run.",
+    )
+    guard.add_argument(
         "--project-limit",
         type=int,
         choices=range(1, 9),
@@ -409,6 +419,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 trace=args.trace,
                 static_slots=args.static_slots,
                 parallel=args.parallel,
+                launcher=args.launcher or "auto",
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
                 project_limit=args.project_limit or 0,
@@ -430,6 +441,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.stop_on_loss
             or args.trace
             or args.static_slots is not None
+            or args.launcher
             or args.parallel
             or args.expect_plan is not None
             or args.project_limit
@@ -565,6 +577,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 trace=args.trace,
                 static_slots=args.static_slots,
                 parallel=args.parallel,
+                launcher=args.launcher or "auto",
                 python_only=args.python_only,
                 fixtures=tuple(args.fixture_root),
                 limit=args.max_mutants,
@@ -606,6 +619,7 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.stop_on_loss
             or args.trace
             or args.static_slots is not None
+            or args.launcher
             or args.parallel
         ):
             raise InputError(

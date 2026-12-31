@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from types import CodeType, FrameType
 from typing import Any
 
+from ._branches import Branches
 from ._effects import Spectrum
 
 Location = tuple[str, str]
@@ -40,15 +41,19 @@ class CallProbe:
         self.skipped_depth = 0
         self.standalone = 0
         self.spectrum = Spectrum()
+        self.branches = Branches()
+        self.sites: set[tuple[str, Location, int, Location]] = set()
         self.fixtures: dict[int, CodeType] = {}
 
     def start(self, node: str) -> None:
         self.seen.clear()
         self.fixtures.clear()
         self.active = node.partition("[")[0]
+        self.branches.active = self.active
         self.origin = self.active.partition("::")[0]
 
     def finish(self) -> None:
+        self.branches.active = ""
         self.active = ""
         self.seen.clear()
 
@@ -107,7 +112,12 @@ class CallProbe:
         if location is None:
             return None
         file, _ = location
+        self.branches.record(frame.f_code, location)
         key = self.path(frame)
+        if key and frame.f_back and len(self.sites) < MAX_PATHS:
+            parent = self.identify(frame.f_back.f_code)
+            if parent:
+                self.sites.add((self.active, parent, frame.f_back.f_lineno, location))
         if key and len(self.lines) >= MAX_PATHS and key not in self.lines:
             self.capped = True
             return None
@@ -160,6 +170,9 @@ class CallProbe:
     def export(self) -> dict[str, Any]:
         return {
             "trace_capped": self.capped,
+            "jumps": [] if self.branches.limited else sorted(self.branches.edges),
+            "jump_limit": self.branches.limited,
+            "site_edges": sorted(self.sites) if len(self.sites) < MAX_PATHS else [],
             "effects": self.spectrum.export(),
             "effects_limited": self.spectrum.limited,
             "deep_paths": self.skipped_depth,

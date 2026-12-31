@@ -230,6 +230,12 @@ def register(
     arcs = {tuple(e) for e in right.get("arcs", [])}
     graph: set[tuple[str, str]] = set()
     effects = eligible(left, right)
+    from .differential import transitions
+
+    jumps = transitions(left, right)
+    callers: dict[tuple[str, Location], set[tuple[Location, int]]] = defaultdict(set)
+    for test, owner, site, callee in left.get("site_edges", ()):
+        callers[test, (callee[0], callee[1])].add(((owner[0], owner[1]), site))
     successors: dict[tuple[str, int], set[int]] = defaultdict(set)
     for filename, first, second in arcs:
         successors[filename, first].add(second)
@@ -272,6 +278,8 @@ def register(
         key = req.replay, req.alert
         item = key, loc
         planner.traces.setdefault(key, {})[loc] = keep
+        planner.call_sites[item] = callers.get((req.key, loc), set())
+        planner.jumps[item] = keep.intersection(jumps.get((req.key, loc), set()))
         p, _ = loc
         if producer:
             planner.trace_outputs.add(item)
@@ -304,6 +312,9 @@ def register(
         effect_limit=bool(left.get("effects_limited") or right.get("effects_limited")),
         nested=len(planner.trace_routes),
         producers=len(planner.trace_outputs),
+        changed_decisions=sum(len(u) for u in planner.jumps.values()),
+        caller_sites=sum(len(u) for u in planner.call_sites.values()),
+        branch_limit=bool(left.get("jump_limit") or right.get("jump_limit")),
         one_sided_locations=len(planner.one_sided),
         uncovered_lines=len(lost),
         changed_transitions=len(diverged),

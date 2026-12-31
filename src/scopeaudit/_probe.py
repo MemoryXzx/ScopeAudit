@@ -286,10 +286,43 @@ class Recorder:
         }
 
 
-def main() -> None:
-    config = json.loads(sys.stdin.read())
+def supervise(deps: str) -> None:
+    """One single-threaded parent, fresh address space and private files per request."""
+    import tempfile
+    import threading
+
+    sys.path.insert(0, deps)
+    import pytest
+
+    if sys.platform != "linux" or not pytest or threading.active_count() != 1:
+        return
+    print("READY", flush=True)
+    for command in sys.stdin.buffer:
+        root, env, config = json.loads(command)
+        pid = os.fork()
+        if not pid:
+            # Do not allow pytest, user code or spawned jobs to see the protocol.
+            with open(os.devnull, "rb+") as null:
+                for fd in (0, 1, 2):
+                    os.dup2(null.fileno(), fd)
+            os.chdir(root)
+            os.environ.clear()
+            os.environ.update(env)
+            sys.argv[:] = [__file__]
+            tempfile.tempdir = None
+            try:
+                probe(config)
+            except BaseException:
+                os._exit(125)
+            os._exit(0)
+        _, status = os.waitpid(pid, 0)
+        print(os.waitstatus_to_exitcode(status), flush=True)
+
+
+def probe(config: dict[str, Any]) -> None:
     result = Path(config["result"])
-    sys.path.insert(0, config["deps"])
+    if sys.path[0:1] != [config["deps"]]:
+        sys.path.insert(0, config["deps"])
     import pytest
 
     graph = None
@@ -323,6 +356,7 @@ def main() -> None:
     try:
         plugins: list[Any] = [rec]
         if inspector is not None:
+            inspector.branches.begin()
 
             class Fixtures:
                 @pytest.hookimpl(tryfirst=True)
@@ -335,8 +369,13 @@ def main() -> None:
         rc = pytest.main(args, plugins=plugins)
     finally:
         rec.end()
+        if inspector is not None:
+            inspector.branches.close()
     result.write_text(json.dumps(rec.finish(int(rc))), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--supervisor":
+        supervise(sys.argv[2])
+    else:
+        probe(json.loads(sys.stdin.read()))

@@ -15,7 +15,7 @@ from .gitio import InputError, read_disk
 
 MAX_CASES = 4096
 LIMIT = 100
-STRATEGIES = ("adaptive", "legacy", "no-cost", "no-context", "no-diversity")
+STRATEGIES = ("adaptive", "legacy", "no-cost", "no-context", "no-diversity", "no-family", "rc1")
 _NOISE = frozenset(
     [
         "for",
@@ -156,6 +156,7 @@ def signals(
     relevance = _contexts(root, watched, hits, changes)
     # Nearby branch footprints can distinguish tests tied on a single common line.
     context: dict[str, list[int]] = {}
+    volume: Counter[str] = Counter()
     for file_no, (f, nums) in enumerate(sorted(changes.items())):
         if not nums or len(nums) > 96:
             continue
@@ -164,6 +165,7 @@ def signals(
                 continue
             neighbours = sorted({i for n in hits[case][f] for i in range(max(1, n - 4), n + 5)})
             index_set = set(visited)
+            volume[case] += len(index_set)
             context.setdefault(case, []).extend((file_no, min(8, len(visited).bit_length())))
             context.setdefault(case, []).append(
                 sum(1 << i for i, n in enumerate(neighbours) if n in index_set)
@@ -173,7 +175,7 @@ def signals(
     groups = {
         k: signatures.setdefault(tuple(v), len(signatures) + 1) for k, v in context.items()
     }
-    return {"cost_ms": costs, "semantic": relevance, "group": groups}
+    return {"cost_ms": costs, "semantic": relevance, "group": groups, "volume": dict(volume)}
 
 
 def rank(
@@ -202,6 +204,17 @@ def rank(
     counts = Counter(v for values in positions.values() for v in values)
     rarity = {v: 1 / math.sqrt(c) for v, c in counts.items()}
     groups = Counter(group.values())
+    # A family with a common impacted path and heterogeneous deeper calls
+    # should not be penalized twice for sharing a name and its setup.
+    members = Counter(families[c] for c in legacy if "[" in c and positions[c])
+    volume = features.get("volume", {})
+    breadth: dict[str, tuple[int, int]] = {}
+    for c in legacy:
+        family = families[c]
+        n = volume.get(c, 0)
+        lo, hi = breadth.get(family, (n, n))
+        breadth[family] = (min(lo, n), max(hi, n))
+    cluster: dict[str, float] = {}
     repeats: Counter[tuple[str, int]] = Counter()
     used: Counter[int] = Counter()
     tried: Counter[str] = Counter()
@@ -212,10 +225,35 @@ def rank(
         factor = 1.0
         if strategy != "no-cost":
             # A soft prior with a floor: a slow test can still have unique evidence.
-            factor = min(1.75, 1 + 0.19 * math.log2(max(1, costs.get(case, typical) / typical)))
+            # Avoid turning a one-millisecond rounding or startup difference
+            # into a twofold penalty. This floor affects priority, not accounting.
+            scale = typical if strategy == "rc1" else max(5, typical)
+            factor = min(1.75, 1 + 0.19 * math.log2(max(1, costs.get(case, typical) / scale)))
         g = group.get(case, 0)
         variety = 0.0 if not g or strategy == "no-diversity" else 1.4 / math.sqrt(groups[g])
-        base[case] = (1 + 0.55 * tokens + 0.8 * math.log2(1 + context) + variety) / factor
+        family = families[case]
+        amount = members[family]
+        weight = 0.0
+        boost = 0.0
+        if (
+            amount >= 3
+            and amount * 4 >= len(legacy)
+            and strategy not in ("no-family", "no-diversity", "rc1")
+        ):
+            lo, hi = breadth[family]
+            share = amount / len(legacy)
+            # Estimate how much of the affected region is explored beyond
+            # shared setup. Ignore trivial differences in the observed size.
+            depth = 0.0
+            if hi - lo >= max(3, hi // 8) and lo > 0:
+                depth = (volume.get(case, lo) - lo) / (hi - lo)
+            weight = min(0.92, share + (0.3 if tokens or context else 0.0))
+            boost = weight * (0.65 + depth * 1.6)
+            variety *= 1 - 0.75 * weight
+        cluster[case] = weight
+        base[case] = (
+            1 + 0.55 * tokens + 0.8 * math.log2(1 + context) + variety + boost
+        ) / factor
     pool = [c for c in legacy if c not in indirect and positions[c]]
     chosen: list[str] = []
     residuals: dict[tuple[tuple[str, int], ...], float] = {}
@@ -232,7 +270,11 @@ def rank(
             return (
                 base[c]
                 * (1 + residual)
-                / (1 + 0.32 * tried[families[c]] + 0.16 * used[group.get(c, 0)])
+                / (
+                    1
+                    + (1 - cluster[c])
+                    * (0.32 * tried[families[c]] + 0.16 * used[group.get(c, 0)])
+                )
             )
 
         pick = max(pool, key=score)
@@ -295,4 +337,14 @@ def plan(
         "estimated_known_ms": spend,
         "unknown_costs": unknown,
         "planned": chosen,
+        "families": [
+            {"members": k, "chosen": selected, "partial": spread}
+            for k, selected, spread in breakdown(queue, chosen)
+        ],
     }
+
+
+def breakdown(queue: list[str], chosen: list[str]) -> list[tuple[int, int, bool]]:
+    counts = Counter(c.partition("[")[0] for c in queue if "[" in c)
+    selected = Counter(c.partition("[")[0] for c in chosen if "[" in c)
+    return [(counts[f], n, n < counts[f]) for f, n in selected.items() if counts[f] >= 3]
