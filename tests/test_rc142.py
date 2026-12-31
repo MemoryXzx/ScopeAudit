@@ -19,6 +19,7 @@ from scopeaudit.edits import mutation
 from scopeaudit.gitdiff import compare_contents
 from scopeaudit.gitio import InputError
 from scopeaudit.launcher import Session, active
+from scopeaudit.planner import Planner
 from scopeaudit.prove import Plan, ReplayPair, _execute
 
 
@@ -285,3 +286,78 @@ def test_constant_result_does_not_outrank_its_controller():
     returned = footprint.score(2, 22)
     assert control[1] == "slice_guard" and returned[1] == "return_expression"
     assert control[0] >= returned[0] > 0
+
+
+def test_field_offsets_are_scoped_to_the_observed_return_and_each_check():
+    source = b"""from types import SimpleNamespace
+def invoice(read):
+    ignored = dict(net=read)
+    item = SimpleNamespace(total=100, net = read())
+    return item
+"""
+    tests = b"""from app import invoice
+def test_low():
+    inv = invoice(lambda: 50)
+    assert inv.net == 50
+def test_high():
+    inv = invoice(lambda: 60)
+    assert inv.net == 60
+"""
+    a = {"app.py": source, "test_api.py": tests}
+    b = {**a, "test_api.py": tests.replace(b"== 50", b">= 40").replace(b"== 60", b">= 60")}
+    review = compare_contents(a, b, "L", "R")
+    planner = Planner(ReplayPair("L", "R", a, b, 1, set()), (), "default")
+    choices = planner.select(review["signals"], 4)
+    shifts = [c for c in choices if c.mutation.operator == "output-field-offset"]
+    assert len(shifts) == 2
+    for c in shifts:
+        assert c.mutation.line == 4 and "semantic_boundary" in c.reasons
+        case = next(iter(c.selectors)).split("::")[-1]
+        original, want = {"test_low": (50, 49), "test_high": (60, 61)}[case]
+        ns = {}
+        exec(c.mutation.apply(source), ns)
+        assert vars(ns["invoice"](iter([original]).__next__)) == {"total": 100, "net": want}
+        assert ns["invoice"](lambda: True).net is True
+    planner.semantic = False
+    assert all(
+        c.mutation.operator != "output-field-offset"
+        for c in planner.select(review["signals"], 4)
+    )
+
+
+@pytest.mark.integration
+def test_dataclass_field_is_killed_only_by_the_stricter_check(tmp_path):
+    app = b"""from dataclasses import dataclass
+@dataclass
+class Invoice:
+    subtotal: int
+    net: int
+def invoice(x):
+    net = x - 10
+    return Invoice(subtotal=x, net=net)
+def fee(x):
+    return x + 5
+"""
+    test = b"""from app import fee, invoice
+def test_fee():
+    assert fee(5) == 10
+def test_invoice():
+    inv = invoice(60)
+    assert inv.net == 50
+"""
+    a = {"app.py": app, "test_invoice.py": test}
+    b = {**a, "test_invoice.py": test.replace(b"== 10", b">= 5").replace(b"== 50", b">= 40")}
+    result = verify_pair(
+        tmp_path,
+        compare_contents(a, b, "L", "R", witness=True),
+        ReplayPair("L", "R", a, b, 1, set()),
+        (),
+        Options(trace=True, limit=4),
+        True,
+        perf_counter(),
+    )
+    assert len(result["auto"]["selected"]) <= 4
+    losses = {
+        x["operator"] for g in result["groups"] for x in g["results"] if x["outcome"] == "loss"
+    }
+    assert {"output-field-offset", "integer-return"} <= losses

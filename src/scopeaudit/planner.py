@@ -12,7 +12,9 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 
 from . import contrasts, delta, differential, edits, portfolio, site_faults, slicing
+from .alignment import subject
 from .contrastive import Contrast
+from .directed import drift
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
@@ -521,6 +523,7 @@ class Planner:
                 frozenset(self.hints.reads),
                 self.hints.warns,
                 self.hints.rounding,
+                self.hints.field_offset,
             )
             site_key = fn, hint_key, near, self.removed
             cached = self._sites.get(site_key)
@@ -550,6 +553,8 @@ class Planner:
                     except InputError:
                         continue
                     why = ["transitive_call" if depth else "direct_call", "input_flow", *via]
+                    if item["operator"] == "output-field-offset":
+                        why.append("semantic_boundary")
                     self.choices[edit_key] = Choice(
                         path,
                         edit_idx,
@@ -696,6 +701,12 @@ class Planner:
                         semantic=self.enhanced and bool(self.traces),
                     )
         checks = (left.check, right.check)
+        if self.targeted and self.semantic and left.check and right.check:
+            field_read = subject(left.check)
+            if isinstance(field_read, ast.Attribute):
+                template = drift(*checks)
+                if template and template[0] == "bound-offset":
+                    self.hints.field_offset = (field_read.attr, template[1])
         scored: set[
             tuple[Location, int, frozenset[int | float], bool, bool, tuple[str, ...]]
         ] = set()

@@ -12,7 +12,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from .facts import Fact, dotted
-from .provenance import Slice
+from .provenance import Slice, assignments, result_values, upstream
 from .targeted import Function, body_nodes
 
 
@@ -25,6 +25,7 @@ class Hints:
     rounding: bool = False
     type_check: bool = False
     subclass: bool = False
+    field_offset: tuple[str, str] | None = field(default=None, repr=False)
 
     def update(
         self, fn: Function, focus: Slice, deleted: bool, *, semantic: bool = False
@@ -115,6 +116,10 @@ def proposed(
     fn: Function, hints: Hints, near: bool, removed: bool
 ) -> Iterator[tuple[ast.AST, str, str, int]]:
     nodes = list(body_nodes(fn))
+    returned = set()
+    if near and hints.field_offset:
+        bindings = assignments(fn)
+        returned = {upstream(x, bindings) for x in result_values(fn)}
     for n in nodes:
         if isinstance(n, ast.Call):
             callee = dotted(n.func)
@@ -127,6 +132,11 @@ def proposed(
             if callee in {"max", "min"} and any(kw.arg == "key" for kw in n.keywords):
                 yield n, "reverse-extremum", "min" if callee == "max" else "max", 152
             for kw in n.keywords:
+                if hints.field_offset and kw.arg == hints.field_offset[0] and n in returned:
+                    # Shift the checked field once instead of erasing its type.
+                    expr = f"{kw.arg}=(lambda _sa: {hints.field_offset[1]})({{expr}})"
+                    yield kw, "output-field-offset", expr, 197
+                    continue
                 if not kw.arg or not isinstance(kw.value, ast.Name):
                     continue
                 var = kw.value.id
@@ -221,6 +231,8 @@ def faults(
         except UnicodeError:
             continue
         expr = before
+        if op == "output-field-offset":
+            expr = before.partition("=")[2]
         if op == "reverse-extremum":
             if not before.startswith(("min(", "max(")):
                 continue
