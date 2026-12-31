@@ -242,11 +242,7 @@ def _change(a: Fact, b: Fact) -> str | None:
             return "mock_contract_relaxed"
         return None if was_mock <= now_mock else "expectation_changed"
     if old == new == "raises":
-        if (
-            not a["broad"]
-            and b["broad"]
-            and (not b["right"] or a["right"] == b["right"])
-        ):
+        if not a["broad"] and b["broad"] and (not b["right"] or a["right"] == b["right"]):
             return "exception_broadened"
         if a["right"] and not b["right"] and a["left"] == b["left"]:
             return "exception_match_removed"
@@ -500,9 +496,7 @@ def compare_sources(
     for key, now in sorted(new.items()):
         path, name = key
         prev = old.get(key)
-        if len(now["lines"]) > 1 and (
-            not prev or len(now["lines"]) > len(prev["lines"])
-        ):
+        if len(now["lines"]) > 1 and (not prev or len(now["lines"]) > len(prev["lines"])):
             emit(
                 "duplicate_definition",
                 path,
@@ -589,11 +583,7 @@ def compare_sources(
                 )
         retained = {_stable(f) for f in now["checks"]}
         for atom in removed:
-            rule = (
-                "redundant_removed"
-                if _stable(atom) in retained
-                else "assertion_removed"
-            )
+            rule = "redundant_removed" if _stable(atom) in retained else "assertion_removed"
             emit(rule, path, name, None, atom["line"], before=atom["kind"])
         for atom in inserted:
             if atom.get("hazard") or atom.get("vacuous"):

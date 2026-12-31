@@ -282,3 +282,42 @@ def test_no_new_binding_from_another_scope():
     assert ok
 """
     assert gate(compare(old, old.rsplit("    assert", 1)[0]), "review") == 0
+
+
+def test_extraction_that_no_longer_reads_the_result_is_high_priority():
+    old = """def test_api():
+    code = response_status()
+    assert code == 204
+"""
+    new = """def check_status(value):
+    assert value == 204
+
+def test_api():
+    reply = response_status()
+    check_status(204)
+"""
+    d = compare(old, new)
+    assert [(x["rule"], x["line"]) for x in d["findings"]] == [("vacuous", 6)]
+    assert gate(d, "directional") == gate(d, "high") == 1
+    assert (
+        gate(compare(old, new.replace("check_status(204)", "check_status(reply)")), "review")
+        == 0
+    )
+
+
+@pytest.mark.parametrize(
+    ("expr", "expected"),
+    [
+        ("1 == 1", True),
+        ("'ok' == 'ok'", True),
+        ("b'a' == b'a'", True),
+        ("x == x", False),
+        ("read() == read()", False),
+        ("2 == 3", False),
+        ("1 == True", False),
+        ("x == 2", False),
+    ],
+)
+def test_literal_self_comparison_is_conservative(expr, expected):
+    d = compare("def test_result(x): assert x == 1", f"def test_result(x): assert {expr}")
+    assert ("vacuous" in {z["rule"] for z in d["findings"]}) is expected

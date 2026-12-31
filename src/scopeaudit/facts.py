@@ -150,8 +150,21 @@ def check(
                 "object",
                 "bytes",
             )
-    if (kind == "truth" and isinstance(left, ast.Constant) and bool(left.value)) or (
-        kind == "Is" and ident == fact["right"] and isinstance(left, ast.Name)
+    # Inlining an assertion helper can expose a literal at both ends of
+    # an equality: no observed return value participates. Never assume that
+    # repeated calls, user objects or even x == x are necessarily equal.
+    literal_equality = (
+        kind == "Eq"
+        and isinstance(left, ast.Constant)
+        and isinstance(right, ast.Constant)
+        and type(left.value) in (str, bytes, int, float, bool, type(None))
+        and type(left.value) is type(right.value)
+        and left.value == right.value
+    )
+    if (
+        literal_equality
+        or (kind == "truth" and isinstance(left, ast.Constant) and bool(left.value))
+        or (kind == "Is" and ident == fact["right"] and isinstance(left, ast.Name))
     ):
         fact["vacuous"] = True
     return fact
