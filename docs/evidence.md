@@ -1,5 +1,13 @@
 # Reproducing the release evidence
 
+## 1.4.0
+
+Download the [1.4 review and replay records](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-validation.zip). Extract the archive into an empty folder. From the folder containing `verify.py` run `python -I -B verify.py` with Python 3.11 or later. This checks file hashes and recounts saved observations without network access, project imports or test execution.
+
+[Study design and limitations](validation-1.4.md) · [中文方法与局限](validation-1.4-zh.md) · [Example reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-reports.zip)
+
+解压后在 `verify.py` 所在目录运行 `python -I -B verify.py`。这能核对记录和统计，不会重新运行第三方项目。归档不含上游源码、私有工作区或未完成人工标注的 PR。
+
 ## 1.3.0
 
 Extract [ScopeAudit-1.3.0-validation.zip](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-validation.zip) into a fresh directory. From that directory run `python -I -B verify.py` with Python 3.11 or later. The standard-library verifier checks file hashes and recounts the recorded cases and comparison arms offline. It does not fetch or run the upstream projects. The selection study uses a separate 12-test rerun budget.

@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.3.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0). The example pins the [Action source commit for 1.3.0](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b). Review the new commit before changing the pin. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
+Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.4.0](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0). The example pins the [Action source commit for 1.4.0](https://github.com/MemoryXzx/ScopeAudit/commit/f25eb6ec14b2dceb1ee5652786ab733e057c7773). Review the new commit before changing the pin. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: audit
-        uses: MemoryXzx/ScopeAudit@da03eb2e69e3c7af9e03febfcc37f13c000c482b # v1.3.0
+        uses: MemoryXzx/ScopeAudit@f25eb6ec14b2dceb1ee5652786ab733e057c7773 # v1.4.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
@@ -54,7 +54,7 @@ Start with `fail_on = "never"` in the target branch policy. The Action inputs `f
 
 The summary separates the selected merge policy from severity. It orders incomplete or blocking findings first, then directional findings, and limits the display to 50 rows. Follow **Before**, **After** or **Caller** to inspect the original Git object. A deleted check has no fabricated head line. The annotation budget changes only what is displayed. The JSON and SARIF files preserve all active findings. For cross-file helpers SARIF includes a related caller location.
 
-Automatic dynamic verification is **experimental**. For an eligible committed diff the summary includes a static `scopeaudit prove --auto` command with resolved revisions. It retains merge-base behavior when the target moved. Install a reviewed 1.3 build and fetch both revisions locally. When custom roots are supplied explicitly, reapply them with `--test-root`. Never add trusted execution to the incoming review job.
+Automatic dynamic verification is **experimental**. For an eligible committed diff the summary includes a static `scopeaudit prove --auto` command with resolved revisions. It retains merge-base behavior when the target moved. Install a reviewed 1.4 build and fetch both revisions locally. When custom roots are supplied explicitly, reapply them with `--test-root`. Never add trusted execution to the incoming review job.
 
 `triage.review_first` lists up to ten finding IDs. The additional numeric outputs `blocking`, `directional` and `omitted` count items triggering the policy, items prioritized by the directional queue and items beyond the annotation limit. The job exit code remains authoritative for a partial scan or a policy-level decision. For example, a maintainer may pass `max-annotations: 5` while reviewing all findings in the job artifacts.
 

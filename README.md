@@ -4,27 +4,31 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783892.svg)](https://doi.org/10.5281/zenodo.25783892)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
 
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
 **Your tests still pass. What did they stop checking?**
 
-> **Local preview 1.4.0rc5** follows local variable renames, equivalent assertions and selected helper refactors in paired reviews. A deleted or relaxed check can still trigger review. Dynamic verification remains experimental. Install the included wheel. Public links point to the stable release. [Examples and limits](docs/rc14-5.md)
-
-ScopeAudit spots removed or weaker Python checks before you commit, accept an AI edit or merge a PR. Its pytest plugin also shows which tests were omitted and whether observed inputs changed. Static review runs locally without importing your project, running tests or contacting a model.
+ScopeAudit compares Python tests before and after an edit. **Static detection of weakened tests and Guard for AI coding sessions are the two core features of 1.4.** Both run locally without importing your project, running its tests or sending code to a model.
 
 ```diff
- def in_budget(cost):
--    return cost <= 80
-+    return cost <= 120
+ def test_order():
+-    before = fetch()
+-    assert before["total"] == 3
+-    assert before["paid"] is True
++    after = fetch()
++    assert after["total"] >= 3
++    assert after["paid"] is True
 ```
 
-The test still says `assert in_budget(total)`. ScopeAudit points to the helper and its caller, then gives you a value to investigate. **81 fails the old check and passes the new one.** Is that intentional?
+The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison once and leaves the payment check alone. If you only rename the variable, this example stays quiet.
+
+**Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
 
 ## Install and try it
 
-Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.3.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
+Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.0/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -34,33 +38,9 @@ scopeaudit demo --out demo-pr
 
 Open **`demo-pr/review.html`** to inspect the changed helper, its caller and an assertion that now misses duplicates. The demo uses a temporary Git repository. Its deliberate warnings are expected. Choose a new output directory each time.
 
-[1.3.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0.vsix) · [Study and limits](docs/validation-1.3-rc4.md)
+[1.4.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0.vsix) · [Study and limits](docs/validation-1.4.md)
 
-## What changed in 1.3?
-
-A green run can leave two questions open. Did the tests run against the files you are reviewing? Did the selector skip a test that covered the changed line?
-
-In a **trusted project** with its test dependencies installed, save a full passing run under a new name. After editing the implementation, check the next run in the same environment.
-
-```bash
-python -m pytest --scope-save=unit
-python -m pytest --scope-check=unit --scope-html
-scopeaudit selection explain --baseline unit
-```
-
-Use your usual selection flags on the second command. The plugin keeps pytest’s exit code. Open the HTML report under `.scopeaudit/reports/` to see the evidence.
-
-| If you see… | What to do |
-| --- | --- |
-| `DRIFT` or `STALE` | An observed input changed during or after the run. Rerun on the current files. |
-| `PARTIAL` or `REVIEW` | Inspect missing tests and the lines they previously ran. Preview the queue with `scopeaudit selection verify --baseline unit`. |
-| `CURRENT` | The observed evidence is current. Review the test assertions separately. |
-
-The [1.3 guide](docs/1.3.md) covers local xdist workers, data files, line-level ranking, evidence-aware agent hooks and the read-only `scopeaudit_selection` MCP tool. Save a new full baseline when upgrading to capture current line evidence. A test run baseline is separate from the list of accepted static findings.
-
-**Dynamic verification remains experimental.** In a refund test, taking the absolute value of a result can turn −5 into 5 even when both suites cover the same line. A trusted replay can try that change and check whether the earlier suite catches it twice while the later suite passes. [See the example](docs/1.3.md#paired-fault-planning) or [download the offline reports](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-reports.zip).
-
-## Protect a coding task
+## Protect an AI coding task
 
 A guard uses your saved files as its starting point, including unfinished test edits. Save your files and run these commands at the Git root.
 
@@ -73,6 +53,8 @@ scopeaudit guard check --out review-task
 Open `review-task/review.html`. The default guard exits 1 when a change needs review and 2 if the scan cannot finish. Your files and Git index remain intact. When finished, run `scopeaudit guard clear` to remove the unencrypted test and configuration snapshot from the local Git directory.
 
 See the [complete session](docs/guard.md) and [agent instructions](examples/AGENTS.md.example). Optional [automatic verification](docs/automatic.md) is **experimental**.
+
+Version 1.4 follows supported local renames, equivalent Python and unittest checks, and simple helper extractions within a file. It distinguishes some repeated assertions after reassignment and can flag a helper referenced but never called. Custom methods, nested scopes and split tests still need review.
 
 ## Review your project
 
@@ -112,7 +94,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Use the [1.3.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.3.0 Action source commit](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
+Use the [1.4.0 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.4.0 Action source commit](https://github.com/MemoryXzx/ScopeAudit/commit/f25eb6ec14b2dceb1ee5652786ab733e057c7773). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
@@ -136,9 +118,35 @@ See [configuration and baselines](docs/config.md) for custom paths, rule filters
 
 </details>
 
+## Audit an incremental pytest run
+
+A green run can leave two questions open. Did the tests run against the files you are reviewing? Did the selector skip a test that covered the changed line?
+
+In a **trusted project** with its test dependencies installed, save a full passing run under a new name. After editing the implementation, check the next run in the same environment.
+
+```bash
+python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html
+scopeaudit selection explain --baseline unit
+```
+
+Use your usual selection flags on the second command. The plugin keeps pytest’s exit code. Open the HTML report under `.scopeaudit/reports/` to see the evidence.
+
+| If you see… | What to do |
+| --- | --- |
+| `DRIFT` or `STALE` | An observed input changed during or after the run. Rerun on the current files. |
+| `PARTIAL` or `REVIEW` | Inspect missing tests and the lines they previously ran. Preview the queue with `scopeaudit selection verify --baseline unit`. |
+| `CURRENT` | The observed evidence is current. Review the test assertions separately. |
+
+The [1.3 guide](docs/1.3.md) covers local xdist workers, data files, line-level ranking, evidence-aware agent hooks and the read-only `scopeaudit_selection` MCP tool. Save a new full baseline when upgrading to capture current line evidence. A test run baseline is separate from the list of accepted static findings.
+
+Preview the queue with `scopeaudit selection verify --baseline unit --budget-ms 2000`. The budget estimates test time from earlier runs and excludes startup and collection.
+
 ## Automatic dynamic verification (experimental)
 
 > **Dynamic verification remains experimental.** Both selection reruns and paired fault replay require explicit trust. The GitHub Action performs static review only.
+
+Inspect dependencies with `scopeaudit doctor --replay`. Trusted replay has a shared 300-second deadline by default. Use `--project-limit 1` to request a broader check when eligible.
 
 Preview a plan with **one** of the following commands. The first uses a saved guard. The second compares two commits.
 
@@ -197,9 +205,9 @@ Compensation search can run tests outside the initial scope. A confirmed local `
 
 ## Evidence and development
 
-In 41 reproducible historical cases from 30 previously unseen projects, RC3 and RC4 confirmed 3 and 16 local losses respectively with up to four faults per case. Requiring an assertion failure that matched a historical failing test gave 2 and 12. This internal comparison simulated test rollbacks and cannot estimate accuracy on typical PRs. Of the 16 RC4 cases, 7 still showed a loss under broader testing, other tests caught the fault in 1, and 8 lacked usable project-wide controls.
+We compared 1.4 RC4 and RC5 on complete test files. On 49 additional refactors from 44 repositories selected for equivalent checks, the default review flagged 39 and 5 file pairs respectively. Both flagged all 124 previously studied test rollbacks. A warning can identify the wrong line. These selected samples cannot establish precision, recall or accuracy on ordinary pull requests.
 
-[Study design and results](docs/validation-1.3-rc4.md) · [Recount the evidence](docs/evidence.md)
+[Method, cases and limitations](docs/validation-1.4.md) · [Recount the observations](docs/evidence.md)
 
 From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a standard-library demo, `python -m pip install -e .` for development, or `python examples/demo.py` for the controlled runtime example after installation.
 
@@ -208,7 +216,7 @@ From a source checkout, run `python -I -S tools/try_pr.py --out demo-pr` for a s
 If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
 <!-- scopeaudit-citation:start -->
-Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+For the DOI assigned after publication, see [the citation on main](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff) or [Zenodo versions](https://doi.org/10.5281/zenodo.25783891).
 <!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.

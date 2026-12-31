@@ -4,27 +4,31 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783892.svg)](https://doi.org/10.5281/zenodo.25783892)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
 
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
-**测试还在通过，哪些错误却已经拦不住了？**
+**测试全绿，哪些错误却已经拦不住了？**
 
-> **本地候选版 1.4.0rc5** 改进了对局部变量改名、等价断言和辅助函数重构的识别。改名时一并删除或放宽的检查仍会单独审查。动态验证仍为实验性功能。请使用随附的 wheel，公开链接仍指向正式版。[示例和适用范围](docs/rc14-5.md#中文)
-
-ScopeAudit 在提交代码、接受 AI 修改或合并 PR 前，找出 Python 测试中被删除、放宽或没有生效的检查。随包的 pytest 插件还可以核对哪些测试没跑、哪些输入已改变。静态审查在本地完成，无需导入项目、运行测试或调用大模型。
+ScopeAudit 对比修改前后的 Python 测试，找出被删除、放宽或失效的检查。**1.4 的两项正式核心功能是静态测试弱化检测和 AI 编程保护。** 两者都在本地完成，不导入被审查的项目，不运行其测试，也不向模型发送代码。
 
 ```diff
- def in_budget(cost):
--    return cost <= 80
-+    return cost <= 120
+ def test_order():
+-    before = fetch()
+-    assert before["total"] == 3
+-    assert before["paid"] is True
++    after = fetch()
++    assert after["total"] >= 3
++    assert after["paid"] is True
 ```
 
-测试里的 `assert in_budget(total)` 一字未改。ScopeAudit 会指出改动的辅助函数、调用位置，并给出一个反例。**当金额为 81 时，旧检查失败，新检查通过。** 评审者可以据此确认预算上限是否真的变了。
+金额为 **4** 的订单现在也能通过。ScopeAudit 只提示金额约束放宽，不会把付款状态的检查误报为删除。如果只改变量名，这个例子不会报警。
+
+**动态验证仍为实验性功能。** 静态报告提供复核线索。需求变更或其他测试的补偿，都可能影响最终判断。
 
 ## 从 PyPI 安装并体验
 
-准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.3.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
+准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.4.0/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
 
 ```bash
 python -m pip install --upgrade pytest-scopeaudit
@@ -34,31 +38,7 @@ scopeaudit demo --lang zh --out demo-pr
 
 打开 **`demo-pr/review.html`**，查看辅助函数、调用位置和一条漏掉重复元素的断言。演示使用临时 Git 仓库，刻意触发两条提示。每次运行请选择新的输出目录。
 
-[1.3.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0) · [离线文档](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0.vsix) · [评测与限制](docs/validation-1.3-rc4-zh.md)
-
-## 1.3 新增了什么？
-
-一次测试全绿之后，还可以追问两件事。运行时读到的代码与现在磁盘上的版本一致吗？增量选测跳过的用例里，有没有曾经执行到这次改动的那一行？
-
-在**可信项目**中安装好测试依赖。先用新名称保存一次完整通过的测试，再修改实现，在同一环境里核对下一次运行。
-
-```bash
-python -m pytest --scope-save=unit
-python -m pytest --scope-check=unit --scope-html --scope-lang zh
-scopeaudit selection explain --baseline unit --lang zh
-```
-
-第二条命令可以加上平时使用的选测参数。插件保留 pytest 的退出码，HTML 报告保存在 `.scopeaudit/reports/`。
-
-| 看到的状态 | 下一步 |
-| --- | --- |
-| `DRIFT` 或 `STALE` | 观测到的输入在测试期间或结束后发生了变化。用当前文件重跑。 |
-| `PARTIAL` 或 `REVIEW` | 查看漏跑的测试和它们曾执行过的行。用 `scopeaudit selection verify --baseline unit --lang zh` 预览补跑队列。 |
-| `CURRENT` | 已观测的证据仍然有效。还需要单独复核断言本身。 |
-
-[1.3 使用指南](docs/1.3-使用指南.md)介绍了行级排序、本地 xdist、数据文件、编程助手的证据检查和只读 MCP 工具 `scopeaudit_selection`。升级后建议另存一次完整基线以记录行级证据。这里的运行基线和用于接受已知静态告警的基线分别管理。
-
-**动态验证仍为实验性功能。** 例如，退款结果本应为 −5，误取绝对值就会变成 5。删除退款断言后，即使新旧测试都执行了同一行，也可能只有旧测试能拦住这个错误。可信复验可以注入这一故障，重复检查结果。[查看使用示例](docs/1.3-使用指南.md)或[下载离线报告](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.3.0/ScopeAudit-1.3.0-reports.zip)。
+[1.4.0 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0) · [离线文档](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.0/ScopeAudit-1.4.0.vsix) · [评测与限制](docs/validation-1.4-zh.md)
 
 ## 在 AI 改代码前保护现有测试
 
@@ -73,6 +53,8 @@ scopeaudit guard check --out review-task --lang zh
 打开 `review-task/review.html`。默认策略下，返回 1 表示需要复核，返回 2 表示检查未完成或输入有误。工具保留工作文件和 Git 暂存区。复核结束后，用 `scopeaudit guard clear` 清除保存在本地 Git 目录的未加密测试和配置快照。
 
 详见[保护模式指南](docs/保护模式.md)和[可选的编程助手任务说明](examples/AGENTS.md.example)。额外的[自动化动态验证](docs/automatic.md)属于**实验性功能**。
+
+1.4 能识别部分局部变量改名、Python 与 unittest 之间的等价断言转换，以及同文件的简单辅助函数提取。它还能区分变量重新赋值前后的重复检查，提示只被引用却没有调用的辅助函数。自定义方法、嵌套作用域和测试拆分仍需人工判断。
 
 ## 在自己的项目中使用
 
@@ -112,7 +94,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.3.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/da03eb2e69e3c7af9e03febfcc37f13c000c482b)的 [1.3.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
+按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.4.0 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/f25eb6ec14b2dceb1ee5652786ab733e057c7773)的 [1.4.0 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |
@@ -136,9 +118,35 @@ scopeaudit guard check --out review-task --lang zh
 
 </details>
 
+## 核对增量选测是否漏跑
+
+一次测试全绿之后，还可以追问两件事。运行时读到的代码与现在磁盘上的版本一致吗？增量选测跳过的用例里，有没有曾经执行到这次改动的那一行？
+
+在**可信项目**中安装好测试依赖。先用新名称保存一次完整通过的测试，再修改实现，在同一环境里核对下一次运行。
+
+```bash
+python -m pytest --scope-save=unit
+python -m pytest --scope-check=unit --scope-html --scope-lang zh
+scopeaudit selection explain --baseline unit --lang zh
+```
+
+第二条命令可以加上平时使用的选测参数。插件保留 pytest 的退出码，HTML 报告保存在 `.scopeaudit/reports/`。
+
+| 看到的状态 | 下一步 |
+| --- | --- |
+| `DRIFT` 或 `STALE` | 观测到的输入在测试期间或结束后发生了变化。用当前文件重跑。 |
+| `PARTIAL` 或 `REVIEW` | 查看漏跑的测试和它们曾执行过的行。用 `scopeaudit selection verify --baseline unit --lang zh` 预览补跑队列。 |
+| `CURRENT` | 已观测的证据仍然有效。还需要单独复核断言本身。 |
+
+[1.3 使用指南](docs/1.3-使用指南.md)介绍了行级排序、本地 xdist、数据文件、编程助手的证据检查和只读 MCP 工具 `scopeaudit_selection`。升级后建议另存一次完整基线以记录行级证据。这里的运行基线和用于接受已知静态告警的基线分别管理。
+
+用 `scopeaudit selection verify --baseline unit --budget-ms 2000 --lang zh` 预览补跑队列。预算依据历史用例耗时估算，不含进程启动和收集开销。
+
 ## 自动化动态验证（实验性功能）
 
 > **动态验证仍为实验性功能。** 日常 PR 审查建议使用静态模式。选测补跑和成对故障复验均需显式信任。GitHub Action 不会运行项目测试。
+
+用 `scopeaudit doctor --replay --lang zh` 诊断依赖。可信复验的总时间预算默认 300 秒，`--project-limit 1` 会在条件允许时请求一次扩大范围验证。
 
 根据场景任选一条命令预览计划。第一条使用任务开始时保存的快照，第二条比较两个提交。
 
@@ -197,9 +205,9 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 评测与开发
 
-在 30 个新项目的 41 个可复现历史案例里，每例最多尝试四个故障。RC3 和 RC4 分别确认 3 例和 16 例局部保护损失。再要求失败来自断言且与历史失败用例匹配，分别有 2 例和 12 例。这项内部对照模拟测试回退，比例不能当作普通 PR 的准确率。扩大复验范围后，RC4 的 16 例中有 7 例仍成立，1 例被其他测试拦截，8 例缺少可用的项目级对照。
+在 44 个项目的 49 条新增等价重构样本中，1.4 RC4 和 RC5 的默认审查分别提示了 39 条和 5 条。另有 124 条已知历史测试回退，两版都提示了全部 124 条。触发提示不代表准确定位到原断言行。定向筛选的样本无法估计日常 PR 中的精确率、召回率或准确率。
 
-[实验设计与完整结果](docs/validation-1.3-rc4-zh.md) · [案例复盘](docs/rc4-cases-zh.md) · [复算方法](docs/evidence.md)
+[方法、样本与局限](docs/validation-1.4-zh.md) · [离线复算](docs/evidence.md)
 
 在源码目录中，可用 `python -I -S tools/try_pr.py --lang zh --out demo-pr` 运行仅依赖标准库和 Git 的演示。参与开发时用 `python -m pip install -e .` 安装，再执行 `python examples/demo.py` 体验受控的实验性动态复验。
 
@@ -208,7 +216,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 如果在研究中使用了 ScopeAudit，请引用所用版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
 
 <!-- scopeaudit-citation:start -->
-Xu, Z. (2026). *ScopeAudit* (Version 1.3.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25783892](https://doi.org/10.5281/zenodo.25783892)
+版本 DOI 将在发布后生成。请以 [main 上的引用信息](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff)或 [Zenodo 版本列表](https://doi.org/10.5281/zenodo.25783891)为准。
 <!-- scopeaudit-citation:end -->
 
 如果引用整个项目，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25783891)，它会指向最新归档版本。

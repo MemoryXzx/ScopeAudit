@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0 · 2026-12-31
+
+**Static test weakening detection and AI coding guard are the core features.** Dynamic verification remains experimental and requires explicit trust to execute.
+
+- Compare supported local variable renames, Python and unittest assertions, and same-file helper refactors. Report relaxed checks, missed helper calls and some repeated checks that observe different values.
+- Save a working-tree snapshot before an AI edit with `scopeaudit guard start`. Review the result with `scopeaudit guard check --out review-task`. Guard, Git review, the Action and VS Code share the paired static analysis. Start CI in advisory mode.
+- Preview a queue of omitted pytest cases using changed lines, earlier execution times and diversity across parameter families. Save a fresh full baseline for timing evidence.
+- Experimental replay follows expressions and branch differences, can expand selected findings to broader discovery, and uses a shared time budget. Use `scopeaudit doctor --replay` to check for missing dependencies before trusting a run. Timeouts can leave evidence incomplete.
+- The review study reports selected equivalent refactors, controlled deletions and historical rollbacks separately. It does not estimate accuracy on natural PRs.
+
+**中文说明**　静态测试弱化检测和 AI 编程保护是正式核心功能。1.4 改进了变量改名、等价断言和部分辅助函数重构的审查，并能结合历史执行耗时给出补跑建议。动态验证仍为实验性功能。请只在可信隔离环境中显式授权执行。样本计数不能外推到日常 PR。
+
+[Evaluation and limits](docs/validation-1.4.md) · [实验方法与局限](docs/validation-1.4-zh.md) · [Compare 1.3.0 to 1.4.0](https://github.com/MemoryXzx/ScopeAudit/compare/v1.3.0...v1.4.0)
+
 ## 1.4.0rc5 · local preview
 
 - Compare renamed test locals by their producers and uses. Repeated writes require identical bodies under a one-to-one rename. Fixture parameters remain distinct.

@@ -1,12 +1,24 @@
 # ScopeAudit
 
-**Which checks got weaker, and which tests never ran?**
+**Your tests still pass. What did they stop checking?**
 
-> **Local preview 1.4.0rc5** follows local variable renames, equivalent assertions and selected helper refactors in paired reviews. A deleted or relaxed check can still trigger review. Dynamic verification remains experimental. Install the included wheel. Public links point to the stable release.
+ScopeAudit compares Python tests before and after an edit. **Static detection of weakened tests and Guard for AI coding sessions are the two core features of 1.4.** Both run locally without importing your project, running its tests or sending code to a model.
 
-ScopeAudit reviews changes to Python tests and audits pytest runs. If a helper changes from `cost <= 80` to `cost <= 120`, a test that still says `assert in_budget(total)` may accept 81. ScopeAudit can show the changed helper, the caller and the example value. Static review runs locally, without importing the project, executing its tests or contacting a model.
+```diff
+ def test_order():
+-    before = fetch()
+-    assert before["total"] == 3
+-    assert before["paid"] is True
++    after = fetch()
++    assert after["total"] >= 3
++    assert after["paid"] is True
+```
 
-[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/README.zh-CN.md) · [1.3.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.3.0)
+The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison once and leaves the payment check alone. If you only rename the variable, this example stays quiet.
+
+**Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
+
+[English guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.md) · [中文指南](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/README.zh-CN.md) · [1.4.0 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0)
 
 ## Install and try it
 
@@ -31,7 +43,7 @@ Open `demo-pr/review.html`. The demo creates a temporary Git repository and incl
 
 To protect an editing session, run `scopeaudit guard start` before the edits, then `scopeaudit guard check --out review-task` after saving them. Keep secrets out of the local, unencrypted snapshot. Remove it with `scopeaudit guard clear` when done.
 
-## Audit an incremental pytest run in 1.3
+## Audit an incremental pytest run
 
 In a trusted project with its test dependencies installed, save a full passing run under a new name. After editing the implementation, use the same environment for the next invocation. If you normally use a selector such as `-k` or pytest-testmon, apply it to the check step.
 
@@ -43,7 +55,7 @@ scopeaudit selection explain --baseline unit
 
 The report lists omitted tests, observed inputs that changed, and which tests covered the changed lines in the saved run. A partial run cannot establish a full pass. The plugin preserves pytest's exit status. A separate static finding baseline controls which review warnings to acknowledge.
 
-[Selection and migration guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/1.3.md) · [GitHub Actions](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/actions.md) · [Agent hooks and MCP](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/guard.md)
+[Selection and migration guide](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/1.3.md) · [GitHub Actions](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/actions.md) · [Agent hooks and MCP](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/guard.md)
 
 ## Dynamic verification remains experimental
 
@@ -51,8 +63,12 @@ The report lists omitted tests, observed inputs that changed, and which tests co
 
 **Use `--trust` only with reviewed code and dependencies in an isolated environment without credentials.** A trusted replay can execute both revisions and additional tests. A confirmed `LOSS` applies to the selected tests and fault. Another module might still catch it. A small sample with no counterexample cannot establish safety. The GitHub Action always stays static.
 
+## Scope and limitations
+
+Static review works on paired Python sources. It can miss indirect calls or flag an equivalent helper rename. A changed assertion may reflect a legitimate change in requirements. We report selected refactors, controlled deletions and historical rollbacks separately. They do not estimate accuracy on everyday PRs.
+
 ## 中文快速开始
 
-安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。提交前用 `scopeaudit gate --lang zh` 检查暂存区。1.3 还能对照完整测试基线，解释哪些漏跑用例曾经执行过变更行。**动态验证仍为实验性功能。** 只有在已审查代码和依赖、无凭据且隔离的环境中，才应为复验命令添加 `--trust`。
+安装后运行 `scopeaudit demo --lang zh --out demo-zh`，打开 `demo-zh/review.html`。提交前用 `scopeaudit gate --lang zh` 检查暂存区。静态测试弱化检测与 AI 编程保护是 1.4 的正式核心功能。在助手开始编辑前运行 `scopeaudit guard start`，保存修改后用 `scopeaudit guard check --lang zh` 复核。**动态验证仍为实验性功能。** 只有在已审查代码和依赖、无凭据且隔离的环境中，才应为复验命令添加 `--trust`。
 
-[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.3.0/docs/validation-1.3-rc4.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)
+[Project](https://github.com/MemoryXzx/ScopeAudit) · [Evaluation and limitations](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/validation-1.4.md) · [Issue tracker](https://github.com/MemoryXzx/ScopeAudit/issues)
