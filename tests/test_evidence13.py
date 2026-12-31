@@ -2,9 +2,11 @@
 
 import json
 import os
+import py_compile
 import subprocess
 import sys
 from importlib.util import find_spec
+from pathlib import Path
 
 import pytest
 
@@ -260,3 +262,37 @@ def test_conflicting_workers(tmp_path):
     assert "worker_versions_disagree" in ex.finish()["issues"]
     ex.pending.add("crashed")
     assert "incomplete_workers" in ex.finish()["issues"]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("shared_cache", [False, True])
+def test_verify_ignores_stale_bytecode(tmp_path, monkeypatch, shared_cache):
+    """The file digest changes even when a timestamp-based cache entry looks valid."""
+    app = project(tmp_path)
+    source = tmp_path / "price.py"
+    prefix = str(tmp_path / "inherited") if shared_cache else None
+    monkeypatch.setattr(sys, "pycache_prefix", prefix)
+    if prefix:
+        monkeypatch.setenv("PYTHONPYCACHEPREFIX", prefix)
+    else:
+        monkeypatch.delenv("PYTHONPYCACHEPREFIX", raising=False)
+    app.save()
+    path = Path(
+        py_compile.compile(
+            str(source),
+            doraise=True,
+            invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP,
+        )
+    )
+    cached = path.read_bytes()
+    old = source.stat()
+    source.write_bytes(source.read_bytes().replace(b"return 4", b"return 5"))
+    os.utime(source, ns=(old.st_atime_ns, old.st_mtime_ns))
+    assert source.stat().st_size == old.st_size
+    app.check("-k", "test_other")
+    node = "test_grade.py::test_cost"
+    assert cli(tmp_path, "verify", code=1)["planned"] == [node]
+    proof = cli(tmp_path, "verify", "--trust", code=1)
+    assert proof["status"] == "REPRODUCED" and proof["confirmed"] == [node]
+    assert proof["observations"] == [{node: "failed"}] * 2
+    assert path.read_bytes() == cached

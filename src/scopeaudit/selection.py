@@ -225,6 +225,9 @@ def verify(root: Path, result: Fact, targets: list[str], timeout: int) -> Fact:
     runs = 0
     with tempfile.TemporaryDirectory(prefix="scope-review-") as tmp:
         for i in range(2):
+            # -B prevents writes, but a same-size edit can still load stale bytecode.
+            # Redirect reads too, including an inherited shared prefix, per observation.
+            env["PYTHONPYCACHEPREFIX"] = str(Path(tmp) / f"pyc-{i}")
             output = Path(tmp) / f"r{i}.json"
             try:
                 runs += 1
