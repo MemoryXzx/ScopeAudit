@@ -89,9 +89,7 @@ def test_fail_closed_on_aliases_and_name_observers(setup):
     [
         AFTER.replace("fetch()", "fetch(1)"),
         AFTER.replace("fetch()", "replacement"),
-        AFTER.replace(
-            '    assert after["paid"]', '    if enabled: assert after["paid"]'
-        ),
+        AFTER.replace('    assert after["paid"]', '    if enabled: assert after["paid"]'),
     ],
 )
 def test_different_producer_or_control_flow_is_not_renamed(edit):
@@ -128,9 +126,7 @@ def test_mixed_extraction_partial_removal_relaxation_and_cache():
     for _ in range(2):
         assert compare(a, b, cache=cache)["status"] == "NO_SIGNAL"
         d = compare(a, b.replace("==2", ">=2"), cache=cache)
-        assert [(x["rule"], x["line"]) for x in d["findings"]] == [
-            ("constraint_relaxed", 6)
-        ]
+        assert [(x["rule"], x["line"]) for x in d["findings"]] == [("constraint_relaxed", 6)]
         d = compare(a, b.replace('    assert x["a"]==1\n', ""), cache=cache)
         assert [x["rule"] for x in d["findings"]] == ["assertion_removed"]
     assert cache.hits == 3
@@ -185,9 +181,7 @@ def test_guard_session_idempotent(tmp_path):
     ],
 )
 def test_repeated_writes_require_complete_equivalence(setup):
-    older = (
-        f"def test_guard():\n    {setup}\n    assert x[0] == 3\n    assert x[1] == 4\n"
-    )
+    older = f"def test_guard():\n    {setup}\n    assert x[0] == 3\n    assert x[1] == 4\n"
     newer = older.replace("x", "y")
     assert compare(older, newer)["status"] == "NO_SIGNAL"
     edited = newer.replace("== 3", ">= 3")
@@ -250,3 +244,41 @@ def test_duplicate_rename_does_not_hide_split_binding():
     assert old==2
 """
     assert gate(compare(original, changed), "review") == 1
+
+
+@pytest.mark.parametrize("removed", [3, 6])
+def test_repeated_subject_at_different_writes_is_not_redundant(removed):
+    original = """def test_upload():
+    ok, response = start()
+    assert ok, response
+    with open_file() as stream:
+        ok, result = upload(stream)
+        assert ok, result
+        assert result.size == 2
+"""
+    lines = original.splitlines(keepends=True)
+    del lines[removed - 1]
+    d = compare(original, "".join(lines))
+    assert [(z["rule"], z["previous_line"]) for z in d["findings"]] == [
+        ("assertion_removed", removed)
+    ]
+    assert gate(d, "directional") == 1
+
+
+def test_adjacent_duplicate_still_informational():
+    a = "def test_sum():\n    ok = fetch()\n    assert ok\n    assert ok\n"
+    d = compare(a, a.rsplit("    assert", 1)[0])
+    assert [z["rule"] for z in d["findings"]] == ["redundant_removed"]
+    assert gate(d, "review") == 0
+
+
+def test_no_new_binding_from_another_scope():
+    old = """def test_sum():
+    ok = fetch()
+    assert ok
+    def local():
+        ok = f()
+        return ok
+    assert ok
+"""
+    assert gate(compare(old, old.rsplit("    assert", 1)[0]), "review") == 0

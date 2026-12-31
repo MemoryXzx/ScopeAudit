@@ -5,15 +5,69 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
-from collections import OrderedDict
+from bisect import bisect_left
+from collections import Counter, OrderedDict, defaultdict
 from contextlib import suppress
 
 from . import oracle
-from .facts import Fact, parse
+from .facts import Fact, parse, sig
 from .local import local_search
 from .meaning import bindings
 from .refactor import align
-from .witness import Changes, Unsupported, search
+from .witness import Changes, Unsupported, functions, search
+
+
+def _distinguish_reassignments(trees: dict[str, ast.Module], result: Fact) -> None:
+    """A repeated check may observe a different value after a local write.
+
+    Only refine an ambiguous removal. The ordinal is private to this paired
+    review, so old snapshots remain comparable. It is a lexical boundary,
+    not a claim about the path taken at runtime.
+    """
+    before, after = result["old"]["tests"], result["new"]["tests"]
+    functions_by_side = None
+    for name in before.keys() & after.keys():
+        groups: list[Counter[str]] = []
+        for side in (before, after):
+            groups.append(Counter(c["left"] for c in side[name]["checks"] if c["left"]))
+        old, new = groups
+        candidates = {key for key, count in old.items() if count > 1 and 0 < new[key] < count}
+        if not candidates:
+            continue
+        if functions_by_side is None:
+            functions_by_side = [functions(trees[k]) for k in ("old", "new")]
+        for lookup, side in zip(functions_by_side, (before, after), strict=True):
+            if name not in lookup:
+                continue
+            writes: dict[str, list[int]] = defaultdict(list)
+            pending: list[ast.AST] = list(lookup[name].body)
+            while pending:
+                node = pending.pop()
+                if isinstance(
+                    node,
+                    (
+                        ast.FunctionDef,
+                        ast.AsyncFunctionDef,
+                        ast.ClassDef,
+                        ast.Lambda,
+                        ast.ListComp,
+                        ast.SetComp,
+                        ast.DictComp,
+                        ast.GeneratorExp,
+                    ),
+                ):
+                    continue
+                if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                    key = sig(ast.Name(id=node.id, ctx=ast.Load()))
+                    if key in candidates:
+                        writes[key].append(node.lineno)
+                pending.extend(ast.iter_child_nodes(node))
+            for lines in writes.values():
+                lines.sort()
+            for check in side[name]["checks"]:
+                if check["left"] in candidates:
+                    positions = writes.get(check["left"], [])
+                    check["binding_index"] = bisect_left(positions, check["line"])
 
 
 def analyze_file(path: str, a: bytes | None, b: bytes | None, witness: bool) -> Fact:
@@ -57,6 +111,7 @@ def analyze_file(path: str, a: bytes | None, b: bytes | None, witness: bool) -> 
         or result["new"].get("error")
     ):
         return result
+    _distinguish_reassignments(trees, result)
     try:
         changes = Changes.from_parsed(
             trees["old"], trees["new"], result["old"], result["new"], bound
