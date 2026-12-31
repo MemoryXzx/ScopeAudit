@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.3.903 · local preview
+
+Bundles ScopeAudit 1.4.0rc3. Use the Python CLI for replay profiles, local expression traces and adaptive expansion.
+
 ## 1.3.902 · local preview
 
 Includes the ScopeAudit 1.4.0rc2 engine. Use the CLI for parameter-family controls and optional trusted replay.

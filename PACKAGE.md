@@ -2,7 +2,7 @@
 
 **Which checks got weaker, and which tests never ran?**
 
-> **Local preview 1.4.0rc2** adds assertion slicing, adaptive parameter groups and faster-starting experimental replay on Linux. Install the included wheel. Public release links still refer to the stable build.
+> **Local preview 1.4.0rc3** adds local expression faults, replay profiles and adaptive project checks. Dynamic verification remains experimental. Install the included wheel. Public release links still refer to the stable build.
 
 ScopeAudit reviews changes to Python tests and audits pytest runs. If a helper changes from `cost <= 80` to `cost <= 120`, a test that still says `assert in_budget(total)` may accept 81. ScopeAudit can show the changed helper, the caller and the example value. Static review runs locally, without importing the project, executing its tests or contacting a model.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0rc3 · local preview
+
+- Rank distinct failure mechanisms using observed branch and value differences. Position-aware local variable edits require matching bytecode and AST coordinates.
+- Inspect the effective pytest profile, omitted reporting flags and missing imports. Use `--replay-profile native` to retain project options or `--import-root` for an explicit snapshot-relative import directory.
+- Allocate `--project-limit` across confirmed local losses. The new adaptive policy can try a different mechanism after compensation and stop when the same question is resolved. `--project-order ranked` provides the fixed order.
+- [Dynamic verification](docs/rc14-3.md) remains experimental. Execution requires explicit trust. Keep your normal CI gates enabled.
+
 ## 1.4.0rc2 · local preview
 
 - Trace checked attributes, keys and tuple positions through local definitions and observed call sites. Compare short-circuit decisions and optional input effects.
