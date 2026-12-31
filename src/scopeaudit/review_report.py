@@ -221,6 +221,9 @@ def strategy_text(d: Fact) -> list[str]:
             f"候选策略 · {d['runs']} 进程 · {d['case_reports']} 条用例记录 · {d['elapsed_s']:.2f} 秒",
         )
     ]
+    from .runtime import notes as runtime_notes
+
+    lines.extend(runtime_notes(d))
     if (profile := d.get("replay_profile")) and profile["effective"] == "isolated":
         lines.append(
             t("Replay omitted optional reporter flags", "隔离复验忽略的报告选项")

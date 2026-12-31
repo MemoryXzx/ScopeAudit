@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from time import perf_counter
 from typing import TYPE_CHECKING
 
+from . import runtime
 from .facts import Fact
 from .history import key_of
 from .mutations import Mutation
@@ -104,12 +105,17 @@ class Agenda:
         launches = cases = 0
         by_group: dict[int, Counter[str]] = {}
         for _ in range(self.limit):
+            if runtime.expired():
+                break
             choice = choose(offers, states, self.order)
             if choice is None:
                 break
             item = self.items[choice.rank - 1]
             start = perf_counter()
-            proof = expand(item.trial, item.mutation, item.trial.old_failures[item.entry["id"]])
+            with runtime.phase("project"):
+                proof = expand(
+                    item.trial, item.mutation, item.trial.old_failures[item.entry["id"]]
+                )
             item.entry["project"] = proof
             states[choice.key] = proof["status"]
             records.append(
@@ -138,7 +144,9 @@ class Agenda:
             status = states.get(item.offer.key, "NOT_RUN")
             if status == "NOT_RUN":
                 item.entry["project_skipped"] = (
-                    "scope_confirmed"
+                    "total_timeout"
+                    if runtime.expired()
+                    else "scope_confirmed"
                     if self.order == "adaptive" and item.offer.scope in closed
                     else "budget_exhausted"
                 )

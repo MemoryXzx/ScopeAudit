@@ -322,6 +322,32 @@ def parser() -> argparse.ArgumentParser:
         description="Protect saved tests across edits. The prove action is experimental and previews a plan without --trust.",
         allow_abbrev=False,
     )
+    for replay_command in (guard, proof):
+        replay_command.add_argument(
+            "--total-timeout",
+            type=float,
+            help="Wall budget in seconds across discovery, replay and expansion (default 300)",
+        )
+        replay_command.add_argument(
+            "--operator-guard",
+            choices=("auto", "off"),
+            help="Limit slow injected faults relative to clean controls (default auto)",
+        )
+    doctor.add_argument(
+        "--replay",
+        action="store_true",
+        help="Read-only pytest configuration, imports and dependency inventory",
+    )
+    doctor.add_argument("--head", help="Git revision for --replay, defaults to working tree")
+    doctor.add_argument(
+        "--import-root", action="append", help="Check an extra project directory"
+    )
+    doctor.add_argument(
+        "--plugin",
+        action="append",
+        help="Check an explicit pytest plugin module without importing it",
+    )
+    doctor.add_argument("--replay-profile", choices=("auto", "native"))
     for cmd in (doctor, guard):
         cmd.add_argument("--repo", type=Path, default=Path.cwd())
         cmd.add_argument("--json", action="store_true")
@@ -451,6 +477,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 limit=args.max_mutants if args.max_mutants is not None else 4,
                 timeout=30 if args.timeout is None else args.timeout,
                 project_limit=args.project_limit or 0,
+                total_timeout=300.0 if args.total_timeout is None else args.total_timeout,
+                operator_guard=args.operator_guard or "auto",
                 project_order=args.project_order or "adaptive",
                 replay_profile=args.replay_profile or "auto",
                 import_roots=tuple(args.import_root or ()),
@@ -483,6 +511,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             or args.search_limit is not None
             or args.max_mutants is not None
             or args.timeout is not None
+            or args.total_timeout is not None
+            or args.operator_guard is not None
         ):
             raise InputError("Trusted execution and replay options apply only to guard prove")
         if args.action != "check" and (args.out or args.fail_on):
@@ -499,7 +529,19 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
     if args.command == "doctor":
         from .doctor import diagnose
 
-        return diagnose(args.repo, args.lang)
+        if not args.replay and (
+            args.head or args.plugin or args.import_root or args.replay_profile
+        ):
+            raise InputError("Use doctor --replay for replay-specific options")
+        return diagnose(
+            args.repo,
+            args.lang,
+            replay=args.replay,
+            head=args.head,
+            paths=tuple(args.import_root or ()),
+            plugins=tuple(args.plugin or ()),
+            mode=args.replay_profile or "auto",
+        )
     if args.command == "rules":
         names = [args.rule] if args.rule else sorted([*RULES, "wider_predicate"])
         rows = []
@@ -622,6 +664,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
                 plugins=tuple(args.plugin),
                 extra=extra,
                 project_limit=args.project_limit or 0,
+                total_timeout=300.0 if args.total_timeout is None else args.total_timeout,
+                operator_guard=args.operator_guard or "auto",
                 project_order=args.project_order or "adaptive",
                 replay_profile=args.replay_profile or "auto",
                 import_roots=tuple(args.import_root or ()),
@@ -679,6 +723,8 @@ def execute(args: argparse.Namespace) -> tuple[Fact, int]:
             else (),
             edit=read_edit(args.edit) if args.edit else None,
             project_limit=args.project_limit or 0,
+            total_timeout=300.0 if args.total_timeout is None else args.total_timeout,
+            operator_guard=args.operator_guard or "auto",
             project_order=args.project_order or "adaptive",
             replay_profile=args.replay_profile or "auto",
             import_roots=tuple(args.import_root or ()),

@@ -10,6 +10,7 @@ import select
 import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -71,6 +72,15 @@ class Session:
     def run(self, root: Path, env: dict[str, str], config: Fact, timeout: float) -> int | None:
         if not self.enabled:
             return None
+        finish = time.perf_counter() + timeout
+
+        def remaining() -> float:
+            value = finish - time.perf_counter()
+            if value <= 0:
+                self.close(True)
+                raise subprocess.TimeoutExpired("scopeaudit worker", timeout)
+            return value
+
         if self.proc is None:
             try:
                 self.temp = TemporaryDirectory(prefix="sa-runner-")
@@ -111,9 +121,9 @@ class Session:
                     bufsize=0,
                 )
                 self.started += 1
-                if self._read(timeout) != b"READY":
+                if self._read(remaining()) != b"READY":
                     raise OSError("Worker initialization failed")
-            except (OSError, ValueError, subprocess.TimeoutExpired):
+            except (OSError, ValueError):
                 self.close(True)
                 self.enabled = False
                 self.fallbacks += 1
@@ -124,12 +134,15 @@ class Session:
         try:
             data = memoryview(json.dumps([str(root), env, config]).encode() + b"\n")
             while data:
-                count = p.stdin.write(data)
+                if not select.select([], [p.stdin], [], remaining())[1]:
+                    self.close(True)
+                    raise subprocess.TimeoutExpired("scopeaudit worker", timeout)
+                count = p.stdin.write(data[: getattr(select, "PIPE_BUF", 512)])
                 if not count:
                     raise OSError("Short write")
                 data = data[count:]
             self.forks += 1
-            return int(self._read(timeout))
+            return int(self._read(remaining()))
         except (OSError, ValueError):
             self.close(True)
             self.enabled = False

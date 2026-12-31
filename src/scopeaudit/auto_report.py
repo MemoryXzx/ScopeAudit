@@ -66,7 +66,9 @@ WHY = {
 def replay_notes(d: Fact) -> list[str]:
     t = translator(d["lang"])
     a = d["auto"]
-    result = []
+    from .runtime import notes
+
+    result = notes(d)
     if (profile := a.get("replay_profile")) and profile["effective"] == "isolated":
         result.append(
             t(
@@ -81,16 +83,6 @@ def replay_notes(d: Fact) -> list[str]:
             result.append(t("Discovery could not run", "追踪未完成") + " · " + trace["problem"])
         if trace.get("missing"):
             result.append(t("Missing import", "缺少模块") + " · " + ", ".join(trace["missing"]))
-    missing = set()
-    for group in d["groups"]:
-        for control in group.get("clean", {}).values():
-            missing.update(control.get("missing", []))
-    if missing:
-        result.append(
-            t("Unavailable imports in clean tests", "干净对照缺少模块")
-            + " · "
-            + ", ".join(sorted(missing)[:8])
-        )
     if project := d.get("project"):
         result.append(
             t("Expansion", "扩大复验")

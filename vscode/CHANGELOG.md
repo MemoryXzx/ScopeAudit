@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.3.904 · local preview
+
+Bundles ScopeAudit 1.4.0rc4. Use the CLI for replay time limits and detailed dependency diagnostics.
+
 ## 1.3.903 · local preview
 
 Bundles ScopeAudit 1.4.0rc3. Use the Python CLI for replay profiles, local expression traces and adaptive expansion.

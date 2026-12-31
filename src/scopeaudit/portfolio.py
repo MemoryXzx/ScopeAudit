@@ -39,16 +39,86 @@ def changes(left: Fact, right: Fact) -> dict[tuple[str, Location], list[Point]]:
     return result
 
 
+_MUTATORS = frozenset(
+    [
+        "append",
+        "extend",
+        "insert",
+        "remove",
+        "clear",
+        "pop",
+        "popitem",
+        "setdefault",
+        "update",
+        "sort",
+        "reverse",
+        "add",
+        "discard",
+        "difference_update",
+        "symmetric_difference_update",
+        "intersection_update",
+        "popleft",
+        "appendleft",
+        "extendleft",
+        "rotate",
+        "push",
+        "put",
+        "get_nowait",
+        "write",
+        "writelines",
+        "read",
+        "readinto",
+        "readline",
+        "seek",
+        "truncate",
+        "close",
+        "send",
+        "throw",
+    ]
+)
+
+
+def stateful_reads(fn: Function) -> set[ast.AST]:
+    # Replacing a receiver with a transformed copy can leave a loop's
+    # original progress variable untouched. Never mutate that use site.
+    blocked: set[ast.AST] = set()
+    for n in body_nodes(fn):
+        obj = None
+        if isinstance(n, ast.Call):
+            if isinstance(n.func, ast.Attribute) and n.func.attr in _MUTATORS:
+                obj = n.func.value
+            elif n.args and (
+                (
+                    isinstance(n.func, ast.Name)
+                    and n.func.id in {"next", "anext", "heappop", "heappush", "shuffle"}
+                )
+                or isinstance(n.func, ast.Attribute)
+                and n.func.attr in {"heappop", "heappush", "shuffle"}
+            ):
+                obj = n.args[0]
+        elif isinstance(n, (ast.Attribute, ast.Subscript)) and isinstance(
+            n.ctx, (ast.Store, ast.Del)
+        ):
+            obj = n.value
+        if obj is not None:
+            blocked.update(ast.walk(obj))
+    return blocked
+
+
 def probes(
     fn: Function, path: str, body: bytes, points: list[Point], flow: Footprint
 ) -> Iterator[tuple[Fact, int]]:
     """Only wrap a unique name read at the exact observed UTF-8 span."""
     if not points:
         return
+    blocked = stateful_reads(fn)
     names = {
         (n.lineno, n.col_offset, n.end_col_offset): n.id
         for n in body_nodes(fn)
-        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.lineno == n.end_lineno
+        if n not in blocked
+        and isinstance(n, ast.Name)
+        and isinstance(n.ctx, ast.Load)
+        and n.lineno == n.end_lineno
     }
     rows = body.split(b"\n")
     digest = hashlib.sha256(body).hexdigest()

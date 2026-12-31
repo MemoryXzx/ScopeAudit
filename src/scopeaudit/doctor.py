@@ -12,7 +12,16 @@ from .facts import Fact
 from .gitio import InputError, git, root_path
 
 
-def diagnose(repo: Path, lang: str | None = None) -> tuple[Fact, int]:
+def diagnose(
+    repo: Path,
+    lang: str | None = None,
+    *,
+    replay: bool = False,
+    head: str | None = None,
+    paths: tuple[str, ...] = (),
+    plugins: tuple[str, ...] = (),
+    mode: str = "auto",
+) -> tuple[Fact, int]:
     result: Fact = {
         "version": __version__,
         "python": sys.version.split()[0],
@@ -37,6 +46,10 @@ def diagnose(repo: Path, lang: str | None = None) -> tuple[Fact, int]:
         cfg = project.settings(files)
         result["lang"] = lang or cfg.lang
         result["policy"] = cfg.detail()
+        if replay:
+            from .diagnostics import scan
+
+            result["replay"] = scan(root, head, paths, plugins, mode, cfg.test_roots)
         raw = files.get(project.BASELINE)
         result["baseline"] = None
         if cfg.baseline != "off":
@@ -47,7 +60,11 @@ def diagnose(repo: Path, lang: str | None = None) -> tuple[Fact, int]:
     except (InputError, OSError, ValueError) as e:
         result.update(status="ERROR", error=str(e))
         return result, 2
-    if not result["head"] or result["shallow"]:
+    if (
+        not result["head"]
+        or result["shallow"]
+        or result.get("replay", {}).get("state") == "REVIEW"
+    ):
         result["status"] = "LIMITED"
     return result, 0
 
@@ -91,4 +108,8 @@ def render(d: Fact) -> str:
             )
         )
     )
+    if info := d.get("replay"):
+        from .diagnostics import lines as replay_lines
+
+        lines.extend(replay_lines(info, zh))
     return "\n".join(lines)

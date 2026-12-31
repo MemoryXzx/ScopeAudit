@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from . import runtime
 from .contrastive import Contrast, eligible
 from .delta import Delta
 from .facts import Fact
@@ -382,6 +383,9 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
     out["scope"] = targets
     recordings: list[Fact] = []
     for files in (pair.old, pair.new):
+        if runtime.expired():
+            out["state"] = "total_timeout"
+            return out
         chosen = tuple(s for s in targets if s.partition("::")[0] in files)
         if not chosen:
             out["state"] = "no_comparable_suite"
@@ -399,7 +403,7 @@ def discover(planner: Planner, pair: ReplayPair, signals: list[Fact], options: O
             timeout=options.timeout,
         )
         result = _execute(files, plan, 0)
-        out["runs"] += 1
+        out["runs"] += int(not result.get("not_launched"))
         out["case_reports"] += sum(
             len(result.get(k, [])) for k in ("passed", "failed", "skipped")
         )

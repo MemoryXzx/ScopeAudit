@@ -11,10 +11,12 @@ import re
 import time
 import warnings
 from collections import defaultdict, deque
+from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
+from . import runtime
 from .facts import Fact
 from .gitio import test_path
 from .history import key_of
@@ -337,17 +339,26 @@ class Search:
     ) -> Fact:
         from .prove import _execute
 
-        self.runs += 1
         files = self.trial.files[side]
         if source is not None:
             files = {**files, self.plan.target: source}
-        res = _execute(
-            files,
-            replace(self.plan, tests=tests, observe_graph=False),
-            mutant.line,
-            (mutant.line,),
-            subset,
-        )
+        started = time.perf_counter()
+        with (
+            runtime.mutation(mutant.operator, getattr(self, "last_clean_s", 0))
+            if source is not None
+            else nullcontext()
+        ):
+            res = _execute(
+                files,
+                replace(self.plan, tests=tests, observe_graph=False),
+                mutant.line,
+                (mutant.line,),
+                subset,
+            )
+        if not res.get("not_launched"):
+            self.runs += 1
+        if source is None:
+            self.last_clean_s = time.perf_counter() - started
         self.cases += sum(len(res.get(k, [])) for k in ("passed", "skipped", "failed"))
         return res
 
@@ -474,7 +485,7 @@ class Search:
         }
         src = m.apply(self.trial.files[1][self.plan.target])
         for candidate in ranked:
-            if self.attempts >= self.plan.search_limit:
+            if runtime.expired() or self.attempts >= self.plan.search_limit:
                 break
             self.attempts += 1
             attempt: Fact = {**candidate, "trace": []}
@@ -512,6 +523,8 @@ def investigate(trial: Trial, proof: Fact, mutants: list[Mutation]) -> None:
     start = time.perf_counter()
     search = Search(trial)
     for row, m in zip(proof["results"], mutants, strict=True):
+        if runtime.expired():
+            break
         if row["outcome"] == "loss" and row.get("confirmed") and proof["status"] == "LOSS":
             row["compensation"] = search.evaluate(row, m)
     idx = search.index

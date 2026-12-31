@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
-from . import __version__
+from . import __version__, runtime
 from .ci import prepare_review
 from .facts import Fact
 from .gitio import InputError, pinned_reads, root_path
@@ -48,6 +48,8 @@ class Options:
     import_roots: tuple[str, ...] = ()
     project_order: str = "adaptive"
     launcher: str = "auto"
+    total_timeout: float = runtime.DEFAULT_TOTAL
+    operator_guard: str = "auto"
 
 
 def _history(root: Path, options: Options) -> History | None:
@@ -92,6 +94,8 @@ def _group(choices: list[Choice], options: Options, extra: tuple[str, ...]) -> l
             edit=explicit,
             batch=batch,
             timeout=options.timeout,
+            total_timeout=options.total_timeout,
+            operator_guard=options.operator_guard,
             tests=tests,
             plugins=options.plugins,
             extra=extra,
@@ -177,6 +181,7 @@ def check_options(options: Options) -> None:
     from .launcher import Session
 
     Session(options.launcher, options.parallel)
+    runtime.validate(options.total_timeout, options.operator_guard)
     from .replay_profile import validate as check_runner
 
     check_runner(options.replay_profile, options.import_roots)
@@ -293,6 +298,8 @@ def guard_prove(
             options.static_slots,
             options.parallel,
             options.timeout,
+            options.total_timeout,
+            options.operator_guard,
             options.plugins,
             options.search_roots,
             options.search_order,
@@ -326,15 +333,17 @@ def verify_pair(
 
     if not trust:
         return _verify_pair(root, review, pair, extra, options, trust, start)
-    session = Session(options.launcher, options.parallel)
-    token = active.set(session)
-    try:
-        result = _verify_pair(root, review, pair, extra, options, trust, start)
-        result["auto"]["launcher"] = session.report()
+    with runtime.scope(options.total_timeout, options.operator_guard) as budget:
+        session = Session(options.launcher, options.parallel)
+        token = active.set(session)
+        try:
+            result = _verify_pair(root, review, pair, extra, options, trust, start)
+            result["auto"]["launcher"] = session.report()
+        finally:
+            active.reset(token)
+            session.close(force=budget.exhausted)
+        budget.finalize(result)
         return result
-    finally:
-        active.reset(token)
-        session.close()
 
 
 def _verify_pair(
@@ -377,10 +386,13 @@ def _verify_pair(
     if options.trace and trust and isinstance(pair, ReplayPair):
         from .discovery import discover
 
-        trace = discover(planner, pair, signals, options)
+        with runtime.phase("discovery"):
+            trace = discover(planner, pair, signals, options)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        chosen = planner.select(signals, options.limit, options.order)
+        chosen = (
+            [] if runtime.expired() else planner.select(signals, options.limit, options.order)
+        )
     if options.trace:
         trace["filtered_pairs"] = planner.unreached
     plans = _group(chosen, options, extra)
@@ -396,6 +408,8 @@ def _verify_pair(
         "order": options.order,
         "depth": options.depth,
         "budget": options.limit,
+        "total_timeout": options.total_timeout,
+        "operator_guard": options.operator_guard,
         "parallel": options.parallel,
         "trace": trace if options.trace else None,
         "static_retention": planner.retention or None,
@@ -457,6 +471,8 @@ def _verify_pair(
     counts: Counter[str] = Counter()
     report["skipped_after_loss"] = 0
     for group_index, plan in enumerate(plans):
+        if runtime.expired():
+            break
         plan = replace(plan, search_limit=remaining)
         d = compare_mutants(
             pair.old,
@@ -512,6 +528,8 @@ def _verify_pair(
         mode="replay",
         counts=dict(counts),
         elapsed_s=round(time.perf_counter() - start, 5),
+        unfinished=len(chosen) - report["tested"],
+        interrupted=sum(g.get("interrupted", 0) for g in report["groups"]),
         search_attempts=options.search_limit - remaining,
         project_counts=expanded.get("counts", {}),
     )

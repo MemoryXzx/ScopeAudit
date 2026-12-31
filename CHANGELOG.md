@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0rc4 · local preview
+
+- Share one deadline across all stages of trusted mutation replay. The default is 300 seconds. A timed-out comparison stays incomplete. Confirmed local evidence is retained.
+- Avoid replacing a mutating receiver with a copy. Limit abnormal injected runs relative to their own clean controls and keep unrelated candidates available.
+- Diagnose suspected missing dependencies, configuration conflicts, plugin requirements and nested import paths with `scopeaudit doctor --replay`.
+- [RC4 guide](docs/rc14-4.md). Dynamic verification remains experimental. Continue running normal CI gates independently.
+
 ## 1.4.0rc3 · local preview
 
 - Rank distinct failure mechanisms using observed branch and value differences. Position-aware local variable edits require matching bytecode and AST coordinates.

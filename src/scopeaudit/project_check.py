@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from . import runtime
 from .compensation import Index, contains, extend, inventory
 from .facts import Fact
 from .history import key_of
@@ -17,11 +18,15 @@ def _check(local: Trial, m: Mutation, original: list[str], tests: tuple[str, ...
     stage: Fact = {"scope": "related" if tests else "default", "selectors": list(tests)}
 
     def finish(status: str, reason: str) -> Fact:
+        if runtime.expired():
+            status, reason = "INCONCLUSIVE", "total_timeout"
         return dict(
             stage, status=status, reason=reason, runs=wider.runs, case_reports=wider.cases
         )
 
     base = wider.paired(0)
+    wider.clean = base
+    wider.operator = m.operator
     stage["clean"] = [summary(x) for x in base]
     if not all(map(clean_ok, base)):
         return finish("INCONCLUSIVE", "controls_failed")
@@ -76,7 +81,7 @@ def expand(trial: Trial, mutant: Mutation, failed: list[str]) -> Fact:
     """An invalid project control may get one bounded, explicitly partial retry."""
     first = _check(trial, mutant, failed, ())
     attempts = [first]
-    if first["reason"] in (
+    if not runtime.expired() and first["reason"] in (
         "controls_failed",
         "local_inventory_missing_or_reordered",
         "no_additional_passing_case",

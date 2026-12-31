@@ -9,11 +9,13 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from contextlib import nullcontext
+from contextvars import copy_context
 from dataclasses import dataclass, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import replay_profile
+from . import replay_profile, runner_process, runtime
 from .dependency import DependencyGraph
 from .expansion import Agenda
 from .facts import Fact
@@ -50,9 +52,12 @@ class Plan:
     replay_profile: str = "auto"
     import_roots: tuple[str, ...] = ()
     project_order: str = "adaptive"
+    total_timeout: float = runtime.DEFAULT_TOTAL
+    operator_guard: str = "auto"
 
 
 def validate(plan: Plan) -> None:
+    runtime.validate(plan.total_timeout, plan.operator_guard)
     replay_profile.validate(plan.replay_profile, plan.import_roots)
     if plan.project_order not in ("adaptive", "ranked"):
         raise InputError("Invalid project verification order")
@@ -110,6 +115,8 @@ def _execute(
     subset: tuple[str, ...] = (),
 ) -> Fact:
     """Directory isolation is NOT a security boundary. Execute only trusted snapshots."""
+    if runtime.expired():
+        return runtime.stopped("total_timeout", line, skipped=True)
     import pytest
 
     with TemporaryDirectory(prefix="sa-") as tmp:
@@ -118,7 +125,9 @@ def _execute(
         root.mkdir()
         home = top / "home"
         home.mkdir()
-        for path, content in files.items():
+        for pos, (path, content) in enumerate(files.items()):
+            if not pos % 64 and runtime.expired():
+                return runtime.stopped("total_timeout", line, skipped=True)
             dest = root / relative(path)
             dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("xb") as handle:
@@ -157,7 +166,7 @@ def _execute(
         env.update(PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="", NO_COLOR="1")
         profile = replay_profile.resolve(files, plan.replay_profile, plan.plugins)
         if any(not (root / relative(folder)).is_dir() for folder in plan.import_roots):
-            return {"valid": False, "problem": "missing_import_root"}
+            return {"valid": False, "problem": "missing_import_root", "not_launched": True}
         output = top / "probe.json"
         config = {
             "target": plan.target,
@@ -178,9 +187,17 @@ def _execute(
             from .launcher import active
 
             runner = active.get()
-            rc = runner.run(root, env, config, plan.timeout) if runner is not None else None
+            cap, reason = runtime.limits(plan.timeout)
+            if cap <= 0:
+                return runtime.stopped(reason, line, skipped=True)
+            deadline = time.perf_counter() + cap
+            rc = runner.run(root, env, config, cap) if runner is not None else None
             if rc is None:
-                p = subprocess.run(
+                payload = json.dumps(config).encode()
+                left = deadline - time.perf_counter()
+                if left <= 0:
+                    return runtime.stopped(reason, line, skipped=True)
+                rc = runner_process.run(
                     [
                         sys.executable,
                         "-I",
@@ -189,16 +206,15 @@ def _execute(
                         "utf8",
                         str(Path(__file__).with_name("_probe.py").resolve()),
                     ],
-                    cwd=root,
-                    env=env,
-                    input=json.dumps(config).encode(),
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    timeout=plan.timeout,
+                    root,
+                    env,
+                    payload,
+                    left,
                 )
-                rc = p.returncode
         except subprocess.TimeoutExpired:
-            return {"valid": False, "problem": "timeout"}
+            return runtime.stopped(reason, line)
+        if runtime.expired():
+            return runtime.stopped("total_timeout", line)
         if rc or not output.exists():
             return {"valid": False, "problem": "runner_error", "rc": rc}
         rec: Fact = json.loads(output.read_text(encoding="utf-8"))
@@ -282,6 +298,7 @@ class Trial:
         self.old_failures: dict[str, list[str]] = {}
         self.graph_reuses = 0
         self.watch: tuple[int, ...] = ()
+        self.operator = plan.operator
 
     def launch(
         self,
@@ -293,20 +310,35 @@ class Trial:
         subset: tuple[str, ...] = (),
     ) -> Fact:
         files = self.files[i] if mutant is None else {**self.files[i], self.plan.target: mutant}
-        with self._account:
-            self.runs += 1
-            self.subset_runs += int(bool(subset))
         observe = self.graph_mode and mutant is None and (bool(watch) or bool(subset))
         start = time.perf_counter()
-        r = _execute(
-            files,
-            replace(self.plan, observe_graph=True) if observe else self.plan,
-            line,
-            self.watch if observe else watch,
-            subset,
+        base = (
+            self.subcontrols.get((i, subset))
+            if subset
+            else self.clean[i]
+            if self.clean
+            else None
         )
+        prior = float((base or {}).get("wall_s", 0))
+        with runtime.mutation(self.operator, prior) if mutant is not None else nullcontext():
+            r = _execute(
+                files,
+                replace(self.plan, observe_graph=True) if observe else self.plan,
+                line,
+                self.watch if observe else watch,
+                subset,
+            )
+            if (
+                mutant is not None
+                and runtime.abort_reason(r) == "operator_error"
+                and (budget := runtime.current.get())
+            ):
+                budget.stop("operator_error", line)
         r = {**r, "wall_s": time.perf_counter() - start}
         with self._account:
+            if not r.get("not_launched"):
+                self.runs += 1
+                self.subset_runs += int(bool(subset))
             self.cases += sum(len(r.get(k, [])) for k in ("passed", "skipped", "failed"))
         return r
 
@@ -314,11 +346,17 @@ class Trial:
         self, line: int, modified: bytes | None = None, *, watch: tuple[int, ...] = ()
     ) -> list[Fact]:
         if not self.plan.parallel:
-            return [self.launch(i, line, modified, watch=watch) for i in (0, 1)]
+            left = self.launch(0, line, modified, watch=watch)
+            if modified is not None and runtime.abort_reason(left):
+                return [left, {"valid": False, "problem": "peer_aborted", "not_launched": True}]
+            return [left, self.launch(1, line, modified, watch=watch)]
         from concurrent.futures import ThreadPoolExecutor
 
         with ThreadPoolExecutor(max_workers=2, thread_name_prefix="scopeaudit-pair") as pool:
-            runs = [pool.submit(self.launch, i, line, modified, watch=watch) for i in (0, 1)]
+            runs = [
+                pool.submit(copy_context().run, self.launch, i, line, modified, watch=watch)
+                for i in (0, 1)
+            ]
             return [r.result() for r in runs]
 
     def controls(self, mutants: list[Mutation]) -> None:
@@ -362,6 +400,7 @@ class Trial:
                 self.plan.tests,
                 self.plan.plugins,
                 self.plan.timeout,
+                self.plan.operator_guard,
                 self.plan.extra,
                 self.plan.import_roots,
                 self.plan.replay_profile,
@@ -407,6 +446,7 @@ class Trial:
     def experiment(self, m: Mutation, modified: bytes) -> Fact:
         from .identities import safe_id
 
+        self.operator = m.operator
         entry: Fact = m.summary()
         entry["id"] = key_of([self.plan.target, m.summary(), m.replacement.hex()])[:24]
         try:
@@ -435,6 +475,10 @@ class Trial:
             if both is not None:
                 pair.append(both[i])
                 origins.append("full")
+                continue
+            if i and runtime.abort_reason(pair[0]):
+                pair.append({"valid": False, "problem": "peer_aborted", "not_launched": True})
+                origins.append("not_run")
                 continue
             cached = self.history.get(keys[i], self.clean[i]) if self.history else None
             if cached is not None:
@@ -507,8 +551,10 @@ class Trial:
             for i in (0, 1)
         ]
         entry["initial_sources"] = origins.copy()
-        if any(s != "full" for s in origins) and (
-            states[0] != states[1] or set(states) - {"killed", "survived"}
+        if (
+            not any(runtime.abort_reason(row) for row in pair)
+            and any(s != "full" for s in origins)
+            and (states[0] != states[1] or set(states) - {"killed", "survived"})
         ):
             # No differential conclusion can rest on history or a filtered run.
             for i in (0, 1):
@@ -557,6 +603,10 @@ class Trial:
         if self.history and keys[0] == keys[1] and states[0] != states[1]:
             outcome = "unstable"
             entry["confirmed"] = False
+        stopped = next((runtime.abort_reason(x) for x in pair if runtime.abort_reason(x)), None)
+        if stopped:
+            entry["stopped"] = stopped
+            outcome = "inconclusive"
         entry["outcome"] = outcome
         if outcome == "loss":
             self.old_failures[entry["id"]] = list(pair[0]["failed"])
@@ -584,6 +634,25 @@ class Trial:
 
 
 def compare_mutants(
+    old: dict[str, bytes],
+    new: dict[str, bytes],
+    plan: Plan,
+    *,
+    history: History | None = None,
+    impact: str | bool = False,
+    audit: bool = False,
+    agenda: Agenda | None = None,
+) -> Fact:
+    validate(plan)
+    with runtime.scope(plan.total_timeout, plan.operator_guard) as budget:
+        result = _compare_mutants(
+            old, new, plan, history=history, impact=impact, audit=audit, agenda=agenda
+        )
+        budget.finalize(result)
+        return result
+
+
+def _compare_mutants(
     old: dict[str, bytes],
     new: dict[str, bytes],
     plan: Plan,
@@ -664,6 +733,8 @@ def compare_mutants(
             d["reason"] = "clean_runs_not_comparable"
         else:
             for m in mutants[: plan.limit]:
+                if runtime.expired():
+                    break
                 found = trial.experiment(m, m.apply(content))
                 d["results"].append(found)
                 if plan.stop_on_loss and found["outcome"] == "loss":
@@ -679,6 +750,12 @@ def compare_mutants(
                 d["reason"] = "incomplete_evidence"
             else:
                 d.update(status="NO_LOSS_OBSERVED", reason="sample_only")
+    d["unfinished"] = max(0, min(len(mutants), plan.limit) - d["tested"])
+    d["interrupted"] = sum(bool(e.get("stopped")) for e in d["results"])
+    if runtime.expired():
+        d["limited"] = True
+        if d["status"] != "LOSS":
+            d.update(status="INCONCLUSIVE", reason="total_timeout")
     if plan.edit is not None:
         d["explicit_edit"] = {
             "source_sha256": plan.edit["source_sha256"],
@@ -710,7 +787,8 @@ def compare_mutants(
         },
     )
     if audit:
-        ref = compare_mutants(old, new, replace(plan, search_limit=0, project_limit=0))
+        with runtime.phase("audit"):
+            ref = compare_mutants(old, new, replace(plan, search_limit=0, project_limit=0))
         report = agreement(d, ref)
         d["audit"] = report
         if report["state"] != "MATCH":
@@ -728,7 +806,8 @@ def compare_mutants(
     if plan.search_limit:
         from .compensation import investigate
 
-        investigate(trial, d, mutants[: len(d["results"])])
+        with runtime.phase("compensation"):
+            investigate(trial, d, mutants[: len(d["results"])])
     return d
 
 
