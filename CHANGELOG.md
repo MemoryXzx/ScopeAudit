@@ -5,7 +5,8 @@
 - Compare renamed test locals by their producers and uses. Repeated writes require identical bodies under a one-to-one rename. Fixture parameters remain distinct.
 - Match equivalent identity, membership, scalar comparison and direct unittest assertions. Keep the distinction between exact values and truthiness.
 - Look inside eligible same-file helper extractions and inlining. Flag a check that was replaced by a bare helper reference and preserve removed literal expectations when a comparison is repeated.
-- These changes apply to paired file reviews, including guard and PRs. Existing pytest snapshots keep their original format. Dynamic verification remains experimental.
+- Retry Windows sharing violations briefly when removing an isolated replay directory. An interrupted run still stays incomplete.
+- These comparison changes apply to paired file reviews, including guard and PRs. Existing pytest snapshots keep their original format. Dynamic verification remains experimental.
 
 ## 1.4.0rc4 · local preview
 

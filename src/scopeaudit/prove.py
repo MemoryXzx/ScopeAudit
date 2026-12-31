@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
 from collections import Counter
-from contextlib import nullcontext
+from collections.abc import Iterator
+from contextlib import contextmanager, nullcontext
 from contextvars import copy_context
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -107,6 +109,38 @@ def validate(plan: Plan) -> None:
         relative(spec.partition("::")[0])
 
 
+@contextmanager
+def _workspace() -> Iterator[str]:
+    """Leave the normal teardown unchanged unless Windows reports a sharing violation."""
+    tmp = TemporaryDirectory(prefix="sa-")
+    try:
+        yield tmp.name
+    finally:
+        try:
+            tmp.cleanup()
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) != 32:
+                raise
+            # A terminated child's working directory can remain open briefly.
+            # TemporaryDirectory has detached its finalizer on some Pythons.
+            # Only retry the directory we just created. Never retry the test,
+            # count this as a pass, or silently leave a persistent lock.
+            for delay in (0.01, 0.03, 0.07, 0.15, 0.25):
+                time.sleep(delay)
+                try:
+                    shutil.rmtree(tmp.name)
+                    break
+                except FileNotFoundError:
+                    if os.path.lexists(tmp.name):
+                        raise
+                    break
+                except PermissionError as busy:
+                    if getattr(busy, "winerror", None) != 32:
+                        raise
+            else:
+                raise
+
+
 def _execute(
     files: dict[str, bytes],
     plan: Plan,
@@ -119,7 +153,7 @@ def _execute(
         return runtime.stopped("total_timeout", line, skipped=True)
     import pytest
 
-    with TemporaryDirectory(prefix="sa-") as tmp:
+    with _workspace() as tmp:
         top = Path(tmp).resolve()
         root = top / "project"
         root.mkdir()
