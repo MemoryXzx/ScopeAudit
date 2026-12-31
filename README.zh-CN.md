@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25839189.svg)](https://doi.org/10.5281/zenodo.25839189)
 
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
@@ -216,7 +216,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 如果在研究中使用了 ScopeAudit，请引用所用版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
 
 <!-- scopeaudit-citation:start -->
-版本 DOI 将在发布后生成。请以 [main 上的引用信息](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff)或 [Zenodo 版本列表](https://doi.org/10.5281/zenodo.25783891)为准。
+Xu, Z. (2026). *ScopeAudit* (Version 1.4.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25839189](https://doi.org/10.5281/zenodo.25839189)
 <!-- scopeaudit-citation:end -->
 
 如果引用整个项目，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25783891)，它会指向最新归档版本。

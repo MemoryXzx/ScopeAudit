@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25839189.svg)](https://doi.org/10.5281/zenodo.25839189)
 
 [Full guide](README.md) · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -81,7 +81,7 @@ We compared 1.4 RC4 and RC5 on complete test files. On 49 additional refactors f
 If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
 <!-- scopeaudit-citation:start -->
-For the DOI assigned after publication, see [the citation on main](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff) or [Zenodo versions](https://doi.org/10.5281/zenodo.25783891).
+Xu, Z. (2026). *ScopeAudit* (Version 1.4.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25839189](https://doi.org/10.5281/zenodo.25839189)
 <!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.
