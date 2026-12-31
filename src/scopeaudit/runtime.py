@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import _supports_pytest
 from .facts import Fact
 from .gitio import InputError
 
@@ -31,9 +32,12 @@ class MissingPytest(InputError):
 def pytest_root() -> str:
     try:
         import pytest
+
+        if not _supports_pytest(pytest):
+            raise ImportError("Expected pytest >=8.2,<10")
     except ImportError as exc:
         raise MissingPytest(
-            'Trusted execution needs pytest. Install with python -m pip install "pytest-scopeaudit[pytest]" in the project environment.'
+            'Trusted execution needs pytest >=8.2,<10. Install with python -m pip install "pytest-scopeaudit[pytest]" in the project environment.'
         ) from exc
     return str(Path(pytest.__file__).resolve().parents[1])
 

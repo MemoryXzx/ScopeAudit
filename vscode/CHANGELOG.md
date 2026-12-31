@@ -1,8 +1,8 @@
 # ScopeAudit for VS Code
 
-## 1.4.901 · local preview
+## 1.4.1
 
-Bundles the 1.4.1rc1 engine. Review supported local renames, helper defaults and co-deletions, and inspect paired integer witnesses. Dynamic verification stays experimental.
+Bundle ScopeAudit 1.4.1. Review supported local renames, helper defaults and co-deletions, and inspect paired integer examples. Dynamic verification remains experimental.
 
 ## 1.4.0
 

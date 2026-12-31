@@ -292,6 +292,18 @@ def _view(tree: ast.Module, peer_names: set[str]) -> _View:
                 helper = _helper(node, writes)
                 if helper:
                     helpers[node.name] = helper
+    # Once a defaulted helper escapes as a value, another statement might
+    # change its runtime defaults before the call (including via getattr).
+    if any(h.defaults for h in helpers.values()):
+        direct = {n.func for n in ast.walk(tree) if isinstance(n, ast.Call)}
+        for ref in ast.walk(tree):
+            if (
+                isinstance(ref, ast.Name)
+                and ref not in direct
+                and ref.id in helpers
+                and helpers[ref.id].defaults
+            ):
+                del helpers[ref.id]
     shell, tests = _scope(tree, helpers)
     visible = {
         k: v for k, v in tests.items() if all(writes[part] == 1 for part in k.split("::"))

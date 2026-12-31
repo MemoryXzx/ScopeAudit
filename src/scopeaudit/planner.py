@@ -9,7 +9,8 @@ from __future__ import annotations
 import ast
 from bisect import bisect_left, bisect_right
 from collections import Counter, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import cached_property
 
 from . import contrasts, delta, differential, edits, portfolio, site_faults, slicing
 from .alignment import subject
@@ -18,6 +19,7 @@ from .directed import drift
 from .facts import Fact, dotted, number
 from .gitio import InputError, relative, test_path
 from .links import Modules, imports, parse, qualify
+from .localinfo import bindings_in
 from .mutations import Mutation, generate
 from .prove import ReplayPair
 from .provenance import (
@@ -50,6 +52,11 @@ class Unit:
     tests: dict[str, Function]
     classes: dict[str, ast.ClassDef]
     rewritten: bool = False
+
+    @cached_property
+    def field_builtins_available(self) -> bool:
+        # An injected numeric guard must not call a project binding.
+        return not ({"type", "int", "float", "*"} & bindings_in(self.tree).keys())
 
 
 def unit(content: bytes, path: str) -> Unit | None:
@@ -528,11 +535,16 @@ class Planner:
             site_key = fn, hint_key, near, self.removed
             cached = self._sites.get(site_key)
             if cached is None:
+                hints = self.hints
+                if hints.field_offset:
+                    unit_ = self.module(path)
+                    if not unit_ or not unit_.field_builtins_available:
+                        hints = replace(hints, field_offset=None)
                 cached = (
                     site_faults.relevance(fn, self.hints),
                     list(
                         islice(
-                            site_faults.faults(fn, path, data, self.hints, near, self.removed),
+                            site_faults.faults(fn, path, data, hints, near, self.removed),
                             13,
                         )
                     ),

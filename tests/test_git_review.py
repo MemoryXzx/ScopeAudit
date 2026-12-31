@@ -247,3 +247,37 @@ def test_co_deletion_needs_unique_resolution_and_no_dangling_import():
     assert not target({"other.py"})
     assert not target({"app.py"}, b"from app import legacy")
     assert not target({"app.py"}, b"unknown invalid python")
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "from other import test_old",
+        "test_old = verify",
+        "globals()['legacy'] = lambda: 5",
+    ],
+)
+def test_rebound_calls_stay_high(extra):
+    from scopeaudit.crossfile import retired
+
+    suite = ("from app import legacy\ndef test_old(): assert legacy() == 1\n" + extra).encode()
+    context = ({"app.py"}, "app.py", b"def legacy(): return 1", b"")
+    assert not retired("test_app.py", "test_old", suite, b"", context)
+
+
+def test_package_attribute_is_not_an_explicit_module_import():
+    from scopeaudit.crossfile import retired
+
+    context = (
+        {"pkg/app.py", "pkg/real.py", "pkg/__init__.py"},
+        "pkg/app.py",
+        b"def legacy(): return 4",
+        b"",
+    )
+
+    def target(statement):
+        suite = (statement + "\ndef test_old(): assert app.legacy() == 5").encode()
+        return retired("test_app.py", "test_old", suite, b"", context)
+
+    assert not target("from pkg import app")
+    assert target("import pkg.app as app") == "pkg/app.py::legacy"

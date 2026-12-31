@@ -361,3 +361,25 @@ def test_invoice():
         x["operator"] for g in result["groups"] for x in g["results"] if x["outcome"] == "loss"
     }
     assert {"output-field-offset", "integer-return"} <= losses
+
+
+@pytest.mark.parametrize(
+    "signature, prefix",
+    [
+        ("type, n", ""),
+        ("kind, n", "int = str\n"),
+        ("kind, n", "float = int\n"),
+    ],
+)
+def test_field_offset_avoids_shadowed_builtins(signature, prefix):
+    source = (
+        prefix
+        + f"from types import SimpleNamespace\ndef make({signature}): return SimpleNamespace(net=n)\n"
+    ).encode()
+    suite = b"from app import make\ndef test_amount():\n    r = make('USD', 50)\n    assert r.net == 50\n"
+    old = {"app.py": source, "test_amount.py": suite}
+    new = {**old, "test_amount.py": suite.replace(b"== 50", b">= 40")}
+    planner = Planner(ReplayPair("L", "R", old, new, 1, set()), (), "default")
+    selected = planner.select(compare_contents(old, new, "L", "R")["signals"], 4)
+    kinds = {c.mutation.operator for c in selected}
+    assert "output-field-offset" not in kinds and "output-field" in kinds

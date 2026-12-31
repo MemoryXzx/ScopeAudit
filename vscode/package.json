@@ -2,8 +2,8 @@
   "name": "scopeaudit",
   "displayName": "ScopeAudit",
   "publisher": "scopeaudit-local",
-  "version": "1.4.901",
-  "scopeauditEngine": "1.4.1rc1",
+  "version": "1.4.1",
+  "scopeauditEngine": "1.4.1",
   "description": "Review Python test changes, find weakened assertions and verify independent compensating tests.",
   "private": true,
   "files": [

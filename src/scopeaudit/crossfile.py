@@ -142,7 +142,14 @@ def retired(
     suite, current, left, right = map(parse, (before, after, old, new))
     if not suite or not current or not left or not right or "::" in test:
         return None
-    if "pytestmark" in bindings_in(suite) or len(left.body) != len(right.body) + 1:
+    bound = bindings_in(suite)
+    if "pytestmark" in bound or bound[test] != 1 or len(left.body) != len(right.body) + 1:
+        return None
+    if any(
+        isinstance(n, ast.Name) and n.id in {"globals", "locals", "vars", "exec", "eval"}
+        for tree in (suite, left)
+        for n in ast.walk(tree)
+    ):
         return None
     fn = functions(suite).get(test)
     if not isinstance(fn, ast.FunctionDef) or fn.decorator_list or len(fn.body) != 1:
@@ -170,6 +177,16 @@ def retired(
     target = qualify(local, imports(suite, test_path))
     resolved = Modules(paths).resolve(target) if target else None
     if not target or not resolved or resolved[0] != path:
+        return None
+    # A package attribute may be a re-export, not the same-named submodule.
+    # For a qualified call require an explicit import of the product module.
+    if "." in local and not any(
+        alias.name == target.rpartition(".")[0]
+        and (alias.asname or alias.name) == local.rpartition(".")[0]
+        for stmt in suite.body
+        if isinstance(stmt, ast.Import)
+        for alias in stmt.names
+    ):
         return None
     name = resolved[1]
     # Reject rebinding, remaining references, duplicate definitions and renames.

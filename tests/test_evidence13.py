@@ -296,3 +296,28 @@ def test_verify_ignores_stale_bytecode(tmp_path, monkeypatch, shared_cache):
     assert proof["status"] == "REPRODUCED" and proof["confirmed"] == [node]
     assert proof["observations"] == [{node: "failed"}] * 2
     assert path.read_bytes() == cached
+
+
+def test_static_install_does_not_break_legacy_pytest(monkeypatch):
+    import importlib.util
+    from types import ModuleType
+
+    from scopeaudit import runtime
+
+    old = ModuleType("pytest")
+    old.__file__ = "legacy/pytest/__init__.py"
+    old.main = lambda: None
+    old.version_tuple = (7, 4, 4)
+    old.hookimpl = lambda: lambda fn: fn
+    monkeypatch.setitem(sys.modules, "pytest", old)
+    path = Path(runtime.__file__).with_name("plugin.py")
+    spec = importlib.util.spec_from_file_location("scopeaudit._legacy_test", path)
+    plugin = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(plugin)
+    plugin.pytest_addoption(None)
+    plugin.pytest_configure(None)
+    with pytest.raises(runtime.MissingPytest):
+        runtime.pytest_root()
+    monkeypatch.setitem(sys.modules, "pytest", ModuleType("pytest"))
+    with pytest.raises(runtime.MissingPytest):
+        runtime.pytest_root()

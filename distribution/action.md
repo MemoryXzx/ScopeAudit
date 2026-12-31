@@ -4,7 +4,7 @@ This read-only composite action checks a Python change against the base branch's
 
 ## Use the standalone Action
 
-Place this entire extracted action under `tools/scopeaudit` in the **trusted base** repository. Retain the MIT license and both subdirectories. The two checkouts must stay separate. To use the hosted Action instead, follow the [1.4.0 workflow](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.0/docs/actions.md).
+Place this entire extracted action under `tools/scopeaudit` in the **trusted base** repository. Retain the MIT license and both subdirectories. The two checkouts must stay separate. To use the hosted Action instead, follow the [1.4.1 workflow](https://github.com/MemoryXzx/ScopeAudit/blob/v1.4.1/docs/actions.md).
 
 ```yaml
 name: Review Python tests

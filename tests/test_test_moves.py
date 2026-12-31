@@ -394,3 +394,13 @@ def test_default_preserves_one_evaluation_and_predicate():
     new = "def capped(n,hi=10):return n<=hi\ndef test_price():assert capped(read())"
     assert _review_rules(old, new) == []
     assert _review_rules(old, new.replace("hi=10", "hi=20")) == ["constraint_relaxed"]
+
+
+def test_helper_default_can_be_changed_through_escaped_reference():
+    old = "def test_amount(n): assert n <= 10"
+    new = """def _check(value, *, hi=10): assert value <= hi
+def test_amount(n):
+    assert not getattr(_check, '__kwdefaults__').update(hi=20)
+    _check(n)
+"""
+    assert changed(old, new)["status"] == "REVIEW"

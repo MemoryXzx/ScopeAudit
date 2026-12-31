@@ -6,12 +6,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from . import _supports_pytest
+
+# A static-only install may share an environment with an older pytest.
+_SUPPORTED = _supports_pytest(pytest)
+
 if TYPE_CHECKING:
     from collections.abc import Generator
     from typing import Any
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
+    if not _SUPPORTED:
+        return
     parser.addini(
         "scopeaudit_baseline",
         "Opt in to checking a named baseline on ordinary pytest runs",
@@ -67,6 +74,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 
 def pytest_configure(config: pytest.Config) -> None:
+    if not _SUPPORTED:
+        return
     config.addinivalue_line(
         "markers", "scope_depends(*nodeids): prerequisites for scopeaudit graph selection"
     )
@@ -162,7 +171,7 @@ class Audit:
             if isinstance(recipes, dict):
                 self.execution.inputs.prior = recipes
 
-    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    @(pytest.hookimpl(wrapper=True, tryfirst=True) if _SUPPORTED else pytest.hookimpl())
     def pytest_sessionfinish(self, session: pytest.Session) -> Generator[None, object, object]:
         # Let pytest and other finishers settle exitstatus, even with --no-summary.
         result = yield
