@@ -664,6 +664,17 @@ def analyze(
                         row = {"relation": "mixed", "family": "membership"}
                     else:
                         continue
+                if (
+                    row
+                    and "origin" not in row
+                    and any(vars(stmt).get("_scopeaudit_folded") for stmt in (p, q))
+                ):
+                    row = {
+                        **row,
+                        "origin": "local_assignment",
+                        "hops": 1,
+                        "evidence": [sig(p), sig(q)],
+                    }
                 # A unique anchor can expose relaxation amid extra additions,
                 # but in that case never use a mixed result to suppress a raw alert.
                 if row and (

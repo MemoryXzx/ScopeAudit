@@ -165,6 +165,20 @@ def _predicate(test: ast.expr) -> ast.expr:
     # In particular, NaN and user-defined comparisons defeat ordered negation.
     negated = isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not)
     inner = test.operand if isinstance(test, ast.UnaryOp) and negated else test
+    if (
+        isinstance(inner, ast.Call)
+        and isinstance(inner.func, ast.Attribute)
+        and inner.func.attr == "__contains__"
+        and not inner.keywords
+        and len(inner.args) == 1
+        and _literal(inner.args[0])
+        and isinstance(inner.func.value, (ast.Name, ast.Subscript))
+    ):
+        # Assert checks truth only. Moving this literal past the receiver
+        # cannot move a producer call or evaluate the receiver twice.
+        inner = ast.copy_location(
+            ast.Compare(inner.args[0], [ast.In()], [inner.func.value]), inner
+        )
     if not isinstance(inner, ast.Compare) or len(inner.ops) != 1:
         return test
     left, right = inner.left, inner.comparators[0]

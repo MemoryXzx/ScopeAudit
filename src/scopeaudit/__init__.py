@@ -2,7 +2,7 @@
 
 from types import ModuleType
 
-__version__ = "1.4.1"
+__version__ = "1.4.2"
 
 
 def _supports_pytest(runner: ModuleType) -> bool:

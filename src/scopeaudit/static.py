@@ -188,8 +188,11 @@ def rule_text(rule: str, lang: str) -> tuple[str, str, str]:
 ORDER = {"high": 0, "review": 1, "unknown": 2, "info": 3}
 
 
-def _stable(f: Fact) -> str:
-    return json.dumps({k: v for k, v in f.items() if k != "line"}, sort_keys=True)
+def _stable(f: Fact, *, ignore_actions: bool = False) -> str:
+    data = {k: v for k, v in f.items() if k != "line"}
+    if ignore_actions:
+        data.pop("receiver_index", None)
+    return json.dumps(data, sort_keys=True)
 
 
 def _change(a: Fact, b: Fact) -> str | None:
@@ -275,29 +278,36 @@ def _change(a: Fact, b: Fact) -> str | None:
         return "expectation_changed" if a.get("none") else "exact_to_type"
     if old in eq and new == "truth" and a.get("truth"):
         return "exact_to_truth"
-    if (
-        old in eq
-        and new == "In"
-        and a["right"] in b.get("allowed", [])
-        and len(b["allowed"]) > 1
-    ):
+
+    # A known strict subset is strengthening. An unrelated replacement
+    # still needs review, even if a finite witness search found no loss.
+    def expands(x: Fact, y: Fact) -> bool:
+        if x["kind"] not in eq:
+            return False
+        if y["kind"] == "In":
+            return x["right"] in y.get("allowed", []) and len(set(y["allowed"])) > 1
+        if y["kind"] == "IsNot":
+            return bool(y.get("none") and x.get("literal") and not x.get("none"))
+        return bool(
+            x["kind"] == "Eq"
+            and y["kind"] == "NotEq"
+            and x.get("literal")
+            and x.get("rhs_type") == y.get("rhs_type")
+            and x["right"] != y["right"]
+        )
+
+    if expands(a, b):
         return "constraint_relaxed"
+    if expands(b, a) and b.get("literal") and (old != "In" or a.get("literal_options")):
+        return None
     if (
-        old in eq
-        and not a.get("none")
-        and new == "IsNot"
-        and b.get("none")
-        and a.get("literal")
+        old == "approx"
+        and new == "Eq"
+        and a["right"] == b["right"]
+        and a.get("tolerance")
+        and b.get("number") is not None
     ):
-        return "constraint_relaxed"
-    if (
-        old == "Eq"
-        and new == "NotEq"
-        and a.get("literal")
-        and a.get("rhs_type") == b.get("rhs_type")
-        and a["right"] != b["right"]
-    ):
-        return "constraint_relaxed"
+        return None
     if old == "Eq" and new == "approx" and a["right"] == b["right"]:
         if "unittest_tolerance" in b:
             unit = b.get("unittest_tolerance")
@@ -310,13 +320,12 @@ def _change(a: Fact, b: Fact) -> str | None:
         if not profile:
             return "expectation_changed"
         return "constraint_relaxed" if any(profile.values()) else None
-    if (
-        old == "In"
-        and new == "In"
-        and set(a.get("allowed", [])) < set(b.get("allowed", []))
-        and a.get("allowed")
-    ):
-        return "constraint_relaxed"
+    if old == new == "In" and a.get("allowed") and b.get("allowed"):
+        was, now = set(a["allowed"]), set(b["allowed"])
+        if was < now:
+            return "constraint_relaxed"
+        if now <= was and a.get("literal_options") and b.get("literal_options"):
+            return None
     if old in ("truth", "type") and new in eq and b.get("truth"):
         return None
     rel: dict[str, Callable[[float, float], bool]] = {
@@ -434,6 +443,10 @@ def compare_sources(
         **details: Any,
     ) -> None:
         severity, title, hint = RULES[rule]
+        if rule in {"test_removed", "assertion_removed"} and previous in old[path, name].get(
+            "recheck_move", ()
+        ):
+            severity = "review"
         findings.append(
             {
                 "rule": rule,
@@ -582,9 +595,19 @@ def compare_sources(
                     after=b["kind"],
                 )
         retained = {_stable(f) for f in now["checks"]}
+        actions = {
+            _stable(f, ignore_actions=True) for f in now["checks"] if "receiver_index" in f
+        }
         for atom in removed:
             rule = "redundant_removed" if _stable(atom) in retained else "assertion_removed"
-            emit(rule, path, name, None, atom["line"], before=atom["kind"])
+            details: Fact = {"before": atom["kind"]}
+            if (
+                rule == "assertion_removed"
+                and actions
+                and _stable(atom, ignore_actions=True) in actions
+            ):
+                details["severity"] = "review"
+            emit(rule, path, name, None, atom["line"], **details)
         for atom in inserted:
             if atom.get("hazard") or atom.get("vacuous"):
                 emit(atom.get("hazard", "vacuous"), path, name, atom["line"])

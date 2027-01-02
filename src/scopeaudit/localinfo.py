@@ -14,6 +14,21 @@ from .meaning import boolean
 
 Function = ast.FunctionDef | ast.AsyncFunctionDef
 CONTAINERS = frozenset({"tuple", "list", "set", "dict", "frozenset"})
+CONTAINER_WRITES = frozenset(
+    {
+        "append",
+        "insert",
+        "clear",
+        "extend",
+        "update",
+        "sort",
+        "reverse",
+        "remove",
+        "pop",
+        "discard",
+        "add",
+    }
+)
 SCALARS = frozenset({"str", "bytes", "bool", "int", "float"})
 
 
@@ -31,20 +46,7 @@ def bindings_in(node: ast.AST) -> Counter[str]:
             isinstance(n, ast.Call)
             and isinstance(n.func, ast.Attribute)
             and isinstance(n.func.value, ast.Name)
-            and n.func.attr
-            in {
-                "append",
-                "insert",
-                "clear",
-                "extend",
-                "update",
-                "sort",
-                "reverse",
-                "remove",
-                "pop",
-                "discard",
-                "add",
-            }
+            and n.func.attr in CONTAINER_WRITES
         ):
             keys[n.func.value.id] += 1
         elif isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load):

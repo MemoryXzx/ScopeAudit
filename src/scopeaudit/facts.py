@@ -139,6 +139,8 @@ def check(
                 fact["truth"] = bool(right.value)
         if isinstance(right, (ast.Set, ast.Tuple, ast.List)):
             fact["allowed"] = sorted({sig(e) for e in right.elts})
+            if all(isinstance(e, ast.Constant) for e in right.elts):
+                fact["literal_options"] = True
         if isinstance(right, (ast.Name, ast.Attribute)):
             fact["type_name"] = dotted(right) in (
                 "int",
