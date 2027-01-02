@@ -1,5 +1,7 @@
 # ScopeAudit 1.4 · Evaluation and limits
 
+[1.4.2 regression results and limitations](1.4.2.md) · The study below covers 1.4.0.
+
 [中文](validation-1.4-zh.md) · [Offline recount](evidence.md) · [Release](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.0)
 
 We asked whether a test review could ignore a harmless rename while still flagging a removed check. The unit of analysis is one complete test-file pair. **These results do not establish accuracy, precision or recall on ordinary pull requests.** Natural PRs may combine several changes and require a judgment about the specification. The separate human review of 22 PRs is incomplete and contributes no scores here.

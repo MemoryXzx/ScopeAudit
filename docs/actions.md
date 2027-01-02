@@ -14,7 +14,7 @@ The command reviews committed content. It does not look at unsaved or unstaged c
 
 ## Install the Action in another repository
 
-Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.4.1](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1). The example pins the [Action source commit for 1.4.1](https://github.com/MemoryXzx/ScopeAudit/commit/7cfbde4eac22580264969421404baecf967bf2b9). Review the new commit before changing the pin. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
+Copy the workflow below into `.github/workflows/test-review.yml`. It uses [v1.4.2](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.2). The example pins the [Action source commit for 1.4.2](https://github.com/MemoryXzx/ScopeAudit/commit/059f5fb6a46cd8d93503d9164bedfc86377bf3ac). Review the new commit before changing the pin. For a trusted local copy, use the [vendored workflow](工作流示例.yml) with `action.yml`, `src/scopeaudit` and `tools/ci_review.py` under `tools/scopeaudit` on the base branch.
 
 ```yaml
 name: Test review
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: audit
-        uses: MemoryXzx/ScopeAudit@7cfbde4eac22580264969421404baecf967bf2b9 # v1.4.1
+        uses: MemoryXzx/ScopeAudit@059f5fb6a46cd8d93503d9164bedfc86377bf3ac # v1.4.2
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}

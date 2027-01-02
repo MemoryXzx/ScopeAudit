@@ -1,5 +1,9 @@
 # ScopeAudit for VS Code
 
+## 1.4.2
+
+Bundle the 1.4.2 static engine. Review repeated observations across field writes and local aliases, with fewer alerts on supported test refactorings. Runtime verification remains experimental and opt-in.
+
 ## 1.4.1
 
 Bundle ScopeAudit 1.4.1. Review supported local renames, helper defaults and co-deletions, and inspect paired integer examples. Dynamic verification remains experimental.

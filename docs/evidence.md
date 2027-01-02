@@ -1,5 +1,11 @@
 # Reproducing the release evidence
 
+## 1.4.2
+
+[Download the 1.4.2 validation archive](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.2/ScopeAudit-1.4.2-validation.zip) and run `python -I -B verify.py` after extraction. It checks the manifest and recounts anonymized static observations. See the [comparison design and limitations](1.4.2.md). The sample was used during development. The archive includes no upstream sources or personal review notes.
+
+解压本版验证包后运行 `python -I -B verify.py`，即可离线核对校验和并复算匿名静态记录。详见[对照方法与局限](1.4.2.md#中文)。样本参与了开发，验证包不含上游源码或个人复核记录。
+
 ## 1.4.1
 
 [Download the 1.4.1 validation archive](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1-validation.zip). Extract it into a new folder and run `python -I -B verify.py` from that directory. The standard-library script checks the manifest and recounts saved observations. It does not execute upstream projects.

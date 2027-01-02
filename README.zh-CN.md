@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842106.svg)](https://doi.org/10.5281/zenodo.25842106)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
 
 [English](README.md) · **简体中文** · [AI 编程保护](docs/保护模式.md) · [GitHub Actions](docs/PR审查.md) · [VS Code](vscode/README.md) · [项目配置](docs/项目设置.md)
 
@@ -26,11 +26,11 @@ ScopeAudit 对比修改前后的 Python 测试，找出被删除、放宽或失�
 
 **动态验证仍为实验性功能。** 静态报告提供复核线索。需求变更或其他测试的补偿，都可能影响最终判断。
 
-> **1.4.1 修复了选测复验可能读取旧字节码的问题。** 两轮复验分别使用临时缓存路径，不删除用户的缓存。普通 pytest 的缓存策略保持不变。[升级指南](docs/1.4.md#中文)
+> **1.4.2 更新。** 两条相同断言之间，如果测试通过别名改写了对象，删掉第一条可能让错误通过。本版能追踪更多这类写入，也能识别更多等价重构。[示例与已知局限](docs/1.4.2.md#中文)
 
 ## 从 PyPI 安装并体验
 
-准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.4.1/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
+准备好 Python 3.11 或更高版本和 Git。[PyPI 包名](https://pypi.org/project/pytest-scopeaudit/1.4.2/)是 `pytest-scopeaudit`，安装后的命令是 `scopeaudit`。建议在独立环境中运行。
 
 **安装选择**　静态审查和 AI Guard 无需第三方 Python 运行依赖。如需 pytest 插件或可信复验，请安装 `python -m pip install --upgrade "pytest-scopeaudit[pytest]"`。已有兼容 pytest 的环境可直接使用插件。
 
@@ -42,7 +42,7 @@ scopeaudit demo --lang zh --out demo-pr
 
 打开 **`demo-pr/review.html`**，查看辅助函数、调用位置和一条漏掉重复元素的断言。演示使用临时 Git 仓库，刻意触发两条提示。每次运行请选择新的输出目录。
 
-[1.4.1 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1) · [离线文档](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1.vsix) · [评测与限制](docs/validation-1.4-zh.md)
+[1.4.2 版本说明](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.2) · [离线文档](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.2/ScopeAudit-1.4.2-docs.zip) · [VS Code 扩展](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.2/ScopeAudit-1.4.2.vsix) · [评测与限制](docs/validation-1.4-zh.md)
 
 ## 在 AI 改代码前保护现有测试
 
@@ -98,7 +98,7 @@ scopeaudit guard check --out review-task --lang zh
 
 ## 接入 GitHub PR 审查
 
-按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.4.1 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/7cfbde4eac22580264969421404baecf967bf2b9)的 [1.4.1 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
+按[中文接入指南](docs/PR审查.md)配置工作流，或直接复制已固定到[1.4.2 的 Action 源码提交](https://github.com/MemoryXzx/ScopeAudit/commit/059f5fb6a46cd8d93503d9164bedfc86377bf3ac)的 [1.4.2 Action 示例](docs/actions.md#install-the-action-in-another-repository)。建议先保留提示模式。摘要会列出新旧行、调用位置及可用的静态复验计划。Action 仅需要读取权限，不运行项目测试。发布评论是单独的可选操作。
 
 | `fail_on` 策略 | 什么情况下返回 1 |
 | --- | --- |
@@ -209,7 +209,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 
 ## 评测与开发
 
-1.4.1 在两批已知的等价重构样本上仍分别提示 0/142 和 5/49。124 个历史回退样本仍全部触发默认审查。这些是回归检查，不能据此推算自然 PR 的准确率。
+在 [126 对真实测试文件的定向回归对照](docs/1.4.2.md#中文)中，1.4.2 对原标注的 21 个弱化风险文件均有提示，对 5 个等价重构提示了 1 个。另有 69 个方向不确定的文件，后续暂判等价的 6 个仍全部触发提示。这些小样本参与了开发，不能推算日常 PR 的准确率。跨文件夹具、接口迁移和条件执行仍可能引起误报或漏报。
 
 [方法、样本与局限](docs/validation-1.4-zh.md) · [离线复算](docs/evidence.md)
 
@@ -222,7 +222,7 @@ scopeaudit prove --base HEAD~1 --head HEAD --target grade.py:2 --select tests/te
 如果在研究中使用了 ScopeAudit，请引用所用版本。作者和版本信息见 [CITATION.cff](CITATION.cff)。
 
 <!-- scopeaudit-citation:start -->
-Xu, Z. (2026). *ScopeAudit* (Version 1.4.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25842106](https://doi.org/10.5281/zenodo.25842106)
+本版本的归档引用见 [GitHub 主分支](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff)。
 <!-- scopeaudit-citation:end -->
 
 如果引用整个项目，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25783891)，它会指向最新归档版本。

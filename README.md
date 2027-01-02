@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842106.svg)](https://doi.org/10.5281/zenodo.25842106)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
 
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -26,11 +26,11 @@ The new test accepts a total of **4**. ScopeAudit flags the relaxed comparison o
 
 **Dynamic verification is experimental.** The static report gives you a question to review. A change in the specification or another test could explain it.
 
-> **1.4.1 fixes stale bytecode in trusted selection replay.** Each observation uses a private cache prefix. Your existing caches and ordinary pytest runs are unchanged. [Upgrade guide](docs/1.4.md)
+> **New in 1.4.2.** Removing one of two identical assertions can matter if an alias changed the object between checks. ScopeAudit follows more of these writes and recognizes more equivalent refactorings. [Example and limitations](docs/1.4.2.md)
 
 ## Install and try it
 
-Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.1/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
+Use Python 3.11 or later and Git. The [PyPI package](https://pypi.org/project/pytest-scopeaudit/1.4.2/) is `pytest-scopeaudit` and the CLI is `scopeaudit`. Run these commands in a fresh virtual environment.
 
 **Installation choice.** The static CLI and Guard have no third-party Python runtime dependencies. For the pytest plugin and trusted replay, use `python -m pip install --upgrade "pytest-scopeaudit[pytest]"`. If compatible pytest is already present, the plugin loads automatically.
 
@@ -42,7 +42,7 @@ scopeaudit demo --out demo-pr
 
 Open **`demo-pr/review.html`** to inspect the changed helper, its caller and an assertion that now misses duplicates. The demo uses a temporary Git repository. Its deliberate warnings are expected. Choose a new output directory each time.
 
-[1.4.1 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.1) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.1/ScopeAudit-1.4.1.vsix) · [Study and limits](docs/validation-1.4.md)
+[1.4.2 release notes](https://github.com/MemoryXzx/ScopeAudit/releases/tag/v1.4.2) · [Offline guide](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.2/ScopeAudit-1.4.2-docs.zip) · [VS Code extension](https://github.com/MemoryXzx/ScopeAudit/releases/download/v1.4.2/ScopeAudit-1.4.2.vsix) · [Study and limits](docs/validation-1.4.md)
 
 ## Protect an AI coding task
 
@@ -98,7 +98,7 @@ A static example shows how a condition changed. It cannot tell you whether the a
 
 ## Add PR checks to CI
 
-Use the [1.4.1 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.4.1 Action source commit](https://github.com/MemoryXzx/ScopeAudit/commit/7cfbde4eac22580264969421404baecf967bf2b9). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
+Use the [1.4.2 GitHub Actions workflow](docs/actions.md#install-the-action-in-another-repository), pinned to the [1.4.2 Action source commit](https://github.com/MemoryXzx/ScopeAudit/commit/059f5fb6a46cd8d93503d9164bedfc86377bf3ac). Start in advisory mode. The summary links old and new lines, callers and a local static plan when available. The Action requires read access only. It never executes project tests. [Comment previews](docs/actions.md#optional-pr-comment) are a separate opt-in step.
 
 | `fail_on` | When the review exits with code 1 |
 | --- | --- |
@@ -209,7 +209,7 @@ Compensation search can run tests outside the initial scope. A confirmed local `
 
 ## Evidence and development
 
-In 1.4.1, review still flagged 0 of 142 and 5 of 49 previously studied equivalent refactors. All 124 known test rollbacks still triggered review. These are regression checks. They cannot establish accuracy on ordinary PRs.
+In a [targeted regression comparison](docs/1.4.2.md) of 126 real test-file changes, 1.4.2 flagged 21 of 21 files labeled as possible weakenings and 1 of 5 originally labeled equivalent. Of the 69 unresolved files, six were later judged likely equivalent and all six still triggered review. These small, development-used samples do not estimate accuracy on everyday PRs. Cross-file fixtures, API migrations and conditional execution can cause both false alerts and missed changes.
 
 [Method, cases and limitations](docs/validation-1.4.md) · [Recount the observations](docs/evidence.md)
 
@@ -222,7 +222,7 @@ Found a false alarm or a missed change? [Share a minimal reproducer](https://git
 If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
 <!-- scopeaudit-citation:start -->
-Xu, Z. (2026). *ScopeAudit* (Version 1.4.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25842106](https://doi.org/10.5281/zenodo.25842106)
+See [the citation on main](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff) for the DOI assigned after archiving.
 <!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.

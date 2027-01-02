@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2 · 2027-01-02 (UTC)
+
+- Distinguish a removed check from a redundant copy when the observed object changes. Follow supported local aliases, field writes and returned references through up to three levels of same-file helpers. An opaque action can still merit review.
+- Align single-use temporaries, selected temporary-file contexts, literal membership checks and consistent method-to-property changes. Recognize a retained case in some pytest parameter expansions. Isolated missing calls and changes to the original expectation still need attention.
+- Improve the direction assigned to supported literal comparisons. A broader check can accept results that the original rejected.
+- Static review and Guard remain the core workflows. Dynamic verification remains **experimental** and requires explicit trust to execute. No new runtime dependency, CLI command or configuration is required.
+- Cross-file fixtures, runtime dispatch, aliases through external helpers and conditional execution can still cause false alerts or missed changes. [Evaluation and limitations](docs/1.4.2.md)
+
 ## 1.4.1 · 2026-12-31 (UTC)
 
 - Each trusted omission replay reads source using its own temporary bytecode prefix. Equal file size and modification time can no longer cause it to reuse an old timestamp cache from the working tree or a shared prefix. Ordinary pytest runs keep their normal caching behavior.
