@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/pytest-scopeaudit)](https://pypi.org/project/pytest-scopeaudit/)
 [![Build and test](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MemoryXzx/ScopeAudit/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/MemoryXzx/ScopeAudit)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25783891.svg)](https://doi.org/10.5281/zenodo.25783891)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25903785.svg)](https://doi.org/10.5281/zenodo.25903785)
 
 **English** · [Protect an AI edit](docs/guard.md) · [简体中文](README.zh-CN.md) · [GitHub Actions](docs/actions.md) · [VS Code](vscode/README.md) · [Configuration](docs/config.md)
 
@@ -222,7 +222,7 @@ Found a false alarm or a missed change? [Share a minimal reproducer](https://git
 If you use ScopeAudit in your research, cite the version you used. The [CITATION.cff](CITATION.cff) file provides machine-readable citation metadata.
 
 <!-- scopeaudit-citation:start -->
-See [the citation on main](https://github.com/MemoryXzx/ScopeAudit/blob/main/CITATION.cff) for the DOI assigned after archiving.
+Xu, Z. (2027). *ScopeAudit* (Version 1.4.2) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25903785](https://doi.org/10.5281/zenodo.25903785)
 <!-- scopeaudit-citation:end -->
 
 To cite the project as a whole, use the [all-versions DOI](https://doi.org/10.5281/zenodo.25783891), which resolves to the latest archived version.

@@ -8,8 +8,8 @@ authors:
     affiliation: Soochow University
 version: "1.4.2"
 date-released: "2027-01-02"
-# commit: zenodo-sync
-# doi: zenodo-sync
+commit: 859975ae0f31599fd84d92bfa9f95c0129ce40cf
+doi: "10.5281/zenodo.25903785"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25783891"
